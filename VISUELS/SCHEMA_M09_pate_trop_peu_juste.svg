@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" role="img" aria-labelledby="t d" font-family="system-ui, 'Segoe UI', sans-serif">
+<title id="t">La pâte thermique : trop, trop peu, juste</title>
+<desc id="d">Trois vues de dessus de la puce : pâte qui déborde, coins à nu, couche fine qui couvre toute la puce.</desc>
+<defs></defs>
+<rect x="0" y="0" width="960" height="560" rx="16" fill="#1c1f25"/>
+<text x="30" y="46" font-size="25" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="30" dy="0">LA PÂTE : TROP, TROP PEU, JUSTE</tspan></text>
+<text x="30" y="76" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Vue de dessus de la puce et de ses petits composants (M09, section 3).</tspan></text>
+<text x="40" y="120" font-size="18" fill="#e05a4f" text-anchor="start" font-weight="700"><tspan x="40" dy="0">TROP</tspan></text>
+<text x="290" y="120" font-size="15" fill="#e05a4f" text-anchor="end" font-weight="700"><tspan x="290" dy="0">DÉFAUT</tspan></text>
+<rect x="48" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="48" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="76" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="76" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="104" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="104" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="132" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="132" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="160" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="160" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="188" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="188" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="216" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="216" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="244" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="244" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="272" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="272" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="40" y="162" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="290" y="162" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="40" y="188" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="290" y="188" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="40" y="214" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="290" y="214" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="40" y="240" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="290" y="240" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="40" y="266" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="290" y="266" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="40" y="292" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="290" y="292" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="40" y="318" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="290" y="318" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="80" y="170" width="180" height="170" rx="3" fill="#6b7280" stroke="#c9ced6" stroke-width="2"/>
+<path d="M50,146 Q140,130 286,152 Q300,250 288,360 Q170,380 54,358 Q36,250 50,146 Z" fill="#c9b458" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="170.0" y="261.0" font-size="16" fill="#15171b" text-anchor="middle" font-weight="700"><tspan x="170.0" dy="0">PUCE</tspan></text>
+<text x="40" y="396" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="40" dy="0">Déborde sur les composants : à</tspan><tspan x="40" dy="20.8">nettoyer, risque de les arracher</tspan><tspan x="40" dy="20.8">(P25).</tspan></text>
+<text x="340" y="120" font-size="18" fill="#e05a4f" text-anchor="start" font-weight="700"><tspan x="340" dy="0">TROP PEU</tspan></text>
+<text x="590" y="120" font-size="15" fill="#e05a4f" text-anchor="end" font-weight="700"><tspan x="590" dy="0">DÉFAUT</tspan></text>
+<rect x="348" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="348" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="376" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="376" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="404" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="404" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="432" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="432" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="460" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="460" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="488" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="488" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="516" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="516" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="544" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="544" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="572" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="572" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="340" y="162" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="590" y="162" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="340" y="188" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="590" y="188" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="340" y="214" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="590" y="214" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="340" y="240" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="590" y="240" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="340" y="266" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="590" y="266" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="340" y="292" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="590" y="292" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="340" y="318" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="590" y="318" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="380" y="170" width="180" height="170" rx="3" fill="#6b7280" stroke="#c9ced6" stroke-width="2"/>
+<ellipse cx="470.0" cy="255.0" rx="52" ry="44" fill="#c9b458"/>
+<text x="470.0" y="261.0" font-size="16" fill="#15171b" text-anchor="middle" font-weight="700"><tspan x="470.0" dy="0">PUCE</tspan></text>
+<circle cx="398" cy="188" r="10" fill="none" stroke="#e05a4f" stroke-width="2"/>
+<circle cx="542" cy="188" r="10" fill="none" stroke="#e05a4f" stroke-width="2"/>
+<circle cx="398" cy="322" r="10" fill="none" stroke="#e05a4f" stroke-width="2"/>
+<circle cx="542" cy="322" r="10" fill="none" stroke="#e05a4f" stroke-width="2"/>
+<text x="340" y="396" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="340" dy="0">Coins à nu : le point chaud monte</tspan><tspan x="340" dy="20.8">(G2-02 b18).</tspan></text>
+<text x="640" y="120" font-size="18" fill="#3fbf7f" text-anchor="start" font-weight="700"><tspan x="640" dy="0">JUSTE</tspan></text>
+<text x="890" y="120" font-size="15" fill="#3fbf7f" text-anchor="end" font-weight="700"><tspan x="890" dy="0">BON</tspan></text>
+<rect x="648" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="648" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="676" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="676" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="704" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="704" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="732" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="732" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="760" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="760" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="788" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="788" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="816" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="816" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="844" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="844" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="872" y="140" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="872" y="352" width="14" height="8" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="640" y="162" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="890" y="162" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="640" y="188" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="890" y="188" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="640" y="214" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="890" y="214" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="640" y="240" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="890" y="240" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="640" y="266" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="890" y="266" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="640" y="292" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="890" y="292" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="640" y="318" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="890" y="318" width="8" height="14" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="680" y="170" width="180" height="170" rx="3" fill="#6b7280" stroke="#c9ced6" stroke-width="2"/>
+<rect x="683" y="173" width="174" height="164" rx="2" fill="#c9b458" stroke="none" stroke-width="0"/>
+<text x="770.0" y="261.0" font-size="16" fill="#15171b" text-anchor="middle" font-weight="700"><tspan x="770.0" dy="0">PUCE</tspan></text>
+<text x="640" y="396" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="640" dy="0">Toute la puce couverte, couche fine,</tspan><tspan x="640" dy="20.8">rien autour.</tspan></text>
+<text x="40" y="482" font-size="15" fill="#aab0bb" text-anchor="start"><tspan x="40" dy="0">Jaune = pâte. Ce qui tranche : le contrôle d'empreinte (section 5), la pâte écrasée doit couvrir toute la puce.</tspan></text>
+<line x1="30" y1="520" x2="930" y2="520" stroke="#3a3f4a" stroke-width="1" stroke-linecap="round"/>
+<text x="30" y="542" font-size="14" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Schéma de l'équipe, pas à l'échelle. Sources : M09 section 3 (schéma texte ; G2-02 b18 ; PARCOURS P25).</tspan></text>
+</svg>

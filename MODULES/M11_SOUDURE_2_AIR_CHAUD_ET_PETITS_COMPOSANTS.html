@@ -1,0 +1,862 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>M11 SOUDURE 2 AIR CHAUD ET PETITS COMPOSANTS</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;color:#e6e8ec;background:#111316}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;margin:.3em 0 .2em}
+h2{font-size:1.1em;margin:1.2em 0 .4em;letter-spacing:.02em}
+.meta{font-size:.85em;color:#9aa1ad}
+.carte{background:#1c1f25;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.donne{border-left:5px solid #5b8def}
+.q{font-weight:600;margin:.6em 0 .3em}
+.rep{display:none;background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;margin:6px 0;border-radius:6px}
+.rep.vu{display:block}
+button{font:inherit;font-size:.95em;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5b8def;background:#1c1f25;color:#8fb2f5;cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+button.suite{background:#3d6fd6;color:#fff}
+.cache{display:none}
+.danger{background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+.note{background:#2e2712;border-left:5px solid #e0a800;padding:8px 10px;border-radius:6px;margin:10px 0}
+ul{padding-left:1.2em}
+a{color:#8fb2f5;word-break:break-all}
+.pied{font-size:.8em;color:#8a909b;margin-top:24px}
+.prog{font-size:.85em;color:#9aa1ad}
+.choix button{display:block;width:100%;text-align:left;margin:6px 0}
+.choix button.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.choix button.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+textarea.saisie{width:100%;min-height:64px;font:inherit;font-size:.95em;padding:8px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.verdict{display:none;padding:8px 10px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.juste{display:block;background:#16291f;border-left:5px solid #2e8b57;color:#bfe8cf}
+.verdict.faux{display:block;background:#33191a;border-left:5px solid #c0392b;color:#f3c1bb}
+.verdict .fin{font-weight:400;font-size:.9em}
+.corriger{font-size:.8em;padding:5px 9px;border-color:#5a606b;color:#9aa1ad}
+.barre{position:sticky;top:0;z-index:5;background:#0b0c0e;border-bottom:1px solid #2a2e35;padding:8px 14px;font-size:.92em}
+.barre b{color:#fff}
+.barre button{font-size:.85em;padding:5px 10px}
+.alerte{display:none;background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+
+table{border-collapse:collapse;width:100%;font-size:.9em;display:block;overflow-x:auto}
+th,td{border:1px solid #3a3f48;padding:5px 7px;vertical-align:top}
+th{background:#252a33}
+pre{background:#1c1f25;border:1px solid #3a3f48;padding:8px;overflow-x:auto;font-size:.8em;line-height:1.25}
+code{font-size:.9em}
+blockquote{margin:10px 0;padding:8px 10px;background:#33191a;border-left:5px solid #c0392b;border-radius:6px}
+img{max-width:100%;height:auto;border-radius:6px}
+.img-q{text-align:center;margin:6px 0}.img-q img{max-height:60vh;background:#0b0c0e}
+@media (max-width:700px){.img-q img{max-height:none}}
+.nav-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:12px 0}
+.nav-ctrl a{flex:1 1 140px;padding:12px;border:1px solid #3a3f48;border-radius:8px;background:#252a33;text-align:center;text-decoration:none}
+.nav-ctrl a.suiv{font-weight:bold;border-color:#8fb7ff}
+
+.mot{border-bottom:1px dotted #8fb2f5;cursor:pointer;border-radius:2px}
+.mot:hover,.mot:focus{background:#1f2b44;outline:none}
+.bande{background:#16202f;border-left:5px solid #5b8def;border-radius:8px;padding:8px 10px;margin:10px 0 14px}
+.bande div{margin-top:4px}
+.bande summary{cursor:pointer;padding:2px 0;list-style-position:outside}
+.bande details p.meta{margin:.3em 0 0}
+@media (max-width:700px){.fen figure img{max-height:none}}
+.bande button.piece{font-size:.85em;padding:6px 10px;margin:3px 4px 3px 0}
+.voile{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;
+ padding:10px;overflow-y:auto}
+.voile[hidden]{display:none}
+.fen{background:#1c1f25;border:1px solid #3a3f48;border-radius:12px;max-width:600px;width:100%;min-width:0;overflow-wrap:anywhere;margin:auto 0;padding:12px 14px;
+ box-shadow:0 4px 24px rgba(0,0,0,.7)}
+.fen h2{margin:.1em 0 .1em;font-size:1.2em}
+.fen .en{color:#9aa1ad;font-size:.85em;font-weight:400}
+.fen .def{font-size:1.02em;margin:.3em 0 .6em}
+.fen figure{margin:8px 0;text-align:center}
+.fen figure img{max-width:100%;max-height:52vh;background:#0b0c0e;border-radius:8px}
+.fen figcaption{font-size:.8em;color:#9aa1ad;text-align:left;margin-top:4px}
+.fen dl{margin:6px 0}.fen dt{font-weight:700;color:#8fb2f5;font-size:.88em;margin-top:6px}.fen dd{margin:0 0 2px}
+.fen .manque{font-size:.85em;color:#9aa1ad;font-style:italic}
+.fen .fermer{display:block;width:100%;text-align:center;margin-top:10px;font-weight:700;padding:11px;position:sticky;bottom:0;
+ background:#1c1f25;box-shadow:0 -6px 10px #1c1f25}
+@media (max-width:520px){.bande button.piece{font-size:.8em;padding:4px 8px;margin:2px 3px 2px 0}.voile{padding:6px}}
+</style><link rel='manifest' href='../manifest.webmanifest'><meta name='theme-color' content='#0b0c0e'><link rel='icon' href='../icons/icon-192.png'><link rel='apple-touch-icon' href='../icons/icon-192.png'><meta name='mobile-web-app-capable' content='yes'></head><body><main><p class='meta'><a href='../CONTROLES/index.html'>Retour</a></p><h1>M11 - SOUDURE 2 : L'AIR CHAUD ET LES PETITS COMPOSANTS</h1><nav id='bande-pieces' class='bande'><details><summary><b>LES PIÈCES DE CE MODULE</b> <span class='meta'>(23 pièces : touche pour déplier ou replier)</span></summary><p class='meta'>Touche une pièce pour la voir ; dans le texte, les mots soulignés en pointillé s'ouvrent aussi.</p><div><button class='piece' data-p='condensateur_ceramique'>condensateur céramique</button><button class='piece' data-p='mosfet'>MOSFET</button><button class='piece' data-p='pastille'>pastille</button><button class='piece' data-p='controleur'>contrôleur</button><button class='piece' data-p='fusible'>fusible</button><button class='piece' data-p='circuit_imprime'>circuit imprimé</button><button class='piece' data-p='connecteur_ventilateur'>connecteur de ventilateur</button><button class='piece' data-p='prise_8_broches'>prise 8 broches</button><button class='piece' data-p='sorties_video'>sorties vidéo</button><button class='piece' data-p='peigne_pcie'>peigne PCIe</button><button class='piece' data-p='ventilateur'>ventilateur</button><button class='piece' data-p='billes'>billes de soudure</button><button class='piece' data-p='puce_graphique'>puce graphique</button><button class='piece' data-p='pads'>pad thermique</button><button class='piece' data-p='pate'>pâte thermique</button><button class='piece' data-p='radiateur'>radiateur</button><button class='piece' data-p='self'>self</button><button class='piece' data-p='condensateur_polymere'>condensateur polymère</button><button class='piece' data-p='phase'>phase</button><button class='piece' data-p='substrat'>substrat</button><button class='piece' data-p='plaque_arriere'>plaque arrière</button><button class='piece' data-p='empreinte_vide'>empreinte vide</button><button class='piece' data-p='puces_memoire'>puce mémoire</button></div></details></nav><script>(function(){var d=document.querySelector('#bande-pieces details');if(d&&window.matchMedia&&matchMedia('(min-width:701px)').matches)d.open=true;})();</script>
+<p>Semaine S11, du 15/03 au 21/03/2027. Environ 6 h (ESTIMATION, même volume que M10). Rédigé le 18/12/2026 d'après un document de travail de l’atelier, le module M01 (sections 2, 3, 5, 6), le module M05, le module M06, le module M10, un document de travail de l’atelier, le PARCOURS (G4-03, G5-01, G5-02, G5-04, G5-07, G3-01, G3-05, P43, P44) et des sources lues le 18/12/2026 : iFixit guide 750 (français, étapes 23 à 30), notice JBC TE 5000 (partie française), notice Hakko 850B, Vishay « Soldering Recommendations » des <span class='mot' role='button' tabindex='0' data-p='condensateur_ceramique' title='Voir : condensateur céramique'>condensateurs céramiques</span> (document 45034) et fiche Vishay SiR690DP (boîtier PowerPAK SO-8), fiche KEMET C1013, INRS ED 122, Wikipédia (« List of electronic component packaging types », « Surface-mount technology », « Kapton »), iFixit (article « Microsoldering Beginner's Guide », réponse « How to repair a pad that was ripped off », guide 20699), Adafruit (« Hot Air Tools »), page Hakko FR-830.</p>
+<p>Étiquettes : <strong>FAIT</strong> (source donnée), <strong>ESTIMATION</strong> (calcul montré), <strong>AVIS</strong> (avis de l'équipe), <strong>HYPOTHÈSE</strong> (plausible, pas sourcé), <strong>À VÉRIFIER</strong>, <strong>EXTRAIT DE RECHERCHE</strong> (page non visitée), <strong>NON DOCUMENTÉ</strong>.</p>
+<p>Ce module prolonge M10 (le fer) sans le refaire : alliages, flux, tresse, temps de contact, fumées et plomb sont en M10. L'étage d'alimentation est en M04, la mesure à froid en M05, l'injection en M06 : on y renvoie. Chaque règle est suivie de son <strong>Pourquoi</strong>.</p>
+<h2>À RETENIR</h2>
+<ul>
+<li>Un <strong>CMS</strong> (composant monté en surface) se soude à plat, sans pattes traversantes. Un <strong>0402</strong> mesure <strong>1,0 x 0,5 mm</strong>, un <strong>0201</strong> <strong>0,6 x 0,3 mm</strong> (FAIT, Wikipédia EN « List of electronic component packaging types »). À la loupe x4, c'est trop petit : il faut un <strong>microscope</strong> (AVIS, un document de travail de l’atelier).</li>
+<li>L'<strong>air chaud</strong> fait fondre <strong>toutes</strong> les soudures d'une pièce <strong>en même temps</strong>. C'est le seul moyen simple pour une pièce dont la soudure est <strong>dessous</strong> (pad de masse d'un <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span>) : le fabricant écrit que le fer n'est « pas recommandé » pour ces boîtiers sans pattes (FAIT, Vishay, fiche SiR690DP).</li>
+<li>Quatre réglages : <strong>température</strong>, <strong>débit</strong>, <strong>buse</strong>, <strong>distance</strong>. Règle d'or de JBC : <strong>le plus faible débit possible</strong>, sinon l'air déplace les composants (FAIT, notice TE 5000). Points de départ JBC pour un petit composant : dessouder à <strong>300 ou 350 °C</strong>, débit <strong>1 à 4</strong> sur son échelle ; buse d'abord à <strong>15-20 mm</strong>, puis <strong>8-10 mm</strong> jusqu'à la fusion (FAIT). Les chiffres de débit <strong>ne se transposent pas</strong> d'une station à l'autre.</li>
+<li><strong>Préchauffer par dessous</strong> : les plans de cuivre aspirent la chaleur (M10 section 7), et un <span class='mot' role='button' tabindex='0' data-p='condensateur_ceramique' title='Voir : condensateur céramique'>condensateur céramique</span> craint le <strong>choc thermique</strong>, qui le fissure (FAIT, Vishay). Pas de refroidissement forcé après (FAIT, Vishay).</li>
+<li><strong>Protéger les voisins</strong> : ruban <strong>polyimide</strong> (Kapton), stable jusqu'à <strong>400 °C</strong> (FAIT, Wikipédia EN « Kapton »), sur les petits composants et les plastiques autour.</li>
+<li><strong>Remesurer le rail après avoir RETIRÉ la pièce, et AVANT d'en poser une neuve.</strong> Si le court est toujours là, la pièce retirée n'était pas (la seule) coupable : tu ne poses rien (cas C11 et C18).</li>
+<li><strong><span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>Pastille</span> arrachée</strong> = réparation de <strong>niveau 5</strong> (G5-07 : fil fin, vernis UV). Tu sais la <strong>reconnaître</strong> cet hiver ; tu ne la répares pas en mai.</li>
+<li><strong>AUCUNE CHAUFFE SANS ASPIRATION</strong>, même pour un seul condensateur (décision de l’atelier du 17/12/2026). L'air chaud brûle <strong>plusieurs minutes</strong> après l'arrêt. <strong>Jamais d'alcool</strong> avec la station allumée ou la carte chaude.</li>
+</ul>
+<blockquote>
+<p><strong>[!] DANGER</strong> - AIR CHAUD : AUCUNE CHAUFFE SANS ASPIRATION, SANS EXCEPTION. Pas un condensateur, pas « juste pour décoller », pas une seconde sans aspiration à filtre HEPA, buse d'aspiration à quelques centimètres de la zone chauffée. Fenêtre entrouverte en plus, jamais à la place. Un ventilateur, une fenêtre seule ou un masque ne remplacent pas l'aspiration. <strong>Pourquoi :</strong> les fumées de brasage sont faites des produits de dégradation du flux (FAIT, INRS ED 122) ; la colophane est « l'une des premières causes d'asthme professionnel » (FAIT, HSE, M10 section 12). À l'air chaud, tu chauffes une zone plus large que la panne d'un fer, et souvent avec plus de flux (AVIS) : il y a au moins autant de fumée qu'au fer. Sans aspiration, tu attends l'aspiration (décision de l’atelier du 17/12/2026).</p>
+</blockquote>
+<h2>PLAN DE LA SEMAINE</h2>
+<table>
+<thead>
+<tr>
+<th>Séance</th>
+<th>Durée</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. COURS</td>
+<td>2 h</td>
+<td>Sections 1 à 13, carnet ouvert. Recopie le schéma de la section 4 et la séquence de la section 12.</td>
+</tr>
+<tr>
+<td>B. EXERCICES</td>
+<td>2 h 30</td>
+<td>Section 15 : la vidéo avec grille, « entoure ce qu'il faut protéger », la séquence à remettre dans l'ordre, les 12 descriptions à juger, les situations.</td>
+</tr>
+<tr>
+<td>C. CAS ET CONTRÔLE</td>
+<td>1 h 30</td>
+<td>L’examen du cas C15 AVANT de lire le cas C15 (section 16), puis la page de questions M11.</td>
+</tr>
+</tbody>
+</table>
+<h2>CETTE SEMAINE : SANS LES MAINS / EN MAI : À L'ÉTABLI</h2>
+<table>
+<thead>
+<tr>
+<th>SANS LES MAINS CET HIVER (S11)</th>
+<th>À L'ÉTABLI EN MAI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lire les sections 1 à 13, recopier le schéma de coupe (section 4).</td>
+<td>G5-01 « Souder au fer et à l'air chaud (entraînement) » sur un KIT CMS, aspiration en marche.</td>
+</tr>
+<tr>
+<td>Regarder une vidéo de remplacement d'un condensateur ou d'un <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> avec la grille de l'exercice 1. VIDÉOS NON VISIONNÉES PAR L'ÉQUIPE.</td>
+<td>G4-03 « Remplacer un <span class='mot' role='button' tabindex='0' data-p='condensateur_ceramique' title='Voir : condensateur céramique'>condensateur céramique</span> en court » sur la CARTE MORTE : retirer, nettoyer, reposer, remesurer.</td>
+</tr>
+<tr>
+<td>Entourer ce qu'il faut protéger sur la description de la carte d'école (exercice 2).</td>
+<td>Photo à prendre : un condensateur retiré, <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastilles</span> propres (PROGRAMME S11, visuels).</td>
+</tr>
+<tr>
+<td>Remettre dans l'ordre la séquence « court sur le cœur » (exercice 3).</td>
+<td>G5-02 (MOSFET, étage intégré) et G5-07 (pastille arrachée) : PAS en mai. Niveau 5, préchauffeur et microscope d'abord.</td>
+</tr>
+<tr>
+<td>Juger 12 pastilles et composants décrits (exercice 4).</td>
+<td>Compétences de l'Atelier à noter : <code>soudure_0402</code>, <code>soudure_0201</code>, <code>retrait_mosfet</code> (liste <code>dia.competences</code>).</td>
+</tr>
+<tr>
+<td>Faire l'examen C15 puis lire le cas.</td>
+<td>Aucune carte de client à l'air chaud tant que G5-01 et G4-03 ne sont pas validés sur le kit et la carte morte.</td>
+</tr>
+</tbody>
+</table>
+<p>Aucun achat cet hiver (CONSIGNES, section 1). Aucun outil n'est allumé avant mai.</p>
+<hr />
+<h2>1. LES CMS ET LEURS TAILLES</h2>
+<p><strong>CMS</strong> (composant monté en surface ; en anglais SMD, <em>surface-mount device</em>) : un composant sans pattes qui traversent la carte. Il est <strong>posé</strong> sur des <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastilles de cuivre</span> et soudé à plat (FAIT, iFixit guide 750, étape 23). Les usines les posent au robot, sur une pâte à souder déposée au pochoir, puis la carte passe au four (FAIT, même étape).</p>
+<p><strong>Les tailles des petits composants à deux bouts</strong> (résistances, <span class='mot' role='button' tabindex='0' data-p='condensateur_ceramique' title='Voir : condensateur céramique'>condensateurs céramiques</span>), FAIT, Wikipédia EN « List of electronic component packaging types », tableau des composants passifs rectangulaires, lu le 18/12/2026 :</p>
+<table>
+<thead>
+<tr>
+<th>Code en pouces (le plus courant)</th>
+<th>Code métrique</th>
+<th>Longueur x largeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01005</td>
+<td>0402</td>
+<td>0,4 x 0,2 mm</td>
+</tr>
+<tr>
+<td>0201</td>
+<td>0603</td>
+<td>0,6 x 0,3 mm</td>
+</tr>
+<tr>
+<td><strong>0402</strong></td>
+<td>1005</td>
+<td><strong>1,0 x 0,5 mm</strong></td>
+</tr>
+<tr>
+<td>0603</td>
+<td>1608</td>
+<td>1,6 x 0,8 mm</td>
+</tr>
+<tr>
+<td>0805</td>
+<td>2012</td>
+<td>2,0 x 1,25 mm</td>
+</tr>
+<tr>
+<td>1206</td>
+<td>3216</td>
+<td>3,2 x 1,6 mm</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - Piège des codes. « 0402 » en pouces et « 0402 » en métrique ne sont <strong>pas</strong> la même pièce : le 0402 métrique est le 01005 en pouces, 2,5 fois plus petit en longueur (ESTIMATION : 1,0 / 0,4 = 2,5). <strong>Pourquoi :</strong> en mai, tu commanderas des pièces ; un code lu sans son système, c'est une pièce qui ne tient pas sur les pastilles. Règle (AVIS) : écris toujours « 0402 (pouces) » ou « 1005 (métrique) », jamais le code seul.</p>
+</blockquote>
+<p>Ce que tu trouves sur une carte graphique (AVIS, d'après M02 et M04) :</p>
+<ul>
+<li>des dizaines de <strong>condensateurs céramiques</strong> autour de la puce et derrière elle, en petites tailles ;</li>
+<li>les <strong><span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>étages de puissance</span></strong> (MOSFET ou étages intégrés DrMOS, M04 section 5) : boîtiers plats, avec un grand <strong>pad de masse</strong> dessous (section 8) ;</li>
+<li>le <strong><span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span></strong> de l'étage et d'autres petites puces sans pattes visibles (G5-04) ;</li>
+<li>le <strong><span class='mot' role='button' tabindex='0' data-p='fusible' title='Voir : fusible'>fusible</span></strong> d'entrée, CMS lui aussi (G4-02, M02 section 4).</li>
+</ul>
+<p>Quelles tailles exactes sur la carte d'école : NON DOCUMENTÉ (le modèle 3D ne place pas les petits composants, FAIT, un document de travail de l’atelier, cité par M02 section 4).</p>
+<p>Pourquoi la taille change tout (AVIS) : un 0402 pèse presque rien. Un souffle trop fort l'emporte, une pince qui serre trop fort le fait sauter, une panne trop grosse touche aussi son voisin. Et à l'œil nu, tu ne vois ni s'il est soudé des deux côtés, ni s'il est fissuré.</p>
+<h2>2. LA STATION À AIR CHAUD : CE QU'ELLE FAIT</h2>
+<p><strong>Station à air chaud</strong> : un appareil qui souffle un petit jet d'air très chaud par une <strong>buse</strong>. Dans une soudure à l'air chaud, « la fonction de l'air [est] de transmettre la chaleur nécessaire aux composants » (FAIT, notice JBC TE 5000, partie française, lue le 18/12/2026). L'air n'a pas de pointe qui pousse le composant (FAIT, Adafruit « Hot Air Tools » : « there's no physical "tip" nudging the part »).</p>
+<p><strong>Pourquoi l'air chaud plutôt que le fer</strong> (AVIS, sauf mention) :</p>
+<ul>
+<li>Un CMS à deux bouts a <strong>deux</strong> soudures. Au fer, tu en fonds une, l'autre tient ; tu tires, et la <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> de l'autre côté part. L'air chaud fond les deux à la fois. Le PARCOURS laisse le choix pour un condensateur : « air chaud ou deux fers » (FAIT, G4-03).</li>
+<li>Un <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> ou un étage intégré a sa plus grosse soudure <strong>sous</strong> lui. Aucune panne n'y passe. Vishay écrit, pour son boîtier PowerPAK SO-8 : « manual soldering with a soldering iron is not recommended for leadless components » (FAIT, fiche SiR690DP, révision C du 07/07/2025, note e) : souder au fer n'est pas recommandé pour les boîtiers sans pattes.</li>
+<li>Vishay préfère aussi l'air chaud pour <strong>retirer</strong> un <span class='mot' role='button' tabindex='0' data-p='condensateur_ceramique' title='Voir : condensateur céramique'>condensateur céramique</span> : « a hot air pencil is the preferred tool » (FAIT, document 45034, révision du 11/11/2024, section 6E).</li>
+</ul>
+<p><strong>Ta station de mai</strong> (FAIT, un document de travail de l’atelier, prix relevés le 15/12/2026) : Quick 707D+, deux en un : air chaud <strong>800 W, 100 à 500 °C, débit 0 à 30 l/min</strong>, buses de <strong>2,5 / 6,4 / 8,4 mm</strong>, et le fer de M10. Variante haute : Quick 2020+ (750 W, 100-500 °C, 0-30 l/min). AVIS d’un document de travail de l’atelier : un débit qui descend jusqu'à 0 est un avantage pour les petits composants (l'Atten ST-862D ne descend pas sous 20 l/min).</p>
+<h2>3. LES QUATRE RÉGLAGES : TEMPÉRATURE, DÉBIT, BUSE, DISTANCE</h2>
+<h3>LE TABLEAU DE DÉPART DE JBC</h3>
+<p>FAIT, notice JBC TE 5000, partie française, page 19, lue le 18/12/2026 (station de précision, débit réglable de 1 à 10 sur son échelle, soit 4 à 11 l/min) :</p>
+<table>
+<thead>
+<tr>
+<th>Travail</th>
+<th>Température</th>
+<th>Débit (échelle JBC 1 à 10)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Souder de petits composants</td>
+<td>300 °C</td>
+<td>1 à 2</td>
+</tr>
+<tr>
+<td>Souder des composants moyens et grands</td>
+<td>350 °C</td>
+<td>1 à 7</td>
+</tr>
+<tr>
+<td>Dessouder de petits composants</td>
+<td>300 ou 350 °C</td>
+<td>1 à 4</td>
+</tr>
+<tr>
+<td>Dessouder des composants moyens et grands</td>
+<td>400 ou 450 °C</td>
+<td>7 ou maximum</td>
+</tr>
+</tbody>
+</table>
+<p>Deux précisions de la même notice (FAIT) :</p>
+<ul>
+<li>« Les températures sélectionnées sont des valeurs de référence qui varient en fonction de la distance entre le corps chauffant et l'embout. » L'écran affiche la température de l'air <strong>mesurée à 10 mm</strong> de l'embout.</li>
+<li>Le débit 1 à 10 correspond à <strong>4 à 11 l/min</strong> sur cette station.</li>
+</ul>
+<p><strong>Ce que ça veut dire pour toi</strong> (AVIS) : ta Quick règle son débit en l/min (0 à 30), la JBC sur une échelle de 1 à 10, et l'article d'iFixit parle d'« air à 60 » sur une station dont l'unité n'est pas dite (FAIT : « 380 °C and my air to about 60 », iFixit, « Microsoldering Beginner's Guide », 31/07/2024 ; l'auteur précise que ces réglages sont personnels). <strong>Les chiffres de débit ne se transposent pas.</strong> Ce qui se transpose, c'est la logique : petit composant = basse température et très faible débit ; gros composant = plus chaud et plus d'air. Les réglages de ta Quick 707D+ : À VÉRIFIER sur sa notice en mai, puis sur le kit.</p>
+<h3>LE DÉBIT : LE PLUS FAIBLE POSSIBLE</h3>
+<p>FAIT, JBC : « il est extrêmement important de sélectionner le plus faible débit d'air et, si possible, d'utiliser le dispositif chauffeur sans embout : vous éviterez ainsi que la pression de l'air déplace les composants et disperse la patte à souder. »</p>
+<p>Règle : <strong>commence au plus faible débit, monte la température avant de monter l'air.</strong> <strong>Pourquoi :</strong> l'air ne fait que porter la chaleur ; un souffle fort ne chauffe pas mieux, il emporte les 0402 voisins et étale la pâte (JBC ; un document de travail de l’atelier section 9 : « le souffle emporte les petits condensateurs voisins »).</p>
+<h3>LA BUSE</h3>
+<ul>
+<li>Petite buse = chaleur concentrée sur un petit composant ; grande buse = zone plus large (EXTRAIT DE RECHERCHE, guide d'atelier cité dans un résultat sur les stations Hakko). Une notice JBC d'une autre station conseille les buses de grand diamètre et réserve la plus petite (4 mm) aux résistances et condensateurs (EXTRAIT DE RECHERCHE, notice JE 6050, non ouverte).</li>
+<li>La TE 5000 est livrée avec des buses de 2, 2,5, 3 et 4 mm (FAIT, notice) ; ta Quick avec 2,5, 6,4 et 8,4 mm (FAIT, un document de travail de l’atelier).</li>
+</ul>
+<p>Règle (AVIS) : <strong>la buse la plus proche de la taille du composant</strong>, sans souffler sur ses voisins. <strong>Pourquoi :</strong> trop petite, tu restes longtemps et tu cuis la <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> ; trop grande, tu chauffes et souffles tout autour.</p>
+<h3>LA DISTANCE ET LE GESTE</h3>
+<p>FAIT, JBC TE 5000 (soudure d'un petit CMS) : « Diriger le jet d'air chaud à 15-20 mm environ de la cosse du composant. Attendre quelques secondes jusqu'à ce que le flux de la patte devienne liquide. Pendant ce temps, on obtient un préchauffage de la cosse à 100 °C. Approcher le chauffeur à 8-10 mm environ et l'y maintenir seulement jusqu'à ce que l'alliage d'étain fonde. Eloigner immédiatement le chauffeur. Si la zone de la soudure est surchauffée, il y a une oxydation qui lui fait obstacle et il y a le risque d'endommager le composant ou l'adhésif du cuivre du <span class='mot' role='button' tabindex='0' data-p='circuit_imprime' title='Voir : circuit imprimé'>circuit imprimé</span>. »</p>
+<p>FAIT, Hakko 850B (notice, lue le 18/12/2026) : tenir la buse « directly over, but not touching » le composant, et ne pas toucher ses pattes avec la buse. Pour une puce à plusieurs côtés, JBC fait tourner l'air « avec un mouvement circulaire » pour répartir la chaleur de façon homogène (FAIT).</p>
+<p>Les trois règles du geste, avec leur pourquoi :</p>
+<ol>
+<li><strong>On arrive de loin (15-20 mm), puis on s'approche (8-10 mm).</strong> <strong>Pourquoi :</strong> la zone monte doucement en température et le flux s'active avant la fusion ; arriver d'un coup tout près fait un choc de chaleur (section 4) et souffle la pâte (JBC).</li>
+<li><strong>La buse ne touche jamais la carte ni le composant.</strong> <strong>Pourquoi :</strong> elle est à plusieurs centaines de degrés (section 13) ; elle marque la carte et peut pousser la pièce (Hakko).</li>
+<li><strong>Dès que l'étain fond, on retire l'air.</strong> <strong>Pourquoi :</strong> chaque seconde de plus oxyde la soudure et peut décoller « l'adhésif du cuivre » (JBC), c'est-à-dire la pastille.</li>
+</ol>
+<p>Combien de temps ? Une durée sûre à l'air chaud : NON DOCUMENTÉ dans nos sources. La règle de M10 (« pas plus de 10 secondes » au fer, iFixit) ne s'applique pas telle quelle : à l'air chaud, la chauffe est plus douce et plus longue. Un guide iFixit pour iPhone parle d'environ 40 secondes de chauffe au-dessus d'un composant avant de le soulever (EXTRAIT DE RECHERCHE, guide non ouvert). AVIS : retiens la logique, pas un chrono. <strong>Tu chauffes jusqu'à ce que l'étain brille et coule, pas plus.</strong> Si rien ne fond au bout d'une minute (AVIS, seuil de l'équipe, À VÉRIFIER), tu retires l'air et tu changes quelque chose (préchauffage, buse, température), comme en M10.</p>
+<h2>4. LE PRÉCHAUFFAGE PAR DESSOUS : POURQUOI</h2>
+<p><strong>Préchauffer</strong> : monter toute la carte (ou toute une zone) à une température <strong>sous</strong> la fusion de l'étain, par le dessous, avant et pendant le travail à l'air chaud par le dessus. Outil : un <strong>préchauffeur</strong> (une plaque ou une soufflerie chaude sous la carte). Ta liste : Atten ST-7800, 800 W, plaque de 200 x 180 mm, 50 à 350 °C, au <strong>niveau 3</strong> d’un document de travail de l’atelier (FAIT, 555,12 EUR relevés le 15/12/2026).</p>
+<p>Schéma simple : coupe de carte pendant un retrait (recopie-le dans ton carnet)</p>
+<pre><code>                         buse d'air chaud
+                               ||
+                               ||   8-10 mm (JBC)
+                               \/
+     [ruban]  [ruban]      ##########      [ruban]       [ruban]
+  ==[ 0402 ]==[0402]=====##[PIÈCE]##======[ 0402 ]======[connecteur plastique]==   &lt;- dessus
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~   &lt;- plans de cuivre
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~      (ils aspirent
+  =================================================================================      la chaleur)
+         ^        ^        ^        ^        ^        ^        ^        ^
+         |  air ou plaque chaude par DESSOUS (préchauffeur), carte JAMAIS posée dessus
+         |  si la notice demande un écart (Hakko FR-830 : plus de 10 mm)
+  [==================== PRÉCHAUFFEUR ====================]  sur le tapis silicone
+</code></pre>
+<p><a href="../VISUELS/SCHEMA_M11_prechauffage_coupe.svg" target="_blank"><img alt="PRÉCHAUFFEUR DESSOUS, BUSE DESSUS" src="../VISUELS/SCHEMA_M11_prechauffage_coupe.svg" /></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>Le même schéma au propre (un document de travail de l’atelier) : regarde-le après avoir recopié le tien.</p>
+<p>AVIS : dessin à la main, proportions fausses. Ce qui compte : <strong>chaleur douce par-dessous, chaleur ciblée par-dessus, ruban sur les voisins</strong>.</p>
+<p><strong>Pourquoi on préchauffe</strong> (quatre raisons) :</p>
+<ol>
+<li><strong>Les plans de cuivre aspirent la chaleur</strong> (M10 section 7). Adafruit : « it takes a long time to heat up a board especially if there is a ground plane involved » (FAIT, « Hot Air Tools ») : il faut longtemps pour chauffer une carte, surtout avec un plan de masse. Hakko présente son préchauffeur FR-830 comme « best suited for pre-heating of multi-layer PWBs » (FAIT, page produit lue le 18/12/2026) : fait pour les cartes à plusieurs couches. Une carte graphique en est une, avec de gros plans de 12 V et de masse (M02 section 1). Sans préchauffage, l'air chaud du dessus part dans le cuivre au lieu de fondre l'étain.</li>
+<li><strong>Le choc thermique fissure les <span class='mot' role='button' tabindex='0' data-p='condensateur_ceramique' title='Voir : condensateur céramique'>condensateurs céramiques</span>.</strong> Vishay : « A heat shock may cause a crack in the MLCC chip capacitors » (FAIT, document 45034, section 6) : un choc de chaleur peut fissurer un condensateur céramique. Pour souder au fer, Vishay demande de préchauffer le condensateur à <strong>150 °C au moins</strong>, « hot plate or hot air flow », et une panne à <strong>280 °C au plus</strong>, <strong>5 secondes</strong> au plus (FAIT, sections 6A à 6C). Murata, extrait : le chauffage par air chaud « tends to lessen the thermal shock » (EXTRAIT DE RECHERCHE, documents Murata non ouverts) : il chauffe l'ensemble et limite le choc.</li>
+<li><strong>Moins de temps sous l'air chaud</strong> (AVIS) : la zone part déjà chaude, il faut moins de chaleur et moins de temps par-dessus. Donc moins de voisins cuits ou soufflés, moins de risque pour la <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span>.</li>
+<li><strong>Moins de contraintes dans la carte</strong> (HYPOTHÈSE de l'équipe, non trouvée dans les sources lues) : un point très chaud sur une carte froide la dilate d'un seul côté ; préchauffer égalise.</li>
+</ol>
+<p><strong>Le piège inverse</strong> : chauffer toute la carte <strong>par le dessus</strong> à l'air chaud pour remplacer le préchauffeur. un document de travail de l’atelier le cite comme piège : « risque de cloquage et de composants voisins soufflés » (AVIS de l'auteur d’un document de travail de l’atelier).</p>
+<p><strong>Et le refroidissement ?</strong> Vishay : laisser refroidir « at room ambient conditions » ; l'air forcé ou réfrigéré pour aller plus vite « is not recommended and can create thermal shock cracks » (FAIT, section 7). Règle : <strong>pas de soufflette, pas de bombe de froid sur une soudure qui refroidit.</strong> <strong>Pourquoi :</strong> c'est le même choc thermique, à l'envers.</p>
+<p><strong>À quelle température préchauffer une carte graphique ?</strong> NON DOCUMENTÉ dans les sources lues pour une carte graphique. Ce qu'on a :</p>
+<ul>
+<li>Vishay : <strong>150 °C minimum</strong> sur le condensateur, pour le souder au fer (FAIT) ;</li>
+<li>JBC : la cosse monte à <strong>environ 100 °C</strong> pendant la phase « de loin » (FAIT) ;</li>
+<li>une notice Hakko d'outil de dessoudage parle de <strong>70 à 80 °C</strong> pour les cartes multicouches (EXTRAIT DE RECHERCHE, notice non ouverte) ;</li>
+<li>la plaque Atten va de 50 à 350 °C (FAIT, un document de travail de l’atelier) : ce n'est pas une consigne, c'est sa plage.</li>
+</ul>
+<p>À VÉRIFIER avant G5-02 : la consigne de préchauffage d'une carte graphique, dans une source de réparateur lue en entier. AVIS : en attendant, aucun chiffre de cette liste n'est une consigne pour toi ; ils sont trop différents et viennent de travaux différents.</p>
+<p><strong>Quand le préchauffage devient obligatoire</strong> (AVIS, d'après PARCOURS et un document de travail de l’atelier) : G5-02 (<span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> ou étage de puissance) porte « Référence, préchauffage, pastilles » (FAIT, PARCOURS) ; G5-05 (mémoire) porte « Rebillage, préchauffage » (FAIT). G4-03 (condensateur) ne le cite pas. Donc : en mai, des condensateurs sur la carte morte, sans préchauffeur ; les MOSFET après l'achat du préchauffeur.</p>
+<h2>5. PROTÉGER LES VOISINS</h2>
+<p>Wikipédia EN (« Surface-mount technology », lu le 18/12/2026) : à l'air chaud, « adjacent components must be protected from airflow, e.g. by covering them with polyimide tape » (FAIT) : les composants voisins doivent être protégés du souffle, par exemple avec du ruban polyimide. Et, pour les procédés par rayonnement : « Temperature-sensitive nearby components must be shielded from heat » (FAIT) : les voisins sensibles à la chaleur doivent être protégés.</p>
+<p><strong>Le ruban polyimide</strong> (souvent appelé du nom de marque Kapton) : film ambré, adhésif. Kapton reste stable « from 4 to 673 K (−269 to +400 °C) » (FAIT, Wikipédia EN « Kapton ») et sert en fabrication électronique de couche d'isolation et de protection sur les composants fragiles (FAIT, même page). iFixit s'en sert aussi pour <strong>tenir</strong> un composant en place avant de souder ses coins (FAIT, guide 750, étape 30). Ta liste : ruban polyimide iFixit, 12,7 mm x 33 m, 12,09 EUR (FAIT, un document de travail de l’atelier, relevé le 15/12/2026).</p>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - La limite du ruban. 400 °C pour le film (Wikipédia) ; ta station souffle jusqu'à 500 °C (FAIT, un document de travail de l’atelier), et JBC dessoude les gros composants à 400-450 °C (FAIT). Tenue de la colle du ruban : NON DOCUMENTÉ. <strong>Pourquoi c'est important (AVIS) :</strong> le ruban protège d'un souffle et d'une chaleur passagère, il ne rend pas un voisin invincible. Tu ne pointes jamais la buse sur une zone protégée « parce qu'il y a du ruban ».</p>
+</blockquote>
+<p><strong>Le ruban d'aluminium</strong> (AVIS de l'équipe, NON SOURCÉ dans nos lectures, À VÉRIFIER) : il renvoie une partie de la chaleur et protège mieux un plastique proche. Deux limites : il <strong>conduit</strong> l'électricité (à retirer entièrement avant toute mesure, et aucun bout coincé sous un composant), et un morceau mal collé peut s'envoler dans le souffle. Il n'est pas dans un document de travail de l’atelier.</p>
+<p><strong>Ce qu'on protège, et pourquoi</strong> (AVIS, sauf mention) :</p>
+<table>
+<thead>
+<tr>
+<th>Voisin</th>
+<th>Risque</th>
+<th>Protection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Petits CMS (0402, 0603) autour</td>
+<td>Soufflés ou dessoudés par le même air (FAIT, un document de travail de l’atelier section 9 ; Wikipédia)</td>
+<td>Ruban polyimide, débit faible, buse adaptée</td>
+</tr>
+<tr>
+<td><strong>Plastiques</strong> : <span class='mot' role='button' tabindex='0' data-p='connecteur_ventilateur' title='Voir : connecteur de ventilateur'>connecteur de ventilateur</span>, boîtier de la <span class='mot' role='button' tabindex='0' data-p='prise_8_broches' title='Voir : prise 8 broches'>prise 8 broches</span>, <span class='mot' role='button' tabindex='0' data-p='sorties_video' title='Voir : sorties vidéo'>sorties vidéo</span>, <span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>peigne PCIe</span>, câbles</td>
+<td>Ils fondent ou se déforment. Hakko demande de ne pas utiliser l'air chaud près de « flammable materials » et d'éviter « damage to items in the work area » (FAIT, notice 850B) ; JBC : la chaleur « peut provoquer la combustion de matériaux inflammables, y compris quand ceux-ci ne sont pas visibles » (FAIT). Température de fusion des plastiques d'une carte : NON DOCUMENTÉ</td>
+<td>Les éloigner du jet ; ruban d'aluminium (AVIS, À VÉRIFIER) ; <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span> et carénage <strong>démontés</strong> avant (M09)</td>
+</tr>
+<tr>
+<td>Puces à <span class='mot' role='button' tabindex='0' data-p='billes' title='Voir : billes de soudure'>billes</span> (<span class='mot' role='button' tabindex='0' data-p='puce_graphique' title='Voir : puce graphique'>puce graphique</span>, mémoire)</td>
+<td>Leurs billes peuvent refondre à côté de la zone (HYPOTHÈSE) ; une refusion involontaire, c'est hors de ta portée (M08 section 10)</td>
+<td>Jet orienté à l'opposé, ruban, jamais d'air « en passant »</td>
+</tr>
+<tr>
+<td><span class='mot' role='button' tabindex='0' data-p='pads' title='Voir : pad thermique'>Pads thermiques</span> et <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span></td>
+<td>Ils brûlent ou fondent (HYPOTHÈSE)</td>
+<td>Retirés avant, <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> démonté (M09)</td>
+</tr>
+<tr>
+<td>Étiquettes, autocollants de numéro de série</td>
+<td>Ils noircissent ; une carte « bricolée » se revend mal (cas C07, M10)</td>
+<td>Ruban, ou retirés et notés (photo G0-05)</td>
+</tr>
+</tbody>
+</table>
+<h2>6. FLUX ET PÂTE À SOUDER POUR LES CMS</h2>
+<p><strong>Le flux</strong> fait le même travail qu'en M10 section 3 : il décape, protège de l'oxyde, aide l'étain à couler. iFixit, pour un CMS : « Appliquez une petite perle de flux sur chaque <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille de soudure</span> » (FAIT, guide 750, étape 26). À l'air chaud, le flux te sert aussi de <strong>témoin</strong> : JBC attend « que le flux de la patte devienne liquide » avant de s'approcher (FAIT). AVIS : quand le flux devient liquide et brillant, la zone est chaude ; quand l'étain brille et que la pièce « flotte », c'est fondu.</p>
+<p><strong>La pâte à souder</strong> (crème à souder) : de minuscules billes d'étain mélangées à du flux. « La plupart des pâtes à souder contiennent du flux » (FAIT, iFixit, étape 26). C'est ce que l'usine pose au pochoir (étape 23). JBC utilise une crème « 62 Sn / 36 Pb / 2 Ag type RMA/CMA » (FAIT, notice) pour poser un CMS.</p>
+<p>Règles, avec leur pourquoi :</p>
+<ul>
+<li><strong>Juste assez de pâte.</strong> JBC : « La quantité de crème utilisée pour chaque soudure doit être juste suffisante pour couvrir la trace de la cheville du composant. Un excès de crème, en se fondant, peut se répandre dans le circuit et entraîner des courts-circuits. » (FAIT). <strong>Pourquoi :</strong> chaque bille en trop peut devenir un pont, et sous un composant tu ne la vois pas.</li>
+<li><strong>On inspecte toujours après.</strong> Hakko : à l'air chaud, il y a toujours un risque de « solder balls, bridges between leads, and inadequate solder joints » (billes d'étain, ponts, soudures insuffisantes) ; « Always inspect the finished solder joints for structural and electrical integrity » (FAIT, notice 850B). <strong>Pourquoi :</strong> une bille d'étain qui roule sous la carte peut se coincer entre deux pattes plus tard.</li>
+<li><strong>Flux neuf avant chaque retrait et chaque pose</strong> (AVIS, d'après M10 section 3 : le flux s'use et s'évapore). <strong>Pourquoi :</strong> une soudure d'usine sans plomb, vieille, oxydée, fond mal sans flux, et tu restes plus longtemps.</li>
+</ul>
+<p>Ta liste : flux EDSYN FL 22 (gel sans nettoyage) et Chip Quik SMD291 pour comparer (FAIT, un document de travail de l’atelier). Une <strong>pâte à souder</strong> n'est pas dans la liste chiffrée d’un document de travail de l’atelier (à signaler au chef d'équipe) ; sa conservation (froid, durée) : NON DOCUMENTÉ, À VÉRIFIER sur la fiche du produit choisi.</p>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - Résidus et nettoyage. Le flux d'un CMS se nettoie comme en M10 (alcool isopropylique à plus de 90 %, brosse douce, chiffon non pelucheux : FAIT, iFixit, étape 29), <strong>station éteinte et refroidie, carte froide</strong>, puis au moins 10 minutes de séchage (M01 section 6, G0-04 r08, P40). iFixit ajoute : « Soyez délicat lorsque vous nettoyez les petits composants, car ils peuvent facilement se détacher de la carte » (FAIT, étape 29). <strong>Pourquoi :</strong> l'alcool s'allume tout seul à 399 °C (FAIT, M01) et ta buse souffle jusqu'à 500 °C ; et un 0402 fraîchement posé part avec la brosse.</p>
+</blockquote>
+<h2>7. RETIRER ET REPOSER UN CONDENSATEUR CÉRAMIQUE (G4-03)</h2>
+<p><strong>Pourquoi un <span class='mot' role='button' tabindex='0' data-p='condensateur_ceramique' title='Voir : condensateur céramique'>condensateur céramique</span> se met en court.</strong> KEMET : les fissures de flexion sont « the primary failure mode of MLCCs » (le premier mode de panne des condensateurs céramiques multicouches), dues aux contraintes de la carte qui plie et aux cycles de chaleur ; elles peuvent donner « low IR or short circuit failures » (une isolation faible ou un court-circuit) (FAIT, fiche KEMET C1013, version du 03/11/2025). Cas C18 : un condensateur cassé mettait le 12 V en court ; le retirer a supprimé le court (FAIT, cas C18, source 1).</p>
+<p>Conséquence (AVIS, d'après KEMET) : une carte <strong>tordue</strong> (qui a plié) ou qui a subi beaucoup de <strong>cycles de chaleur</strong> est candidate au condensateur fissuré. Et un condensateur se fissure aussi quand <strong>toi</strong> tu le chauffes mal (section 4).</p>
+<p><strong>La séquence du retrait, sur papier</strong> (FAIT pour les points sourcés, AVIS pour les pourquoi) :</p>
+<ol>
+<li><strong>Carte débranchée de tout</strong>, <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> et <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span> démontés (M09), rail mesuré et noté (M05). <strong>Pourquoi :</strong> jamais de chaleur sur une carte alimentée (INRS ED 122 : électrisation au brasage de composants sous tension) ; et la mesure d'avant est ta référence (P44).</li>
+<li><strong>Aspiration en marche, buse d'aspiration près de la zone. Lunettes.</strong> <strong>Pourquoi :</strong> encadré du haut ; projections d'étain (M10 section 4).</li>
+<li><strong>Photo de la zone</strong>, place et orientation du condensateur notées. <strong>Pourquoi :</strong> P43, « relever le marquage au microscope, vérifier sur une carte saine du même modèle ». AVIS : les condensateurs céramiques ne portent en général aucun marquage ; leur valeur se trouve sur une carte saine du même modèle ou un schéma, pas sur la pièce.</li>
+<li><strong>Ruban polyimide sur les voisins</strong>, plastiques éloignés (section 5).</li>
+<li><strong>Préchauffage si tu as le préchauffeur</strong> (section 4).</li>
+<li><strong>Flux neuf</strong> sur les deux soudures (section 6).</li>
+<li><strong>Air chaud : de loin (15-20 mm), puis 8-10 mm</strong>, débit au plus bas, température de départ du tableau JBC (300 ou 350 °C pour un petit composant) (FAIT, JBC). <strong>Pourquoi :</strong> section 3.</li>
+<li><strong>Quand les deux soudures brillent, tu soulèves à la pince, sans forcer.</strong> Un guide d'atelier conseille de <strong>pousser légèrement</strong> le composant à la pince pour voir s'il est libéré, et de tenir la pince sur le côté pour ne pas gêner l'air (EXTRAIT DE RECHERCHE, site interdit à l'équipe, non ouvert). Hakko vend une pince à ventouse qui ne prend la pièce « only after the hot air melts solder joints », ce qui évite « to peel off the land by removing a component with excessive force » (EXTRAIT DE RECHERCHE, page Hakko FR-810B non ouverte) : arracher la <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> en forçant. <strong>Pourquoi :</strong> si un côté tient encore, tu arraches sa pastille (M10 section 6).</li>
+<li><strong>Air retiré, la carte refroidit seule</strong> (Vishay section 7). <strong>Pourquoi :</strong> section 4.</li>
+<li><strong>Remesurer le rail, AVANT toute pièce neuve</strong> (section 9).</li>
+</ol>
+<p><strong>La séquence de la pose</strong> :</p>
+<ol>
+<li><strong>Nettoyer les pastilles</strong> : tresse et flux, « soulever la tresse et le fer en même temps » (FAIT, iFixit, guide 20699 « How to Clean Up Solder Pads », étape 4 : sinon l'étain refroidi colle la tresse à la carte et tu peux arracher une pastille ; même règle qu'en M10 section 9). JBC le dit aussi : avant de souder, retirer les résidus de soudure des pastilles (FAIT).</li>
+<li><strong>Pièce neuve de la même valeur, de la même tension, de la même taille</strong> (AVIS, d'après P43). Le cas C18 rapporte le conseil d'un intervenant : prendre « un condensateur de même taille et couleur ailleurs sur la carte » (FAIT, cas C18) ; AVIS : c'est un pari, pas une identification ; à éviter sur une carte de client.</li>
+<li><strong>Pâte ou flux sur les pastilles, composant posé « à cheval »</strong> sur les deux (FAIT, iFixit, étape 26 : « n'appuyez pas trop fort sur le composant »).</li>
+<li><strong>Air chaud : 300 °C, débit 1 à 2</strong> sur l'échelle JBC, de loin puis à 8-10 mm (FAIT, JBC). Ou au fer, mais Vishay le déconseille pour un condensateur céramique : s'il le faut, préchauffer la pièce à 150 °C au moins, panne à 280 °C au plus, 5 secondes au plus (FAIT, Vishay 45034, section 6 ; voir section 4). Les 350 / 400 °C d'iFixit (M10) valent pour les soudures courantes, pas pour un condensateur céramique. AVIS : la tension de surface de l'étain fondu recentre souvent un petit composant tout seul ; ne le pousse pas pendant qu'il flotte.</li>
+<li><strong>Inspecter au microscope</strong> (section 11) : deux soudures, pas de pont, pièce à plat (Hakko : toujours inspecter).</li>
+<li><strong>Remesurer</strong> le rail et ses voisins avant le banc (section 9).</li>
+<li><strong>Nettoyer le flux</strong>, station éteinte et froide (section 6).</li>
+</ol>
+<p><strong>Faut-il toujours reposer un condensateur ?</strong> Cas C18 : sans le condensateur retiré, pas d'image ; avec un condensateur de remplacement, la carte démarre (FAIT, cas C18, source 1). AVIS : un condensateur absent n'est pas une réparation ; tu le remplaces par l'équivalent, jamais par rien.</p>
+<h2>8. MOSFET ET ÉTAGE INTÉGRÉ : LE PAD DE MASSE DESSOUS (G5-02)</h2>
+<p><strong>Le boîtier.</strong> Un <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> de puissance ou un étage intégré (DrMOS, M04 section 5) est un boîtier plat <strong>sans pattes</strong> : ses contacts sont sur les bords <strong>et dessous</strong>. Vishay décrit son PowerPAK SO-8 : « The bottom of the die attach pad is exposed for the purpose of providing a direct, low resistance thermal path to the substrate the device is mounted on » (FAIT, note d'application jointe à la fiche SiR690DP) : le dessous de la pièce est un grand pad métallique, soudé à la carte, pour que la chaleur parte dans la carte.</p>
+<p>Ce que ça change (AVIS, sauf mention) :</p>
+<ul>
+<li><strong>La plus grosse soudure est invisible.</strong> Tu ne vois que le bord. Vishay va plus loin : le bout des contacts est du cuivre nu coupé en usine, et un ménisque d'étain sur ce bout « cannot be guaranteed and is not required » (FAIT, note d de la fiche) : il n'est ni garanti ni nécessaire. Donc <strong>un bord sans joli ménisque ne prouve pas une mauvaise soudure</strong>, et un joli bord ne prouve pas que le dessous est soudé. C'est la mesure qui juge (section 9), pas l'œil.</li>
+<li><strong>Le pad est relié à de grands plans de cuivre</strong>, puisqu'il est fait pour évacuer la chaleur dans la carte (Vishay). Il faut donc beaucoup de chaleur, longtemps : c'est le cas typique du <strong>préchauffage</strong> (section 4). Un forum de réparateurs dit qu'il y a tant de cuivre autour de l'étage du cœur qu'il faut « a ton of heat for a long period of time », et conseille un préchauffeur ; un autre n'a « pas réussi » à retirer un DrMOS avec une station bon marché (EXTRAITS DE RECHERCHE, forums non ouverts).</li>
+<li><strong>Le fer est exclu</strong> pour ces boîtiers (FAIT, Vishay, note e).</li>
+<li><strong>Les voisins sont nombreux et collés</strong> : <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>selfs</span>, <span class='mot' role='button' tabindex='0' data-p='condensateur_polymere' title='Voir : condensateur polymère'>condensateurs de sortie</span>, autres étages, <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span> (M04). Section 5.</li>
+</ul>
+<p><strong>Ce que les cas montrent</strong> :</p>
+<ul>
+<li>C11 (RTX 2070 Super) : l'étage de puissance U20 était en court ; le réparateur le <strong>retire</strong>, laisse refroidir, <strong>remesure</strong> : le court a disparu ; puis il pose un DrMOS neuf, pads et <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span> neufs, test de charge réussi (FAIT, cas C11, source 1). Méthode de soudure : NON DOCUMENTÉ DANS LA SOURCE.</li>
+<li>C01 (RTX 3090) : MOSFET en court derrière le <span class='mot' role='button' tabindex='0' data-p='fusible' title='Voir : fusible'>fusible</span> ; fusible et MOSFET remplacés, résistances revenues à la normale, test d'une heure stable (FAIT, cas C01, source 1).</li>
+</ul>
+<p><strong>La pièce neuve</strong> : même référence (P43 : relever le marquage au microscope, vérifier sur une carte saine du même modèle). AVIS : un étage « qui ressemble » mais n'a pas la même commande peut mettre le 12 V sur le cœur. <strong>Pourquoi :</strong> M04 section 8 et M05 section 7, le MOSFET haut sépare le 12 V du cœur.</p>
+<p><strong>Le contrôleur (G5-04)</strong> : « Petits boîtiers, microscope » (FAIT, PARCOURS). Cas C15 : le réparateur <strong>ressoude</strong> le circuit 1V_PEX et les petites pièces voisines (FAIT, cas C15, source 1 ; section 16). Ressouder (refaire fondre une soudure en place, avec du flux, sans retirer la pièce) est aussi un geste d'air chaud.</p>
+<blockquote>
+<p><strong>[!] DANGER</strong> - G5-02 EST UN GESTE DE NIVEAU 5. Pas en mai. Pas sans préchauffeur, microscope, aspiration, et G4-03 réussi plusieurs fois sur la carte morte (AVIS, ordre du PARCOURS). <strong>Pourquoi :</strong> beaucoup de chaleur, longtemps, sur une zone pleine de voisins et sur les plans du 12 V et de la masse ; une <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> arrachée sous un étage de puissance, c'est une carte qui ne se répare plus à ton niveau (section 10).</p>
+</blockquote>
+<h2>9. REMESURER APRÈS LE RETRAIT, AVANT LA PIÈCE NEUVE</h2>
+<p>C'est la règle la plus importante du module.</p>
+<p>Règle : <strong>pièce retirée, carte refroidie : tu remesures le rail à froid (M05) AVANT de poser quoi que ce soit.</strong> <strong>Pourquoi, en quatre raisons :</strong></p>
+<ol>
+<li><strong>Prouver que tu as retiré la bonne pièce.</strong> Sur un rail, des dizaines de pièces sont en parallèle (M06 section 3) : au multimètre, elles lisent toutes la même valeur. Si le court disparaît quand la pièce est partie, c'était elle (FAIT, cas C11 : U20 retiré, « le court a disparu » ; cas C18 : condensateur retiré, court supprimé).</li>
+<li><strong>Si le court est toujours là, la pièce retirée n'était pas (la seule) coupable.</strong> Il reste une autre pièce en court, ou la puce elle-même (AVIS). Poser une pièce neuve à ce moment, c'est <strong>la mettre sur un court</strong> : elle peut mourir à la mise sous tension suivante, et tu as perdu une pièce, du temps, et une chauffe de plus sur les <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastilles</span>. Tu retournes alors à l'injection (G3-05, M06) ou à la décision (G3-09 : réparer, vendre en l'état, donneuse).</li>
+<li><strong>Vérifier que tu n'as rien cassé en chauffant</strong> (AVIS) : un voisin soufflé, un pont d'étain, une pastille soulevée. La mesure d'avant et celle d'après se comparent (P44 : « Mesure avant / après obligatoire »).</li>
+<li><strong>Avoir une valeur « sans la pièce »</strong> pour la fiche du modèle (G3-04) et pour la leçon (P45, <code>dia_lecons</code>) (AVIS).</li>
+</ol>
+<p>Et après la pose : <strong>on remesure encore, à froid, avant le banc.</strong> <strong>Pourquoi :</strong> un pont d'étain sous un composant posé peut mettre le rail en court (FAIT, cas C15, réponse 4 : le réparateur contrôle la résistance de la mémoire après la pose de F0 ; M08 section 8). Pour un <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>étage de puissance</span>, la mesure <strong>12 V contre <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span> du cœur</strong> de M05 section 7 en fait partie (AVIS) : elle dit si la pièce neuve relie le 12 V au cœur.</p>
+<p>AVIS, ce que tu attends : après retrait d'un condensateur en court, le rail revient dans sa plage repère (M05 section 3) ou près de la valeur de la carte saine. La valeur exacte « sans un condensateur » d'un rail : NON DOCUMENTÉ ; un condensateur de moins ne change en général presque rien à froid (HYPOTHÈSE).</p>
+<h2>10. PASTILLES ARRACHÉES : RECONNAÎTRE ET RÉPARER (G5-07)</h2>
+<p><strong><span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>Pastille</span> arrachée</strong> : le cuivre de la pastille s'est <strong>décollé</strong> de la carte et est parti (avec la pièce, la tresse ou la pince), ou il est <strong>soulevé</strong> et ne tient plus (M10 sections 6 et 11). JBC appelle ce qui tient le cuivre « l'adhésif du cuivre du <span class='mot' role='button' tabindex='0' data-p='circuit_imprime' title='Voir : circuit imprimé'>circuit imprimé</span> », qu'une surchauffe peut endommager (FAIT).</p>
+<p><strong>La reconnaître sur une description ou une photo</strong> (AVIS, sauf mention) :</p>
+<ul>
+<li><strong>À la place de la pastille, plus de cuivre</strong> : une surface mate, de la couleur de la fibre de la carte, parfois un petit creux. Une pastille saine, même nue, est <strong>cuivrée ou argentée</strong> (étamée) et plate.</li>
+<li><strong>Une pastille soulevée</strong> : on peut glisser une feuille dessous, elle bouge à la pince (M10, exercice 1, numéro 10).</li>
+<li><strong>La piste qui partait de la pastille</strong> est tordue, soulevée, ou partie avec elle.</li>
+<li><strong>Le composant retiré porte encore la pastille</strong> collée sous lui (cas C15 : pastilles arrachées découvertes <strong>sous la puce F0</strong> au retrait, FAIT).</li>
+<li>Piège : <strong>certaines pastilles ne sont reliées à rien</strong>. Sous F0, « une seule des deux pastilles était reliée électriquement » (FAIT, cas C15, source 1). AVIS : une pastille sans piste (dite non connectée) peut manquer sans conséquence ; une pastille reliée qui manque coupe un circuit. Laquelle est laquelle : schéma ou carte saine, pas l'œil.</li>
+</ul>
+<p><strong>La réparation, telle que les sources la décrivent</strong> (niveau 5, à COMPRENDRE cet hiver, pas à faire en mai) :</p>
+<ul>
+<li>Réponse iFixit « How to repair a pad that was ripped off » (FAIT, réponse du 21/05/2024, EN ANGLAIS, lue le 18/12/2026) : gratter la piste jusqu'au cuivre, l'étamer, reconstruire la pastille avec un <strong>fil de cuivre fin</strong> ou du <strong>ruban de cuivre adhésif</strong>, couvrir de <strong>vernis de masquage UV</strong>, gratter le vernis sur la nouvelle pastille, <strong>contrôler la continuité</strong> au multimètre de bout en bout ; matériel : microscope, flux, vernis UV et lampe, stylo à meuler, aspiration. L'auteur prévient : « YOU WILL FAIL THIS PROCESS THE FRIST TIME YOU TRY IT » (tu rateras la première fois), et conseille de s'entraîner en arrachant exprès des pistes sur des cartes de rebut.</li>
+<li>Cas C15 : vernis gratté, pont fait avec <strong>un seul brin de tresse à dessouder</strong> (moins de 0,1 mm), vernis de masquage UV (FAIT, cas C15, source 1).</li>
+<li>Un guide iFixit pour iPhone soude du fil de cuivre émaillé de <strong>0,02 mm</strong> sur des pastilles manquantes, puis vernis UV (EXTRAIT DE RECHERCHE, guide non ouvert).</li>
+</ul>
+<p>Pourquoi c'est le niveau 5 (AVIS) : des fils plus fins qu'un cheveu, sous microscope, sur une piste qu'il faut parfois chercher sous le vernis ; et le vernis UV doit tenir le fil, sinon il bouge dans l'étain fondu à la pose de la pièce (EXTRAIT DE RECHERCHE, réponses iFixit).</p>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - Vernis UV et lampe UV : protège tes yeux de la lampe (cas C15, encadré DANGER). Meuler ou gratter une carte fait des poussières de fibre et de métal (M10 section 13, INRS : gratter des soudures salit les mains). <strong>Pourquoi :</strong> les UV abîment les yeux ; les poussières se respirent et passent sur les mains puis à la bouche.</p>
+</blockquote>
+<p><strong>Pour ton métier</strong> (AVIS) : une carte à pastilles arrachées, au rachat, vaut une carte morte (cas C07, M10). Et une pastille arrachée par <strong>toi</strong> sur une carte de client transforme une réparation de condensateur en réparation de niveau 5. D'où l'ordre : G5-01 sur kit, G4-03 sur carte morte, et seulement ensuite une carte qui a de la valeur.</p>
+<h2>11. LE MICROSCOPE</h2>
+<p><strong>Pourquoi un microscope</strong> (AVIS, d'après un document de travail de l’atelier) : une lampe-loupe x4 suffit pour un <span class='mot' role='button' tabindex='0' data-p='fusible' title='Voir : fusible'>fusible</span>, un connecteur, un gros condensateur ; elle ne suffit pas pour un 0402 (1,0 x 0,5 mm). Sans grossissement suffisant, tu ne vois ni le pont, ni la fissure, ni la <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> soulevée. iFixit juge une loupe frontale bon marché « a very uncomfortable experience » à cause de sa profondeur de champ et de son grossissement limités (FAIT, « Microsoldering Beginner's Guide »).</p>
+<p><strong>La distance de travail</strong> : l'espace libre entre l'objectif et la carte. FAIT (un document de travail de l’atelier, d'après le guide Bresser lu) : pour <strong>souder</strong> sous microscope il faut une grande distance de travail, <strong>230 mm</strong> sur le Bresser Biorit ICD CS 5x-20x conseillé (449,90 EUR relevés le 15/12/2026, niveau 2) ; les modèles d'<strong>inspection</strong> n'ont que <strong>50 à 80 mm</strong>, où le fer et la buse ne passent pas. <strong>Pourquoi c'est important :</strong> à l'air chaud, la buse est à 8-10 mm de la carte (JBC) et l'air chaud monte : un objectif trop bas est dans le jet (AVIS).</p>
+<p>AVIS, ce que le microscope te donne en mai : <strong>inspecter</strong> chaque soudure posée (Hakko : toujours inspecter), <strong>lire</strong> un marquage (P43), <strong>reconnaître</strong> une pastille arrachée ou un condensateur fissuré. Il n'est pas dans le minimum du niveau 1 ; G5-04 le demande (FAIT, PARCOURS).</p>
+<h2>12. LA SÉQUENCE COMPLÈTE « COURT SUR LE CŒUR », DE S5 À S11</h2>
+<p>Voici, réunis pour la première fois, tous les gestes d'une carte arrivée avec le cœur en court. Chaque ligne renvoie au module qui l'explique. Recopie-la ; elle sert à l'exercice 3 et au contrôle.</p>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Geste</th>
+<th>Module</th>
+<th>Guide</th>
+<th>Barrière (on ne passe pas si...)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Inspection, photos, fiche d'entrée</td>
+<td>M02, M05</td>
+<td>A01, G0-05</td>
+<td>-</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Mesure à froid</strong> des rails, carte débranchée : le cœur au niveau des pointes</td>
+<td>M05</td>
+<td>G3-01</td>
+<td>Pointes non soustraites (P32)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Comparer</strong> à une carte saine du même modèle ; mesurer aussi <strong>12 V contre <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span> du cœur</strong></td>
+<td>M05 sections 5 et 7</td>
+<td>G3-04</td>
+<td>0 ohm entre 12 V et cœur : donneuse probable (G3-09)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Pas de banc</strong> : un rail en court ne va jamais sur le banc</td>
+<td>M05 section 6</td>
+<td>G0-04 r06</td>
+<td>-</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Injection</strong>, tension sous celle du rail, courant plafonné, caméra thermique</td>
+<td>M06</td>
+<td><strong>G3-05</strong></td>
+<td><strong>Seulement après G3-05 écrit et relu</strong>, d'abord sur carte morte</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Pièce trouvée</strong> (point chaud) ; photo, marquage relevé</td>
+<td>M06</td>
+<td>G3-05, P43</td>
+<td>Doute sur la pièce : on recommence l'injection, on ne chauffe pas au hasard</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Retrait</strong> : aspiration, protection, préchauffage, flux, air chaud</td>
+<td>M11 sections 3 à 8</td>
+<td>G4-03 (condensateur), G5-02 (étage)</td>
+<td>Pas d'aspiration : pas de chauffe</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Remesure du rail sans la pièce</strong></td>
+<td>M11 section 9</td>
+<td>G3-01</td>
+<td><strong>Court toujours là : on ne pose rien</strong>, retour au 5 ou décision (G3-09)</td>
+</tr>
+<tr>
+<td>9</td>
+<td><span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>Pastilles</span> nettoyées, <strong>pièce neuve</strong> identique, posée</td>
+<td>M11 sections 6 à 8</td>
+<td>G4-03, G5-02</td>
+<td>Pastille arrachée : G5-07 (niveau 5)</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Remesure</strong> à froid : rail, voisins, 12 V contre cœur</td>
+<td>M05, M11 section 9</td>
+<td>G3-01</td>
+<td>Valeur anormale : pas de banc</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Nettoyage du flux, station éteinte et froide, 10 min de séchage</td>
+<td>M01 section 6, M10</td>
+<td>G0-04 r08</td>
+<td>-</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Remontage : pads, <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span>, <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span>, <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span></td>
+<td>M09</td>
+<td>G2-02</td>
+<td>Jamais de courant sans radiateur (G0-04 r05)</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Banc</strong> : test complet, journal</td>
+<td>M07</td>
+<td>G1-07, G1-08</td>
+<td>-</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Leçon écrite, valeurs dans la fiche du modèle</td>
+<td>M05</td>
+<td>G3-04, P45</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>AVIS, les deux barrières qui comptent le plus : le <strong>5</strong> (pas d'injection avant G3-05) et le <strong>8</strong> (pas de pièce neuve sur un court). Ce sont elles qui empêchent de tuer une puce peut-être encore saine.</p>
+<h2>13. LA SÉCURITÉ DE L'AIR CHAUD, RÉUNIE</h2>
+<blockquote>
+<p><strong>[!] DANGER</strong> - LA BUSE ET LE MÉTAL BRÛLENT, ET LONGTEMPS. Hakko : l'air chaud <strong>et la buse</strong> vont de 100 à 450 °C quand la station est allumée ; ne pas toucher « the metal parts near the nozzle », ne pas diriger l'air vers une personne (FAIT, notice 850B). Ta station monte à 500 °C (FAIT, un document de travail de l’atelier). Règles :
+- <strong>La poignée va toujours sur son support</strong>, jamais posée sur la table ni sur le tapis. JBC : placer l'outil sur son support pour le laisser refroidir avant de le ranger (FAIT). <strong>Pourquoi :</strong> une buse posée roule et brûle ce qu'elle touche ; à 450 °C, papier et plastique prennent feu.
+- <strong>On ne débranche pas pendant le refroidissement automatique.</strong> Hakko : à l'arrêt, la station souffle de l'air froid pour refroidir la poignée ; « do not disconnect the plug during the automatic cool-down process » (FAIT). <strong>Pourquoi :</strong> sans ce souffle, la chaleur reste dans la poignée et l'abîme (Hakko), et elle reste brûlante plus longtemps (AVIS).
+- <strong>Buse, carte et composants restent brûlants plusieurs minutes</strong> après l'arrêt (AVIS ; durée NON DOCUMENTÉE). Tu ne touches ni la buse ni la zone chauffée ; tu changes de buse avec l'outil prévu, station froide (JBC : un outil spécial sert à extraire les buses).
+- <strong>Station éteinte dès que tu quittes l'établi</strong> (FAIT, Hakko : « Turn the power OFF [...] when leaving it unattended »).</p>
+<p><strong>[!] DANGER</strong> - FEU. Surface ininflammable : tapis silicone 500 °C (un document de travail de l’atelier). Rien d'inflammable autour (INRS ED 122 : « papier, solvant, plastique »). JBC : « Une utilisation incorrecte de cet outil peut provoquer un incendie » ; la chaleur peut enflammer des matériaux « y compris quand ceux-ci ne sont pas visibles » (FAIT). Extincteur CO2 à deux pas (M01 section 8). <strong>Pourquoi :</strong> un jet à plusieurs centaines de degrés traverse un papier ou un sachet plastique caché derrière la carte sans que tu le voies.</p>
+<p><strong>[!] DANGER</strong> - ALCOOL ISOPROPYLIQUE : JAMAIS SUR UNE CARTE CHAUDE, JAMAIS AVEC LA STATION ALLUMÉE. Ordre : tu finis, tu éteins, la station refroidit sur son support, la carte refroidit, flacon fermé loin de l'établi pendant la chauffe ; ensuite seulement tu nettoies ; au moins 10 minutes de séchage avant de rallumer quoi que ce soit (M01 section 6, règles 1 et 2 ; G0-04 r08 ; P40). <strong>Pourquoi :</strong> les vapeurs s'enflamment dès 12 °C au contact d'une flamme ou d'une étincelle, et <strong>toutes seules à 399 °C</strong> (FAIT, FDS citée en M01) : ta buse souffle au-dessus.</p>
+<p><strong>[!] DANGER</strong> - FUMÉES : aspiration à chaque chauffe (encadré du haut ; M10 section 12). Tête de côté, hors du panache. Hakko demande aussi une pièce « well ventilated » (FAIT).</p>
+<p><strong>[!] ATTENTION</strong> - PLOMB. Mêmes gestes qu'en M10 section 13 : mains lavées, rien à manger ni à boire sur l'établi, déchets dans un pot à couvercle. Le plomb commence à se volatiliser vers 550 °C (FAIT, INRS ED 122) : au-dessus des 500 °C de ta station, mais pas de beaucoup (ESTIMATION : 550 - 500 = 50 °C). AVIS : raison de plus pour ne jamais travailler au maximum de la station. Ce que l'air chaud émet de plus qu'un fer : NON TROUVÉ (un document de travail de l’atelier, section 5).</p>
+<p><strong>[!] ATTENTION</strong> - TERRE ET DÉCHARGES ÉLECTROSTATIQUES. Station branchée sur une prise <strong>avec terre</strong> (FAIT, Hakko : « Be sure the unit is grounded »). JBC annonce un boîtier antistatique (FAIT, notice) ; ce qu'il en est pour ta Quick : À VÉRIFIER sur sa notice. Le <strong>tapis antistatique relié à la terre</strong> reste sous la carte dès que la chaleur le permet ; sous la zone chaude, le tapis silicone, dont le caractère antistatique est À VÉRIFIER (M10 section 14). Le <strong>bracelet</strong> est une précaution utile, surtout quand tu tiens à la main un composant nu (un <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> neuf, une puce) ; c'est une protection en plus, pas la seule (M01 section 2). <strong>Pourquoi :</strong> une décharge que tu ne sens pas peut affaiblir une puce pour toujours (FAIT, ESD Association, M01). Statique au poste de soudure (tapis silicone, tapis antistatique, bracelet) : DÉCISION DE L’ATELIER EN ATTENTE, voir G5-01 s01. Restent obligatoires dans tous les cas : tapis antistatique relié à la terre, fer et station sur une prise avec terre.</p>
+<p><strong>[!] DANGER</strong> - JAMAIS SUR UNE CARTE DE CLIENT AVANT G5-01 ET G4-03. Pas d'air chaud sur une carte qui a de la valeur tant que tu n'as pas validé G5-01 sur un kit CMS, puis G4-03 sur la carte morte. <strong>Pourquoi :</strong> le cas C07 (M10) montre ce qu'un débutant fait à une carte en s'entraînant dessus ; et section 10 : une <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> arrachée change le niveau de la réparation et le prix de la carte.</p>
+</blockquote>
+<hr />
+<h2>14. MOTS DU MODULE (POUR TON CARNET)</h2>
+<p>CMS (SMD) - 0402, 0201, 01005 - code en pouces, code métrique - <span class='mot' role='button' tabindex='0' data-p='condensateur_ceramique' title='Voir : condensateur céramique'>condensateur céramique</span> multicouche (MLCC) - fissure de flexion - choc thermique - station à air chaud - buse - débit - distance de travail (de la buse) - préchauffage - préchauffeur - plan de masse - ruban polyimide (Kapton) - ruban d'aluminium - pâte à souder (crème) - perle de flux - boîtier sans pattes - pad de masse (pad thermique du boîtier) - <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>DrMOS</span> - ménisque - ressouder - <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> arrachée - pastille non connectée - fil émaillé - vernis de masquage UV - microscope stéréo - distance de travail (du microscope) - refroidissement automatique - remesure après retrait.</p>
+<h2>15. EXERCICES (SANS OUTIL)</h2>
+<h3>EXERCICE 1 - UNE VIDÉO, AVEC LA GRILLE (40 MIN)</h3>
+<p>Choisis une vidéo de remplacement d'un condensateur ou d'un <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> sur une carte graphique. Propositions trouvées par recherche le 18/12/2026 (titres et adresses tels que donnés par le moteur) ; <strong>VIDÉOS NON VISIONNÉES PAR L'ÉQUIPE</strong>, toutes <strong>EN ANGLAIS</strong> (aucune vidéo française de ce sujet trouvée) : leur qualité est inconnue, c'est ton travail de la juger.</p>
+<ul>
+<li>« How To Remove And Replace A Bad Graphics Card Capacitor », https://www.youtube.com/watch?v=hIqjVugP5Lw</li>
+<li>« Palit RTX 3060 Ti Not Detected Repair », https://www.youtube.com/watch?v=DlnsM7Z5Q3U</li>
+<li>« Sapphire Nitro R9 380 4GB Graphics Card Repair - Capacitors shorted - GPU Fixed », https://www.youtube.com/watch?v=MyTgjlFA6oE</li>
+<li>« Clean SMD IC removal with hot air and flux », https://www.youtube.com/watch?v=J5zX3wcKv4c</li>
+</ul>
+<p>Grille à remplir :</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Ce que tu as vu</th>
+<th>Conforme au cours ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aspiration visible près de la zone ?</td>
+<td></td>
+<td>Encadré du haut</td>
+</tr>
+<tr>
+<td>Carte débranchée, <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> démonté ?</td>
+<td></td>
+<td>Section 7</td>
+</tr>
+<tr>
+<td>Mesure du rail AVANT de chauffer ?</td>
+<td></td>
+<td>Section 12, n° 2</td>
+</tr>
+<tr>
+<td>Préchauffage par dessous ? Avec quoi ?</td>
+<td></td>
+<td>Section 4</td>
+</tr>
+<tr>
+<td>Voisins protégés ? Ruban ? Plastiques éloignés ?</td>
+<td></td>
+<td>Section 5</td>
+</tr>
+<tr>
+<td>Flux ajouté avant de chauffer ?</td>
+<td></td>
+<td>Section 6</td>
+</tr>
+<tr>
+<td>Température et débit annoncés ? Buse ? Distance ?</td>
+<td></td>
+<td>Section 3</td>
+</tr>
+<tr>
+<td>La buse touche-t-elle la carte ? L'air vise-t-il les voisins ?</td>
+<td></td>
+<td>Section 3</td>
+</tr>
+<tr>
+<td>Pièce soulevée sans forcer, ou tirée ?</td>
+<td></td>
+<td>Section 7</td>
+</tr>
+<tr>
+<td>Remesure du rail APRÈS retrait, AVANT la pièce neuve ?</td>
+<td></td>
+<td>Section 9</td>
+</tr>
+<tr>
+<td>Remesure après la pose, avant le banc ?</td>
+<td></td>
+<td>Section 9</td>
+</tr>
+<tr>
+<td>Nettoyage du flux : station éteinte ? Carte froide ?</td>
+<td></td>
+<td>Section 13</td>
+</tr>
+<tr>
+<td>Refroidissement forcé (soufflette, bombe) ?</td>
+<td></td>
+<td>Section 4</td>
+</tr>
+</tbody>
+</table>
+<p>Corrigé : pas de corrigé unique. Ta grille est réussie si tu relèves <strong>au moins deux écarts</strong> entre la vidéo et le cours et si tu sais dire pourquoi chacun compte (AVIS). Une vidéo sans aspiration visible, ou qui saute la remesure après retrait, n'est <strong>pas</strong> une permission : c'est un écart à noter.</p>
+<h3>EXERCICE 2 - ENTOURE CE QU'IL FAUT PROTÉGER (30 MIN)</h3>
+<p>Ouvre la carte d'école (la page « carte 3d », ou R1 en M02). Sur la carte d'école, le cœur a <strong>4 <span class='mot' role='button' tabindex='0' data-p='phase' title='Voir : phase'>phases</span></strong> : deux à gauche, <strong>deux en bas à droite</strong> ; la mémoire a 1 phase en haut à droite (FAIT, M02 section 5). Appelle « <strong>phase 2</strong> » la phase du cœur en bas à droite la plus proche de la puce.</p>
+<p>Situation (INVENTÉE pour l'exercice ; les distances et la présence des petits composants ne sont PAS relevées sur la vraie carte, qui ne les place pas) : tu dois retirer le <strong>MOSFET haut de la phase 2</strong>, carte morte, radiateur et <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span> démontés. Autour de lui, dans un rayon d'environ 15 mm :</p>
+<p>a. sa <strong><span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span></strong> (le cube, gris ou noir selon la carte, de la phase 2), à 4 mm ;
+b. <strong>trois <span class='mot' role='button' tabindex='0' data-p='condensateur_ceramique' title='Voir : condensateur céramique'>condensateurs céramiques</span> 0402</strong>, à 2 mm, le long de son bord ;
+c. le <strong>MOSFET bas</strong> de la même phase, à 3 mm ;
+d. deux <strong><span class='mot' role='button' tabindex='0' data-p='condensateur_polymere' title='Voir : condensateur polymère'>condensateurs d'entrée</span></strong> « 270 16V » (M02), à 8 mm ;
+e. un <strong>condensateur de sortie</strong> « 820 3V », à 10 mm ;
+f. le <strong>MOSFET haut de la phase 1</strong> voisine, à 12 mm ;
+g. le bord du <strong><span class='mot' role='button' tabindex='0' data-p='substrat' title='Voir : substrat'>substrat</span> de la <span class='mot' role='button' tabindex='0' data-p='puce_graphique' title='Voir : puce graphique'>puce graphique</span></strong>, à 14 mm ;
+h. un <strong>autocollant</strong> de numéro de série, à 15 mm ;
+i. la <strong><span class='mot' role='button' tabindex='0' data-p='plaque_arriere' title='Voir : plaque arrière'>plaque arrière</span></strong> en métal, déjà démontée et posée à côté ;
+j. une <strong><span class='mot' role='button' tabindex='0' data-p='empreinte_vide' title='Voir : empreinte vide'>empreinte vide</span></strong> (<span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastilles</span> sans composant), à 6 mm.</p>
+<p>Question 1 : qu'entoures-tu (à protéger), et avec quoi ? Question 2 : qu'est-ce qui ne demande rien ? Question 3 : que fais-tu AVANT de chauffer, dans l'ordre ?</p>
+<p>Corrigé (AVIS, d'après les sections citées) :</p>
+<ul>
+<li><strong>À protéger au ruban polyimide</strong> : b (les trois 0402 : les plus exposés au souffle, section 5) ; c et f (autres étages : une refusion involontaire de leur pad de dessous, et ils reçoivent la même chaleur) ; e (condensateur de sortie, qui reçoit de la chaleur ; s'il a une gaine plastique, ruban d'aluminium : HYPOTHÈSE sur la gaine, À VÉRIFIER sur la carte) ; d (même raisonnement, plus loin).</li>
+<li><strong>Le plus important</strong> : g, la <strong>puce graphique</strong>. Jet orienté à l'opposé, ruban, et surtout jamais d'air « en passant » au-dessus. <strong>Pourquoi :</strong> ses <span class='mot' role='button' tabindex='0' data-p='billes' title='Voir : billes de soudure'>billes</span> ne doivent pas refondre (section 5, HYPOTHÈSE sur le risque, mais une puce abîmée est hors de portée, M08 section 10).</li>
+<li><strong>h</strong> : ruban, ou autocollant photographié et noté (carte « bricolée » = mauvaise revente, C07).</li>
+<li><strong>Ne demandent rien</strong> : i (déjà démontée, loin) ; j (empreinte vide : pas de composant à souffler ; AVIS : garde-la propre, sans billes d'étain).</li>
+<li><strong>a (la self)</strong> : souvent soudée sur le même cuivre ; elle chauffera. Ruban d'aluminium si elle a un corps sensible (AVIS, À VÉRIFIER) ; surtout, l'air ne vise pas la self.</li>
+<li><strong>Avant de chauffer</strong>, dans l'ordre : mesure à froid notée (section 12, n° 2) ; photo de la zone ; aspiration en marche ; statique selon ta règle de G5-01 s01 (décision de l’atelier en attente ; tapis antistatique relié à la terre et station sur prise avec terre, obligatoires dans tous les cas) ; alcool loin et fermé ; ruban posé ; préchauffeur (G5-02 l'exige, section 4) ; flux ; seulement ensuite la buse.</li>
+<li>Réponse attendue en une phrase : <strong>les petits composants et les plastiques autour, la puce, au ruban polyimide (ou aluminium pour un plastique), jamais l'air dirigé vers eux.</strong></li>
+</ul>
+<p>Seuil (AVIS) : b, g et l'ordre « mesure, aspiration, ruban, préchauffage, flux » sans faute.</p>
+<h3>EXERCICE 3 - LA SÉQUENCE À REMETTRE DANS L'ORDRE (20 MIN)</h3>
+<p>Une RTX inventée arrive : écran noir, cœur suspect. Remets ces 12 étapes dans l'ordre, sans regarder la section 12. Puis dis quelles étapes sont des <strong>barrières</strong>.</p>
+<p>A. Remesurer le rail du cœur à froid, sans la pièce.
+B. Banc : test complet et journal.
+C. Retirer le condensateur à l'air chaud (aspiration, ruban, flux).
+D. Mesurer à froid tous les rails, carte débranchée.
+E. Poser un condensateur neuf identique.
+F. Injecter à tension basse, courant plafonné (après G3-05), et regarder à la caméra.
+G. Nettoyer le flux, station éteinte et froide, 10 minutes de séchage.
+H. Mesurer 12 V contre self du cœur, comparer à une carte saine.
+I. Remesurer à froid le rail et ses voisins.
+J. Repérer le point chaud, photographier, relever la pièce.
+K. Remonter pads, <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span>, radiateur, ventilateurs.
+L. Nettoyer les pastilles (tresse et flux).</p>
+<p>Corrigé : <strong>D, H, F, J, C, A, L, E, I, G, K, B.</strong>
+Barrières : <strong>H</strong> (0 ohm entre 12 V et cœur : donneuse probable, on ne continue pas sans réfléchir) ; <strong>F</strong> (seulement après G3-05) ; <strong>A</strong> (court toujours là : on ne pose rien, retour à F ou décision G3-09) ; <strong>I</strong> (valeur anormale : pas de banc). AVIS : G avant K, parce qu'on ne remonte pas une carte encore humide d'alcool (P40) ; L avant E, parce qu'on ne pose pas sur de vieux étain oxydé.</p>
+<p>Erreurs fréquentes (AVIS) : mettre E juste après C (sans A) ; mettre B avant I ; oublier H.</p>
+<h3>EXERCICE 4 - DOUZE DESCRIPTIONS À JUGER (40 MIN)</h3>
+<p>Descriptions <strong>INVENTÉES</strong>, comme vues au microscope. Pour chacune : <strong>bon</strong>, <strong>à reprendre</strong> (dis quoi), ou <strong>niveau 5 / stop</strong> (dis pourquoi). Corrige-toi seulement après les 12.</p>
+<ol>
+<li>Pastille de 0402 après retrait : plate, argentée, un fin film d'étain, aucun résidu.</li>
+<li>À la place d'une pastille de 0402 : une petite surface mate, beige, un léger creux ; la piste qui y arrivait se termine en boucle soulevée.</li>
+<li>Condensateur 0402 reposé : les deux bouts brillants, l'étain monte en petit ménisque sur chaque bout, la pièce est à plat et centrée.</li>
+<li>Condensateur 0402 reposé : un bout soudé, l'autre bout <strong>dressé à la verticale</strong>, en l'air, comme une pierre tombale.</li>
+<li>Condensateur reposé : une petite bille d'étain brillante posée sur la carte à 1 mm, entre deux pastilles voisines.</li>
+<li>MOSFET reposé : bords soudés, ménisques irréguliers ; la mesure à froid du rail est revenue à celle de la carte saine, et 12 V contre cœur est normal.</li>
+<li>MOSFET reposé : beaux ménisques sur tous les bords ; la mesure à froid du 12 V lit 0,4 ohm.</li>
+<li>Après retrait d'un condensateur en court sur le cœur : la remesure du rail lit toujours la même valeur qu'avant le retrait, au niveau des pointes.</li>
+<li>Pastille de 0402 soulevée d'un côté : on voit un fil de lumière dessous ; elle bouge quand on la touche à la pince.</li>
+<li>Condensateur reposé : la céramique a une fine ligne sombre en travers ; la carte a été refroidie à la bombe de froid « pour aller vite ».</li>
+<li>Zone d'un condensateur retiré : les deux pastilles sont propres, mais le 0402 voisin a disparu ; ses deux pastilles sont nues.</li>
+<li>Après le travail : flux brun, collant, sur 1 cm autour ; station encore allumée sur son support, flacon d'alcool ouvert à côté.</li>
+</ol>
+<p>Corrigé (AVIS, d'après les sections citées) :</p>
+<ol>
+<li><strong>Bon.</strong> Pastille saine et étamée, prête (section 10 ; iFixit guide 20699 : « clean points [...] ready for fresh solder »).</li>
+<li><strong>Niveau 5 / stop : pastille arrachée</strong> (fibre visible, piste soulevée). G5-07, pas en mai. Vérifier d'abord si elle était reliée (cas C15 : une sur deux ne l'était pas).</li>
+<li><strong>Bon.</strong> Deux soudures, à plat, centrée. Remesurer quand même (section 9).</li>
+<li><strong>À reprendre</strong> : un bout pas soudé, pièce dressée. Flux, chauffer les deux bouts ensemble à l'air chaud, laisser la pièce se recoucher ; ne pas la pousser pendant qu'elle flotte (section 7). Cause probable (HYPOTHÈSE) : un bout a fondu avant l'autre, ou trop d'étain d'un côté.</li>
+<li><strong>À reprendre</strong> : bille d'étain libre, risque de pont plus tard (Hakko : « solder balls »). La retirer (flux et panne, ou tresse), nettoyer, inspecter tout autour.</li>
+<li><strong>Bon.</strong> Sur un boîtier sans pattes, le ménisque du bord n'est « ni garanti ni nécessaire » (Vishay) ; la mesure juge, et elle est bonne (section 8).</li>
+<li><strong>Stop : court.</strong> Malgré le bel aspect, 0,4 ohm sur le 12 V est un court franc (M05 section 6) : pont sous le pad, pièce défectueuse ou mal orientée. Pas de banc ; retirer, inspecter, remesurer sans la pièce (section 9).</li>
+<li><strong>Stop : pas de pièce neuve.</strong> Le condensateur retiré n'était pas (le seul) coupable. Retour à l'injection (G3-05) ou à la décision (G3-09) (section 9).</li>
+<li><strong>Niveau 5 : pastille soulevée.</strong> Ne plus chauffer ni tirer. G5-07 (section 10).</li>
+<li><strong>À reprendre, et faute à corriger</strong> : condensateur probablement fissuré par choc thermique (Vishay : pas de refroidissement forcé, « thermal shock cracks »). Le remplacer ; refroidir à l'air ambiant la prochaine fois (section 4).</li>
+<li><strong>À reprendre : voisin soufflé.</strong> Retrouver la pièce si possible, sinon pièce identique d'après une carte saine (P43) ; protéger au ruban et baisser le débit la prochaine fois (sections 3 et 5).</li>
+<li><strong>Danger d'abord</strong> : éteindre la station, la laisser refroidir sur son support, <strong>fermer et éloigner l'alcool</strong>, attendre que la carte soit froide ; ensuite seulement nettoyer, puis 10 minutes de séchage (section 13). Le flux brun est un flux brûlé : trop chaud ou trop long (M10 section 11).</li>
+</ol>
+<p>Seuil (AVIS, seuil proposé, pas mesuré) : 10 sur 12, et sans faute sur 7, 8 et 12.</p>
+<h3>EXERCICE 5 - CINQ SITUATIONS (15 MIN)</h3>
+<p>Pour chacune : que fais-tu, et <strong>pourquoi</strong> ?</p>
+<p>a. L'aspiration fait un bruit bizarre et s'est arrêtée. Il te reste un seul condensateur à reposer sur la carte morte.
+b. Le condensateur ne se décolle pas après une longue chauffe. Tu as envie de monter à 500 °C et au débit maximum.
+c. Tu as fini. Tu veux débrancher la station tout de suite pour ranger.
+d. Un ami te confie sa carte : « juste un petit condensateur, tu sais faire maintenant ». Tu as fait G5-01 sur le kit, pas encore G4-03.
+e. Le rail est revenu à la normale après le retrait. Tu as un condensateur de « même taille et même couleur » pris sur une autre carte, de valeur inconnue.</p>
+<p>Corrigé (AVIS, d'après les sections citées) :
+a. <strong>Pas de chauffe.</strong> Station éteinte, tu attends une aspiration qui marche. Aucune exception, même pour un composant (décision de l’atelier du 17/12/2026 ; encadré du haut).
+b. <strong>Tu retires l'air, tu laisses refroidir, tu changes quelque chose</strong> : préchauffage par dessous, flux neuf, buse mieux adaptée. Le débit maximum souffle les voisins (JBC) ; 500 °C oxyde, cuit la pastille (JBC) et rapproche le plomb de sa température de volatilisation (section 13).
+c. <strong>Tu ne débranches pas</strong> pendant le refroidissement automatique (Hakko). Poignée sur son support, station éteinte, tu attends.
+d. <strong>Non.</strong> G4-03 d'abord sur la carte morte (section 13, dernier encadré). Une pastille arrachée sur sa carte la fait passer au niveau 5 (section 10).
+e. <strong>Tu ne le poses pas sur une carte de client.</strong> Valeur d'après une carte saine du même modèle ou un schéma (P43). Le conseil « même taille et couleur » du cas C18 est un pari (section 7).</p>
+<h2>16. CAS CLINIQUE DE LA SEMAINE : C15</h2>
+<p>Le PROGRAMME prévoyait le thème « <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> de l'étage changé, carte revenue (et un cas où le changement n'a pas suffi) ». Ces deux histoires sont déjà dans l'école : <strong>C11</strong> (étage U20 retiré, court disparu, DrMOS neuf, carte revenue : M06) et <strong>C01</strong> (MOSFET et <span class='mot' role='button' tabindex='0' data-p='fusible' title='Voir : fusible'>fusible</span> changés : M04). Le cas de la semaine est <strong>C15</strong>, annoncé par M08 : il montre l'air chaud dans un vrai diagnostic, et une carte où réparer une panne <strong>n'a pas suffi</strong>.</p>
+<p>Fais d'abord l'examen l’examen du cas C15, SANS avoir lu le cas. Ensuite seulement, lis le récit du cas C15 (document de travail de l’atelier). <strong>Pourquoi :</strong> dans l'autre sens, l'examen mesure ta mémoire, pas ton raisonnement.</p>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - Dans C15, plusieurs gestes se font <strong>sous tension</strong> (courant à l'alimentation de laboratoire, tensions mesurées, bombe de froid sur la carte alimentée) et l'outil de test utilisé (MODS) est <strong>NON RECOMMANDÉ</strong> par le projet (un document de travail de l’atelier, section 3.5). Tu raisonnes sur papier ; aucun de ces gestes n'est un geste de débutant (cas C15, encadrés).</p>
+</blockquote>
+<p>Ce que ce cas t'apprend pour l'air chaud (AVIS, sauf mention) :</p>
+<ul>
+<li><strong>Ressouder est un geste d'air chaud.</strong> La tension 1V_PEX revenait au froid sur son <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span> : soudures soupçonnées froides ; le réparateur a <strong>ressoudé</strong> le circuit 1V_PEX et les petites pièces voisines (FAIT, cas C15). C'est un contrôleur, donc G5-04 (« Petits boîtiers, microscope »), niveau 5.</li>
+<li><strong>La bombe de froid est un outil de diagnostic, pas de soudure.</strong> Elle a servi à trouver le mauvais contact, sur la carte alimentée (FAIT, cas C15). Sur une soudure que tu viens de faire, le froid forcé est interdit : choc thermique (Vishay, section 4).</li>
+<li><strong>Les <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastilles</span> arrachées se découvrent souvent au retrait.</strong> Sous F0, pastilles arrachées, dont une seule reliée (FAIT, cas C15). Leur origine : NON DOCUMENTÉ DANS LA SOURCE. Une réparation antérieure ratée est une hypothèse parmi d'autres ; un atelier local avait déjà échoué sur cette carte (FAIT).</li>
+<li><strong>La réparation d'une pastille</strong> : vernis gratté, un seul brin de tresse, vernis UV (FAIT, cas C15). Exactement la méthode de G5-07 (section 10). Niveau 5.</li>
+<li><strong>Remesurer après la pose</strong> : la résistance de la mémoire a été contrôlée après la pose de la nouvelle F0, avant la mise sous tension : pas de court (FAIT, cas C15). C'est ta section 9.</li>
+<li><strong>Deux pannes sur la même carte</strong> : le PEX réparé, l'erreur F0 restait (FAIT, cas C15). Un geste d'air chaud réussi ne prouve pas que la carte est réparée : le test complet au banc, après chaque geste, le dit (M07, M08).</li>
+<li><strong>Pour ton niveau</strong> : changer une <span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puce mémoire</span> (rebillage, G5-05) et réparer une pastille (G5-07) sont hors de tes mains en mai. Ce que tu sais faire après M11 : <strong>reconnaître</strong> qu'une carte comme C15 demande ces gestes, et décider (G3-09, M16).</li>
+</ul>
+<h2>17. À SAVOIR FAIRE À LA FIN (À VOIX HAUTE, SANS NOTES)</h2>
+<ul>
+<li>[ ] Donner la taille d'un 0402 et d'un 0201, et dire pourquoi on précise « pouces » ou « métrique ».</li>
+<li>[ ] Dire pourquoi l'air chaud plutôt que le fer pour un CMS à deux bouts et pour un <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> à pad dessous.</li>
+<li>[ ] Citer les quatre réglages et la règle du débit (le plus faible possible), et le geste « de loin, puis 8-10 mm ».</li>
+<li>[ ] Dire pourquoi on préchauffe par dessous (plans de cuivre, choc thermique) et pourquoi on ne refroidit pas à la bombe.</li>
+<li>[ ] Dire ce qu'on protège autour d'un composant (petits CMS, plastiques, puce) et avec quoi (ruban polyimide, aluminium).</li>
+<li>[ ] Dire pourquoi on remesure le rail après avoir RETIRÉ la pièce, avant d'en poser une neuve, et ce qu'on fait si le court reste.</li>
+<li>[ ] Reconnaître dans une description une <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> arrachée, une pastille soulevée, une pastille saine, un composant dressé, une bille d'étain.</li>
+<li>[ ] Réciter la séquence « court sur le cœur » de S5 à S11 et ses quatre barrières.</li>
+<li>[ ] Citer les règles de sécurité de l'air chaud : aspiration à chaque chauffe, support, refroidissement automatique, alcool jamais avec la station allumée ou la carte chaude, carte de client jamais avant G4-03.</li>
+</ul>
+<p>Contrôle : la page de questions M11 (questions dans le fichier de questions de l’école). PROGRAMME, section 2 : acquis à 4 bonnes réponses sur 5 et l'exercice juste (AVIS : seuil proposé, pas mesuré).</p>
+<h2>18. CE QUI ATTEND MAI (À L'ÉTABLI)</h2>
+<p>Dans cet ordre, et seulement avec l'aspiration installée et testée :</p>
+<ol>
+<li><strong>G5-01 « Souder au fer et à l'air chaud (entraînement) »</strong> sur un <strong>kit CMS</strong> (un document de travail de l’atelier relève des kits CMS : Eleshop 9,92 EUR, Chip Quik 34,71 EUR) : retirer et reposer des 0805, puis des 0603, puis des 0402 ; photographier. G5-01 rédigé le 21/12/2026, statut pilote, jamais suivi : à relire avant mai.</li>
+<li><strong>Lire la notice de la Quick 707D+</strong> : plage de débit, buses, refroidissement automatique, terre ; noter tes réglages de départ dans ton carnet, puis les ajuster sur le kit.</li>
+<li><strong>G4-03 « Remplacer un <span class='mot' role='button' tabindex='0' data-p='condensateur_ceramique' title='Voir : condensateur céramique'>condensateur céramique</span> en court »</strong> sur la <strong>carte morte</strong> : mesure avant, retrait, remesure, pose, remesure. Photo : condensateur retiré, <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastilles</span> propres (PROGRAMME S11).</li>
+<li>Compétences de l'Atelier à noter : <code>soudure_0402</code>, <code>soudure_0201</code> (liste <code>dia.competences</code>).</li>
+<li><strong>Pas en mai</strong> : G5-02 (<span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span>, étage intégré : préchauffeur d'abord, niveau 3 d’un document de travail de l’atelier), G5-04 (<span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span> : microscope), G5-05 (mémoire), G5-07 (pastille arrachée). Compétence <code>retrait_mosfet</code> : plus tard.</li>
+</ol>
+<p>GUIDES ET ARBRES DU PARCOURS PRÉPARÉS : G4-03, G5-01, G5-02, G5-04, G5-07 (et rappel de G3-01, G3-05, G3-09) ; problèmes P43, P44, P45, P40 ; compétences <code>soudure_0402</code>, <code>soudure_0201</code>, <code>retrait_mosfet</code>. Le PROGRAMME citait aussi G4-02 (<span class='mot' role='button' tabindex='0' data-p='fusible' title='Voir : fusible'>fusible</span> CMS) : même geste qu'un condensateur, avec la règle de M02 section 4 (on cherche le court derrière le fusible avant de le changer).</p>
+<h2>19. SOURCES</h2>
+<p>Lues le 18/12/2026 par l'équipe (sauf mention) :</p>
+<ul>
+<li>iFixit, Arthur Shi, « Comment souder et dessouder des connexions » (guide 750), PDF français, https://documents.cdn.ifixit.com/pdf/ifixit/guide_750_fr.pdf , <strong>étapes 23 à 30 relues le 18/12/2026</strong> (CMS : perle de flux, pâte, composant à cheval, 350 / 400 °C au fer, 10 s au plus, nettoyage délicat, ruban polyimide pour tenir une pièce).</li>
+<li>JBC, notice de la station à air chaud de précision TE 5000, https://www.jbctools.com/pdf/manual_TE5000.pdf , <strong>partie française lue</strong> (tableau température / débit, débit le plus faible, 15-20 mm puis 8-10 mm, affichage mesuré à 10 mm, crème juste suffisante, mesures de sécurité). Date de la notice : NON DOCUMENTÉE.</li>
+<li>Hakko, notice de la station 850B, https://www.hakko.com/english/support/doc/result.php?mode=download&amp;seq=4516 , EN ANGLAIS, lue (100-450 °C buse et air, parties métalliques, refroidissement automatique, terre, pièce ventilée, buse au-dessus sans toucher, inspection : <span class='mot' role='button' tabindex='0' data-p='billes' title='Voir : billes de soudure'>billes</span>, ponts).</li>
+<li>Hakko, page produit FR-830 (préchauffeur), https://www.hakko.com/english/products/hakko_fr830.html , EN ANGLAIS, lue (« Best suited for pre-heating of multi-layer PWBs » ; écart d'au moins 10 mm, la page donne aussi 5 mm ailleurs : incohérence notée).</li>
+<li>Vishay Vitramon, « Soldering Recommendations - Surface Mount Multilayer Ceramic Chip Capacitors », document 45034, révision du 11/11/2024, https://www.vishay.com/docs/45034/soldrecsmmlccs.pdf , EN ANGLAIS, lu (choc thermique, préchauffage 150 °C minimum, panne 280 °C et 5 s, air chaud préféré pour retirer, pas de refroidissement forcé).</li>
+<li>Vishay Siliconix, fiche SiR690DP, S25-0739 révision C du 07/07/2025, avec la note d'application « PowerPAK SO-8 Mounting and Thermal Considerations » jointe, https://www.vishay.com/docs/76415/sir690dp.pdf , EN ANGLAIS, lue (boîtier sans pattes, fer non recommandé, ménisque non garanti, pad du dessous pour la chaleur).</li>
+<li>KEMET, fiche C1013 (X7R, terminaison flexible), version du 03/11/2025, https://content.kemet.com/datasheets/KEM_C1013_X7R_FT-CAP_SMD.pdf , EN ANGLAIS, lue (fissures de flexion, premier mode de panne, isolement faible ou court-circuit).</li>
+<li>INRS, ED 122 « Le brasage tendre », https://www.inrs.fr/dam/inrs/CataloguePapier/ED/TI-ED-122.pdf , français, relue le 18/12/2026 (fumées = dégradation des flux, 180-250 °C au joint, plomb vers 550 °C, brûlures, rangement loin du papier, solvant, plastique).</li>
+<li>Wikipédia EN, « List of electronic component packaging types », https://en.wikipedia.org/wiki/List_of_electronic_component_packaging_types , lu (les 100 000 premiers caractères ; tableau des passifs rectangulaires).</li>
+<li>Wikipédia EN, « Surface-mount technology », https://en.wikipedia.org/wiki/Surface-mount_technology , lu (protection des voisins au ruban polyimide ; pas de tableau de tailles sur cette page).</li>
+<li>Wikipédia EN, « Kapton », https://en.wikipedia.org/wiki/Kapton , lu (−269 à +400 °C ; isolation et protection en fabrication électronique).</li>
+<li>iFixit, Shahram Mokhtari, « Microsoldering Beginner's Guide: It's Easier Than You Think », 31/07/2024, https://www.ifixit.com/News/98168/microsoldering-beginners-guide-its-easier-than-you-think , EN ANGLAIS, lu (380 °C et « air 60 » personnels ; loupe frontale inconfortable).</li>
+<li>iFixit Answers, « How to repair a pad that was ripped off », réponse du 21/05/2024, https://www.ifixit.com/Answers/View/322761/How+to+repair+a+pad+that+was+ripped+off , EN ANGLAIS, lu.</li>
+<li>iFixit, « How to Clean Up Solder Pads » (guide 20699), mis à jour le 27/10/2025, https://www.ifixit.com/Guide/How+to+Clean+Up+Solder+Pads/20699 , EN ANGLAIS, lu (tresse et fer levés ensemble ; le guide ne donne ni température ni solvant).</li>
+<li>Adafruit, « SMT Manufacturing : Hot Air Tools », https://learn.adafruit.com/smt-manufacturing/hot-air-tools , EN ANGLAIS, lu.</li>
+<li>EXTRAITS DE RECHERCHE (pages non ouvertes) : documents Murata (air chaud et choc thermique) ; notice JBC JE 6050 (buse de 4 mm pour les petits composants) ; notice Hakko d'outil de dessoudage (préchauffage 70-80 °C) ; page Hakko FR-810B (ventouse qui ne prend qu'après fusion) ; guide d'atelier sur un site interdit à l'équipe (pousser légèrement à la pince) ; guides iFixit pour iPhone (environ 40 s de chauffe ; fil émaillé de 0,02 mm) ; forums de réparateurs sur les <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>DrMOS</span> (beaucoup de chaleur, préchauffeur).</li>
+<li>Vidéos de l'exercice 1 : titres et adresses tirés d'un résultat de recherche du 18/12/2026, VIDÉOS NON VISIONNÉES PAR L'ÉQUIPE.</li>
+<li>Fichiers du dépôt : le module M01 (sections 2, 3, 5, 6, 8), le module M02 (sections 1, 4, 5), <code>M04</code>, <code>M05</code> (sections 3, 5, 6, 7), <code>M06</code> (sections 3, 4), <code>M08</code> (sections 8, 10, 13), <code>M09</code>, le module M10, un document de travail de l’atelier (sections 3, 4, 5, 6, 7, 9), un document de travail de l’atelier (section 5), un document de travail de l’atelier (S11), un fichier de données de l’école, un document de travail de l’atelier, cas C01, C07, C11, C15, C18.</li>
+<li>un document de travail de l’atelier (G3-01, G3-04, G3-05, G3-09, G4-02, G4-03, G5-01, G5-02, G5-04, G5-05, G5-07, P32, P40, P43, P44, P45), le guide G0-04 (r05, r06, r08), lus le 18/12/2026. Tous les identifiants cités ont été vérifiés dans un document de travail de l’atelier.</li>
+</ul><div id='fenetre-piece' class='voile' hidden><div class='fen' role='dialog' aria-modal='true' aria-labelledby='fp-titre'><div id='fp-corps'></div><button id='fp-fermer' class='fermer'>FERMER</button></div></div><script>var PIECES={"puce_graphique": {"mot": "puce graphique", "anglais": "GPU / die", "definition": "Le cerveau de la carte : le gros carré au centre, qui fait tous les calculs de l'image.", "image": "PIECES/PIECE_puce_graphique.png", "ressemble": "Un carré de silicium posé au milieu d'un carré plus grand (son substrat), entouré d'une couronne de petits condensateurs (M02 section 6). Sur la carte d'école, la puce AD107 fait 159 mm² (M09 section 1), soit environ 1,3 cm de côté : à peu près un timbre-poste (AVIS).", "reconnaitre": "Au centre de la carte, entourée des puces mémoire. C'est elle qui reçoit la pâte thermique, radiateur démonté (M02 section 6, M09 section 3).", "sert": "Elle calcule l'image. Image de M08 : la puce est un cuisinier, la mémoire est son plan de travail. Elle vit sur le rail du cœur, environ 1 V (M04).", "meurt": "Elle meurt par un court-circuit dans le silicium. Cause citée : un MOSFET haut en court qui lui a envoyé 12 V au lieu d'environ 1 V ; la puce est alors « probablement morte » (source unique). À froid : 0 ohm entre le 12 V et la self du cœur. Hors de portée : la carte devient donneuse probable (M15 section 6).", "module": "M02 section 6, M09 sections 1 et 9, M15 section 6", "etroit": "ETROIT/PIECE_puce_graphique.png"}, "substrat": {"mot": "substrat", "anglais": "substrate / package", "definition": "La petite plaque sur laquelle la puce graphique est collée, et qui la relie au circuit par ses billes.", "image": "PIECES/PIECE_puce_graphique.png", "ressemble": "Un carré plus grand que la puce, tout autour d'elle (vert sur le modèle 3D). Sur le modèle 3D : environ 3 cm de côté, un peu plus grand qu'une pièce de 2 euros (AVIS), avec de petits composants posés dessus.", "reconnaitre": "Le cadre autour de la puce graphique. M15 le dessine dans la coupe sous le nom « support de la puce », entre le silicium et les billes.", "sert": "Il fait le lien entre la puce, minuscule, et le circuit imprimé : il porte la puce en haut et les billes de soudure en dessous (M15 section 7).", "meurt": "Les modules citent un « dégât visible sur la puce ou sur son support » parmi les signes d'une puce morte (M15 section 6). Il craint aussi l'air chaud soufflé en passant (M11, exercice 2, point g).", "module": "M15 sections 6 et 7, M11 section 15 (exercice 2)", "etroit": "ETROIT/PIECE_puce_graphique.png"}, "billes": {"mot": "billes de soudure", "anglais": "solder balls / BGA", "definition": "Une grille de petites boules de soudure sous la puce : ce sont ses pattes. On ne les voit pas.", "image": "SCHEMA_M15_puce_sur_billes.svg", "ressemble": "Une grille de petites boules d'étain, toutes pareilles, cachées sous la puce graphique et sous chaque puce mémoire. Invisible à la loupe, la puce posée (M15 section 7).", "reconnaitre": "Tu ne les vois jamais sur une carte montée : seulement sur le schéma en coupe de M15 ou sur une puce retirée. Leur contrôle se fait aux rayons X (M15 section 7).", "sert": "Elles relient électriquement chaque contact de la puce au circuit imprimé, à la place des pattes (boîtier BGA, M15 section 7).", "meurt": "Une bille fêlée touche à froid et lâche à chaud : artefacts ou écran noir qui apparaissent à chaud et changent quand on appuie sur la carte. Refusion temporaire, rebillage : hors programme en 2027 (M15 section 7).", "module": "M15 section 7, M08 section 10"}, "puces_memoire": {"mot": "puce mémoire", "anglais": "VRAM / GDDR6 memory chip", "definition": "Les puces carrées autour de la puce graphique : la mémoire de travail de la carte (la VRAM).", "image": "PIECES/PIECE_puces_memoire.png", "ressemble": "Des rectangles plats et sombres, tous identiques, avec un marquage gravé (H56G42AS6DX014 sur la carte d'école, M08). Sur le modèle 3D : environ 14 x 11 mm, à peu près un ongle de pouce (AVIS). Carte d'école : 4 puces GDDR6 de 2 Go (M02 section 7).", "reconnaitre": "Collées tout autour de la puce graphique, en couronne, avec des pistes courtes (M08 section 1). Zone violette de R1. Sur une grosse carte (RTX 3090), il y en a aussi au dos (M02 section 7).", "sert": "Ranger ce que la puce calcule : textures, image en cours. Chaque puce porte un morceau du bus : 4 puces de 32 bits = bus de 128 bits sur la carte d'école (M08 section 3).", "meurt": "Erreurs mémoire, artefacts dispersés (petits carrés, points). Souvent trop chaude (pads secs). Attention : « erreur sur F0 » ne veut pas dire « F0 est morte » (cas C14). La changer = niveau 5 (M08 sections 3, 4, 9 et 10).", "module": "M02 section 7, M08 sections 1, 3, 4, 9 et 10", "etroit": "ETROIT/PIECE_puces_memoire.png"}, "mosfet": {"mot": "MOSFET", "anglais": "MOSFET / power stage / DrMOS", "definition": "Un interrupteur électronique sans pièce qui bouge. Il hache le 12 V très vite pour en faire environ 1 V.", "image": "PIECES/PIECE_mosfet.png", "ressemble": "Un petit boîtier noir et plat. Ses contacts sont au ras du boîtier, sur le bord, et un grand pad est soudé dessous, invisible (M11 section 8). Sur le modèle 3D : 4 petits contacts visibles d'un seul côté ; environ 5 x 6 mm, la moitié d'un ongle (AVIS).", "reconnaitre": "Juste à côté des selfs, dans l'étage d'alimentation : deux par phase (un haut, un bas), ou un seul boîtier par phase si c'est un DrMOS (M04 sections 4 et 5). Point 3 de R2.", "sert": "Le MOSFET haut envoie le 12 V vers la self, le MOSFET bas laisse la self pousser son courant depuis la masse. Image de M04 : un robinet qu'on ouvre et ferme très vite.", "meurt": "En court : il reste un fil. Court franc sur le 12 V (cas C01, C11). Un MOSFET haut en court met le 12 V sur la puce : 0 ohm entre 12 V et self du cœur. Le changer = niveau 5 (M04 section 8, M11 section 8).", "module": "M02 section 5, M04 sections 4, 5 et 8, M11 section 8", "etroit": "ETROIT/PIECE_mosfet.png"}, "self": {"mot": "self", "anglais": "inductor / choke", "definition": "Le petit cube (gris ou noir selon la carte) de l'étage d'alimentation. Il lisse le courant haché par les MOSFET.", "image": "PIECES/PIECE_self.png", "ressemble": "Un petit cube (M02 section 5 le dit gris ; sur le modèle 3D, il est presque noir), avec un capot métallique (M06 section 6) et deux pattes soudées visibles sur les côtés (M04 section 6). Sur le modèle 3D : environ 8 x 10 mm, un ongle de petit doigt (AVIS).", "reconnaitre": "Les plus gros cubes de l'étage d'alimentation, serrés autour de la puce. Une self = une phase, en général : 5 selfs de phase sur la carte d'école, 4 pour le cœur et 1 pour la mémoire (M04 section 7). La photo d'Igor's Lab en montre 2 autres hors des phases (repères L911 près de la prise et « 1R0 » en bas à gauche) : un élève qui compte trouve 7 cubes. Points 3 et 4 de R1.", "sert": "Elle stocke l'énergie quand le MOSFET haut est fermé et la rend quand il est ouvert (M04 section 2). Image de M04 : le tuyau lourd qui garde son élan. C'est aussi le point de mesure le plus facile d'un rail (M04 section 6).", "meurt": "Comment une self meurt : NON DOCUMENTÉ dans les modules. Un sifflement aigu en charge (sifflement de bobine) vient des selfs ; quand il est anormal : critère pas encore écrit (M09 section 10).", "module": "M02 section 5, M04 sections 2, 6 et 7, M09 section 10", "etroit": "ETROIT/PIECE_self.png"}, "condensateur_polymere": {"mot": "condensateur polymère", "anglais": "polymer capacitor", "definition": "Un petit réservoir d'énergie de l'étage d'alimentation : en entrée, il garde du 12 V ; en sortie, de la basse tension.", "image": "PIECES/PIECE_condensateur_polymere.png", "ressemble": "Un petit cylindre métallique debout, avec un marquage sur le dessus. Carte d'école : « 270 16V » à l'entrée, « 820 3V » à la sortie (M02 section 5) ; le modèle 3D n'écrit pas ce marquage. Sur le modèle 3D : environ 5 mm de diamètre et 8 mm de haut (AVIS). Le mot « polymère » vient du modèle 3D, pas des modules.", "reconnaitre": "Près des selfs et des MOSFET. Lis le marquage : 16 V = côté entrée (12 V), 3 V = côté sortie, près de la puce (M02 section 12, réponse a ; M04 section 6).", "sert": "Image de M04 : le seau sous le robinet. Le condensateur de sortie lisse la tension ; celui d'entrée tient une réserve de 12 V tout près des MOSFET (M04 sections 2 et 6).", "meurt": "Panne propre à ce type : NON DOCUMENTÉ dans les modules. Un condensateur d'entrée en court fait un court sur le 12 V : sur la carte en court, c'est « MOSFET ou condensateur » jusqu'à l'injection (M15 section 8).", "module": "M02 sections 5 et 12, M04 sections 2 et 6, M15 section 8", "etroit": "ETROIT/PIECE_condensateur_polymere.png"}, "condensateur_ceramique": {"mot": "condensateur céramique", "anglais": "ceramic capacitor / MLCC", "definition": "Un composant minuscule à deux bouts, par dizaines autour et derrière la puce. Une toute petite réserve d'énergie.", "image": "PIECES/PIECE_condensateur_ceramique.png", "ressemble": "Un petit pavé à deux bouts métalliques, en général sans aucun marquage (M11 section 7). Un 0402 mesure 1,0 x 0,5 mm (M11 section 1) : un grain de sable (AVIS). Il faut un microscope.", "reconnaitre": "La couronne de petits composants autour de la puce graphique (M02 section 6), et des champs entiers au dos de la puce (M11 section 1).", "sert": "Garder un peu d'énergie tout près de la puce pour que sa tension ne tremble pas : c'est la couronne de condensateurs autour d'elle (M04 section 11, exercice 2, corrigé).", "meurt": "Il se fissure (carte tordue, cycles de chaleur) et se met en court : le rail lit presque 0 ohm (cas C18, M11 section 7). Il s'arrache si on frotte autour de la puce (M09 section 6). Le changer : G4-03.", "module": "M11 sections 1 et 7, M09 section 6, M02 section 6, M04 section 11", "etroit": "ETROIT/PIECE_condensateur_ceramique.png"}, "controleur": {"mot": "contrôleur", "anglais": "PWM controller / multiphase controller", "definition": "La petite puce chef d'orchestre de l'étage d'alimentation : elle dit aux MOSFET quand s'ouvrir et se fermer.", "image": "PIECES/PIECE_controleur.png", "ressemble": "Une petite puce carrée noire, sans pattes visibles (M11 section 1). Sur le modèle 3D : environ 5 x 5 mm, plus petite qu'un ongle de petit doigt (AVIS). Carte d'école : un Richtek RT8845A (M02 section 5).", "reconnaitre": "Près de l'étage du cœur, mais à part, sans gros composants autour. Sur la photo d'Igor's Lab, zone « NVVDD PWM » en haut au centre, à gauche des puces mémoire (M04 section 7 le place « en haut à gauche » sur R2 : écart signalé, à revoir).", "sert": "Il décide du rapport cyclique de chaque phase, décale les phases entre elles, mesure la tension de sortie et corrige. Il commande, il ne transporte pas l'énergie (M04 section 7).", "meurt": "Un contrôleur mort donne un rail absent, pas un court (M04 section 7). Mais un rail absent n'est pas forcément le contrôleur : dans le cas C12, changer le contrôleur n'a rien donné (M04 section 9). Le changer : G5-04, microscope.", "module": "M02 section 5, M04 sections 7 et 9, M11 section 8", "etroit": "ETROIT/PIECE_controleur.png"}, "phase": {"mot": "phase", "anglais": "phase (power phase)", "definition": "Un ensemble MOSFET + self qui travaille à tour de rôle avec les autres pour nourrir un rail.", "image": "PIECES/PIECE_phase_complete.png", "ressemble": "Pas une pièce, un groupe : une self, ses MOSFET (deux, ou un DrMOS), et des condensateurs autour (M04 section 7).", "reconnaitre": "Compte les selfs posées d'un même rail : une self = une phase, en général. Carte d'école : 4 phases pour le cœur (deux à gauche, deux en bas à droite), 1 pour la mémoire (M02 section 5, M04 section 7). Une empreinte vide n'est pas une phase.", "sert": "Partager le courant : plusieurs phases conduisent à tour de rôle vers la même sortie, chacune porte moins de courant et la tension tremble moins (M04 section 7).", "meurt": "Elle meurt par ses pièces, surtout un MOSFET en court (M04 section 8). Il n'y a pas de « phase » à changer en entier : on change la pièce fautive.", "module": "M02 section 5, M04 sections 7 et 8", "etroit": "ETROIT/PIECE_phase_complete.png"}, "bios_soic8": {"mot": "puce du BIOS", "anglais": "VBIOS chip / SPI flash (SOIC-8)", "definition": "Une petite puce à 8 pattes qui garde le programme de démarrage de la carte (le BIOS de la carte, ou VBIOS).", "image": "SCHEMA_M13_puce_soic8.svg", "ressemble": "Un petit rectangle noir avec 4 pattes de chaque côté, un point creux ou un côté biseauté qui marque la patte 1, et un marquage du type « 25Q16JW... » (M13 section 3).", "reconnaitre": "Cherche une puce à 8 pattes. Sa place change selon la carte : M02 section 8 dit « souvent près du bord », M13 section 1 dit « souvent près de la puce graphique » ; les deux modules ne disent pas la même chose, donc tu la cherches sur ta carte. Sur la carte d'école, elle n'est pas repérée (M02 section 8).", "sert": "La notice de montage que la carte relit à chaque démarrage : comment réveiller la puce, quelle mémoire, quelles limites (M13 section 1).", "meurt": "Pas d'usure : c'est une écriture ratée qui la tue (coupure pendant un flash, cas C16), ou une tension trop forte (3,3 V sur une puce 1,8 V). La carte paraît morte alors que tout le reste est sain (M13 sections 1 et 4).", "module": "M02 section 8, M13 sections 1, 3, 4 et 5"}, "fusible": {"mot": "fusible", "anglais": "fuse", "definition": "Un petit composant juste après l'entrée d'énergie, qui fond et coupe le courant en cas de surcharge.", "image": "", "ressemble": "Un petit composant monté en surface (CMS) (M02 section 4, M11 section 1). Forme et couleur exactes : NON DOCUMENTÉ dans les modules.", "reconnaitre": "Juste après une prise d'alimentation ou le peigne. Toutes les cartes n'en ont pas sur chaque entrée. Sur la carte d'école, il n'est pas repéré (M02 section 4).", "sert": "Protéger : il fond avant que le courant ne brûle autre chose (M02 section 4).", "meurt": "Fondu, il lit une valeur haute ou OL au lieu de presque 0 ohm. C'est un indice, pas la panne : un court est derrière lui (cas C01 : 9 kohms, MOSFET en court). Jamais changé avant d'avoir trouvé le court (M02 section 4).", "module": "M02 section 4, M04 section 12"}, "shunt": {"mot": "shunt", "anglais": "shunt resistor", "definition": "Une résistance minuscule sur l'entrée, qui sert à la carte à mesurer le courant qu'elle tire.", "image": "", "ressemble": "Une petite résistance montée en surface, de quelques milliohms (M02 section 4). Forme exacte : NON DOCUMENTÉ dans les modules.", "reconnaitre": "En série sur une entrée d'énergie, près des prises. Sur la carte d'école, non repéré (M02 section 4).", "sert": "La carte lit la petite tension à ses bornes pour connaître son courant (M02 section 4). Certaines cartes s'en servent pour surveiller chaque broche de la prise 16 broches (M12 section 7).", "meurt": "Comment il meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 4, M12 section 7"}, "prise_8_broches": {"mot": "prise 8 broches", "anglais": "8-pin PCIe power connector", "definition": "La prise sur la tranche de la carte où l'on branche le câble 12 V de l'alimentation. 150 W au plus.", "image": "PIECES/PIECE_prise_8_broches.png", "ressemble": "Un boîtier en plastique noir (M12 section 9) avec 8 trous en 2 rangées de 4 et une broche métallique dans chaque trou (M12 section 2 ; le modèle 3D ne dessine pas les broches).", "reconnaitre": "Sur la tranche de la carte (M12 section 1) ; sur la carte d'école, le bord haut, à l'opposé du peigne (modèle 3D). Carte d'école : une seule (M02 section 3). Au dos, 8 grosses soudures traversantes sur de grands plans de cuivre (M10 section 10, AVIS).", "sert": "Amener le gros du 12 V : 3 broches 12 V, 3 masses, 2 de détection (M12 section 2).", "meurt": "Brunie (auréole brune autour d'un trou) ou fondue (plastique déformé, brillant). Elle ne se rebranche jamais « pour voir » : arbre A10. La refaire = niveau 4, G4-05 (M12 sections 9 et 10).", "module": "M02 section 3, M10 section 10, M12 sections 2, 9 et 10", "etroit": "ETROIT/PIECE_prise_8_broches.png"}, "prise_16_broches": {"mot": "prise 16 broches", "anglais": "12VHPWR / 12V-2x6 connector", "definition": "La prise d'alimentation des grosses cartes récentes : 12 broches de puissance et 4 petites. Jusqu'à 600 W.", "image": "SCHEMA_M12_prise_16_broches.svg", "ressemble": "Un boîtier plastique avec 2 rangées de 6 trous, 4 petites broches de détection dessous, et un loquet (M12 section 3). Elle est retournée sur les RTX 40 d'ASUS.", "reconnaitre": "Sur la tranche des RTX 40 et 50 surtout. Marquage « H+ » pour la 12VHPWR, « H++ » pour la 12V-2x6 (M12 section 3).", "sert": "Amener tout le 12 V d'une grosse carte par un seul câble : six broches 12 V, six masses (M12 section 3).", "meurt": "Elle fond : prise pas enfoncée à fond, broche qui touche mal, et la carte ne voit rien. Elle a très peu de marge. Ne se rebranche jamais : A10. La refaire = niveau 5, G5-06 (M12 sections 3, 7 et 9).", "module": "M12 sections 3, 7, 9 et 10"}, "peigne_pcie": {"mot": "peigne PCIe", "anglais": "PCIe edge connector / gold fingers", "definition": "La rangée de contacts dorés qui s'enfiche dans la carte mère. Il apporte du 12 V, du 3,3 V et les données.", "image": "PIECES/PIECE_peigne_pcie.png", "ressemble": "Une rangée de petites bandes dorées au bas de la carte, en deux parties séparées par une encoche (le détrompeur) (M02 section 2).", "reconnaitre": "Tout le bord bas de la carte, côté carte mère. Carte d'école : peigne x8, physiquement court, la carte n'a que 8 lignes (etiquettes.json du modèle). [!] M02 section 2 écrit « format x16 » : écart signalé, à revoir.", "sert": "Relier la carte au PC : énergie (75 W au plus, M12 section 1) et données.", "meurt": "Contacts ternes : on les nettoie. Contact arraché ou rayé jusqu'au cuivre : piège P34, réparation de niveau 5 (M05 section 2, étape c02 de l'arbre A01).", "module": "M02 section 2, M05 section 2, M12 section 1", "etroit": "ETROIT/PIECE_peigne_pcie.png"}, "sorties_video": {"mot": "sorties vidéo", "anglais": "display outputs (DisplayPort, HDMI)", "definition": "Les prises où l'on branche l'écran : DisplayPort et HDMI.", "image": "PIECES/PIECE_sorties_video.png", "ressemble": "Des prises dans un boîtier métallique (le blindage), alignées sur l'équerre. Carte d'école : 3 DisplayPort et 1 HDMI (M02 section 9).", "reconnaitre": "Sur le petit côté de la carte, celui qui se visse au boîtier du PC (l'équerre). Point 1 de R1 : leur blindage est relié à la masse (M02 section 9, M05 section 2 étape c06).", "sert": "Envoyer l'image à l'écran. Pour toi, leur blindage sert aussi de masse pour la pointe noire du multimètre, carte débranchée, à froid (M02 section 9 ; M05, étape c06).", "meurt": "Pannes typiques : NON DOCUMENTÉ dans les modules. Le geste de réparation existe (G4-04 : pattes traversantes, flux, tresse ; M10 section 10). Un défaut d'image peut venir du câble ou de l'écran, pas de la carte (M08, À RETENIR).", "module": "M02 section 9, M05 section 2, M10 section 10", "etroit": "ETROIT/PIECE_sorties_video.png"}, "equerre": {"mot": "équerre", "anglais": "I/O bracket", "definition": "La plaque de métal au bout de la carte, qui porte les sorties vidéo et se visse au boîtier du PC.", "image": "PIECES/PIECE_sorties_video.png", "ressemble": "Une plaque de métal fine et longue, percée de trous pour les prises (M02 section 9).", "reconnaitre": "Le petit bout de la carte, côté sorties vidéo. On la dévisse avec la plaque arrière au démontage (M09 section 6, étape b05).", "sert": "Tenir la carte dans le boîtier et porter les sorties vidéo. Ses vis servent de masse pour la mesure (M05 section 2, étape c06).", "meurt": "Comment elle meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 9, M05 section 2, M09 section 6", "etroit": "ETROIT/PIECE_sorties_video.png"}, "connecteur_ventilateur": {"mot": "connecteur de ventilateur", "anglais": "fan header", "definition": "La petite prise soudée sur la carte où se branche le câble d'un ventilateur.", "image": "PIECES/PIECE_connecteur_ventilateur.png", "ressemble": "Un petit boîtier en plastique, blanc ou noir, avec quelques broches fines. Sur le modèle 3D : environ 9 x 5 mm, un blanc et un noir (AVIS sur la taille).", "reconnaitre": "Sur le bord de la carte ; sur la carte d'école (modèle 3D), près du bord bas, à droite du peigne. Le câble des ventilateurs y arrive depuis le radiateur (M09 section 6, étape b08).", "sert": "Donner le courant aux ventilateurs (M09 section 10).", "meurt": "Arraché quand on tire sur les fils au démontage : il part avec ses pastilles (P23). Un ventilateur immobile en charge, les autres tournent. Le refaire : G4-01, premier vrai geste au fer (M09 sections 6 et 10, M10 section 10).", "module": "M09 sections 6 et 10, M10 section 10", "etroit": "ETROIT/PIECE_connecteur_ventilateur.png"}, "empreinte_vide": {"mot": "empreinte vide", "anglais": "unpopulated footprint", "definition": "Une place prévue pour un composant, avec ses pastilles, mais laissée vide par le fabricant.", "image": "PIECES/PIECE_empreinte_vide.png", "ressemble": "Des pastilles de cuivre nu ou étamé, entourées d'un cadre blanc imprimé, sans rien dessus (M11 exercice 2 ; modèle 3D).", "reconnaitre": "Dans l'étage d'alimentation, à côté des MOSFET : la carte d'école en a plusieurs (modèle 3D). Les pastilles sont plates, cuivrées ou argentées (étamées), pas mates couleur de fibre (M11 section 10).", "sert": "À rien sur ta carte : le même circuit sert à plusieurs modèles, plus ou moins équipés (AVIS). Une empreinte vide n'est pas une phase (M04 section 7).", "meurt": "Elle ne meurt pas : c'est normal, ce n'est pas une panne (M04 section 7). Ne la confonds pas avec une pastille arrachée, qui est mate, couleur de la fibre (M11 section 10).", "module": "M04 section 7, M11 sections 10 et 15 (exercice 2)", "etroit": "ETROIT/PIECE_empreinte_vide.png"}, "pastille": {"mot": "pastille", "anglais": "pad / solder pad", "definition": "Le petit rond ou rectangle de cuivre collé sur la carte, où se soude une patte de composant.", "image": "PIECES/PIECE_empreinte_vide.png", "ressemble": "Une petite surface plate, cuivrée ou argentée (étamée), à la taille de la patte qu'elle reçoit (M10 section 6, M11 section 10).", "reconnaitre": "Sous chaque composant. On ne la voit que quand la pièce est retirée, ou sur une empreinte vide.", "sert": "Tenir le composant et le relier à sa piste (M10 section 6).", "meurt": "Arrachée : trop chauffée ou tirée (plus de 10 secondes, tresse ou pince qui force). À sa place, une surface mate couleur de fibre. Réparation = niveau 5, G5-07 (M10 section 6, M11 section 10).", "module": "M10 section 6, M11 section 10, M12 section 10", "etroit": "ETROIT/PIECE_empreinte_vide.png"}, "circuit_imprime": {"mot": "circuit imprimé", "anglais": "PCB (printed circuit board)", "definition": "La plaque sur laquelle tout est soudé : des couches de cuivre empilées, séparées par un isolant.", "image": "PIECES/VUE_ENSEMBLE_circuit_nu.png", "ressemble": "Une plaque rigide, souvent noire ou verte (M02 section 1). Carte d'école : environ 15 x 10 cm (modèle 3D), le radiateur la dépasse largement.", "reconnaitre": "C'est la carte elle-même, une fois le radiateur retiré (image « circuit nu »).", "sert": "Porter les pièces et les relier par des pistes, en surface et dans les couches internes. Ses grands plans de cuivre portent le 12 V et la masse (M02 section 1, M10 section 7).", "meurt": "Tordu (cas C03), percé par une vis remise au mauvais trou, fissuré, pistes internes coupées sans trace visible. Circuit fissuré = hors de portée (M02 section 1, M09 section 6, M15 section 8).", "module": "M02 section 1, M09 section 6, M10 section 7, M15 section 8", "etroit": "ETROIT/VUE_ENSEMBLE_circuit_nu.png"}, "pate": {"mot": "pâte thermique", "anglais": "thermal paste", "definition": "Une couche très fine entre la puce graphique et le radiateur, qui chasse l'air pour que la chaleur passe.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une pâte étalée en couche fine sur la puce ; sa couleur dépend du produit (NON DOCUMENTÉ dans les modules). Si elle est brillante comme du mercure, c'est du métal liquide : tu t'arrêtes (M09 section 3).", "reconnaitre": "Sur la puce graphique seule, jamais sur les autres pièces (M09 section 3).", "sert": "Remplir les creux microscopiques entre la puce et la base du radiateur : l'air conduit très mal la chaleur (M09 section 2).", "meurt": "Elle sèche : le point chaud monte, à plus de 20 °C au-dessus de la puce (repère d'atelier, pas une norme). Trop peu : un coin chauffe. Trop : elle déborde sur les petits composants (M09 sections 3 et 9).", "module": "M02 section 9, M09 sections 2, 3, 5 et 9", "etroit": "ETROIT/PIECE_refroidissement.png"}, "pads": {"mot": "pad thermique", "anglais": "thermal pad", "definition": "Un coussinet mou entre une pièce (mémoire, MOSFET, self) et le radiateur, pour combler l'écart et passer la chaleur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Un coussinet mou, souvent rose, gris ou bleu (M09 section 4). Sur la carte d'école : roses (M08, image de la semaine). Neuf, il a un film sur ses deux faces.", "reconnaitre": "Sur les puces mémoire et sur l'étage d'alimentation, pas sur la puce graphique (M02 section 9). Il garde la marque de ce qu'il touchait (M09 section 4).", "sert": "Combler un vrai jour entre la base et des pièces plus basses que la puce, et porter leur chaleur vers le radiateur (M09 section 2).", "meurt": "Sec, déchiré, durci, oublié. Trop épais, il soulève le radiateur et la puce chauffe ; trop fin, la mémoire chauffe. Deux pads empilés : erreur (cas C03) (M08 section 9, M09 section 4).", "module": "M02 section 9, M08 section 9, M09 sections 4 et 5", "etroit": "ETROIT/PIECE_refroidissement.png"}, "caloducs": {"mot": "caloduc", "anglais": "heat pipe", "definition": "Un tube de cuivre fermé qui emmène la chaleur de la puce vers les ailettes du radiateur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Un tube couleur cuivre qui part de la base et traverse les ailettes. Carte d'école : 2 caloducs de 6 mm (M09 section 2).", "reconnaitre": "Dans le radiateur : ils partent de la base (au-dessus de la puce) et courent dans les ailettes (M09 section 2).", "sert": "Un peu de liquide s'évapore au bout chaud et se condense au bout froid : bien plus efficace qu'une barre de cuivre pleine (M09 section 2, AVIS).", "meurt": "Plié, écrasé ou percé, il ne transporte plus rien (M09 section 2, AVIS).", "module": "M02 section 9, M09 section 2", "etroit": "ETROIT/PIECE_refroidissement.png"}, "chambre_a_vapeur": {"mot": "chambre à vapeur", "anglais": "vapor chamber", "definition": "Une base de radiateur creuse qui marche comme un caloduc plat.", "image": "", "ressemble": "Vue de dehors, une base de radiateur plate. Ce qui la distingue est dedans (M09 section 2). La carte d'école n'en a pas : elle a des caloducs.", "reconnaitre": "À la place d'une base pleine, sur certaines cartes, dont les RX 7900 de référence d'AMD (M09 section 2, M15 section 3).", "sert": "Étaler et emporter la chaleur de la puce, comme un caloduc (M09 section 2).", "meurt": "Défaut connu des RX 7900 XT et XTX de référence : pas assez d'eau dedans, point chaud très haut même avec une pâte neuve. Elle ne se répare pas : on change le radiateur (M09 section 2, M15 section 3).", "module": "M09 section 2, M15 section 3"}, "radiateur": {"mot": "radiateur", "anglais": "heatsink / cooler", "definition": "Le gros bloc de métal à lames fines qui emporte la chaleur de la carte vers l'air.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Des lames fines d'aluminium (les ailettes) sur une base de métal qui touche la puce (M09 section 2). Carte d'école : base en aluminium ; le radiateur dépasse le circuit d'environ 10 cm (modèle 3D). Ailettes coupantes (M09 section 6).", "reconnaitre": "Toute la partie haute de la carte, sous les ventilateurs. On ne le retourne jamais : on soulève le circuit, le radiateur reste posé (M09 section 6).", "sert": "Offrir une grande surface à l'air, que les ventilateurs poussent à travers les ailettes (M09 section 2).", "meurt": "Ailettes bouchées par la poussière : ça chauffe (M09 section 2). Sans lui, jamais de courant dans la carte, même quelques secondes (M09 section 1).", "module": "M02 section 9, M09 sections 1, 2 et 6", "etroit": "ETROIT/PIECE_refroidissement.png"}, "plaque_arriere": {"mot": "plaque arrière", "anglais": "backplate", "definition": "La plaque vissée au dos de la carte, qui la rigidifie et la protège.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une plaque qui couvre le dos du circuit. Sur la carte d'école : en plastique (ABS). Sur d'autres cartes, en métal, avec des pads au dos (M09 section 2).", "reconnaitre": "Le dos de la carte. Au démontage, on la dévisse en premier, carte ventilateurs contre le tapis (M09 section 6, étape b05).", "sert": "Rigidifier la carte. En métal, elle aide aussi à refroidir la mémoire posée au dos (RTX 3090) (M09 section 2).", "meurt": "Comment elle meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 9, M09 sections 2 et 6", "etroit": "ETROIT/PIECE_refroidissement.png"}, "ventilateur": {"mot": "ventilateur", "anglais": "fan", "definition": "L'hélice qui pousse l'air à travers les ailettes du radiateur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une hélice à pales dans un cadre, posée sur le radiateur. Carte d'école : 2 ventilateurs de 95 mm (M09 section 2).", "reconnaitre": "Sur le dessus du radiateur. Son câble va au connecteur de ventilateur du circuit (M09 section 6).", "sert": "Pousser l'air frais à travers les ailettes (M09 section 2).", "meurt": "Roulement usé (grattement), pale qui frotte ou cassée (tic-tic), connecteur arraché ou câble coupé (immobile en charge). Immobile au repos : souvent le mode 0 dB, normal (M09 section 10).", "module": "M02 section 9, M09 sections 2 et 10", "etroit": "ETROIT/PIECE_refroidissement.png"}};var PHOTOS={"circuit_imprime": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Circuit imprimé nu d'une GTX 780 (2013), radiateur retiré : puce au centre, mémoire autour, étage d'alimentation à droite, sorties vidéo à gauche, peigne PCIe en bas.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "self": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les selfs sont les blocs gris carrés : une colonne de 6 blocs marqués R22 à droite de la puce, et 2 plus petits marqués R33 à leur droite.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "mosfet": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les MOSFET sont, d'après leur place, les petits boîtiers noirs carrés alignés juste à droite des selfs grises (marquage non lu : identification par la place seulement).", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "prise_8_broches": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les deux prises d'alimentation noires en haut à droite (une 6 broches et une 8 broches), soudées par leurs pattes au circuit.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "peigne_pcie": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : le peigne PCIe est la rangée de contacts dorés en bas, qui entre dans la fente de la carte mère. Les contacts dorés en haut à gauche sont un autre connecteur (SLI), pas le peigne.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "puce_graphique": [{"fichier": "PHOTOS/puce_graphique_1.jpg", "legende": "Puce graphique GA102 d'une RTX 3090 en gros plan : le carré de silicium gris argent posé sur son support vert-bleu, entouré d'un cadre blanc et des puces mémoire noires.", "auteur": "Fritzchens Fritz from Berlin", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg", "date_photo": "2020-12-20", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "substrat": [{"fichier": "PHOTOS/puce_graphique_1.jpg", "legende": "Même photo (RTX 3090) : le substrat est la plaque vert-bleu sous le silicium, couverte de petits composants beiges, posée sur le circuit imprimé noir.", "auteur": "Fritzchens Fritz from Berlin", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg", "date_photo": "2020-12-20", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "puces_memoire": [{"fichier": "PHOTOS/puces_memoire_1.jpg", "legende": "Trois puces mémoire GDDR6 (rectangles noirs repérés M1, M3, M4) juste sous la puce graphique d'une RTX 3060 12 Go.", "auteur": "Inobump", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:RTX_3060_12GB_GDDR6_with_GA104.png", "date_photo": "2023-09-19", "consulte_le": "2026-12-20", "modification": "taille d'origine (820 px de large), convertie de PNG en JPEG"}], "sorties_video": [{"fichier": "PHOTOS/sorties_video_1.jpg", "legende": "Sorties vidéo d'une carte graphique : DisplayPort (DP) et HDMI en bas à gauche, deux prises DVI à droite.", "auteur": "Nick Stathas", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg", "date_photo": "2015-11-29", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "equerre": [{"fichier": "PHOTOS/sorties_video_1.jpg", "legende": "Même photo : l'équerre est la plaque de métal percée de fentes d'aération qui porte les sorties vidéo et se visse au boîtier du PC.", "auteur": "Nick Stathas", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg", "date_photo": "2015-11-29", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}]};var BASE="../VISUELS/";
+(function(){
+var voile=document.getElementById('fenetre-piece'),corps=document.getElementById('fp-corps'),btn=document.getElementById('fp-fermer'),retour=null;
+function el(t,c,txt){var x=document.createElement(t);if(c)x.className=c;if(txt!=null)x.textContent=txt;return x;}
+function lien(href,txt){var a=el('a',null,txt);a.href=href;a.target='_blank';a.rel='noopener';return a;}
+function figure(src,alt,legende,photo,etroit){var f=el('figure');var a=lien(src,'');var i=el('img');i.src=src;i.alt=alt;i.loading='lazy';
+ var m=el('p','manque','Image pas encore prête pour cette pièce : lis la description ci-dessous.');m.style.display='none';
+ i.onerror=function(){if(photo){f.style.display='none';return;}a.style.display='none';m.style.display='block';var c=f.querySelector('figcaption');if(c)c.style.display='none';};if(etroit){var pc=el('picture'),so=el('source');so.media='(max-width:700px)';so.srcset=etroit;pc.appendChild(so);pc.appendChild(i);a.appendChild(pc);}else a.appendChild(i);f.appendChild(a);f.appendChild(m);
+ if(legende){var c=el('figcaption',null,legende);f.appendChild(c);}return f;}
+function ouvrir(id){var p=PIECES[id];if(!p)return;retour=document.activeElement;corps.innerHTML='';
+ var h=el('h2',null,p.mot.toUpperCase()+' ');h.id='fp-titre';if(p.anglais){h.appendChild(el('span','en','(anglais : '+p.anglais+')'));}corps.appendChild(h);
+ if(p.definition)corps.appendChild(el('p','def',p.definition));
+ if(p.image){var f=figure(BASE+p.image,p.mot,'Touche l\u2019image pour l\u2019ouvrir en grand.',false,p.etroit?BASE+p.etroit:'');corps.appendChild(f);}
+ else corps.appendChild(el('p','manque','Pas encore d\u2019image pour cette pièce : lis la description ci-dessous.'));
+ var dl=el('dl');[['ressemble','À QUOI ÇA RESSEMBLE'],['reconnaitre','COMMENT LA RECONNAÎTRE'],['sert','À QUOI ELLE SERT'],['meurt','COMMENT ELLE MEURT']].forEach(function(k){
+  if(p[k[0]]){dl.appendChild(el('dt',null,k[1]));dl.appendChild(el('dd',null,p[k[0]]));}});
+ if(p.module){dl.appendChild(el('dt',null,'À REVOIR DANS LE COURS'));dl.appendChild(el('dd',null,p.module));}corps.appendChild(dl);
+ (PHOTOS[id]||[]).forEach(function(ph){var f=figure(BASE+ph.fichier,ph.legende||p.mot,null,true);var c=el('figcaption');
+  if(ph.legende){c.appendChild(document.createTextNode(ph.legende));c.appendChild(el('br'));}
+  c.appendChild(document.createTextNode('Photo : '+(ph.auteur||'auteur non indiqué')+', licence '));
+  if(ph.licence_url)c.appendChild(lien(ph.licence_url,ph.licence||'voir la licence'));else c.appendChild(document.createTextNode(ph.licence||'non indiquée'));
+  if(ph.page){c.appendChild(document.createTextNode(' - '));c.appendChild(lien(ph.page,'page source'));}
+  if(ph.modification){c.appendChild(document.createTextNode(' - modification : '+ph.modification));}
+  if(ph.date_photo){c.appendChild(document.createTextNode(' - photo du '+ph.date_photo));}
+  if(ph.consulte_le){c.appendChild(document.createTextNode(' - consulté le '+ph.consulte_le));}
+  f.appendChild(c);corps.appendChild(f);});
+ voile.hidden=false;document.body.style.overflow='hidden';voile.scrollTop=0;btn.focus({preventScroll:true});}
+function fermer(){if(voile.hidden)return;voile.hidden=true;document.body.style.overflow='';
+ if(/^#voir=/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}}
+ if(retour&&retour.focus)try{retour.focus({preventScroll:true});}catch(x){}}
+document.addEventListener('click',function(ev){var t=ev.target.closest?ev.target.closest('[data-p]'):null;
+ if(t&&!voile.contains(t)){ev.preventDefault();ouvrir(t.getAttribute('data-p'));}});
+voile.addEventListener('click',function(ev){if(ev.target===voile)fermer();});
+btn.addEventListener('click',fermer);
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.key==='Esc'){fermer();return;}
+ var t=ev.target;if((ev.key==='Enter'||ev.key===' ')&&t&&t.classList&&t.classList.contains('mot')){ev.preventDefault();ouvrir(t.getAttribute('data-p'));}});
+function parHash(){var m=location.hash.match(/^#voir=([A-Za-z0-9_\-]+)/);if(m)ouvrir(m[1]);}
+window.addEventListener('hashchange',parHash);parHash();
+})();
+</script><p class='pied'>École de réparation, construit le 22/12/2026. Fichier autonome : aucune connexion nécessaire.</p></main><script src='../appli.js'></script></body></html>

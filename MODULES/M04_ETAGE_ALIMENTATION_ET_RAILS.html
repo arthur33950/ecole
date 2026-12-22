@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>M04 ETAGE ALIMENTATION ET RAILS</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;color:#e6e8ec;background:#111316}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;margin:.3em 0 .2em}
+h2{font-size:1.1em;margin:1.2em 0 .4em;letter-spacing:.02em}
+.meta{font-size:.85em;color:#9aa1ad}
+.carte{background:#1c1f25;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.donne{border-left:5px solid #5b8def}
+.q{font-weight:600;margin:.6em 0 .3em}
+.rep{display:none;background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;margin:6px 0;border-radius:6px}
+.rep.vu{display:block}
+button{font:inherit;font-size:.95em;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5b8def;background:#1c1f25;color:#8fb2f5;cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+button.suite{background:#3d6fd6;color:#fff}
+.cache{display:none}
+.danger{background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+.note{background:#2e2712;border-left:5px solid #e0a800;padding:8px 10px;border-radius:6px;margin:10px 0}
+ul{padding-left:1.2em}
+a{color:#8fb2f5;word-break:break-all}
+.pied{font-size:.8em;color:#8a909b;margin-top:24px}
+.prog{font-size:.85em;color:#9aa1ad}
+.choix button{display:block;width:100%;text-align:left;margin:6px 0}
+.choix button.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.choix button.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+textarea.saisie{width:100%;min-height:64px;font:inherit;font-size:.95em;padding:8px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.verdict{display:none;padding:8px 10px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.juste{display:block;background:#16291f;border-left:5px solid #2e8b57;color:#bfe8cf}
+.verdict.faux{display:block;background:#33191a;border-left:5px solid #c0392b;color:#f3c1bb}
+.verdict .fin{font-weight:400;font-size:.9em}
+.corriger{font-size:.8em;padding:5px 9px;border-color:#5a606b;color:#9aa1ad}
+.barre{position:sticky;top:0;z-index:5;background:#0b0c0e;border-bottom:1px solid #2a2e35;padding:8px 14px;font-size:.92em}
+.barre b{color:#fff}
+.barre button{font-size:.85em;padding:5px 10px}
+.alerte{display:none;background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+
+table{border-collapse:collapse;width:100%;font-size:.9em;display:block;overflow-x:auto}
+th,td{border:1px solid #3a3f48;padding:5px 7px;vertical-align:top}
+th{background:#252a33}
+pre{background:#1c1f25;border:1px solid #3a3f48;padding:8px;overflow-x:auto;font-size:.8em;line-height:1.25}
+code{font-size:.9em}
+blockquote{margin:10px 0;padding:8px 10px;background:#33191a;border-left:5px solid #c0392b;border-radius:6px}
+img{max-width:100%;height:auto;border-radius:6px}
+.img-q{text-align:center;margin:6px 0}.img-q img{max-height:60vh;background:#0b0c0e}
+@media (max-width:700px){.img-q img{max-height:none}}
+.nav-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:12px 0}
+.nav-ctrl a{flex:1 1 140px;padding:12px;border:1px solid #3a3f48;border-radius:8px;background:#252a33;text-align:center;text-decoration:none}
+.nav-ctrl a.suiv{font-weight:bold;border-color:#8fb7ff}
+
+.mot{border-bottom:1px dotted #8fb2f5;cursor:pointer;border-radius:2px}
+.mot:hover,.mot:focus{background:#1f2b44;outline:none}
+.bande{background:#16202f;border-left:5px solid #5b8def;border-radius:8px;padding:8px 10px;margin:10px 0 14px}
+.bande div{margin-top:4px}
+.bande summary{cursor:pointer;padding:2px 0;list-style-position:outside}
+.bande details p.meta{margin:.3em 0 0}
+@media (max-width:700px){.fen figure img{max-height:none}}
+.bande button.piece{font-size:.85em;padding:6px 10px;margin:3px 4px 3px 0}
+.voile{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;
+ padding:10px;overflow-y:auto}
+.voile[hidden]{display:none}
+.fen{background:#1c1f25;border:1px solid #3a3f48;border-radius:12px;max-width:600px;width:100%;min-width:0;overflow-wrap:anywhere;margin:auto 0;padding:12px 14px;
+ box-shadow:0 4px 24px rgba(0,0,0,.7)}
+.fen h2{margin:.1em 0 .1em;font-size:1.2em}
+.fen .en{color:#9aa1ad;font-size:.85em;font-weight:400}
+.fen .def{font-size:1.02em;margin:.3em 0 .6em}
+.fen figure{margin:8px 0;text-align:center}
+.fen figure img{max-width:100%;max-height:52vh;background:#0b0c0e;border-radius:8px}
+.fen figcaption{font-size:.8em;color:#9aa1ad;text-align:left;margin-top:4px}
+.fen dl{margin:6px 0}.fen dt{font-weight:700;color:#8fb2f5;font-size:.88em;margin-top:6px}.fen dd{margin:0 0 2px}
+.fen .manque{font-size:.85em;color:#9aa1ad;font-style:italic}
+.fen .fermer{display:block;width:100%;text-align:center;margin-top:10px;font-weight:700;padding:11px;position:sticky;bottom:0;
+ background:#1c1f25;box-shadow:0 -6px 10px #1c1f25}
+@media (max-width:520px){.bande button.piece{font-size:.8em;padding:4px 8px;margin:2px 3px 2px 0}.voile{padding:6px}}
+</style><link rel='manifest' href='../manifest.webmanifest'><meta name='theme-color' content='#0b0c0e'><link rel='icon' href='../icons/icon-192.png'><link rel='apple-touch-icon' href='../icons/icon-192.png'><meta name='mobile-web-app-capable' content='yes'></head><body><main><p class='meta'><a href='../CONTROLES/index.html'>Retour</a></p><h1>M04 - L'ÉTAGE D'ALIMENTATION ET LES RAILS</h1><nav id='bande-pieces' class='bande'><details><summary><b>LES PIÈCES DE CE MODULE</b> <span class='meta'>(13 pièces : touche pour déplier ou replier)</span></summary><p class='meta'>Touche une pièce pour la voir ; dans le texte, les mots soulignés en pointillé s'ouvrent aussi.</p><div><button class='piece' data-p='self'>self</button><button class='piece' data-p='phase'>phase</button><button class='piece' data-p='mosfet'>MOSFET</button><button class='piece' data-p='controleur'>contrôleur</button><button class='piece' data-p='radiateur'>radiateur</button><button class='piece' data-p='prise_8_broches'>prise 8 broches</button><button class='piece' data-p='peigne_pcie'>peigne PCIe</button><button class='piece' data-p='condensateur_polymere'>condensateur polymère</button><button class='piece' data-p='puces_memoire'>puce mémoire</button><button class='piece' data-p='empreinte_vide'>empreinte vide</button><button class='piece' data-p='puce_graphique'>puce graphique</button><button class='piece' data-p='ventilateur'>ventilateur</button><button class='piece' data-p='fusible'>fusible</button></div></details></nav><script>(function(){var d=document.querySelector('#bande-pieces details');if(d&&window.matchMedia&&matchMedia('(min-width:701px)').matches)d.open=true;})();</script>
+<p>Semaine S4, du 25/01 au 31/01/2027. Environ 6 h (ESTIMATION, PROGRAMME section 3). Rédigé le 17/12/2026 d'après un document de travail de l’atelier, <code>rails_depart.toml</code>, le PARCOURS (G3-06, A01) et l'article de Wikipédia « Convertisseur Buck » (lu le 17/12/2026).</p>
+<p>Étiquettes : <strong>FAIT</strong> (source donnée), <strong>ESTIMATION</strong> (calcul montré), <strong>AVIS</strong>, <strong>HYPOTHÈSE</strong> (chiffre de départ, non vérifié). <code>REPÈRE</code> = plage de <code>rails_depart.toml</code>, écrite par l'équipe comme « HYPOTHESES de depart, a corriger avec les premieres cartes mesurees » (FAIT, en-tête du fichier). Ces plages viennent d'une seule page générique (SOURCES S20, fiabilité B-). <strong>Ce ne sont pas des normes ni des valeurs de fabricant.</strong></p>
+<p>Règle nouvelle de ce module : chaque règle de sécurité ou de méthode est suivie de son <strong>Pourquoi</strong>. Une règle dont tu connais la raison, tu ne la sautes pas le jour où tu es pressé.</p>
+<h2>À RETENIR</h2>
+<ul>
+<li>La puce veut environ <strong>1 V</strong>, la carte reçoit du <strong>12 V</strong>. L'étage d'alimentation baisse la tension avec un <strong>interrupteur qui s'ouvre et se ferme très vite</strong>, une <strong><span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span></strong> et des <strong>condensateurs</strong>. C'est un <strong>convertisseur abaisseur</strong> (buck).</li>
+<li><strong>Tension de sortie = rapport cyclique x tension d'entrée</strong> (FAIT, Wikipédia FR). Pour faire 1 V avec 12 V, l'interrupteur est fermé environ <strong>8 % du temps</strong> (ESTIMATION : 1 / 12 = 0,083).</li>
+<li>Une <strong><span class='mot' role='button' tabindex='0' data-p='phase' title='Voir : phase'>phase</span></strong> = un <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET haut</span> (relié au 12 V), un MOSFET bas (relié à la masse), une self. Plusieurs phases se partagent le courant <strong>à tour de rôle</strong>. Carte d'école : <strong>4 phases pour le cœur, 1 pour la mémoire</strong>, <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span> <strong>RT8845A</strong> (FAIT, un document de travail de l’atelier).</li>
+<li>Les rails s'allument <strong>dans un ordre</strong> : 12 V, 5 V, 1,8 V, cœur, mémoire, PEX (SOURCES S20, REPÈRE). Si un rail manque, les suivants ne reçoivent pas leur <strong>signal d'activation (EN)</strong> et restent éteints.</li>
+<li><strong>Un MOSFET haut en court relie le 12 V à la self, donc à la puce</strong> : la puce, faite pour 1 V, reçoit 12 V et meurt presque toujours (pnw, « pro tip », FAIT cité par PROGRAMME S4). À froid, ça se voit : <strong>presque 0 ohm entre le 12 V et la self du cœur</strong>.</li>
+</ul>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - Cet hiver, tout ce module se fait sur papier et au simulateur. En mai : une self se mesure seulement carte DÉBRANCHÉE, en ohm, <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> démonté (A01 c12-c13). <strong>Pourquoi :</strong> en mode ohm, le multimètre envoie son propre petit courant ; une tension présente fausse la lecture et peut abîmer l'appareil. Et les selfs sont sous la plaque du radiateur : sans le démonter, ta pointe ne les atteint pas. Les tensions des rails, carte alimentée, attendent le guide G3-03 (pas encore écrit). <strong>Pourquoi :</strong> une pointe qui glisse entre deux pattes d'un MOSFET sous tension peut relier le 12 V au rail du cœur, c'est-à-dire fabriquer toi-même la panne de la section 8.</p>
+</blockquote>
+<h2>PLAN DE LA SEMAINE</h2>
+<table>
+<thead>
+<tr>
+<th>Séance</th>
+<th>Durée</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. COURS</td>
+<td>1 h 30</td>
+<td>Sections 1 à 9, avec R2 ouverte à côté.</td>
+</tr>
+<tr>
+<td>B. EXERCICE</td>
+<td>2 h 30</td>
+<td>Section 11 : calculs de rapport cyclique, Falstad, 115 W sur 4 <span class='mot' role='button' tabindex='0' data-p='phase' title='Voir : phase'>phases</span>, repérage sur R2, escalier d'allumage.</td>
+</tr>
+<tr>
+<td>C. CAS ET CONTRÔLE</td>
+<td>2 h</td>
+<td>Examen du cas C01 PUIS lecture du cas (section 12), puis la page de questions M04.</td>
+</tr>
+</tbody>
+</table>
+<h2>L'IMAGE DE LA SEMAINE</h2>
+<p><a href="../VISUELS/ECOLE_R2_trajet_du_12V.png" target="_blank"><picture><source media='(max-width:700px)' srcset='../VISUELS/ETROIT/ECOLE_R2_trajet_du_12V.png'><img alt="R2 : trajet du 12 V" src="../VISUELS/ECOLE_R2_trajet_du_12V.png" /></picture></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>Ce qu'elle montre (FAIT, un document de travail de l’atelier) : 1 le 12 V entre (<span class='mot' role='button' tabindex='0' data-p='prise_8_broches' title='Voir : prise 8 broches'>prise 8 broches</span>, et <span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>peigne</span> en pointillés) ; 2 <span class='mot' role='button' tabindex='0' data-p='condensateur_polymere' title='Voir : condensateur polymère'>condensateurs d'entrée</span>, marqués 16 V ; 3 <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span>, un haut et un bas par <span class='mot' role='button' tabindex='0' data-p='phase' title='Voir : phase'>phase</span> ; 4 <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span>, une par phase ; 5 rail du cœur, environ 1 V (REPÈRE), 4 phases ; 6 rail mémoire, environ 1,35 V (REPÈRE), 1 phase. Le <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span> RT8845A, en haut au centre (au-dessus de la <span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puce mémoire</span> de gauche), commande les MOSFET du cœur : il ne transporte pas l'énergie. Emplacements représentatifs : sur une vraie carte, on relève les points sur la carte elle-même (pied de l'image).</p>
+<p>Le même trajet, mis à plat en blocs :</p>
+<p><a href="../VISUELS/SCHEMA_M04_chaine_alimentation_blocs.svg" target="_blank"><img alt="LA CHAÎNE D'ALIMENTATION, EN BLOCS" src="../VISUELS/SCHEMA_M04_chaine_alimentation_blocs.svg" /></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>Schéma de l'équipe (FAIT, un document de travail de l’atelier : 4 phases du cœur, 1 de la mémoire, RT8845A, marquages 16 V et 3 V). « Environ 1 V » et « environ 1,35 V » sont des REPÈRES de <code>rails_depart.toml</code>. Trait plein : l'énergie ; pointillés bleus : le contrôleur commande et mesure, il ne transporte pas l'énergie.</p>
+<p>Cette semaine, tu passes de « où sont les pièces » (M02) à « comment elles travaillent ensemble ».</p>
+<hr />
+<h2>1. LE PROBLÈME : 12 V À L'ENTRÉE, 1 V POUR LA PUCE</h2>
+<p>Rappel de M03 : pour une même puissance, plus la tension est basse, plus le courant est fort (P = U x I). La carte transporte donc du 12 V le plus loin possible et ne descend vers 1 V qu'au dernier moment, tout près de la puce (M02, réponse b).</p>
+<p>Il faut une machine qui fasse 1 V avec 12 V <strong>sans brûler la différence</strong>. La solution la plus simple serait une résistance qui « mange » 11 V. Mais elle chaufferait énormément.</p>
+<p>ESTIMATION sur un exemple inventé pour le calcul : 100 A sous 1 V pour la puce. Une résistance qui ferait chuter 11 V sous 100 A dissiperait P = 11 x 100 = <strong>1 100 W</strong> de chaleur, pour 100 W utiles. Impossible. D'où le convertisseur à découpage, qui ne brûle presque rien : rendement possible jusqu'à 95 % (FAIT, Wikipédia FR, « Convertisseur Buck »).</p>
+<h2>2. LE CONVERTISSEUR ABAISSEUR (BUCK)</h2>
+<p><strong>Convertisseur abaisseur</strong> (en anglais <em>buck converter</em>) : un montage qui baisse une tension continue avec trois pièces :</p>
+<ul>
+<li>un <strong>interrupteur</strong> qui s'ouvre et se ferme très vite ;</li>
+<li>une <strong><span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span></strong> (inductance) qui stocke l'énergie quand l'interrupteur est fermé et la rend quand il est ouvert (FAIT, Wikipédia FR : elle la stocke « sous forme magnétique ») ;</li>
+<li>un <strong><span class='mot' role='button' tabindex='0' data-p='condensateur_polymere' title='Voir : condensateur polymère'>condensateur de sortie</span></strong> qui « lisse la tension » (FAIT, Wikipédia FR).</li>
+</ul>
+<p>AVIS, l'image à retenir : un robinet qu'on ouvre et ferme très vite au-dessus d'un seau percé. Le robinet, c'est l'interrupteur. Le seau, c'est le condensateur. En ouvrant le robinet 8 % du temps, le niveau du seau reste bas et à peu près stable. La self, c'est le tuyau lourd qui garde son élan quand on ferme le robinet.</p>
+<p>Vitesse du découpage : la fréquence du <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span> RT8845A de la carte d'école est NON TROUVÉE. HYPOTHÈSE d'ordre de grandeur, non sourcée : quelques centaines de milliers de fois par seconde. Retiens seulement « bien trop vite pour que la puce voie les coupures ».</p>
+<h2>3. LE RAPPORT CYCLIQUE (AVEC CALCULS)</h2>
+<p><strong>Rapport cyclique</strong> : la part du temps où l'interrupteur est fermé. Il va de 0 (toujours ouvert) à 1 (toujours fermé).</p>
+<p><strong>Tension de sortie = rapport cyclique x tension d'entrée</strong> (FAIT, Wikipédia FR : « la tension de sortie varie linéairement avec le rapport cyclique » ; comme il est entre 0 et 1, la sortie est toujours plus basse que l'entrée).</p>
+<p>Donc <strong>rapport cyclique = tension de sortie / tension d'entrée</strong>.</p>
+<p>ESTIMATIONS (calcul idéal, sans pertes) :</p>
+<table>
+<thead>
+<tr>
+<th>Rail</th>
+<th>Tension visée (REPÈRE)</th>
+<th>Calcul</th>
+<th>Rapport cyclique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cœur</td>
+<td>environ 1 V</td>
+<td>1 / 12</td>
+<td>0,083, soit environ 8 %</td>
+</tr>
+<tr>
+<td>Mémoire</td>
+<td>environ 1,35 V</td>
+<td>1,35 / 12</td>
+<td>0,1125, soit environ 11 %</td>
+</tr>
+<tr>
+<td>1,8 V</td>
+<td>1,8 V</td>
+<td>1,8 / 12</td>
+<td>0,15, soit 15 %</td>
+</tr>
+<tr>
+<td>5 V</td>
+<td>5 V</td>
+<td>5 / 12</td>
+<td>0,42, soit environ 42 %</td>
+</tr>
+</tbody>
+</table>
+<p>AVIS : dans la vraie carte, les pertes (<span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span>, <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span>, pistes) obligent à fermer l'interrupteur un peu plus longtemps que le calcul idéal. La formule donne l'ordre de grandeur, pas la valeur exacte. Et le cœur ne reste pas fixe : le <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span> change sa tension selon la charge (REPÈRE au repos : 0,6 à 1,1 V).</p>
+<p>Ce que ça t'apprend pour le diagnostic (AVIS) : la tension d'un rail est <strong>décidée par le contrôleur</strong>, pas par les pièces de puissance. Si les MOSFET restent fermés trop longtemps, la tension monte. S'ils restent fermés en permanence (rapport cyclique = 1), la sortie vaut l'entrée : <strong>12 V</strong>. Garde ça pour la section 8.</p>
+<h2>4. LES DEUX MOSFET D'UNE PHASE : HAUT ET BAS</h2>
+<p><strong><span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span></strong> : un interrupteur électronique, commandé par une petite tension sur une de ses pattes (la grille). Pas de pièce qui bouge.</p>
+<p>Dans une carte graphique, chaque <span class='mot' role='button' tabindex='0' data-p='phase' title='Voir : phase'>phase</span> a deux interrupteurs :</p>
+<ul>
+<li><strong>MOSFET haut</strong> (<em>high side</em>) : relié au <strong>12 V</strong>. Fermé, il envoie le 12 V vers la <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span>.</li>
+<li><strong>MOSFET bas</strong> (<em>low side</em>) : relié à la <strong>masse</strong>. Fermé, il laisse la self continuer à pousser son courant depuis la masse.</li>
+</ul>
+<p>Wikipédia FR appelle ça le <strong>redressement synchrone</strong> : on remplace la diode du montage de base par un second interrupteur, parce que « la nature résistive du MOSFET génère moins de pertes que la diode » (FAIT, lu le 17/12/2026).</p>
+<p>Le point où les deux MOSFET et la self se rejoignent s'appelle le <strong>nœud de commutation</strong> (en anglais <em>switch node</em> ou <em>phase</em>). Sa tension saute sans cesse entre 12 V et 0 V.</p>
+<p>Schéma simple d'une phase (recopie-le dans ton carnet) :</p>
+<pre><code>   12 V (entrée) ---+------------------+
+                    |                  |
+            [C entrée 16 V]      [MOSFET HAUT]  &lt;--- ordre du contrôleur (via le pilote)
+                    |                  |
+                  masse                +---- noeud de commutation ----[ SELF ]----+----&gt; rail du coeur (~1 V) ---&gt; PUCE
+                                       |                                          |
+                                 [MOSFET BAS]   &lt;--- ordre du contrôleur     [C sortie 3 V]
+                                       |                                          |
+                                     masse                                      masse
+</code></pre>
+<p>Les deux temps d'un cycle :</p>
+<pre><code> TEMPS 1 : HAUT FERMÉ, BAS OUVERT (environ 8 % du temps pour 1 V)
+   12 V ==&gt; MOSFET HAUT ==&gt; SELF (elle se « charge ») ==&gt; condensateur et puce
+
+ TEMPS 2 : HAUT OUVERT, BAS FERMÉ (le reste du temps)
+   masse ==&gt; MOSFET BAS ==&gt; SELF (elle rend son énergie) ==&gt; condensateur et puce
+</code></pre>
+<p><a href="../VISUELS/SCHEMA_M04_une_phase_deux_temps.svg" target="_blank"><img alt="UNE PHASE, EN DEUX TEMPS" src="../VISUELS/SCHEMA_M04_une_phase_deux_temps.svg" /></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>Les deux temps en image (schéma de l'équipe, d'après les deux schémas texte ci-dessus ; environ 8 % = 1 / 12, ESTIMATION de la section 3). Le trait orange épais suit le courant.</p>
+<p>Règle absolue du <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span> (AVIS, principe du montage) : <strong>jamais les deux fermés en même temps</strong>. <strong>Pourquoi :</strong> haut et bas fermés ensemble relient le 12 V directement à la masse : un court franc, avec les courants de M03 (12 V sur une fraction d'ohm = des dizaines d'ampères).</p>
+<p>Sur la carte d'école : les MOSFET sont le point 3 de R2. Discrets (deux boîtiers) ou intégrés (un seul boîtier, section 5) : NON DOCUMENTÉ dans nos fichiers.</p>
+<h2>5. L'ÉTAGE INTÉGRÉ (DrMOS)</h2>
+<p><strong><span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>DrMOS</span></strong> (de l'anglais <em>driver + MOSFET</em>) ou <strong>étage de puissance intégré</strong> (<em>power stage</em>) : MOSFET haut, MOSFET bas et leur <strong>pilote</strong> (le petit circuit qui commande leurs grilles) dans <strong>un seul boîtier</strong> (PROGRAMME S4 ; EXTRAIT DE RECHERCHE, Analog Devices, « How Monolithic Driver + MOSFET (DrMOS) Technology Improves Power System Design », EN ANGLAIS, page non visitée).</p>
+<p>Ce que ça change pour toi (AVIS) :</p>
+<ul>
+<li>Sur une carte à DrMOS, <strong>une <span class='mot' role='button' tabindex='0' data-p='phase' title='Voir : phase'>phase</span> = un DrMOS + une <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span></strong>. Tu comptes un boîtier par phase, pas deux.</li>
+<li>Un DrMOS mort se change en entier, même si un seul de ses MOSFET est en court.</li>
+<li>Certains étages intégrés « intelligents » signalent eux-mêmes le courant, la température et les défauts au <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span> (EXTRAIT DE RECHERCHE, Vishay, « DrMOS and Smart Power Stages », page non visitée). Quels modèles le font sur quelles cartes : NON DOCUMENTÉ ici.</li>
+</ul>
+<p>Exemple réel : le cas C11 (RTX 2070 Super) parle de deux DrMOS du cœur soupçonnés, puis d'un DrMOS neuf posé en U20 (FAIT, cas C11, source 1). Garde ce cas pour M05 et M06.</p>
+<h2>6. LA SELF ET LES CONDENSATEURS</h2>
+<p><strong><span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>Self</span></strong> (inductance, bobine) : le petit cube, gris ou noir selon la carte ; noir sur la carte d'école (rendus R1 et R2). Elle lisse le courant haché par les <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span>. C'est <strong>le point de mesure le plus facile d'un rail</strong> (PROGRAMME S4 ; A01 c13) : grosse, posée juste avant le rail, ses pattes soudées sont accessibles sur le côté.</p>
+<p>AVIS, à comprendre pour M05 : en courant continu, une self est presque un fil (sa résistance est très petite ; la valeur de celles de la carte d'école est NON DOCUMENTÉE). Carte débranchée, ses deux pattes lisent donc presque la même résistance à la masse : celle du rail.</p>
+<p>Règle de mesure (A01 c13, piège P32) : pointe rouge sur la <strong>patte soudée</strong>, sur le côté, pas sur le dessus. <strong>Pourquoi :</strong> le dessus moulé d'une self ne conduit souvent pas (FAIT, A01 c13) ; tu lirais OL et tu croirais à une coupure.</p>
+<p><strong><span class='mot' role='button' tabindex='0' data-p='condensateur_polymere' title='Voir : condensateur polymère'>Condensateurs d'entrée</span></strong> (marqués 16 V sur la carte d'école) : réserve de 12 V juste à côté des MOSFET. <strong>Condensateurs de sortie</strong> (marqués 3 V) : réserve de basse tension juste à côté de la puce (FAIT, un document de travail de l’atelier). AVIS : leur tension de marquage te dit de quel côté de la <span class='mot' role='button' tabindex='0' data-p='phase' title='Voir : phase'>phase</span> tu es (M02, réponse a).</p>
+<h2>7. LES PHASES ET LE CONTRÔLEUR</h2>
+<p><strong><span class='mot' role='button' tabindex='0' data-p='phase' title='Voir : phase'>Phase</span></strong> : une copie complète « <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET haut</span> + MOSFET bas (ou un DrMOS) + <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span> ». Dans un convertisseur multiphase, les branches conduisent « à tour de rôle vers le même <span class='mot' role='button' tabindex='0' data-p='condensateur_polymere' title='Voir : condensateur polymère'>condensateur de sortie</span> » ; le courant est réparti, ce qui « limite ainsi les contraintes sur chaque interrupteur », et l'ondulation baisse (FAIT, Wikipédia FR, lu le 17/12/2026). Wikipédia cite ces convertisseurs pour alimenter les processeurs, « plus de 100 A » (FAIT).</p>
+<p>Schéma simple : 4 phases qui tournent (chaque # = la phase envoie du 12 V vers sa self)</p>
+<pre><code> phase 1 : #.......#.......#.......
+ phase 2 : ..#.......#.......#.....
+ phase 3 : ....#.......#.......#...
+ phase 4 : ......#.......#.......#.
+           ------------------------&gt; temps
+ sortie  : la somme des 4, presque plate (environ 1 V)
+</code></pre>
+<p>AVIS : décalage dessiné à la main, pas mesuré. Le rapport cyclique réel de chaque phase est d'environ 8 % : sur le dessin, les # sont plus longs pour être visibles.</p>
+<p><strong>Compter les phases</strong> (AVIS) : <strong>une self = une phase, en général</strong>. Exceptions possibles, rares sur les cartes visées (AVIS non vérifié) : selfs doublées, ou « doubleurs » qui font travailler deux étages sur un même signal. Et tu ne comptes que les selfs <strong>posées</strong> : une <span class='mot' role='button' tabindex='0' data-p='empreinte_vide' title='Voir : empreinte vide'>empreinte de cuivre vide</span> n'est pas une phase (un document de travail de l’atelier, vue 20 : « normal, ce n'est pas une panne »).</p>
+<p>Carte d'école (FAIT, Igor's Lab cité par un document de travail de l’atelier) : <strong>5 selfs de phase = 4 phases du cœur (NVVDD) + 1 phase de la mémoire (FBVDDQ)</strong>. Deux phases du cœur à gauche de la puce, deux en bas à droite. [!] Si tu comptes tous les cubes noirs de R1, R2 ou de la vue d'ensemble de M00, tu en trouves <strong>7</strong> : 2 autres selfs ne font pas partie des phases du cœur ni de la mémoire (repères L911 près de la prise, et « 1R0 » en bas à gauche, FAIT, photo d'Igor's Lab citée en M00 section 3.3 ; leur rôle n'est écrit dans aucun fichier de l'école : À VÉRIFIER). Pourquoi c'est important : une self ne compte comme phase que si elle est reliée à un rail qu'on a identifié ; compter « tous les cubes » donnerait 7 phases, ce qui est faux.</p>
+<p><strong><span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>Contrôleur</span></strong> (contrôleur PWM, de l'anglais <em>pulse width modulation</em>, modulation de largeur d'impulsion) : la petite puce qui décide du rapport cyclique de chaque phase et décale les phases entre elles. Il <strong>mesure</strong> la tension de sortie et corrige sans cesse. Carte d'école : <strong>RT8845A</strong>, en haut au centre sur R2, au-dessus de la <span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puce mémoire</span> de gauche (FAIT, un document de travail de l’atelier ; position relevée sur la photo d'Igor's Lab). Il commande, il ne transporte pas l'énergie : un contrôleur mort donne un rail <strong>absent</strong>, pas un court (AVIS ; c'est ce qu'on soupçonnait dans le cas C12).</p>
+<h2>8. POURQUOI UN MOSFET HAUT EN COURT MET LE 12 V SUR LA PUCE</h2>
+<p><strong>Court</strong> pour un <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> : il ne s'ouvre plus. Il reste un fil, en permanence, entre ses pattes de puissance.</p>
+<p>Suis le chemin sur le schéma de la section 4 :</p>
+<ol>
+<li>Le MOSFET haut est relié au <strong>12 V</strong> d'un côté, au <strong>nœud de commutation</strong> de l'autre.</li>
+<li>En court, il relie le 12 V au nœud <strong>tout le temps</strong> : c'est un rapport cyclique de 1. D'après la formule de la section 3, la sortie vaut alors l'entrée : <strong>12 V</strong>.</li>
+<li>La <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span>, en continu, est presque un fil (section 6) : elle laisse passer.</li>
+<li>Derrière la self, il y a le rail du cœur, donc <strong>la puce</strong>, faite pour environ 1 V.</li>
+</ol>
+<p>Conclusion : un MOSFET haut en court met le 12 V sur la puce (FAIT : pnw, « pro tip », cité par PROGRAMME S4 ; G_tests 3.1 range « 12 V qui a fui dans le cœur » parmi les cartes irréparables rentablement). La puce reçoit environ 12 fois sa tension. AVIS : elle meurt presque toujours, et souvent la mémoire avec si elle partage des lignes.</p>
+<p>Comment ça se voit à froid (FAIT, pnw cité par PROGRAMME S5 ; repris en M05) : <strong>une valeur à 0 ohm entre l'entrée 12 V et la self du cœur</strong> indique un MOSFET haut mort en court ; puce probablement morte. Mesure en ohm, carte débranchée, pointe noire sur le 12 V (et non sur la masse), pointe rouge sur la self du cœur. <strong>Pourquoi</strong> pas seulement contre la masse : le cœur sain est déjà très bas contre la masse (0,2 à 3 ohms, REPÈRE), donc une mesure contre la masse ne distingue pas bien « puce saine » et « MOSFET haut en court » ; contre le 12 V, une <span class='mot' role='button' tabindex='0' data-p='phase' title='Voir : phase'>phase</span> saine ne relie pas ces deux points (MOSFET haut ouvert, carte éteinte), alors qu'un MOSFET haut en court les relie (AVIS ; G_tests 2.4 rapporte la même idée pour les Pascal, mesurer « par rapport au 12 V »).</p>
+<p>Et le MOSFET <strong>bas</strong> en court ? AVIS, non sourcé : il relie le nœud à la masse, donc le rail du cœur à la masse à travers la self. À froid, le cœur lit presque 0 ohm contre la masse (au niveau de tes pointes). La puce n'a pas reçu de surtension à cause de lui seul ; mais à la mise sous tension, le MOSFET haut qui se ferme fait un court 12 V - masse à chaque cycle. D'où la règle de A13 : <strong>une carte en court ne se rebranche jamais « pour voir »</strong>. <strong>Pourquoi :</strong> chaque mise sous tension peut tuer une pièce de plus (MOSFET haut, puis puce), et une prise ou une piste peut chauffer (M03 : 12 V sur 0,3 ohm = 480 W).</p>
+<h2>9. LES RAILS ET L'ORDRE D'ALLUMAGE</h2>
+<p><strong>Rail</strong> : une ligne d'alimentation de la carte, à une tension donnée.</p>
+<p>REPÈRES (FAIT, <code>rails_depart.toml</code>, colonne « sous tension », HYPOTHÈSES de départ, source unique S20). Ce sont des repères pour COMPRENDRE cet hiver. En mai, ta référence sera la fiche du modèle relevée sur une carte saine (G3-04).</p>
+<table>
+<thead>
+<tr>
+<th>Rail</th>
+<th>Rôle (AVIS, explication de l'équipe)</th>
+<th>D'où il vient</th>
+<th>REPÈRE sous tension</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12 V</td>
+<td>Entrée d'énergie</td>
+<td><span class='mot' role='button' tabindex='0' data-p='prise_8_broches' title='Voir : prise 8 broches'>Prise 8 broches</span> et <span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>peigne</span></td>
+<td>11,4 à 12,6 V</td>
+</tr>
+<tr>
+<td>5 V</td>
+<td>Petits circuits de commande</td>
+<td>Fabriqué sur la carte (AVIS)</td>
+<td>4,75 à 5,25 V</td>
+</tr>
+<tr>
+<td>3,3 V</td>
+<td>Petits circuits (AVIS)</td>
+<td>Peigne (contacts A9, A10, À VÉRIFIER, S29)</td>
+<td>NON DOCUMENTÉ dans <code>rails_depart.toml</code></td>
+</tr>
+<tr>
+<td>1,8 V</td>
+<td>Logique de la carte (BIOS, petits circuits : AVIS)</td>
+<td>Fabriqué sur la carte</td>
+<td>1,71 à 1,89 V</td>
+</tr>
+<tr>
+<td>Cœur (NVVDD chez NVIDIA, VDDC chez AMD)</td>
+<td>La <span class='mot' role='button' tabindex='0' data-p='puce_graphique' title='Voir : puce graphique'>puce graphique</span></td>
+<td>4 <span class='mot' role='button' tabindex='0' data-p='phase' title='Voir : phase'>phases</span> sur la carte d'école</td>
+<td>0,6 à 1,1 V au repos</td>
+</tr>
+<tr>
+<td>Mémoire (FBVDD / FBVDDQ ; MVDD chez AMD)</td>
+<td>Les <span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puces mémoire</span></td>
+<td>1 phase sur la carte d'école</td>
+<td>1,25 à 1,40 V</td>
+</tr>
+<tr>
+<td>PEX</td>
+<td>La partie de la puce qui parle au peigne PCIe</td>
+<td>Fabriqué sur la carte</td>
+<td>0,8 à 1,05 V</td>
+</tr>
+</tbody>
+</table>
+<p>[!] Écart entre nos propres fichiers, signalé : PROGRAMME S4 (notion 8) écrit « cœur environ 0,8 à 1,1 V, mémoire environ 1,35 à 1,55 V, PEX environ 1,0 V », en citant aussi S20 ; <code>rails_depart.toml</code> écrit 0,6 à 1,1 V, 1,25 à 1,40 V et 0,8 à 1,05 V. Les deux viennent de la même page générique, recopiée différemment. Ce module suit <code>rails_depart.toml</code> (le fichier que lit l'application, et celui de M02). AVIS : cet écart montre bien qu'il s'agit de <strong>repères</strong>, pas de normes. Règle : <strong>on ne condamne pas un rail sur un chiffre général</strong>. <strong>Pourquoi :</strong> la tension de la mémoire dépend du type de mémoire et du modèle, celle du cœur de la charge du moment ; seule une carte saine du même modèle dit la bonne valeur.</p>
+<h3>L'ORDRE D'ALLUMAGE</h3>
+<p>FAIT (SOURCES S20, pnw ; G_tests 3.1 ; PARCOURS G3-06) : à la mise sous tension, les rails montent dans l'ordre <strong>12 V, 5 V, 1,8 V, cœur, mémoire, PEX</strong>. « Si un rail manque, la séquence s'arrête ; on cherche l'élément en amont » (G_tests 3.1).</p>
+<p>Le 3,3 V du peigne n'est pas dans cette liste : sa place dans l'ordre est NON DOCUMENTÉE DANS LA SOURCE. AVIS : il arrive par le peigne en même temps que le 12 V du peigne, sans attendre d'ordre de la carte.</p>
+<p>Schéma simple : l'escalier d'allumage (recopie-le)</p>
+<pre><code> tension
+   12 V |#############################################  1. 12 V (prise et peigne)
+    5 V |      #######################################  2. 5 V        &lt;- EN donné quand le 12 V est bon
+  1,8 V |            #################################  3. 1,8 V      &lt;- EN donné quand le 5 V est bon
+  coeur |                  ###########################  4. coeur ~1 V &lt;- EN
+ mémoire|                        #####################  5. mémoire ~1,35 V &lt;- EN
+    PEX |                              ###############  6. PEX ~1 V   &lt;- EN
+        +---------------------------------------------&gt; temps
+</code></pre>
+<p>AVIS : les écarts de temps entre marches sont dessinés au hasard ; leur durée réelle est NON DOCUMENTÉE dans nos sources. Qui donne exactement chaque EN (le <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span> précédent, un circuit logique, la puce) dépend du modèle : NON DOCUMENTÉ en général, à lire sur le schéma d'un modèle.</p>
+<p><a href="../VISUELS/SCHEMA_M04_escalier_allumage.svg" target="_blank"><img alt="L'ESCALIER D'ALLUMAGE DES RAILS" src="../VISUELS/SCHEMA_M04_escalier_allumage.svg" /></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>L'escalier en image (schéma de l'équipe, d'après le schéma texte et l'AVIS ci-dessus : écarts de temps dessinés au hasard ; tensions = REPÈRES de <code>rails_depart.toml</code>).</p>
+<h3>LE SIGNAL D'ACTIVATION (EN)</h3>
+<p><strong>EN</strong> (de l'anglais <em>enable</em>, « autoriser ») : le fil qui dit au convertisseur suivant « à toi » (PROGRAMME S4 ; PARCOURS G3-06). Un convertisseur sans EN reste éteint, même s'il est en parfait état et reçoit son 12 V.</p>
+<p>Ce que ça veut dire pour le diagnostic (AVIS) :</p>
+<ul>
+<li><strong>Un rail absent n'est pas forcément un rail en court.</strong> Il peut être sain mais jamais autorisé à démarrer.</li>
+<li>Si le 1,8 V manque : le cœur, la mémoire et le PEX ne reçoivent pas leur ordre et restent éteints. Tu verrais « trois rails morts » alors qu'un seul est en panne. <strong>On remonte l'escalier : on cherche la PREMIÈRE marche qui manque.</strong> <strong>Pourquoi :</strong> réparer une marche du haut alors que celle du bas manque ne change rien ; tu perdrais du temps et des pièces.</li>
+<li>Exemple réel (FAIT, cas C12, source 1) : sur une RTX 2070, le rail du cœur ne démarrait pas ; la chaîne qui fait passer l'ordre NVVDD_EN (un transistor Q514, une porte logique ET U514) était abîmée. Changer le contrôleur n'a rien donné ; la porte ET reprise sur une donneuse a fait démarrer la carte. Garde ce cas « pour aller plus loin » : il se lit carte alimentée, niveau 5.</li>
+</ul>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - Suivre l'ordre d'allumage avec un multimètre demande une carte ALIMENTÉE : c'est le guide G3-06, qui s'appuie sur G3-03 (mesures sous tension, pas encore écrit). Cet hiver, l'escalier se récite et se dessine, il ne se mesure pas. <strong>Pourquoi :</strong> sur une carte alimentée, une pointe qui ripe entre deux pattes voisines fait un court instantané (section 8) ; ce geste demande une méthode écrite et relue (pince de masse posée carte éteinte, pointe gainée, une main), pas l'improvisation.</p>
+</blockquote>
+<hr />
+<h2>10. MOTS DU MODULE (POUR TON CARNET)</h2>
+<p>convertisseur abaisseur (buck) - découpage - interrupteur - rapport cyclique - <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> - grille - MOSFET haut (high side) - MOSFET bas (low side) - redressement synchrone - nœud de commutation - pilote (driver) - DrMOS - étage de puissance intégré - <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span> - <span class='mot' role='button' tabindex='0' data-p='condensateur_polymere' title='Voir : condensateur polymère'>condensateur d'entrée</span> - condensateur de sortie - ondulation - <span class='mot' role='button' tabindex='0' data-p='phase' title='Voir : phase'>phase</span> - multiphase - <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur PWM</span> - RT8845A - rail - NVVDD - FBVDDQ - VDDC - MVDD - PEX - 1,8 V - ordre d'allumage - EN (enable) - porte ET.</p>
+<h2>11. EXERCICES (SANS OUTIL)</h2>
+<h3>EXERCICE 1 - SIX CALCULS DE RAPPORT CYCLIQUE ET DE COURANT (30 MIN)</h3>
+<p>Sur papier, puis corrige-toi.</p>
+<ol>
+<li>Quel rapport cyclique pour faire 1 V avec 12 V ?</li>
+<li>Quel rapport cyclique pour faire 1,35 V (mémoire) avec 12 V ?</li>
+<li>Un <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span> règle un rapport cyclique de 0,15 avec 12 V à l'entrée. Quelle tension de sortie ? Quel rail est-ce probablement ?</li>
+<li>Le <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET haut</span> reste fermé en permanence. Quel rapport cyclique ? Quelle tension de sortie ?</li>
+<li>Une puce tire 60 A sous 1 V (exemple inventé). Quelle puissance ? Quel courant cela fait-il à l'entrée 12 V, sans pertes ?</li>
+<li>Même puce, 60 A, partagés sur 3 <span class='mot' role='button' tabindex='0' data-p='phase' title='Voir : phase'>phases</span> égales. Courant par phase ?</li>
+</ol>
+<p>Corrigé (ESTIMATIONS, calcul idéal sans pertes) :</p>
+<ol>
+<li>1 / 12 = <strong>0,083</strong>, soit environ <strong>8 %</strong>.</li>
+<li>1,35 / 12 = <strong>0,1125</strong>, soit environ <strong>11 %</strong>.</li>
+<li>0,15 x 12 = <strong>1,8 V</strong>. Le rail 1,8 V, probablement.</li>
+<li>Rapport cyclique <strong>1</strong> : sortie = 1 x 12 = <strong>12 V</strong>. C'est la section 8.</li>
+<li>P = 1 x 60 = <strong>60 W</strong>. À l'entrée : I = 60 / 12 = <strong>5 A</strong>. AVIS : c'est tout l'intérêt du buck : 60 A en sortie, seulement 5 A dans la prise.</li>
+<li>60 / 3 = <strong>20 A</strong> par phase.</li>
+</ol>
+<h3>EXERCICE 2 - LE CONVERTISSEUR AU SIMULATEUR DE FALSTAD (45 MIN)</h3>
+<p>https://www.falstad.com/circuit/ , dans le navigateur, sans compte (FAIT, PROGRAMME S3), EN ANGLAIS (peu de texte).</p>
+<ol>
+<li>Menu <em>Circuits</em> &gt; <em>Power Converters</em> &gt; <em>Buck Converter</em>. FAIT : ce circuit figure dans la liste des circuits du code source du simulateur (<code>setuplist.txt</code> sur GitHub, PROGRAMME S4). Son emplacement exact dans le menu est À CONFIRMER : une recherche du 17/12/2026 ne l'a pas confirmé. S'il n'y est pas, cherche dans les autres sous-menus de <em>Circuits</em>, et fais quand même les questions sur papier.</li>
+<li>Repère sur l'écran l'interrupteur, la <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span>, le condensateur et la charge. Note la tension d'entrée et la tension de sortie affichées.</li>
+<li>Change le rapport cyclique (clic droit sur la source de commande ou l'interrupteur &gt; <em>Edit</em> ; le nom exact du réglage est À CONFIRMER à l'écran : cherche <em>duty cycle</em>). Note la tension de sortie pour trois valeurs. Vérifie : sortie = rapport cyclique x entrée (à peu près).</li>
+<li>Supprime le <span class='mot' role='button' tabindex='0' data-p='condensateur_polymere' title='Voir : condensateur polymère'>condensateur de sortie</span> (clic droit &gt; <em>Delete</em>). Regarde la tension de sortie : elle se met à trembler beaucoup plus. Cette oscillation s'appelle l'<strong>ondulation</strong>. Remets le condensateur (<em>Edit</em> &gt; <em>Undo</em>).</li>
+<li><em>Circuits</em> &gt; <em>MOSFETs</em> &gt; <em>n-MOSFET</em> (PROGRAMME S4) : clique sur l'interrupteur de commande et regarde le MOSFET laisser passer le courant ou non.</li>
+</ol>
+<p>Corrigé (AVIS) : à l'étape 3, la sortie suit le rapport cyclique ; elle reste un peu sous le calcul à cause des pertes simulées. À l'étape 4, sans condensateur, la puce recevrait une tension qui saute sans cesse : c'est pour ça qu'il y a une couronne de condensateurs autour de la puce (M02).</p>
+<h3>EXERCICE 3 - 115 W SUR 4 PHASES (20 MIN)</h3>
+<p>Donnée : la RTX 4060 a une puissance totale de <strong>115 W</strong> (EXTRAIT DE RECHERCHE, fiche de NVIDIA et bancs d'essai, page non visitée ; certains modèles de partenaires annoncent 120 W). La carte d'école a <strong>4 phases</strong> pour le cœur (FAIT, un document de travail de l’atelier). Prends un cœur à <strong>1 V</strong> (REPÈRE).</p>
+<p>a. Si les 115 W allaient tous au cœur, quel courant dans le rail du cœur ?
+b. Quel courant par phase ?
+c. Quel courant à l'entrée 12 V ?
+d. Pourquoi ces chiffres sont-ils des majorants (des valeurs « au plus ») ?</p>
+<p>Corrigé (ESTIMATION grossière, PROGRAMME S4) :
+a. I = 115 / 1 = <strong>115 A</strong> au plus.
+b. 115 / 4 = <strong>28,75 A</strong>, soit environ <strong>29 A</strong> par phase.
+c. I = 115 / 12 = <strong>9,6 A</strong> environ.
+d. Une part des 115 W va à la mémoire, aux <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span>, et une part est perdue en chaleur dans l'étage lui-même. Le vrai courant du cœur est donc plus bas. Combien exactement : NON DOCUMENTÉ. AVIS : retiens l'ordre de grandeur, « une centaine d'ampères sous 1 V, une dizaine sous 12 V ».</p>
+<h3>EXERCICE 4 - REPÉRAGE SUR R2 (20 MIN)</h3>
+<p>Ouvre R2. Sans regarder la légende de droite :
+a. Montre le chemin du 12 V depuis la prise jusqu'aux MOSFET.
+b. Montre où est le nœud de commutation (entre MOSFET et self).
+c. Compte les selfs du cœur et la self de la mémoire.
+d. Montre le contrôleur, et dis pourquoi il n'a pas de flèche d'énergie.
+e. Où poserais-tu, en mai, la pointe rouge pour mesurer le rail du cœur ? Et la pointe noire pour chercher un MOSFET haut en court ?</p>
+<p>Corrigé (FAIT, un document de travail de l’atelier, et AVIS pour e) :
+a. 1 (prise, et <span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>peigne</span> en pointillés), puis 2 (condensateurs 16 V), puis 3 (MOSFET).
+b. Entre le point 3 et le point 4 : la sortie des MOSFET, l'entrée de la self. Il n'est pas marqué sur R2 : c'est une piste, pas une pièce.
+c. 4 selfs pour le cœur, 1 pour la mémoire : 5 selfs de phase, 5 phases. Les 2 autres cubes (près de la prise, en bas à gauche) ne sont pas des phases : 7 cubes en tout.
+d. Le RT8845A en haut au centre, au-dessus de la <span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puce mémoire</span> de gauche : il envoie des ordres (petits signaux), pas l'énergie de la puce.
+e. Rail du cœur : pointe rouge sur la patte soudée d'une self du cœur (point 4 de R2), pointe noire sur la masse. MOSFET haut : pointe noire sur le 12 V (point 1, broche 12 V de la prise : brochage À VÉRIFIER sur la fiche du modèle), pointe rouge sur la self du cœur. Carte débranchée, <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> démonté. <strong>Pourquoi</strong> le radiateur démonté : les selfs sont sous la plaque de refroidissement de l'étage.</p>
+<h3>EXERCICE 5 - L'ESCALIER D'ALLUMAGE (25 MIN)</h3>
+<p>Dessine l'escalier de la section 9 de mémoire, marches étiquetées. Puis réponds pour chaque situation : quels rails sont présents, lesquels manquent, et quelle marche tu regardes en premier ?</p>
+<p>a. Le 5 V ne monte pas.
+b. Le 1,8 V manque.
+c. Tous les rails sont là sauf le PEX.
+d. Le cœur ne monte pas, et aucune résistance à froid n'est anormale.</p>
+<p>Corrigé (AVIS, d'après S20, G_tests 3.1 et G3-06) :
+a. Présent : 12 V. Absents : 5 V, 1,8 V, cœur, mémoire, PEX. Première marche à regarder : le 5 V.
+b. Présents : 12 V, 5 V. Absents : 1,8 V, cœur, mémoire, PEX. On regarde le 1,8 V, pas le cœur.
+c. Présents : tout sauf le PEX. On regarde le PEX : son convertisseur ou son EN. La carte peut alors ne pas être vue par le PC (arbre A09).
+d. Pas de court : le cœur est peut-être sain mais pas autorisé à démarrer. On regarde son EN et ce qui le fabrique (cas C12), puis le contrôleur. <strong>Pourquoi</strong> dans cet ordre : vérifier un signal coûte une mesure ; changer un contrôleur coûte une soudure de niveau 5, et dans C12 ça n'a rien donné.</p>
+<h3>EXERCICE 6 - LE MOSFET HAUT EN COURT, SUR PAPIER (15 MIN)</h3>
+<p>Une carte arrive. À froid, carte débranchée : 12 V contre masse = 1,0 ohm ; cœur contre masse = 0,9 ohm ; 12 V contre self du cœur = 0,1 ohm (pointes déjà retirées). Valeurs inventées pour l'exercice.</p>
+<p>a. Que veut dire la troisième mesure ?
+b. Pourquoi le 12 V contre la masse est-il si bas, alors que le 12 V devrait faire au moins 100 ohms (REPÈRE) ?
+c. Que dis-tu au vendeur ou que notes-tu sur la fiche ?</p>
+<p>Corrigé (AVIS) :
+a. Le 12 V et le cœur sont reliés presque par un fil : MOSFET haut en court (pnw). Le 12 V est probablement passé dans la puce.
+b. Parce que le 12 V « voit » maintenant le cœur à travers le MOSFET en court : 0,1 + 0,9 = 1,0 ohm, exactement ce que tu lis entre le 12 V et la masse. Les trois mesures racontent la même panne.
+c. Puce probablement morte : carte à classer donneuse, sauf preuve contraire (M15, M16). On ne la branche pas. <strong>Pourquoi :</strong> la brancher remettrait 12 V sur le cœur et ferait chauffer le MOSFET en court, sans rien apprendre de plus.</p>
+<h2>12. CAS CLINIQUE DE LA SEMAINE : C01</h2>
+<p>Thème (PROGRAMME S4) : <strong>un <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> d'un étage d'alimentation en court</strong> (pourquoi il casse, ce qu'il emporte).</p>
+<p>Fais d'abord l'examen l’examen du cas C01 (étapes une par une, réponses cachées), SANS avoir lu le cas. Ensuite seulement, lis le récit du cas C01 (document de travail de l’atelier). <strong>Pourquoi :</strong> dans l'autre sens, l'examen mesure ta mémoire, pas ton raisonnement.</p>
+<p>Ce que ce cas t'apprend pour M04 (AVIS) :</p>
+<ul>
+<li><strong>Un <span class='mot' role='button' tabindex='0' data-p='fusible' title='Voir : fusible'>fusible</span> ouvert est un indice</strong> : il a fondu parce qu'un courant énorme est passé derrière lui. Derrière, il y avait un MOSFET de l'étage d'alimentation en court (FAIT, cas C01, source 1). Règle : on ne remplace jamais un fusible sans avoir trouvé le court. <strong>Pourquoi :</strong> le fusible neuf refondrait à la première mise sous tension, ou pire, le courant passerait ailleurs.</li>
+<li><strong>Comparer les entrées entre elles</strong> (<span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>peigne</span>, premier 8 broches, second 8 broches) isole tout de suite la zone malade : ici, le premier 8 broches seulement.</li>
+<li><strong>Haut ou bas ?</strong> La source ne dit pas si le MOSFET en court était un MOSFET haut ou bas, ni ce qui l'a tué (NON DOCUMENTÉ DANS LA SOURCE). La carte est repartie après remplacement du fusible et du MOSFET (FAIT, source 1) : la puce a donc survécu. AVIS, à ne pas prendre pour un fait : le fusible a peut-être coupé assez vite, ou le défaut n'a pas mis le 12 V sur le cœur. Avec la section 8, demande-toi quelle mesure à froid aurait permis de trancher avant toute injection (réponse : 12 V contre <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span> du cœur).</li>
+<li><strong>Après la réparation, on remesure avant d'alimenter</strong> (FAIT, source 1 : nouvelles mesures des deux côtés du fusible, sur le 12 V, le 3,3 V et le second 8 broches). <strong>Pourquoi :</strong> si un second défaut reste, la première mise sous tension tue la pièce neuve.</li>
+</ul>
+<blockquote>
+<p><strong>[!] DANGER</strong> - L'injection de tension (5 V, 4,5 A dans le cas) et le dessoudage d'un MOSFET sont des gestes de niveau 5 : carte alimentée, air chaud, fumées de flux, plomb (M01, M06, M11). <strong>Pourquoi :</strong> une erreur de réglage de l'alimentation de laboratoire peut tuer la puce saine, et l'air chaud brûle et fait voler les petits composants voisins. Cet hiver, tu lis ; tu ne fais pas.</p>
+</blockquote>
+<p>Pour aller plus loin : C12 (RTX 2070, rail du cœur absent, chaîne du signal EN abîmée) illustre la section 9 ; C11 (RTX 2070 Super, DrMOS) se garde pour M05 et M06.</p>
+<h2>13. À SAVOIR FAIRE À LA FIN (À VOIX HAUTE, SANS NOTES)</h2>
+<ul>
+<li>[ ] Expliquer en trois phrases comment 12 V devient 1 V (interrupteur rapide, <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span>, condensateur ; rapport cyclique).</li>
+<li>[ ] Calculer un rapport cyclique et le courant par <span class='mot' role='button' tabindex='0' data-p='phase' title='Voir : phase'>phase</span> d'une carte de puissance donnée.</li>
+<li>[ ] Dire le rôle du <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET haut</span>, du MOSFET bas, du DrMOS, de la self et du <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span>.</li>
+<li>[ ] Compter les phases d'une carte sur une photo (une self = une phase, en général : AVIS) et sur R2.</li>
+<li>[ ] Réciter l'ordre d'allumage des rails et dire ce qui se passe si le 1,8 V manque.</li>
+<li>[ ] Dire pourquoi un MOSFET haut en court met le 12 V sur la puce, et quelle mesure à froid le montre.</li>
+</ul>
+<p>Contrôle : la page de questions M04 (questions dans le fichier de questions de l’école). PROGRAMME, section 2 : acquis à 4 bonnes réponses sur 5 et l'exercice juste (AVIS : seuil proposé, pas mesuré).</p>
+<h2>14. CE QUI ATTEND MAI (À L'ÉTABLI)</h2>
+<ul>
+<li>G0-06 « Lire une carte graphique » et G3-02 « Trouver les points de mesure d'un modèle » : sur la vraie carte morte, compter les <span class='mot' role='button' tabindex='0' data-p='phase' title='Voir : phase'>phases</span>, trouver les <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>selfs</span> du cœur et de la mémoire, le <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span>, les <span class='mot' role='button' tabindex='0' data-p='condensateur_polymere' title='Voir : condensateur polymère'>condensateurs d'entrée</span> et de sortie ; photo annotée (A01 c13 demande une photo de TON modèle, selfs du cœur entourées en rouge, mémoire en bleu).</li>
+<li>Mesurer les selfs à froid, <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> démonté, carte débranchée (A01 c12-c13), et noter les groupes de valeurs : le groupe le plus bas est le cœur (REPÈRE 0,2 à 3 ohms), un groupe plus haut la mémoire (REPÈRE 20 à 120 ohms).</li>
+<li>G3-06 « Suivre l'ordre d'allumage des rails » : seulement après l'écriture et la relecture de G3-03. <strong>Pourquoi :</strong> c'est une mesure sous tension (section 9).</li>
+</ul>
+<p>GUIDES ET ARBRES DU PARCOURS PRÉPARÉS : G0-06, G3-02, G3-06 ; A09 (carte non détectée : PEX, rails), A13 (le banc s'éteint : court franc sur le 12 V).</p>
+<h2>15. SOURCES</h2>
+<ul>
+<li>Wikipédia, « Convertisseur Buck », https://fr.wikipedia.org/wiki/Convertisseur_Buck , français, lu le 17/12/2026 par l'agent du module (formule du rapport cyclique, rôle de la <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span> et du condensateur, redressement synchrone, multiphase, rendement jusqu'à 95 %, « plus de 100 A » pour les processeurs). Aucune fréquence de découpage chiffrée dans l'article.</li>
+<li>Electronics Tutorials, « Switch Mode Power Supply », https://www.electronics-tutorials.ws/power/switch-mode-power-supply.html , EN ANGLAIS, lu par l'équipe du programme (PROGRAMME S4), non relu pour ce module.</li>
+<li>Texas Instruments, « Multiphase Buck Design from Start to Finish, Part 1 », https://www.ti.com/lit/an/slva882b/slva882b.pdf , EN ANGLAIS, NON LU (extrait de recherche, PROGRAMME S4) ; niveau avancé, facultatif.</li>
+<li>Analog Devices, « How Monolithic Driver + <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> (DrMOS) Technology Improves Power System Design », https://www.analog.com/en/resources/analog-dialogue/articles/how-monolithic-driver-mosfet-technology-improves-power-system-design.html , EN ANGLAIS, EXTRAIT DE RECHERCHE (page non visitée).</li>
+<li>Vishay, « DrMOS and Smart Power Stages », https://www.vishay.com/en/unfold-vishay/ics/products/drmo-smart-power , EN ANGLAIS, EXTRAIT DE RECHERCHE (page non visitée).</li>
+<li>NVIDIA, « GeForce RTX 4060 Family », https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060/ , EN ANGLAIS, EXTRAIT DE RECHERCHE (115 W de puissance totale ; page non visitée).</li>
+<li>Simulateur de Falstad, https://www.falstad.com/circuit/ , lu par l'équipe (PROGRAMME S3, S4) ; « Buck Converter » présent dans <code>setuplist.txt</code>, place dans le menu À CONFIRMER.</li>
+<li>PNW Computers, « GPU card diagnostics », https://pnw-computers.github.io/IT-Manual/diagnostics/gpu_card_diagnostics/ , EN ANGLAIS, = SOURCES S20 (fiabilité B-, source unique) : ordre d'allumage, « pro tip » sur le MOSFET haut, 0 ohm entre 12 V et self du cœur ; cité d'après PROGRAMME S4, S5 et un document de travail de l’atelier, non relu pour ce module.</li>
+<li><code>rails_depart.toml</code>, lu le 17/12/2026 (repères de tension et de résistance, hypothèses de départ).</li>
+<li>un document de travail de l’atelier (G0-06, G3-02, G3-03, G3-06, A09, A13), un document de travail de l’atelier (S20, S21, S29), l’arbre A01 (c12, c13), lus le 17/12/2026.</li>
+<li>un document de travail de l’atelier, sections 2.4 et 3.1.</li>
+<li>un document de travail de l’atelier (faits relevés sur les photos d'Igor's Lab, juin 2023 : 4 <span class='mot' role='button' tabindex='0' data-p='phase' title='Voir : phase'>phases</span> NVVDD, 1 phase FBVDDQ, <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>RT8845A</span>, condensateurs 270 16V et 820 3V).</li>
+<li>Cas cliniques C01 (cas de la semaine), C11, C12.</li>
+</ul><div id='fenetre-piece' class='voile' hidden><div class='fen' role='dialog' aria-modal='true' aria-labelledby='fp-titre'><div id='fp-corps'></div><button id='fp-fermer' class='fermer'>FERMER</button></div></div><script>var PIECES={"puce_graphique": {"mot": "puce graphique", "anglais": "GPU / die", "definition": "Le cerveau de la carte : le gros carré au centre, qui fait tous les calculs de l'image.", "image": "PIECES/PIECE_puce_graphique.png", "ressemble": "Un carré de silicium posé au milieu d'un carré plus grand (son substrat), entouré d'une couronne de petits condensateurs (M02 section 6). Sur la carte d'école, la puce AD107 fait 159 mm² (M09 section 1), soit environ 1,3 cm de côté : à peu près un timbre-poste (AVIS).", "reconnaitre": "Au centre de la carte, entourée des puces mémoire. C'est elle qui reçoit la pâte thermique, radiateur démonté (M02 section 6, M09 section 3).", "sert": "Elle calcule l'image. Image de M08 : la puce est un cuisinier, la mémoire est son plan de travail. Elle vit sur le rail du cœur, environ 1 V (M04).", "meurt": "Elle meurt par un court-circuit dans le silicium. Cause citée : un MOSFET haut en court qui lui a envoyé 12 V au lieu d'environ 1 V ; la puce est alors « probablement morte » (source unique). À froid : 0 ohm entre le 12 V et la self du cœur. Hors de portée : la carte devient donneuse probable (M15 section 6).", "module": "M02 section 6, M09 sections 1 et 9, M15 section 6", "etroit": "ETROIT/PIECE_puce_graphique.png"}, "substrat": {"mot": "substrat", "anglais": "substrate / package", "definition": "La petite plaque sur laquelle la puce graphique est collée, et qui la relie au circuit par ses billes.", "image": "PIECES/PIECE_puce_graphique.png", "ressemble": "Un carré plus grand que la puce, tout autour d'elle (vert sur le modèle 3D). Sur le modèle 3D : environ 3 cm de côté, un peu plus grand qu'une pièce de 2 euros (AVIS), avec de petits composants posés dessus.", "reconnaitre": "Le cadre autour de la puce graphique. M15 le dessine dans la coupe sous le nom « support de la puce », entre le silicium et les billes.", "sert": "Il fait le lien entre la puce, minuscule, et le circuit imprimé : il porte la puce en haut et les billes de soudure en dessous (M15 section 7).", "meurt": "Les modules citent un « dégât visible sur la puce ou sur son support » parmi les signes d'une puce morte (M15 section 6). Il craint aussi l'air chaud soufflé en passant (M11, exercice 2, point g).", "module": "M15 sections 6 et 7, M11 section 15 (exercice 2)", "etroit": "ETROIT/PIECE_puce_graphique.png"}, "billes": {"mot": "billes de soudure", "anglais": "solder balls / BGA", "definition": "Une grille de petites boules de soudure sous la puce : ce sont ses pattes. On ne les voit pas.", "image": "SCHEMA_M15_puce_sur_billes.svg", "ressemble": "Une grille de petites boules d'étain, toutes pareilles, cachées sous la puce graphique et sous chaque puce mémoire. Invisible à la loupe, la puce posée (M15 section 7).", "reconnaitre": "Tu ne les vois jamais sur une carte montée : seulement sur le schéma en coupe de M15 ou sur une puce retirée. Leur contrôle se fait aux rayons X (M15 section 7).", "sert": "Elles relient électriquement chaque contact de la puce au circuit imprimé, à la place des pattes (boîtier BGA, M15 section 7).", "meurt": "Une bille fêlée touche à froid et lâche à chaud : artefacts ou écran noir qui apparaissent à chaud et changent quand on appuie sur la carte. Refusion temporaire, rebillage : hors programme en 2027 (M15 section 7).", "module": "M15 section 7, M08 section 10"}, "puces_memoire": {"mot": "puce mémoire", "anglais": "VRAM / GDDR6 memory chip", "definition": "Les puces carrées autour de la puce graphique : la mémoire de travail de la carte (la VRAM).", "image": "PIECES/PIECE_puces_memoire.png", "ressemble": "Des rectangles plats et sombres, tous identiques, avec un marquage gravé (H56G42AS6DX014 sur la carte d'école, M08). Sur le modèle 3D : environ 14 x 11 mm, à peu près un ongle de pouce (AVIS). Carte d'école : 4 puces GDDR6 de 2 Go (M02 section 7).", "reconnaitre": "Collées tout autour de la puce graphique, en couronne, avec des pistes courtes (M08 section 1). Zone violette de R1. Sur une grosse carte (RTX 3090), il y en a aussi au dos (M02 section 7).", "sert": "Ranger ce que la puce calcule : textures, image en cours. Chaque puce porte un morceau du bus : 4 puces de 32 bits = bus de 128 bits sur la carte d'école (M08 section 3).", "meurt": "Erreurs mémoire, artefacts dispersés (petits carrés, points). Souvent trop chaude (pads secs). Attention : « erreur sur F0 » ne veut pas dire « F0 est morte » (cas C14). La changer = niveau 5 (M08 sections 3, 4, 9 et 10).", "module": "M02 section 7, M08 sections 1, 3, 4, 9 et 10", "etroit": "ETROIT/PIECE_puces_memoire.png"}, "mosfet": {"mot": "MOSFET", "anglais": "MOSFET / power stage / DrMOS", "definition": "Un interrupteur électronique sans pièce qui bouge. Il hache le 12 V très vite pour en faire environ 1 V.", "image": "PIECES/PIECE_mosfet.png", "ressemble": "Un petit boîtier noir et plat. Ses contacts sont au ras du boîtier, sur le bord, et un grand pad est soudé dessous, invisible (M11 section 8). Sur le modèle 3D : 4 petits contacts visibles d'un seul côté ; environ 5 x 6 mm, la moitié d'un ongle (AVIS).", "reconnaitre": "Juste à côté des selfs, dans l'étage d'alimentation : deux par phase (un haut, un bas), ou un seul boîtier par phase si c'est un DrMOS (M04 sections 4 et 5). Point 3 de R2.", "sert": "Le MOSFET haut envoie le 12 V vers la self, le MOSFET bas laisse la self pousser son courant depuis la masse. Image de M04 : un robinet qu'on ouvre et ferme très vite.", "meurt": "En court : il reste un fil. Court franc sur le 12 V (cas C01, C11). Un MOSFET haut en court met le 12 V sur la puce : 0 ohm entre 12 V et self du cœur. Le changer = niveau 5 (M04 section 8, M11 section 8).", "module": "M02 section 5, M04 sections 4, 5 et 8, M11 section 8", "etroit": "ETROIT/PIECE_mosfet.png"}, "self": {"mot": "self", "anglais": "inductor / choke", "definition": "Le petit cube (gris ou noir selon la carte) de l'étage d'alimentation. Il lisse le courant haché par les MOSFET.", "image": "PIECES/PIECE_self.png", "ressemble": "Un petit cube (M02 section 5 le dit gris ; sur le modèle 3D, il est presque noir), avec un capot métallique (M06 section 6) et deux pattes soudées visibles sur les côtés (M04 section 6). Sur le modèle 3D : environ 8 x 10 mm, un ongle de petit doigt (AVIS).", "reconnaitre": "Les plus gros cubes de l'étage d'alimentation, serrés autour de la puce. Une self = une phase, en général : 5 selfs de phase sur la carte d'école, 4 pour le cœur et 1 pour la mémoire (M04 section 7). La photo d'Igor's Lab en montre 2 autres hors des phases (repères L911 près de la prise et « 1R0 » en bas à gauche) : un élève qui compte trouve 7 cubes. Points 3 et 4 de R1.", "sert": "Elle stocke l'énergie quand le MOSFET haut est fermé et la rend quand il est ouvert (M04 section 2). Image de M04 : le tuyau lourd qui garde son élan. C'est aussi le point de mesure le plus facile d'un rail (M04 section 6).", "meurt": "Comment une self meurt : NON DOCUMENTÉ dans les modules. Un sifflement aigu en charge (sifflement de bobine) vient des selfs ; quand il est anormal : critère pas encore écrit (M09 section 10).", "module": "M02 section 5, M04 sections 2, 6 et 7, M09 section 10", "etroit": "ETROIT/PIECE_self.png"}, "condensateur_polymere": {"mot": "condensateur polymère", "anglais": "polymer capacitor", "definition": "Un petit réservoir d'énergie de l'étage d'alimentation : en entrée, il garde du 12 V ; en sortie, de la basse tension.", "image": "PIECES/PIECE_condensateur_polymere.png", "ressemble": "Un petit cylindre métallique debout, avec un marquage sur le dessus. Carte d'école : « 270 16V » à l'entrée, « 820 3V » à la sortie (M02 section 5) ; le modèle 3D n'écrit pas ce marquage. Sur le modèle 3D : environ 5 mm de diamètre et 8 mm de haut (AVIS). Le mot « polymère » vient du modèle 3D, pas des modules.", "reconnaitre": "Près des selfs et des MOSFET. Lis le marquage : 16 V = côté entrée (12 V), 3 V = côté sortie, près de la puce (M02 section 12, réponse a ; M04 section 6).", "sert": "Image de M04 : le seau sous le robinet. Le condensateur de sortie lisse la tension ; celui d'entrée tient une réserve de 12 V tout près des MOSFET (M04 sections 2 et 6).", "meurt": "Panne propre à ce type : NON DOCUMENTÉ dans les modules. Un condensateur d'entrée en court fait un court sur le 12 V : sur la carte en court, c'est « MOSFET ou condensateur » jusqu'à l'injection (M15 section 8).", "module": "M02 sections 5 et 12, M04 sections 2 et 6, M15 section 8", "etroit": "ETROIT/PIECE_condensateur_polymere.png"}, "condensateur_ceramique": {"mot": "condensateur céramique", "anglais": "ceramic capacitor / MLCC", "definition": "Un composant minuscule à deux bouts, par dizaines autour et derrière la puce. Une toute petite réserve d'énergie.", "image": "PIECES/PIECE_condensateur_ceramique.png", "ressemble": "Un petit pavé à deux bouts métalliques, en général sans aucun marquage (M11 section 7). Un 0402 mesure 1,0 x 0,5 mm (M11 section 1) : un grain de sable (AVIS). Il faut un microscope.", "reconnaitre": "La couronne de petits composants autour de la puce graphique (M02 section 6), et des champs entiers au dos de la puce (M11 section 1).", "sert": "Garder un peu d'énergie tout près de la puce pour que sa tension ne tremble pas : c'est la couronne de condensateurs autour d'elle (M04 section 11, exercice 2, corrigé).", "meurt": "Il se fissure (carte tordue, cycles de chaleur) et se met en court : le rail lit presque 0 ohm (cas C18, M11 section 7). Il s'arrache si on frotte autour de la puce (M09 section 6). Le changer : G4-03.", "module": "M11 sections 1 et 7, M09 section 6, M02 section 6, M04 section 11", "etroit": "ETROIT/PIECE_condensateur_ceramique.png"}, "controleur": {"mot": "contrôleur", "anglais": "PWM controller / multiphase controller", "definition": "La petite puce chef d'orchestre de l'étage d'alimentation : elle dit aux MOSFET quand s'ouvrir et se fermer.", "image": "PIECES/PIECE_controleur.png", "ressemble": "Une petite puce carrée noire, sans pattes visibles (M11 section 1). Sur le modèle 3D : environ 5 x 5 mm, plus petite qu'un ongle de petit doigt (AVIS). Carte d'école : un Richtek RT8845A (M02 section 5).", "reconnaitre": "Près de l'étage du cœur, mais à part, sans gros composants autour. Sur la photo d'Igor's Lab, zone « NVVDD PWM » en haut au centre, à gauche des puces mémoire (M04 section 7 le place « en haut à gauche » sur R2 : écart signalé, à revoir).", "sert": "Il décide du rapport cyclique de chaque phase, décale les phases entre elles, mesure la tension de sortie et corrige. Il commande, il ne transporte pas l'énergie (M04 section 7).", "meurt": "Un contrôleur mort donne un rail absent, pas un court (M04 section 7). Mais un rail absent n'est pas forcément le contrôleur : dans le cas C12, changer le contrôleur n'a rien donné (M04 section 9). Le changer : G5-04, microscope.", "module": "M02 section 5, M04 sections 7 et 9, M11 section 8", "etroit": "ETROIT/PIECE_controleur.png"}, "phase": {"mot": "phase", "anglais": "phase (power phase)", "definition": "Un ensemble MOSFET + self qui travaille à tour de rôle avec les autres pour nourrir un rail.", "image": "PIECES/PIECE_phase_complete.png", "ressemble": "Pas une pièce, un groupe : une self, ses MOSFET (deux, ou un DrMOS), et des condensateurs autour (M04 section 7).", "reconnaitre": "Compte les selfs posées d'un même rail : une self = une phase, en général. Carte d'école : 4 phases pour le cœur (deux à gauche, deux en bas à droite), 1 pour la mémoire (M02 section 5, M04 section 7). Une empreinte vide n'est pas une phase.", "sert": "Partager le courant : plusieurs phases conduisent à tour de rôle vers la même sortie, chacune porte moins de courant et la tension tremble moins (M04 section 7).", "meurt": "Elle meurt par ses pièces, surtout un MOSFET en court (M04 section 8). Il n'y a pas de « phase » à changer en entier : on change la pièce fautive.", "module": "M02 section 5, M04 sections 7 et 8", "etroit": "ETROIT/PIECE_phase_complete.png"}, "bios_soic8": {"mot": "puce du BIOS", "anglais": "VBIOS chip / SPI flash (SOIC-8)", "definition": "Une petite puce à 8 pattes qui garde le programme de démarrage de la carte (le BIOS de la carte, ou VBIOS).", "image": "SCHEMA_M13_puce_soic8.svg", "ressemble": "Un petit rectangle noir avec 4 pattes de chaque côté, un point creux ou un côté biseauté qui marque la patte 1, et un marquage du type « 25Q16JW... » (M13 section 3).", "reconnaitre": "Cherche une puce à 8 pattes. Sa place change selon la carte : M02 section 8 dit « souvent près du bord », M13 section 1 dit « souvent près de la puce graphique » ; les deux modules ne disent pas la même chose, donc tu la cherches sur ta carte. Sur la carte d'école, elle n'est pas repérée (M02 section 8).", "sert": "La notice de montage que la carte relit à chaque démarrage : comment réveiller la puce, quelle mémoire, quelles limites (M13 section 1).", "meurt": "Pas d'usure : c'est une écriture ratée qui la tue (coupure pendant un flash, cas C16), ou une tension trop forte (3,3 V sur une puce 1,8 V). La carte paraît morte alors que tout le reste est sain (M13 sections 1 et 4).", "module": "M02 section 8, M13 sections 1, 3, 4 et 5"}, "fusible": {"mot": "fusible", "anglais": "fuse", "definition": "Un petit composant juste après l'entrée d'énergie, qui fond et coupe le courant en cas de surcharge.", "image": "", "ressemble": "Un petit composant monté en surface (CMS) (M02 section 4, M11 section 1). Forme et couleur exactes : NON DOCUMENTÉ dans les modules.", "reconnaitre": "Juste après une prise d'alimentation ou le peigne. Toutes les cartes n'en ont pas sur chaque entrée. Sur la carte d'école, il n'est pas repéré (M02 section 4).", "sert": "Protéger : il fond avant que le courant ne brûle autre chose (M02 section 4).", "meurt": "Fondu, il lit une valeur haute ou OL au lieu de presque 0 ohm. C'est un indice, pas la panne : un court est derrière lui (cas C01 : 9 kohms, MOSFET en court). Jamais changé avant d'avoir trouvé le court (M02 section 4).", "module": "M02 section 4, M04 section 12"}, "shunt": {"mot": "shunt", "anglais": "shunt resistor", "definition": "Une résistance minuscule sur l'entrée, qui sert à la carte à mesurer le courant qu'elle tire.", "image": "", "ressemble": "Une petite résistance montée en surface, de quelques milliohms (M02 section 4). Forme exacte : NON DOCUMENTÉ dans les modules.", "reconnaitre": "En série sur une entrée d'énergie, près des prises. Sur la carte d'école, non repéré (M02 section 4).", "sert": "La carte lit la petite tension à ses bornes pour connaître son courant (M02 section 4). Certaines cartes s'en servent pour surveiller chaque broche de la prise 16 broches (M12 section 7).", "meurt": "Comment il meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 4, M12 section 7"}, "prise_8_broches": {"mot": "prise 8 broches", "anglais": "8-pin PCIe power connector", "definition": "La prise sur la tranche de la carte où l'on branche le câble 12 V de l'alimentation. 150 W au plus.", "image": "PIECES/PIECE_prise_8_broches.png", "ressemble": "Un boîtier en plastique noir (M12 section 9) avec 8 trous en 2 rangées de 4 et une broche métallique dans chaque trou (M12 section 2 ; le modèle 3D ne dessine pas les broches).", "reconnaitre": "Sur la tranche de la carte (M12 section 1) ; sur la carte d'école, le bord haut, à l'opposé du peigne (modèle 3D). Carte d'école : une seule (M02 section 3). Au dos, 8 grosses soudures traversantes sur de grands plans de cuivre (M10 section 10, AVIS).", "sert": "Amener le gros du 12 V : 3 broches 12 V, 3 masses, 2 de détection (M12 section 2).", "meurt": "Brunie (auréole brune autour d'un trou) ou fondue (plastique déformé, brillant). Elle ne se rebranche jamais « pour voir » : arbre A10. La refaire = niveau 4, G4-05 (M12 sections 9 et 10).", "module": "M02 section 3, M10 section 10, M12 sections 2, 9 et 10", "etroit": "ETROIT/PIECE_prise_8_broches.png"}, "prise_16_broches": {"mot": "prise 16 broches", "anglais": "12VHPWR / 12V-2x6 connector", "definition": "La prise d'alimentation des grosses cartes récentes : 12 broches de puissance et 4 petites. Jusqu'à 600 W.", "image": "SCHEMA_M12_prise_16_broches.svg", "ressemble": "Un boîtier plastique avec 2 rangées de 6 trous, 4 petites broches de détection dessous, et un loquet (M12 section 3). Elle est retournée sur les RTX 40 d'ASUS.", "reconnaitre": "Sur la tranche des RTX 40 et 50 surtout. Marquage « H+ » pour la 12VHPWR, « H++ » pour la 12V-2x6 (M12 section 3).", "sert": "Amener tout le 12 V d'une grosse carte par un seul câble : six broches 12 V, six masses (M12 section 3).", "meurt": "Elle fond : prise pas enfoncée à fond, broche qui touche mal, et la carte ne voit rien. Elle a très peu de marge. Ne se rebranche jamais : A10. La refaire = niveau 5, G5-06 (M12 sections 3, 7 et 9).", "module": "M12 sections 3, 7, 9 et 10"}, "peigne_pcie": {"mot": "peigne PCIe", "anglais": "PCIe edge connector / gold fingers", "definition": "La rangée de contacts dorés qui s'enfiche dans la carte mère. Il apporte du 12 V, du 3,3 V et les données.", "image": "PIECES/PIECE_peigne_pcie.png", "ressemble": "Une rangée de petites bandes dorées au bas de la carte, en deux parties séparées par une encoche (le détrompeur) (M02 section 2).", "reconnaitre": "Tout le bord bas de la carte, côté carte mère. Carte d'école : peigne x8, physiquement court, la carte n'a que 8 lignes (etiquettes.json du modèle). [!] M02 section 2 écrit « format x16 » : écart signalé, à revoir.", "sert": "Relier la carte au PC : énergie (75 W au plus, M12 section 1) et données.", "meurt": "Contacts ternes : on les nettoie. Contact arraché ou rayé jusqu'au cuivre : piège P34, réparation de niveau 5 (M05 section 2, étape c02 de l'arbre A01).", "module": "M02 section 2, M05 section 2, M12 section 1", "etroit": "ETROIT/PIECE_peigne_pcie.png"}, "sorties_video": {"mot": "sorties vidéo", "anglais": "display outputs (DisplayPort, HDMI)", "definition": "Les prises où l'on branche l'écran : DisplayPort et HDMI.", "image": "PIECES/PIECE_sorties_video.png", "ressemble": "Des prises dans un boîtier métallique (le blindage), alignées sur l'équerre. Carte d'école : 3 DisplayPort et 1 HDMI (M02 section 9).", "reconnaitre": "Sur le petit côté de la carte, celui qui se visse au boîtier du PC (l'équerre). Point 1 de R1 : leur blindage est relié à la masse (M02 section 9, M05 section 2 étape c06).", "sert": "Envoyer l'image à l'écran. Pour toi, leur blindage sert aussi de masse pour la pointe noire du multimètre, carte débranchée, à froid (M02 section 9 ; M05, étape c06).", "meurt": "Pannes typiques : NON DOCUMENTÉ dans les modules. Le geste de réparation existe (G4-04 : pattes traversantes, flux, tresse ; M10 section 10). Un défaut d'image peut venir du câble ou de l'écran, pas de la carte (M08, À RETENIR).", "module": "M02 section 9, M05 section 2, M10 section 10", "etroit": "ETROIT/PIECE_sorties_video.png"}, "equerre": {"mot": "équerre", "anglais": "I/O bracket", "definition": "La plaque de métal au bout de la carte, qui porte les sorties vidéo et se visse au boîtier du PC.", "image": "PIECES/PIECE_sorties_video.png", "ressemble": "Une plaque de métal fine et longue, percée de trous pour les prises (M02 section 9).", "reconnaitre": "Le petit bout de la carte, côté sorties vidéo. On la dévisse avec la plaque arrière au démontage (M09 section 6, étape b05).", "sert": "Tenir la carte dans le boîtier et porter les sorties vidéo. Ses vis servent de masse pour la mesure (M05 section 2, étape c06).", "meurt": "Comment elle meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 9, M05 section 2, M09 section 6", "etroit": "ETROIT/PIECE_sorties_video.png"}, "connecteur_ventilateur": {"mot": "connecteur de ventilateur", "anglais": "fan header", "definition": "La petite prise soudée sur la carte où se branche le câble d'un ventilateur.", "image": "PIECES/PIECE_connecteur_ventilateur.png", "ressemble": "Un petit boîtier en plastique, blanc ou noir, avec quelques broches fines. Sur le modèle 3D : environ 9 x 5 mm, un blanc et un noir (AVIS sur la taille).", "reconnaitre": "Sur le bord de la carte ; sur la carte d'école (modèle 3D), près du bord bas, à droite du peigne. Le câble des ventilateurs y arrive depuis le radiateur (M09 section 6, étape b08).", "sert": "Donner le courant aux ventilateurs (M09 section 10).", "meurt": "Arraché quand on tire sur les fils au démontage : il part avec ses pastilles (P23). Un ventilateur immobile en charge, les autres tournent. Le refaire : G4-01, premier vrai geste au fer (M09 sections 6 et 10, M10 section 10).", "module": "M09 sections 6 et 10, M10 section 10", "etroit": "ETROIT/PIECE_connecteur_ventilateur.png"}, "empreinte_vide": {"mot": "empreinte vide", "anglais": "unpopulated footprint", "definition": "Une place prévue pour un composant, avec ses pastilles, mais laissée vide par le fabricant.", "image": "PIECES/PIECE_empreinte_vide.png", "ressemble": "Des pastilles de cuivre nu ou étamé, entourées d'un cadre blanc imprimé, sans rien dessus (M11 exercice 2 ; modèle 3D).", "reconnaitre": "Dans l'étage d'alimentation, à côté des MOSFET : la carte d'école en a plusieurs (modèle 3D). Les pastilles sont plates, cuivrées ou argentées (étamées), pas mates couleur de fibre (M11 section 10).", "sert": "À rien sur ta carte : le même circuit sert à plusieurs modèles, plus ou moins équipés (AVIS). Une empreinte vide n'est pas une phase (M04 section 7).", "meurt": "Elle ne meurt pas : c'est normal, ce n'est pas une panne (M04 section 7). Ne la confonds pas avec une pastille arrachée, qui est mate, couleur de la fibre (M11 section 10).", "module": "M04 section 7, M11 sections 10 et 15 (exercice 2)", "etroit": "ETROIT/PIECE_empreinte_vide.png"}, "pastille": {"mot": "pastille", "anglais": "pad / solder pad", "definition": "Le petit rond ou rectangle de cuivre collé sur la carte, où se soude une patte de composant.", "image": "PIECES/PIECE_empreinte_vide.png", "ressemble": "Une petite surface plate, cuivrée ou argentée (étamée), à la taille de la patte qu'elle reçoit (M10 section 6, M11 section 10).", "reconnaitre": "Sous chaque composant. On ne la voit que quand la pièce est retirée, ou sur une empreinte vide.", "sert": "Tenir le composant et le relier à sa piste (M10 section 6).", "meurt": "Arrachée : trop chauffée ou tirée (plus de 10 secondes, tresse ou pince qui force). À sa place, une surface mate couleur de fibre. Réparation = niveau 5, G5-07 (M10 section 6, M11 section 10).", "module": "M10 section 6, M11 section 10, M12 section 10", "etroit": "ETROIT/PIECE_empreinte_vide.png"}, "circuit_imprime": {"mot": "circuit imprimé", "anglais": "PCB (printed circuit board)", "definition": "La plaque sur laquelle tout est soudé : des couches de cuivre empilées, séparées par un isolant.", "image": "PIECES/VUE_ENSEMBLE_circuit_nu.png", "ressemble": "Une plaque rigide, souvent noire ou verte (M02 section 1). Carte d'école : environ 15 x 10 cm (modèle 3D), le radiateur la dépasse largement.", "reconnaitre": "C'est la carte elle-même, une fois le radiateur retiré (image « circuit nu »).", "sert": "Porter les pièces et les relier par des pistes, en surface et dans les couches internes. Ses grands plans de cuivre portent le 12 V et la masse (M02 section 1, M10 section 7).", "meurt": "Tordu (cas C03), percé par une vis remise au mauvais trou, fissuré, pistes internes coupées sans trace visible. Circuit fissuré = hors de portée (M02 section 1, M09 section 6, M15 section 8).", "module": "M02 section 1, M09 section 6, M10 section 7, M15 section 8", "etroit": "ETROIT/VUE_ENSEMBLE_circuit_nu.png"}, "pate": {"mot": "pâte thermique", "anglais": "thermal paste", "definition": "Une couche très fine entre la puce graphique et le radiateur, qui chasse l'air pour que la chaleur passe.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une pâte étalée en couche fine sur la puce ; sa couleur dépend du produit (NON DOCUMENTÉ dans les modules). Si elle est brillante comme du mercure, c'est du métal liquide : tu t'arrêtes (M09 section 3).", "reconnaitre": "Sur la puce graphique seule, jamais sur les autres pièces (M09 section 3).", "sert": "Remplir les creux microscopiques entre la puce et la base du radiateur : l'air conduit très mal la chaleur (M09 section 2).", "meurt": "Elle sèche : le point chaud monte, à plus de 20 °C au-dessus de la puce (repère d'atelier, pas une norme). Trop peu : un coin chauffe. Trop : elle déborde sur les petits composants (M09 sections 3 et 9).", "module": "M02 section 9, M09 sections 2, 3, 5 et 9", "etroit": "ETROIT/PIECE_refroidissement.png"}, "pads": {"mot": "pad thermique", "anglais": "thermal pad", "definition": "Un coussinet mou entre une pièce (mémoire, MOSFET, self) et le radiateur, pour combler l'écart et passer la chaleur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Un coussinet mou, souvent rose, gris ou bleu (M09 section 4). Sur la carte d'école : roses (M08, image de la semaine). Neuf, il a un film sur ses deux faces.", "reconnaitre": "Sur les puces mémoire et sur l'étage d'alimentation, pas sur la puce graphique (M02 section 9). Il garde la marque de ce qu'il touchait (M09 section 4).", "sert": "Combler un vrai jour entre la base et des pièces plus basses que la puce, et porter leur chaleur vers le radiateur (M09 section 2).", "meurt": "Sec, déchiré, durci, oublié. Trop épais, il soulève le radiateur et la puce chauffe ; trop fin, la mémoire chauffe. Deux pads empilés : erreur (cas C03) (M08 section 9, M09 section 4).", "module": "M02 section 9, M08 section 9, M09 sections 4 et 5", "etroit": "ETROIT/PIECE_refroidissement.png"}, "caloducs": {"mot": "caloduc", "anglais": "heat pipe", "definition": "Un tube de cuivre fermé qui emmène la chaleur de la puce vers les ailettes du radiateur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Un tube couleur cuivre qui part de la base et traverse les ailettes. Carte d'école : 2 caloducs de 6 mm (M09 section 2).", "reconnaitre": "Dans le radiateur : ils partent de la base (au-dessus de la puce) et courent dans les ailettes (M09 section 2).", "sert": "Un peu de liquide s'évapore au bout chaud et se condense au bout froid : bien plus efficace qu'une barre de cuivre pleine (M09 section 2, AVIS).", "meurt": "Plié, écrasé ou percé, il ne transporte plus rien (M09 section 2, AVIS).", "module": "M02 section 9, M09 section 2", "etroit": "ETROIT/PIECE_refroidissement.png"}, "chambre_a_vapeur": {"mot": "chambre à vapeur", "anglais": "vapor chamber", "definition": "Une base de radiateur creuse qui marche comme un caloduc plat.", "image": "", "ressemble": "Vue de dehors, une base de radiateur plate. Ce qui la distingue est dedans (M09 section 2). La carte d'école n'en a pas : elle a des caloducs.", "reconnaitre": "À la place d'une base pleine, sur certaines cartes, dont les RX 7900 de référence d'AMD (M09 section 2, M15 section 3).", "sert": "Étaler et emporter la chaleur de la puce, comme un caloduc (M09 section 2).", "meurt": "Défaut connu des RX 7900 XT et XTX de référence : pas assez d'eau dedans, point chaud très haut même avec une pâte neuve. Elle ne se répare pas : on change le radiateur (M09 section 2, M15 section 3).", "module": "M09 section 2, M15 section 3"}, "radiateur": {"mot": "radiateur", "anglais": "heatsink / cooler", "definition": "Le gros bloc de métal à lames fines qui emporte la chaleur de la carte vers l'air.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Des lames fines d'aluminium (les ailettes) sur une base de métal qui touche la puce (M09 section 2). Carte d'école : base en aluminium ; le radiateur dépasse le circuit d'environ 10 cm (modèle 3D). Ailettes coupantes (M09 section 6).", "reconnaitre": "Toute la partie haute de la carte, sous les ventilateurs. On ne le retourne jamais : on soulève le circuit, le radiateur reste posé (M09 section 6).", "sert": "Offrir une grande surface à l'air, que les ventilateurs poussent à travers les ailettes (M09 section 2).", "meurt": "Ailettes bouchées par la poussière : ça chauffe (M09 section 2). Sans lui, jamais de courant dans la carte, même quelques secondes (M09 section 1).", "module": "M02 section 9, M09 sections 1, 2 et 6", "etroit": "ETROIT/PIECE_refroidissement.png"}, "plaque_arriere": {"mot": "plaque arrière", "anglais": "backplate", "definition": "La plaque vissée au dos de la carte, qui la rigidifie et la protège.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une plaque qui couvre le dos du circuit. Sur la carte d'école : en plastique (ABS). Sur d'autres cartes, en métal, avec des pads au dos (M09 section 2).", "reconnaitre": "Le dos de la carte. Au démontage, on la dévisse en premier, carte ventilateurs contre le tapis (M09 section 6, étape b05).", "sert": "Rigidifier la carte. En métal, elle aide aussi à refroidir la mémoire posée au dos (RTX 3090) (M09 section 2).", "meurt": "Comment elle meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 9, M09 sections 2 et 6", "etroit": "ETROIT/PIECE_refroidissement.png"}, "ventilateur": {"mot": "ventilateur", "anglais": "fan", "definition": "L'hélice qui pousse l'air à travers les ailettes du radiateur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une hélice à pales dans un cadre, posée sur le radiateur. Carte d'école : 2 ventilateurs de 95 mm (M09 section 2).", "reconnaitre": "Sur le dessus du radiateur. Son câble va au connecteur de ventilateur du circuit (M09 section 6).", "sert": "Pousser l'air frais à travers les ailettes (M09 section 2).", "meurt": "Roulement usé (grattement), pale qui frotte ou cassée (tic-tic), connecteur arraché ou câble coupé (immobile en charge). Immobile au repos : souvent le mode 0 dB, normal (M09 section 10).", "module": "M02 section 9, M09 sections 2 et 10", "etroit": "ETROIT/PIECE_refroidissement.png"}};var PHOTOS={"circuit_imprime": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Circuit imprimé nu d'une GTX 780 (2013), radiateur retiré : puce au centre, mémoire autour, étage d'alimentation à droite, sorties vidéo à gauche, peigne PCIe en bas.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "self": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les selfs sont les blocs gris carrés : une colonne de 6 blocs marqués R22 à droite de la puce, et 2 plus petits marqués R33 à leur droite.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "mosfet": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les MOSFET sont, d'après leur place, les petits boîtiers noirs carrés alignés juste à droite des selfs grises (marquage non lu : identification par la place seulement).", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "prise_8_broches": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les deux prises d'alimentation noires en haut à droite (une 6 broches et une 8 broches), soudées par leurs pattes au circuit.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "peigne_pcie": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : le peigne PCIe est la rangée de contacts dorés en bas, qui entre dans la fente de la carte mère. Les contacts dorés en haut à gauche sont un autre connecteur (SLI), pas le peigne.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "puce_graphique": [{"fichier": "PHOTOS/puce_graphique_1.jpg", "legende": "Puce graphique GA102 d'une RTX 3090 en gros plan : le carré de silicium gris argent posé sur son support vert-bleu, entouré d'un cadre blanc et des puces mémoire noires.", "auteur": "Fritzchens Fritz from Berlin", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg", "date_photo": "2020-12-20", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "substrat": [{"fichier": "PHOTOS/puce_graphique_1.jpg", "legende": "Même photo (RTX 3090) : le substrat est la plaque vert-bleu sous le silicium, couverte de petits composants beiges, posée sur le circuit imprimé noir.", "auteur": "Fritzchens Fritz from Berlin", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg", "date_photo": "2020-12-20", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "puces_memoire": [{"fichier": "PHOTOS/puces_memoire_1.jpg", "legende": "Trois puces mémoire GDDR6 (rectangles noirs repérés M1, M3, M4) juste sous la puce graphique d'une RTX 3060 12 Go.", "auteur": "Inobump", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:RTX_3060_12GB_GDDR6_with_GA104.png", "date_photo": "2023-09-19", "consulte_le": "2026-12-20", "modification": "taille d'origine (820 px de large), convertie de PNG en JPEG"}], "sorties_video": [{"fichier": "PHOTOS/sorties_video_1.jpg", "legende": "Sorties vidéo d'une carte graphique : DisplayPort (DP) et HDMI en bas à gauche, deux prises DVI à droite.", "auteur": "Nick Stathas", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg", "date_photo": "2015-11-29", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "equerre": [{"fichier": "PHOTOS/sorties_video_1.jpg", "legende": "Même photo : l'équerre est la plaque de métal percée de fentes d'aération qui porte les sorties vidéo et se visse au boîtier du PC.", "auteur": "Nick Stathas", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg", "date_photo": "2015-11-29", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}]};var BASE="../VISUELS/";
+(function(){
+var voile=document.getElementById('fenetre-piece'),corps=document.getElementById('fp-corps'),btn=document.getElementById('fp-fermer'),retour=null;
+function el(t,c,txt){var x=document.createElement(t);if(c)x.className=c;if(txt!=null)x.textContent=txt;return x;}
+function lien(href,txt){var a=el('a',null,txt);a.href=href;a.target='_blank';a.rel='noopener';return a;}
+function figure(src,alt,legende,photo,etroit){var f=el('figure');var a=lien(src,'');var i=el('img');i.src=src;i.alt=alt;i.loading='lazy';
+ var m=el('p','manque','Image pas encore prête pour cette pièce : lis la description ci-dessous.');m.style.display='none';
+ i.onerror=function(){if(photo){f.style.display='none';return;}a.style.display='none';m.style.display='block';var c=f.querySelector('figcaption');if(c)c.style.display='none';};if(etroit){var pc=el('picture'),so=el('source');so.media='(max-width:700px)';so.srcset=etroit;pc.appendChild(so);pc.appendChild(i);a.appendChild(pc);}else a.appendChild(i);f.appendChild(a);f.appendChild(m);
+ if(legende){var c=el('figcaption',null,legende);f.appendChild(c);}return f;}
+function ouvrir(id){var p=PIECES[id];if(!p)return;retour=document.activeElement;corps.innerHTML='';
+ var h=el('h2',null,p.mot.toUpperCase()+' ');h.id='fp-titre';if(p.anglais){h.appendChild(el('span','en','(anglais : '+p.anglais+')'));}corps.appendChild(h);
+ if(p.definition)corps.appendChild(el('p','def',p.definition));
+ if(p.image){var f=figure(BASE+p.image,p.mot,'Touche l\u2019image pour l\u2019ouvrir en grand.',false,p.etroit?BASE+p.etroit:'');corps.appendChild(f);}
+ else corps.appendChild(el('p','manque','Pas encore d\u2019image pour cette pièce : lis la description ci-dessous.'));
+ var dl=el('dl');[['ressemble','À QUOI ÇA RESSEMBLE'],['reconnaitre','COMMENT LA RECONNAÎTRE'],['sert','À QUOI ELLE SERT'],['meurt','COMMENT ELLE MEURT']].forEach(function(k){
+  if(p[k[0]]){dl.appendChild(el('dt',null,k[1]));dl.appendChild(el('dd',null,p[k[0]]));}});
+ if(p.module){dl.appendChild(el('dt',null,'À REVOIR DANS LE COURS'));dl.appendChild(el('dd',null,p.module));}corps.appendChild(dl);
+ (PHOTOS[id]||[]).forEach(function(ph){var f=figure(BASE+ph.fichier,ph.legende||p.mot,null,true);var c=el('figcaption');
+  if(ph.legende){c.appendChild(document.createTextNode(ph.legende));c.appendChild(el('br'));}
+  c.appendChild(document.createTextNode('Photo : '+(ph.auteur||'auteur non indiqué')+', licence '));
+  if(ph.licence_url)c.appendChild(lien(ph.licence_url,ph.licence||'voir la licence'));else c.appendChild(document.createTextNode(ph.licence||'non indiquée'));
+  if(ph.page){c.appendChild(document.createTextNode(' - '));c.appendChild(lien(ph.page,'page source'));}
+  if(ph.modification){c.appendChild(document.createTextNode(' - modification : '+ph.modification));}
+  if(ph.date_photo){c.appendChild(document.createTextNode(' - photo du '+ph.date_photo));}
+  if(ph.consulte_le){c.appendChild(document.createTextNode(' - consulté le '+ph.consulte_le));}
+  f.appendChild(c);corps.appendChild(f);});
+ voile.hidden=false;document.body.style.overflow='hidden';voile.scrollTop=0;btn.focus({preventScroll:true});}
+function fermer(){if(voile.hidden)return;voile.hidden=true;document.body.style.overflow='';
+ if(/^#voir=/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}}
+ if(retour&&retour.focus)try{retour.focus({preventScroll:true});}catch(x){}}
+document.addEventListener('click',function(ev){var t=ev.target.closest?ev.target.closest('[data-p]'):null;
+ if(t&&!voile.contains(t)){ev.preventDefault();ouvrir(t.getAttribute('data-p'));}});
+voile.addEventListener('click',function(ev){if(ev.target===voile)fermer();});
+btn.addEventListener('click',fermer);
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.key==='Esc'){fermer();return;}
+ var t=ev.target;if((ev.key==='Enter'||ev.key===' ')&&t&&t.classList&&t.classList.contains('mot')){ev.preventDefault();ouvrir(t.getAttribute('data-p'));}});
+function parHash(){var m=location.hash.match(/^#voir=([A-Za-z0-9_\-]+)/);if(m)ouvrir(m[1]);}
+window.addEventListener('hashchange',parHash);parHash();
+})();
+</script><p class='pied'>École de réparation, construit le 22/12/2026. Fichier autonome : aucune connexion nécessaire.</p></main><script src='../appli.js'></script></body></html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>SANS LES MAINS / À L&#x27;ÉTABLI</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;color:#e6e8ec;background:#111316}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;margin:.3em 0 .2em}
+h2{font-size:1.1em;margin:1.2em 0 .4em;letter-spacing:.02em}
+.meta{font-size:.85em;color:#9aa1ad}
+.carte{background:#1c1f25;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.donne{border-left:5px solid #5b8def}
+.q{font-weight:600;margin:.6em 0 .3em}
+.rep{display:none;background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;margin:6px 0;border-radius:6px}
+.rep.vu{display:block}
+button{font:inherit;font-size:.95em;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5b8def;background:#1c1f25;color:#8fb2f5;cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+button.suite{background:#3d6fd6;color:#fff}
+.cache{display:none}
+.danger{background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+.note{background:#2e2712;border-left:5px solid #e0a800;padding:8px 10px;border-radius:6px;margin:10px 0}
+ul{padding-left:1.2em}
+a{color:#8fb2f5;word-break:break-all}
+.pied{font-size:.8em;color:#8a909b;margin-top:24px}
+.prog{font-size:.85em;color:#9aa1ad}
+.choix button{display:block;width:100%;text-align:left;margin:6px 0}
+.choix button.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.choix button.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+textarea.saisie{width:100%;min-height:64px;font:inherit;font-size:.95em;padding:8px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.verdict{display:none;padding:8px 10px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.juste{display:block;background:#16291f;border-left:5px solid #2e8b57;color:#bfe8cf}
+.verdict.faux{display:block;background:#33191a;border-left:5px solid #c0392b;color:#f3c1bb}
+.verdict .fin{font-weight:400;font-size:.9em}
+.corriger{font-size:.8em;padding:5px 9px;border-color:#5a606b;color:#9aa1ad}
+.barre{position:sticky;top:0;z-index:5;background:#0b0c0e;border-bottom:1px solid #2a2e35;padding:8px 14px;font-size:.92em}
+.barre b{color:#fff}
+.barre button{font-size:.85em;padding:5px 10px}
+.alerte{display:none;background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+
+table{border-collapse:collapse;width:100%;font-size:.9em;display:block;overflow-x:auto}
+th,td{border:1px solid #3a3f48;padding:5px 7px;vertical-align:top}
+th{background:#252a33}
+pre{background:#1c1f25;border:1px solid #3a3f48;padding:8px;overflow-x:auto;font-size:.8em;line-height:1.25}
+code{font-size:.9em}
+blockquote{margin:10px 0;padding:8px 10px;background:#33191a;border-left:5px solid #c0392b;border-radius:6px}
+img{max-width:100%;height:auto;border-radius:6px}
+.img-q{text-align:center;margin:6px 0}.img-q img{max-height:60vh;background:#0b0c0e}
+@media (max-width:700px){.img-q img{max-height:none}}
+.nav-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:12px 0}
+.nav-ctrl a{flex:1 1 140px;padding:12px;border:1px solid #3a3f48;border-radius:8px;background:#252a33;text-align:center;text-decoration:none}
+.nav-ctrl a.suiv{font-weight:bold;border-color:#8fb7ff}
+</style><link rel='manifest' href='../manifest.webmanifest'><meta name='theme-color' content='#0b0c0e'><link rel='icon' href='../icons/icon-192.png'><link rel='apple-touch-icon' href='../icons/icon-192.png'><meta name='mobile-web-app-capable' content='yes'></head><body><main><p class='meta'><a href='index.html'>Retour</a></p><h1>CE QUI SE CONTRÔLE SANS LES MAINS, CE QUI NE SE VALIDE QU'À L'ÉTABLI</h1>
+<p>Écrit le 16/12/2026. Cet hiver, tu peux prouver que tu <strong>raisonnes</strong> juste. Tu ne peux pas prouver que tes <strong>mains</strong> savent faire : ça ne se valide qu'à l'établi, à partir de mai, et ça se note dans le carnet d'exercices de l'Atelier.</p>
+<h2>LA RÈGLE EN DEUX LIGNES</h2>
+<ul>
+<li><strong>Sans les mains</strong> (cet hiver) : questions des modules, examens sur cas, calculs, simulateur, repérage sur image. Ils disent « tu sais quoi faire et pourquoi ».</li>
+<li><strong>À l'établi</strong> (mai et après) : un geste compte seulement s'il est fait sur une vraie carte (morte, d'entraînement, puis réelle), noté dans <code>dia_exercices</code> avec le nombre de tentatives et de réussites. Un 20 sur 20 cet hiver ne remplace aucune ligne de ce carnet.</li>
+</ul>
+<h2>OÙ SE NOTE L'ÉTABLI (LECTURE SEULE, RIEN N'EST MODIFIÉ DANS L'ATELIER)</h2>
+<p>Application : <code>diagnostic (dans l’application Atelier, hors appli)</code>.</p>
+<ul>
+<li><strong>Carnet d'exercices <code>dia_exercices</code></strong> (FAIT, un document de travail de l’atelier) : une ligne par séance, jamais modifiée ni supprimée (ajout seul). Champs : date (<code>le</code>), <code>competence</code>, <code>support</code> (sur quoi : kit, carte morte...), <code>tentes</code>, <code>reussis</code> (au plus <code>tentes</code>), <code>minutes</code>, <code>source</code> (le guide suivi), <code>note</code>.</li>
+<li><strong>Compétences existantes</strong> (FAIT, même fichier) : <code>mesure_resistance_rails</code>, <code>injection_tension</code>, <code>usage_camera_thermique</code>, <code>flux_et_nettoyage</code>, <code>soudure_0402</code>, <code>soudure_0201</code>, <code>retrait_mosfet</code>, <code>lecture_schema</code>, <code>flash_bios</code>, <code>reflow</code>, <code>reballing</code>, <code>autre</code>.</li>
+<li><strong>Carnet de leçons <code>dia_lecons</code></strong> : une phrase par erreur ou découverte, liée à une compétence. C'est là que vont tes « ce qui a coincé » de l'hiver (PROGRAMME, section 2).</li>
+<li><strong>Porte d'apprentissage</strong> (FAIT, un document de travail de l’atelier et le logiciel de l’atelier) : un fichier porte_apprentissage.toml, écrit À LA MAIN par toi et commité AVANT la première carte d'entraînement. Il fixe tes critères (exemple du modèle : 5 réussites sur 8 cartes, zéro fausse carte non détectée, gain d'au moins 10 EUR de l'heure). La porte se lit <strong>une seule fois, 3 mois après la première carte d'entraînement</strong>. Au 16/12/2026, le fichier n'existe pas encore : seul <code>porte_MODELE.toml</code> est là.</li>
+<li>AVIS : la porte compte les <strong>cartes</strong> (interventions), pas les exercices ni les contrôles de l'école. L'école prépare la porte, elle n'y entre pas.</li>
+</ul>
+<h2>TABLEAU PAR MODULE</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Se contrôle sans les mains (cet hiver)</th>
+<th>Ne se valide qu'à l'établi (guide du PARCOURS)</th>
+<th>Ligne du carnet <code>dia_exercices</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M01 Sécurité</td>
+<td><code>M01_questions.html</code> ; plan du poste ; trois gestes récités</td>
+<td>Poste installé (G0-01), règles en place (G0-04), cordon du bracelet mesuré (G0-01 g07)</td>
+<td><code>autre</code>, source « G0-01 » / « G0-04 »</td>
+</tr>
+<tr>
+<td>M02 Lire une carte</td>
+<td><code>M02_questions.html</code> ; zones de R1 et R2 nommées sans légende</td>
+<td>Zones repérées sur une vraie carte morte (G0-06), photos d'entrée (G0-05)</td>
+<td><code>autre</code>, source « G0-06 »</td>
+</tr>
+<tr>
+<td>M03 Multimètre</td>
+<td><code>M03_questions.html</code> ; 10 calculs ; Falstad ; 10 écrans lus ; examen C18</td>
+<td>G0-03 pour de vrai : pointes, OL, masse, continuité, pile ; mesure à la masse sur carte morte, valeur notée</td>
+<td><code>mesure_resistance_rails</code></td>
+</tr>
+<tr>
+<td>M04 Étage d'alimentation</td>
+<td>(à rédiger)</td>
+<td>Compter les phases d'une vraie carte (G0-06, G3-02)</td>
+<td><code>lecture_schema</code> si un schéma est lu, sinon <code>autre</code></td>
+</tr>
+<tr>
+<td>M05 Diagnostic à froid</td>
+<td>(à rédiger) ; examen C12</td>
+<td>Mesures à la masse rail par rail, comparées à une carte saine (G3-01, G3-04, A01, A13)</td>
+<td><code>mesure_resistance_rails</code></td>
+</tr>
+<tr>
+<td>M06 Injection, caméra</td>
+<td>(à rédiger) ; examen C11</td>
+<td>Seulement après le guide G3-05 (rédigé le 21/12/2026, statut pilote, jamais suivi : aucun geste avant sa relecture, puis d'abord sur une carte morte)</td>
+<td><code>injection_tension</code>, <code>usage_camera_thermique</code></td>
+</tr>
+<tr>
+<td>M07 Logiciels et banc</td>
+<td>(à rédiger)</td>
+<td>Banc monté et test complet (G1-01, G1-07, G1-08)</td>
+<td><code>autre</code></td>
+</tr>
+<tr>
+<td>M08 Mémoire</td>
+<td>(à rédiger) ; examen C14</td>
+<td>memtest_vulkan sur une vraie carte (G3-07, A04)</td>
+<td><code>autre</code></td>
+</tr>
+<tr>
+<td>M09 Thermique</td>
+<td>(à rédiger) ; examen C03</td>
+<td>Démontage d'entraînement (G2-01), pâte et pads (G2-02)</td>
+<td><code>autre</code></td>
+</tr>
+<tr>
+<td>M10 Soudure au fer</td>
+<td>(à rédiger) ; examen C21 (puis C07)</td>
+<td>Premières soudures sur kit (G5-01, G4-01)</td>
+<td><code>flux_et_nettoyage</code>, <code>soudure_0402</code></td>
+</tr>
+<tr>
+<td>M11 Air chaud</td>
+<td>(à rédiger) ; examen C15</td>
+<td>Air chaud sur carte morte (G5-01, G4-03)</td>
+<td><code>soudure_0201</code>, <code>retrait_mosfet</code></td>
+</tr>
+<tr>
+<td>M12 Prises</td>
+<td>(à rédiger) ; examen C04</td>
+<td>Contrôle broche par broche (G3-08), A10</td>
+<td><code>autre</code></td>
+</tr>
+<tr>
+<td>M13 BIOS</td>
+<td>(à rédiger) ; examen C16</td>
+<td>Sauvegarde et flash (G4-06)</td>
+<td><code>flash_bios</code></td>
+</tr>
+<tr>
+<td>M14, M15 Pannes classiques</td>
+<td>(à rédiger) ; examens C06, C05</td>
+<td>Reconnaître à l'arrivée (A01 à A14), trier (G3-09)</td>
+<td>(pas de geste propre)</td>
+</tr>
+<tr>
+<td>M16 Examen blanc</td>
+<td>5 cas de la réserve, à l'aveugle</td>
+<td>G3-09 sur de vraies cartes</td>
+<td>(pas de geste propre)</td>
+</tr>
+</tbody>
+</table>
+<p>Pour M04 à M16, les colonnes « établi » et « carnet » sont reprises de PROGRAMME (section 3) et de la liste des compétences : AVIS, à confirmer quand chaque module sera rédigé. <code>reflow</code> et <code>reballing</code> n'ont pas de ligne : ce sont des gestes hors de portée en 2027 (PROGRAMME, M15).</p>
+<h2>CE QU'AUCUN CONTRÔLE ÉCRIT NE PEUT DIRE</h2>
+<ul>
+<li>Si ta pointe glisse ou non sur une self de 1 cm.</li>
+<li>Si tu lis un écran juste quand la valeur bouge (P31) et que tu es fatigué.</li>
+<li>Si ta soudure tient, et si la pastille voisine survit.</li>
+<li>Si les trois gestes en cas de fumée sortent sans réfléchir (le réflexe se prend en faisant G0-04 pour de vrai, chaque fois).</li>
+<li>Combien de temps te prend un geste : seul le chronomètre du carnet (<code>minutes</code>) le dira.</li>
+</ul>
+<h2>COMMENT PASSER DE L'UN À L'AUTRE EN MAI</h2>
+<ol>
+<li>Avant la première carte d'entraînement : écrire et commiter <code>porte_apprentissage.toml</code> (critères gelés).</li>
+<li>Pour chaque guide suivi : une ligne <code>dia_exercices</code> (compétence, support, tentatives, réussites, minutes, guide en source).</li>
+<li>Chaque erreur : une phrase dans <code>dia_lecons</code>.</li>
+<li>Reprendre tes scores de l'hiver (carnet papier) comme <strong>point de départ</strong>, pas comme preuve.</li>
+</ol><p class='pied'>École de réparation, construit le 22/12/2026. Fichier autonome : aucune connexion nécessaire.</p></main><script src='../appli.js'></script></body></html>

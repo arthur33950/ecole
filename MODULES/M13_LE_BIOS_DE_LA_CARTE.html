@@ -1,0 +1,786 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>M13 LE BIOS DE LA CARTE</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;color:#e6e8ec;background:#111316}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;margin:.3em 0 .2em}
+h2{font-size:1.1em;margin:1.2em 0 .4em;letter-spacing:.02em}
+.meta{font-size:.85em;color:#9aa1ad}
+.carte{background:#1c1f25;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.donne{border-left:5px solid #5b8def}
+.q{font-weight:600;margin:.6em 0 .3em}
+.rep{display:none;background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;margin:6px 0;border-radius:6px}
+.rep.vu{display:block}
+button{font:inherit;font-size:.95em;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5b8def;background:#1c1f25;color:#8fb2f5;cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+button.suite{background:#3d6fd6;color:#fff}
+.cache{display:none}
+.danger{background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+.note{background:#2e2712;border-left:5px solid #e0a800;padding:8px 10px;border-radius:6px;margin:10px 0}
+ul{padding-left:1.2em}
+a{color:#8fb2f5;word-break:break-all}
+.pied{font-size:.8em;color:#8a909b;margin-top:24px}
+.prog{font-size:.85em;color:#9aa1ad}
+.choix button{display:block;width:100%;text-align:left;margin:6px 0}
+.choix button.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.choix button.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+textarea.saisie{width:100%;min-height:64px;font:inherit;font-size:.95em;padding:8px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.verdict{display:none;padding:8px 10px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.juste{display:block;background:#16291f;border-left:5px solid #2e8b57;color:#bfe8cf}
+.verdict.faux{display:block;background:#33191a;border-left:5px solid #c0392b;color:#f3c1bb}
+.verdict .fin{font-weight:400;font-size:.9em}
+.corriger{font-size:.8em;padding:5px 9px;border-color:#5a606b;color:#9aa1ad}
+.barre{position:sticky;top:0;z-index:5;background:#0b0c0e;border-bottom:1px solid #2a2e35;padding:8px 14px;font-size:.92em}
+.barre b{color:#fff}
+.barre button{font-size:.85em;padding:5px 10px}
+.alerte{display:none;background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+
+table{border-collapse:collapse;width:100%;font-size:.9em;display:block;overflow-x:auto}
+th,td{border:1px solid #3a3f48;padding:5px 7px;vertical-align:top}
+th{background:#252a33}
+pre{background:#1c1f25;border:1px solid #3a3f48;padding:8px;overflow-x:auto;font-size:.8em;line-height:1.25}
+code{font-size:.9em}
+blockquote{margin:10px 0;padding:8px 10px;background:#33191a;border-left:5px solid #c0392b;border-radius:6px}
+img{max-width:100%;height:auto;border-radius:6px}
+.img-q{text-align:center;margin:6px 0}.img-q img{max-height:60vh;background:#0b0c0e}
+@media (max-width:700px){.img-q img{max-height:none}}
+.nav-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:12px 0}
+.nav-ctrl a{flex:1 1 140px;padding:12px;border:1px solid #3a3f48;border-radius:8px;background:#252a33;text-align:center;text-decoration:none}
+.nav-ctrl a.suiv{font-weight:bold;border-color:#8fb7ff}
+
+.mot{border-bottom:1px dotted #8fb2f5;cursor:pointer;border-radius:2px}
+.mot:hover,.mot:focus{background:#1f2b44;outline:none}
+.bande{background:#16202f;border-left:5px solid #5b8def;border-radius:8px;padding:8px 10px;margin:10px 0 14px}
+.bande div{margin-top:4px}
+.bande summary{cursor:pointer;padding:2px 0;list-style-position:outside}
+.bande details p.meta{margin:.3em 0 0}
+@media (max-width:700px){.fen figure img{max-height:none}}
+.bande button.piece{font-size:.85em;padding:6px 10px;margin:3px 4px 3px 0}
+.voile{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;
+ padding:10px;overflow-y:auto}
+.voile[hidden]{display:none}
+.fen{background:#1c1f25;border:1px solid #3a3f48;border-radius:12px;max-width:600px;width:100%;min-width:0;overflow-wrap:anywhere;margin:auto 0;padding:12px 14px;
+ box-shadow:0 4px 24px rgba(0,0,0,.7)}
+.fen h2{margin:.1em 0 .1em;font-size:1.2em}
+.fen .en{color:#9aa1ad;font-size:.85em;font-weight:400}
+.fen .def{font-size:1.02em;margin:.3em 0 .6em}
+.fen figure{margin:8px 0;text-align:center}
+.fen figure img{max-width:100%;max-height:52vh;background:#0b0c0e;border-radius:8px}
+.fen figcaption{font-size:.8em;color:#9aa1ad;text-align:left;margin-top:4px}
+.fen dl{margin:6px 0}.fen dt{font-weight:700;color:#8fb2f5;font-size:.88em;margin-top:6px}.fen dd{margin:0 0 2px}
+.fen .manque{font-size:.85em;color:#9aa1ad;font-style:italic}
+.fen .fermer{display:block;width:100%;text-align:center;margin-top:10px;font-weight:700;padding:11px;position:sticky;bottom:0;
+ background:#1c1f25;box-shadow:0 -6px 10px #1c1f25}
+@media (max-width:520px){.bande button.piece{font-size:.8em;padding:4px 8px;margin:2px 3px 2px 0}.voile{padding:6px}}
+</style><link rel='manifest' href='../manifest.webmanifest'><meta name='theme-color' content='#0b0c0e'><link rel='icon' href='../icons/icon-192.png'><link rel='apple-touch-icon' href='../icons/icon-192.png'><meta name='mobile-web-app-capable' content='yes'></head><body><main><p class='meta'><a href='../CONTROLES/index.html'>Retour</a></p><h1>M13 - LE BIOS DE LA CARTE</h1><nav id='bande-pieces' class='bande'><details><summary><b>LES PIÈCES DE CE MODULE</b> <span class='meta'>(4 pièces : touche pour déplier ou replier)</span></summary><p class='meta'>Touche une pièce pour la voir ; dans le texte, les mots soulignés en pointillé s'ouvrent aussi.</p><div><button class='piece' data-p='puces_memoire'>puce mémoire</button><button class='piece' data-p='bios_soic8'>puce du BIOS</button><button class='piece' data-p='puce_graphique'>puce graphique</button><button class='piece' data-p='peigne_pcie'>peigne PCIe</button></div></details></nav><script>(function(){var d=document.querySelector('#bande-pieces details');if(d&&window.matchMedia&&matchMedia('(min-width:701px)').matches)d.open=true;})();</script>
+<p>Semaine S13, du 29/03 au 04/04/2027. Environ 4 h 30 (ESTIMATION : 4 h prévues par PROGRAMME S13, plus 30 min pour l'exercice de marquage). Rédigé le 18/12/2026 d'après un document de travail de l’atelier, le module M02 (section 8), le module M07 (GPU-Z, licences), un document de travail de l’atelier (3.1 et 3.5), la carte des pannes de l’atelier, le PARCOURS (G1-05, G1-09, G4-06, G5-03, A01, A08, A09, A11, P38, P39), le cas C16, et des sources lues le 18/12/2026 : deux fiches techniques de <span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puces mémoire</span> (Winbond W25Q16JW et W25Q16JV, Macronix MX25U6432F), la documentation de flashrom sur le CH341A, Wikipédia EN « CH341A », une page du wiki OpenIPC sur GitHub.</p>
+<p>Étiquettes : <strong>FAIT</strong> (source donnée), <strong>ESTIMATION</strong> (calcul montré), <strong>AVIS</strong> (avis de l'équipe), <strong>HYPOTHÈSE</strong> (plausible, pas sourcé), <strong>À VÉRIFIER</strong>, <strong>EXTRAIT DE RECHERCHE</strong> (page non visitée), <strong>NON DOCUMENTÉ</strong>.</p>
+<p>Ce module ne contient <strong>aucune ligne de commande</strong>. Pourquoi : aucune documentation officielle de nvflash ni d'amdvbflash n'a été lue par l'équipe (section 7). Une commande recopiée d'un forum, c'est exactement la façon dont on tue une carte.</p>
+<h2>À RETENIR</h2>
+<ul>
+<li>Le <strong>BIOS de la carte</strong> (VBIOS) est un petit programme rangé dans une <strong><span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puce mémoire</span> à 8 pattes</strong>. Sans lui, la carte ne démarre pas, même si tout le reste est sain (cas C16).</li>
+<li>La puce parle le langage <strong>SPI</strong> et a le <strong>même brochage</strong> chez Winbond et chez Macronix : patte 1 = sélection, patte 4 = masse, patte 8 = alimentation (FAIT, fiches W25Q16JW et MX25U6432F, lues le 18/12/2026).</li>
+<li><strong>La tension de la puce se lit sur sa fiche, jamais au hasard.</strong> Une W25Q16JW (marquage « 25Q16JW... ») travaille de <strong>1,65 à 1,95 V</strong>, et son maximum absolu est <strong>2,5 V</strong> (FAIT, fiche Winbond). La même puce en « JV » travaille de <strong>2,7 à 3,6 V</strong> (FAIT, fiche W25Q16JV). Une lettre de différence, et 3,3 V devient mortel.</li>
+<li>Un <strong>CH341A</strong> de base n'est pas un outil 1,8 V : certains modèles de programmateur (la « carte noire ») sortent <strong>près de 5 V</strong> sur les lignes de données (FAIT, documentation flashrom, lue le 18/12/2026).</li>
+<li><strong>Sauvegarde d'abord, toujours</strong> : on lit la puce <strong>deux fois</strong>, on compare, on garde la copie en deux endroits, <strong>avant</strong> d'écrire quoi que ce soit (un document de travail de l’atelier ; cas C16).</li>
+<li><strong>Jamais de coupure pendant un flash.</strong> Effacer met toute la puce à « FFh » (vide) avant d'écrire (FAIT, fiche Winbond) : une coupure entre les deux laisse une puce vide ou à moitié écrite.</li>
+<li><strong>Carte double BIOS</strong> sans image : essayer l'autre position de l'interrupteur, banc coupé, est une <strong>cause simple</strong> à tester avant d'abandonner, APRÈS les mesures à froid d'A01 et seulement si la carte n'est pas vue au banc (PARCOURS A01, étape c19 ; un document de travail de l’atelier). <strong>Pourquoi :</strong> une carte sans image peut cacher un court ; aucune carte ne va au banc sans mesure à froid (G0-04 r06).</li>
+<li><strong>Outils internes ou fuités : NON RECOMMANDÉS</strong> (G_tests 3.5). Fichiers BIOS : ta propre sauvegarde d'abord.</li>
+<li>Cet hiver : <strong>tu lis, tu décodes, tu ranges</strong>. En mai : lire et sauvegarder le BIOS de la carte saine du banc ; écrire seulement sur la carte morte, et seulement après G4-06.</li>
+</ul>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - FLASH DU BIOS : TROIS FAÇONS DE TUER UNE CARTE EN UNE SECONDE. 1) Couper le courant (ou fermer le logiciel) pendant l'écriture. 2) Brancher le programmateur sur une puce dont tu n'as pas lu la tension sur la fiche. 3) Poser la pince à l'envers, ou sur une carte encore branchée. Pourquoi : la puce n'a ni fusible ni deuxième chance ; une puce 1,8 V reçoit 3,3 V au-dessus de son maximum absolu de 2,5 V (FAIT, fiche Winbond), et une écriture interrompue laisse un programme de démarrage incomplet (cas C16). Un flash raté sur une carte de client = une carte de client morte : on apprend sur la carte morte d'abord (section 19).</p>
+</blockquote>
+<h2>PLAN DE LA SEMAINE</h2>
+<table>
+<thead>
+<tr>
+<th>Séance</th>
+<th>Durée</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. COURS</td>
+<td>1 h 45</td>
+<td>Sections 1 à 15, carnet ouvert. Recopie le schéma de la puce (section 3) et celui du montage (section 9).</td>
+</tr>
+<tr>
+<td>B. EXERCICES</td>
+<td>1 h 30</td>
+<td>Section 18 : la fiche GPU-Z décrite, deux BIOS à comparer, la sauvegarde en 5 étapes, les marquages, les situations.</td>
+</tr>
+<tr>
+<td>C. CAS ET CONTRÔLE</td>
+<td>1 h 15</td>
+<td>L’examen du cas C16 AVANT de lire le cas C16 (section 19), puis la page de questions M13.</td>
+</tr>
+</tbody>
+</table>
+<h2>CETTE SEMAINE : SANS LES MAINS / EN MAI : À L'ÉTABLI</h2>
+<table>
+<thead>
+<tr>
+<th>SANS LES MAINS CET HIVER (S13)</th>
+<th>À L'ÉTABLI EN MAI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lire les sections 1 à 15, recopier les deux schémas.</td>
+<td>Sur la carte saine du banc : relever la version du BIOS dans GPU-Z (G1-07, G1-09), puis la SAUVEGARDER (lecture seule, aucun flash).</td>
+</tr>
+<tr>
+<td>Décoder cinq marquages de puces et trouver leur tension (exercice 4).</td>
+<td>Sur la carte morte : repérer la <span class='mot' role='button' tabindex='0' data-p='bios_soic8' title='Voir : puce du BIOS'>puce BIOS</span> au microscope, photographier son marquage, chercher sa fiche.</td>
+</tr>
+<tr>
+<td>Remettre en ordre la sauvegarde en 5 étapes (exercice 3).</td>
+<td>G4-06 « Reprogrammer le BIOS de la carte » (niveau 4), quand il sera écrit : d'abord sur la carte morte.</td>
+</tr>
+<tr>
+<td>Si tu le décides : GPU-Z sur ton portable (M07), trouver où s'affiche la version du BIOS. Si le champ est vide pour la puce Intel, c'est une réponse aussi (À VÉRIFIER).</td>
+<td>Compétence <code>flash_bios</code> notée dans l'Atelier (liste des compétences du module diagnostic).</td>
+</tr>
+<tr>
+<td>Faire l'examen C16, puis lire le cas.</td>
+<td>Aucun flash sur une carte de client avant <code>flash_bios</code> validée sur la carte morte.</td>
+</tr>
+</tbody>
+</table>
+<p>Aucun achat cet hiver (CONSIGNES, section 1). Le programmateur n'est pas compté dans un document de travail de l’atelier (prix non vérifié sur une boutique de la liste : 8,75 EUR en EXTRAIT DE RECHERCHE).</p>
+<hr />
+<h2>1. LE RÔLE DU BIOS DE LA CARTE (VBIOS)</h2>
+<p><strong>Le mot.</strong> BIOS veut dire « système d'entrée-sortie de base ». Sur une carte graphique, on dit aussi <strong>VBIOS</strong> (V pour vidéo) pour ne pas le confondre avec le BIOS de la carte mère. Ce module ne parle que du BIOS de la <strong>carte graphique</strong>. Celui de la carte mère, c'est G1-05.</p>
+<p><strong>Ce qu'il fait</strong> (AVIS, explication de l'équipe ; M02 section 8) : c'est le <strong>programme de démarrage</strong> de la carte. Au moment où le PC s'allume, il dit à la <span class='mot' role='button' tabindex='0' data-p='puce_graphique' title='Voir : puce graphique'>puce graphique</span> comment se réveiller, quelle mémoire est montée, à quelles fréquences et à quelles limites de puissance travailler, et comment afficher une première image avant que Windows charge son pilote. Image : le BIOS est la <strong>notice de montage</strong> que la carte relit à chaque démarrage. Sans notice, les pièces sont là, mais rien ne s'assemble.</p>
+<p><strong>Où il vit.</strong> Dans une petite <strong><span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puce mémoire</span> flash</strong> soudée sur la carte, souvent à 8 pattes (PROGRAMME S13, notion 1 ; cas C16 : puce Winbond sur une RTX 3090). <strong>Sa place change d'une carte à l'autre</strong> : aucune source de l'école ne donne une règle qui vaille pour toutes (ni « près du bord », ni « près de la puce » ; AVIS). Sur la carte d'école, elle n'est <strong>pas repérée</strong> : Igor's Lab la photographie à part (« U503 ») sans dire où elle est (FAIT, un document de travail de l’atelier ; M02 section 8). Dans l'exercice 3D, elle est posée à un emplacement INVENTÉ, pour montrer sa forme seulement. En mai, tu la cherches sur ta carte (les deux faces), avec la fiche ou les photos du modèle. <strong>Flash</strong> veut dire : une mémoire qui garde son contenu sans courant, et qu'on peut effacer puis réécrire. La W25Q16JW garde ses données « plus de 20 ans » et supporte « au moins 100 000 cycles » d'effacement et d'écriture (FAIT, fiche Winbond, page 4). Ce n'est donc pas l'usure qui tue un BIOS : c'est une <strong>écriture ratée</strong> (AVIS).</p>
+<p><strong>Ce qu'une carte au BIOS cassé montre</strong> (FAIT, cas C16 ; <code>CARTE_PANNES_GPU.html</code>, fiche « BIOS corrompu ») :</p>
+<ul>
+<li>pas d'image, le voyant VGA de la carte mère reste allumé ;</li>
+<li>carte détectée sous un mauvais nom, ou sans mémoire (CARTE_PANNES) ;</li>
+<li>dans le PARCOURS, le BIOS de la carte apparaît dans trois arbres : <strong>A08</strong> (Code 43), <strong>A09</strong> (carte non détectée), <strong>A11</strong> (image puis plus rien au démarrage du système).</li>
+</ul>
+<p>AVIS, le plus important : un BIOS cassé <strong>ressemble</strong> à une carte morte. C16 montre une RTX 3090 entièrement saine, « muette » seulement parce que son programme de démarrage était abîmé. Avant d'enterrer une carte, la question « qu'a-t-on fait au BIOS ? » se pose toujours (examen C16, étape 1).</p>
+<h2>2. LE LANGAGE SPI EN TROIS LIGNES</h2>
+<p><strong>SPI</strong> (liaison série entre puces) : une façon de parler entre deux puces avec <strong>quatre fils</strong> : une <strong>horloge</strong> (CLK), une ligne qui <strong>choisit</strong> la puce (/CS), une ligne de données <strong>vers</strong> la puce (DI) et une ligne de données <strong>depuis</strong> la puce (DO) (FAIT, fiche W25Q16JW, section 4 : « Serial Clock (CLK), Chip Select (/CS), Serial Data Input (DI) and Serial Data Output (DO) »).</p>
+<p>Pourquoi ça te concerne (AVIS) : c'est ce même langage que parle le <strong>programmateur</strong> (section 8). Il remplace la carte graphique le temps de lire ou d'écrire la puce. Et c'est cette « conversation » qu'un oscilloscope voit au démarrage (section 15).</p>
+<h2>3. LA PUCE À 8 PATTES : BROCHAGE ET PATTE 1</h2>
+<p>Deux fiches lues le 18/12/2026, deux fabricants, <strong>le même brochage</strong> en boîtier <span class='mot' role='button' tabindex='0' data-p='bios_soic8' title='Voir : puce du BIOS'>SOIC</span> à 8 pattes (FAIT, Winbond W25Q16JW révision G, section 3.3 ; Macronix MX25U6432F révision 1.2, sections 3 et 4) :</p>
+<table>
+<thead>
+<tr>
+<th>Patte</th>
+<th>Winbond (W25Q16JW)</th>
+<th>Macronix (MX25U6432F)</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>/CS</td>
+<td>CS#</td>
+<td>Sélection de la puce (« c'est à toi »)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>DO (IO1)</td>
+<td>SO/SIO1</td>
+<td>Données qui SORTENT de la puce</td>
+</tr>
+<tr>
+<td>3</td>
+<td>/WP (IO2)</td>
+<td>WP#/SIO2</td>
+<td>Protection en écriture</td>
+</tr>
+<tr>
+<td>4</td>
+<td>GND</td>
+<td>GND</td>
+<td><strong>Masse</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>DI (IO0)</td>
+<td>SI/SIO0</td>
+<td>Données qui ENTRENT dans la puce</td>
+</tr>
+<tr>
+<td>6</td>
+<td>CLK</td>
+<td>SCLK</td>
+<td>Horloge</td>
+</tr>
+<tr>
+<td>7</td>
+<td>/HOLD ou /RESET (IO3)</td>
+<td>RESET#/SIO3</td>
+<td>Pause ou remise à zéro</td>
+</tr>
+<tr>
+<td>8</td>
+<td>VCC</td>
+<td>VCC</td>
+<td><strong>Alimentation</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Le trait « / » ou le « # » veut dire « actif à l'état bas » : la fonction marche quand la ligne est à 0 V (AVIS, convention de lecture). Que <strong>toutes</strong> les puces BIOS de cartes graphiques suivent ce brochage : NON DOCUMENTÉ ; deux fabricants lus le suivent. Règle : <strong>la fiche de LA puce passe avant ce tableau</strong>.</p>
+<p>Schéma simple : la puce vue de dessus (recopie-le)</p>
+<pre><code>              point creux = patte 1
+              v
+          +---o-----------+
+   /CS  1 |o              | 8  VCC   (alimentation)
+   DO   2 |   25Q16JW     | 7  /HOLD
+   /WP  3 |   NIQ  ....   | 6  CLK
+   GND  4 |               | 5  DI
+          +---------------+
+   Les pattes se comptent en TOURNANT : 1-2-3-4 en descendant à gauche,
+   puis 5-6-7-8 en REMONTANT à droite. La 8 est en face de la 1.
+</code></pre>
+<p><a href="../VISUELS/SCHEMA_M13_puce_soic8.svg" target="_blank"><img alt="LA PUCE BIOS À 8 PATTES, VUE DE DESSUS" src="../VISUELS/SCHEMA_M13_puce_soic8.svg" /></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>Le même schéma au propre (un document de travail de l’atelier), avec la pince posée à l'envers : regarde-le après avoir recopié le tien.</p>
+<p>Le sens de comptage (1 à 4 d'un côté, 5 à 8 en remontant de l'autre, vue de dessus) : FAIT, figures 1a des deux fiches (« Top View »). AVIS : dessin à la main, marquage simplifié.</p>
+<p><strong>Repérer la patte 1</strong> :</p>
+<ul>
+<li>Dans C16, « le petit trou sur la puce marque la broche 1 » (FAIT, cas C16, source 1).</li>
+<li>AVIS : selon les boîtiers, c'est un <strong>point creux</strong>, un point peint ou un <strong>côté biseauté</strong> ; la fiche de chaque puce montre lequel (le texte extrait des deux fiches ne le décrit pas : À VÉRIFIER sur le dessin du boîtier).</li>
+<li>AVIS : sur une carte poussiéreuse ou sous un pad, le point peut être invisible. Microscope, lampe rasante, et au besoin la sérigraphie de la carte (un point ou un « 1 » à côté de la puce : HYPOTHÈSE, à vérifier sur ta carte).</li>
+</ul>
+<p><strong>Pourquoi la patte 1 compte autant</strong> (AVIS ; examen C16, étape 3) : la pince a un <strong>fil rouge</strong> qui va sur la patte 1 (FAIT, C16). Posée à l'envers (tournée d'un demi-tour), le fil d'alimentation de la pince arrive sur la patte 4 (masse) de la puce, et le fil de masse sur la patte 8 (alimentation) : la puce est alimentée à l'envers (ESTIMATION, d'après le brochage ci-dessus). Résultat : lecture impossible au mieux, puce abîmée au pire.</p>
+<h2>4. LIRE LE MARQUAGE ET TROUVER LA TENSION</h2>
+<p>C'est <strong>le geste le plus important du module</strong>. Il se fait <strong>avant</strong> de brancher quoi que ce soit, et il se fait <strong>sur papier</strong> : tu peux l'apprendre entièrement cet hiver.</p>
+<p><strong>Décoder un marquage Winbond</strong> (FAIT, fiche W25Q16JW révision G, section 11, « Ordering information » et « Top Side Marking ») :</p>
+<ul>
+<li>Le « W » de Winbond <strong>n'est pas gravé</strong> sur la puce (« The "W" prefix is not included on the part marking »).</li>
+<li><code>25Q</code> = mémoire flash série SpiFlash ; <code>16J</code> = 16 mégabits ; puis <strong>la lettre de tension</strong> ; puis le boîtier, la plage de température et une option.</li>
+<li>Pour la famille JW : <strong>« W = 1.65V to 1.95V »</strong>.</li>
+<li>Exemples gravés : <strong>25Q16JWNIQ</strong> = W25Q16JWSNIQ, <span class='mot' role='button' tabindex='0' data-p='bios_soic8' title='Voir : puce du BIOS'>SOIC-8</span> de 150 mil ; <strong>25Q16JWSIQ</strong> = W25Q16JWSSIQ, SOIC-8 de 208 mil. <code>I</code> = industriel, -40 à +85 °C.</li>
+<li>La puce de C16 est marquée <strong>« 25Q16JWNIQ »</strong> (FAIT, cas C16) : c'est donc une <strong>W25Q16JWSNIQ</strong>, alimentée de <strong>1,65 à 1,95 V</strong>. Le doute ouvert du cas C16 (« JW = 1,8 V ? ») est <strong>levé par la fiche</strong> : oui (FAIT, fiche Winbond, lue le 18/12/2026).</li>
+</ul>
+<p><strong>La cousine 3,3 V</strong> (FAIT, fiche W25Q16JV révision D, 12/08/2016) : la W25Q16JV « operates on a single 2.7V to 3.6V power supply » ; gravée <strong>25Q16JVNIQ</strong> ou <strong>25Q16JVSIQ</strong>. Même taille, même brochage, même boîtier. <strong>Une seule lettre change : V au lieu de W.</strong></p>
+<p><strong>Les maximums absolus</strong> : la tension au-delà de laquelle le fabricant prévient d'un « dommage permanent » (« Exposure beyond absolute maximum ratings may cause permanent damage », FAIT, fiche Winbond, section 9.1).</p>
+<table>
+<thead>
+<tr>
+<th>Puce</th>
+<th>Tension de travail</th>
+<th>Maximum absolu sur VCC</th>
+<th>Maximum sur une autre patte</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W25Q16JW (gravée 25Q16JW...)</td>
+<td>1,65 à 1,95 V</td>
+<td><strong>2,5 V</strong></td>
+<td>VCC + 0,4 V</td>
+<td>FAIT, fiche Winbond rév. G, 9.1 et 9.2</td>
+</tr>
+<tr>
+<td>W25Q16JV (gravée 25Q16JV...)</td>
+<td>2,7 à 3,6 V</td>
+<td>4,6 V</td>
+<td>VCC + 0,4 V</td>
+<td>FAIT, fiche Winbond rév. D, 9.1</td>
+</tr>
+<tr>
+<td>MX25U6432F (Macronix, « U »)</td>
+<td>1,65 à 2,0 V</td>
+<td><strong>2,5 V</strong></td>
+<td>VCC + 0,5 V</td>
+<td>FAIT, fiche Macronix rév. 1.2 (03/12/2025) ; « 25U: Serial NOR Flash (1.65V-2.0V) »</td>
+</tr>
+<tr>
+<td>Macronix MX25L... (« L »)</td>
+<td>2,7 à 3,6 V (« 3V »)</td>
+<td>NON LU</td>
+<td>NON LU</td>
+<td>EXTRAIT DE RECHERCHE (guide de sélection Macronix, non ouvert)</td>
+</tr>
+<tr>
+<td>GigaDevice GD25LQ...</td>
+<td>1,65 à 2,0 V</td>
+<td>NON LU</td>
+<td>NON LU</td>
+<td>EXTRAIT DE RECHERCHE (fiche GD25LQ32E citée par le moteur, non ouverte)</td>
+</tr>
+<tr>
+<td>GigaDevice GD25Q...</td>
+<td>« 3V »</td>
+<td>NON LU</td>
+<td>NON LU</td>
+<td>EXTRAIT DE RECHERCHE (page produit gigadevice.com, non ouverte)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le calcul qui fait peur</strong> (ESTIMATION, d'après la fiche Winbond) :</p>
+<ul>
+<li>Programmateur à <strong>3,3 V</strong> sur une W25Q16JW : 3,3 V &gt; 2,5 V de maximum absolu, soit <strong>0,8 V au-dessus</strong>, ou 3,3 / 1,95 = <strong>1,7 fois</strong> la tension de travail maximale.</li>
+<li>Même si l'alimentation est juste (1,8 V), une <strong>ligne de données à 3,3 V</strong> dépasse le maximum d'une patte : 1,8 + 0,4 = <strong>2,2 V</strong> &lt; 3,3 V. Et à <strong>5 V</strong> (section 8), c'est plus du double.</li>
+<li>Conclusion (AVIS) : sur une puce 1,8 V, il faut <strong>à la fois</strong> une alimentation à 1,8 V <strong>et</strong> des lignes de données à 1,8 V. C'est le rôle d'un <strong>adaptateur 1,8 V</strong> (section 8).</li>
+</ul>
+<p><strong>Ce qu'on retient pour lire n'importe quelle puce</strong> (AVIS, d'après les trois fiches lues) :</p>
+<ol>
+<li>Photographier le marquage au microscope, toutes les lignes.</li>
+<li>Trouver le fabricant (logo ou préfixe) et la <strong>fiche technique officielle</strong> sur son site.</li>
+<li>Lire la section « Ordering information » ou « Part numbering » : la lettre de tension.</li>
+<li>Lire « Operating ranges » (plage de travail) <strong>et</strong> « Absolute maximum ratings ».</li>
+<li>Écrire la tension dans la fiche de la carte <strong>avant</strong> de sortir le programmateur.</li>
+</ol>
+<p>Pourquoi pas « 1,8 V pour les cartes récentes, 3,3 V pour les anciennes » : c'est peut-être vrai en tendance, mais personne ne l'a documenté dans nos sources (NON DOCUMENTÉ), et une seule exception suffit à griller une puce. On lit la fiche, à chaque fois.</p>
+<h2>5. LE DOUBLE BIOS ET SON INTERRUPTEUR</h2>
+<p>Certaines cartes ont <strong>deux BIOS</strong> (deux puces ou deux zones) et un <strong>petit interrupteur</strong> sur le bord pour choisir celui qui démarre (M02 section 8 ; PROGRAMME S13, notion 2). Souvent, l'un est un mode « silencieux » et l'autre un mode « performance » (AVIS : usage courant, non sourcé ici ; modèles concernés : À VÉRIFIER sur la fiche de chaque carte).</p>
+<p><strong>La cause simple</strong> (FAIT, PARCOURS A01, étape c19) : quand une carte n'est pas vue, « Si la carte a un petit interrupteur de double BIOS, essaie aussi l'autre position, <strong>banc coupé</strong> ». un document de travail de l’atelier range le double BIOS parmi les « causes simples essayées avant d'abandonner » (FAIT).</p>
+<p>Règles :</p>
+<ul>
+<li><strong>On bascule l'interrupteur banc coupé, jamais carte allumée.</strong> Pourquoi : A01 le précise ; la carte relit son BIOS au démarrage (AVIS), basculer pendant qu'elle tourne n'apporte rien et ajoute un risque inconnu (NON DOCUMENTÉ).</li>
+<li><strong>Tu notes la position d'origine avant de toucher.</strong> Pourquoi : la carte d'un client repart avec ses réglages ; et si l'autre position marche, tu dois savoir laquelle était cassée (AVIS).</li>
+<li><strong>Si l'autre position fait démarrer la carte, tu as un BIOS sain sous la main.</strong> AVIS : c'est une chance pour la réparation (une copie saine du même modèle), mais elle ne se recopie sur la zone abîmée qu'après G4-06.</li>
+</ul>
+<p>Que l'interrupteur coupe vraiment une puce ou change seulement une ligne : NON DOCUMENTÉ, varie selon les cartes (HYPOTHÈSE).</p>
+<h2>6. LA SAUVEGARDE D'ABORD</h2>
+<p><strong>La règle</strong> : avant <strong>tout</strong> changement de BIOS, on <strong>lit</strong> la puce et on <strong>garde une copie</strong> (PROGRAMME S13, notion 3 ; un document de travail de l’atelier : « sauvegarde du BIOS d'origine lue deux fois et comparée avant toute écriture »).</p>
+<p><strong>Pourquoi</strong> (AVIS, sauf mention) :</p>
+<ul>
+<li><strong>C'est le seul BIOS exact de cette carte.</strong> Deux cartes du même nom peuvent avoir des mémoires de fabricants différents, des versions différentes. Un fichier trouvé ailleurs est une supposition.</li>
+<li><strong>C'est ton retour en arrière.</strong> C16 l'a montré : l'auteur a pu « remettre le BIOS d'origine » ; d'où venait son fichier, sauvegarde ou téléchargement : NON DOCUMENTÉ DANS LA SOURCE (FAIT, cas C16). Sans sauvegarde, on dépend d'un fichier trouvé ailleurs (FAIT, C16, « RÉPARATION »).</li>
+<li><strong>Même une puce abîmée se sauvegarde</strong> : son contenu peut contenir des données propres à la carte (AVIS, examen C16, étape 4). On ne sait jamais ce qu'on efface.</li>
+<li><strong>On lit deux fois et on compare.</strong> Pourquoi : une pince mal posée lit des données fausses <strong>sans message d'erreur</strong> (C16, réponse 4). Deux lectures identiques = la pince tenait. Deux lectures différentes = on ne va pas plus loin.</li>
+</ul>
+<p><strong>Ranger la sauvegarde</strong> (AVIS, règles de l'équipe) :</p>
+<ul>
+<li>Nom du fichier : modèle exact, numéro de série de la carte, date, « ORIGINE ». Exemple : <code>RTX3090_Zotac_SN123_2027-05-12_ORIGINE.rom</code> (numéro inventé).</li>
+<li><strong>Deux endroits</strong> : le disque du banc et une clé ou le PC de l'Atelier.</li>
+<li>Une fiche texte à côté : marquage de la puce, tension, version lue dans GPU-Z si la carte démarrait, position de l'interrupteur double BIOS.</li>
+<li><strong>On ne l'écrase jamais.</strong> Pourquoi : c'est la seule chose qui ne se rachète pas.</li>
+</ul>
+<p><strong>Où se lit le BIOS</strong> (AVIS) : sur une carte qui démarre, par logiciel (GPU-Z a une fonction de sauvegarde du BIOS d'après des EXTRAITS DE RECHERCHE ; elle ne marche pas sur toutes les cartes : un fil de forum rapporte « BIOS reading not supported » sur une carte Blackwell, EXTRAIT DE RECHERCHE, techpowerup.com, site non visité). Sur une carte qui ne démarre plus : au programmateur (section 8), et la <strong>première</strong> opération au programmateur est une <strong>lecture</strong>, jamais un effacement (C16 : « lecture, effacement, écriture, vérification », dans cet ordre).</p>
+<h2>7. LE FLASH LOGICIEL : NVFLASH ET AMDVBFLASH</h2>
+<p><strong>Flash logiciel</strong> : réécrire le BIOS <strong>depuis le système</strong> (Windows, sur le SSD Windows du banc : M07, BANC_TEST), la carte étant dans le PC et vivante. Outils cités par le PARCOURS G4-06 : <strong>nvflash</strong> pour NVIDIA, <strong>amdvbflash</strong> pour AMD (FAIT, PARCOURS).</p>
+<p>Ce que l'équipe sait <strong>et ne sait pas</strong> de ces deux outils (18/12/2026) :</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>nvflash</th>
+<th>amdvbflash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qui le fait</td>
+<td>Décrit comme l'utilitaire de mise à jour du micrologiciel de NVIDIA (« NVIDIA Firmware Update Utility ») : EXTRAIT DE RECHERCHE (guru3d, softpedia).</td>
+<td>Utilitaire AMD (anciennement ATIFlash) : EXTRAIT DE RECHERCHE (sites de téléchargement).</td>
+</tr>
+<tr>
+<td>Page officielle de téléchargement</td>
+<td><strong>NON TROUVÉE</strong> dans les extraits ; nvidia.com non visité par ce rédacteur (attribué à un autre). Un paquet Linux communautaire donne comme source techpowerup.com, pas NVIDIA (EXTRAIT DE RECHERCHE).</td>
+<td><strong>NON TROUVÉE</strong> sur amd.com. Une page de sécurité d'AMD parle d'un autre outil, « AMD Radeon Firmware Updater » (EXTRAIT DE RECHERCHE, amd.com, page non ouverte).</td>
+</tr>
+<tr>
+<td>Licence</td>
+<td><strong>NON DOCUMENTÉE.</strong></td>
+<td><strong>NON DOCUMENTÉE.</strong></td>
+</tr>
+<tr>
+<td>Mode d'emploi</td>
+<td>Des copies circulent, dont une marquée « NVIDIA Confidential » (EXTRAIT DE RECHERCHE, Scribd).</td>
+<td>Une copie s'intitule « User Guide NDA » (sous accord de confidentialité) (EXTRAIT DE RECHERCHE, Scribd).</td>
+</tr>
+<tr>
+<td>Versions</td>
+<td>Plusieurs numéros selon les sites (EXTRAIT DE RECHERCHE) : À VÉRIFIER.</td>
+<td>Numéros contradictoires selon les sites (EXTRAIT DE RECHERCHE) : À VÉRIFIER.</td>
+</tr>
+</tbody>
+</table>
+<p>AVIS, ce qu'il faut en conclure :</p>
+<ul>
+<li>Ces deux outils sont <strong>largement utilisés</strong>, mais leur <strong>origine officielle et leur licence ne sont pas établies</strong> par l'équipe. Avant mai, c'est <strong>une question pour l’atelier</strong> : quelle source accepter pour les télécharger, et sous quelles conditions (même démarche que la licence OCCT en M07 section 8).</li>
+<li>Un mode d'emploi marqué « confidentiel » ou « NDA » ne se lit pas comme une documentation publique : même prudence que G_tests 3.5 (section 14).</li>
+<li><strong>Aucune commande</strong> dans ce cours (voir l'en-tête). G4-06 les écrira, d'après une source officielle, ou ne les écrira pas.</li>
+</ul>
+<p><strong>Flash logiciel ou programmateur ?</strong> (AVIS, d'après PARCOURS G4-06 : « Logiciel (nvflash / amdvbflash), puis programmateur et pince si la carte ne démarre plus »)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Flash logiciel</th>
+<th>Programmateur et pince</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quand</td>
+<td>La carte <strong>démarre</strong> et le système la voit</td>
+<td>La carte <strong>ne démarre plus</strong> (C16)</td>
+</tr>
+<tr>
+<td>Ce qui écrit</td>
+<td>La carte elle-même, pilotée par le logiciel</td>
+<td>Un boîtier USB branché directement sur la puce</td>
+</tr>
+<tr>
+<td>Carte</td>
+<td>Dans le PC, <strong>alimentée</strong></td>
+<td><strong>Débranchée de tout</strong> (section 10)</td>
+</tr>
+<tr>
+<td>Démontage</td>
+<td>Aucun</td>
+<td>Souvent : refroidissement retiré pour atteindre la puce (C16)</td>
+</tr>
+<tr>
+<td>Risque principal</td>
+<td>Coupure ou blocage pendant l'écriture (C16)</td>
+<td>Mauvaise tension, pince à l'envers (sections 4 et 8)</td>
+</tr>
+</tbody>
+</table>
+<p>C16 montre les deux : un flash logiciel qui bloque et tue la carte, puis un programmateur qui la ressuscite, puis le flash logiciel qui « marche parfaitement » (FAIT, cas C16).</p>
+<h2>8. LE PROGRAMMATEUR CH341A ET SA TENSION</h2>
+<p><strong>Programmateur</strong> : un petit boîtier USB qui lit et écrit les <span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puces mémoire</span> (FAIT, cas C16). Le plus courant dans les fils de réparateurs est le <strong>CH341A</strong>, du nom de sa puce USB (cas C16 ; un document de travail de l’atelier). La puce CH341A est faite par WCH (Nanjing Qinheng) et fonctionne en 5 V ou 3,3 V (EXTRAIT DE RECHERCHE, wch-ic.com ; la page produit ouverte le 18/12/2026 ne donnait aucune caractéristique).</p>
+<p><strong>Le problème de tension</strong>, d'après trois sources lues le 18/12/2026 :</p>
+<ul>
+<li><strong>flashrom</strong> (documentation « CH341A/B », lue) : sur la carte noire, « un convertisseur transforme les 5 V de l'USB en 3,3 V, mais malheureusement le CH341A est toujours alimenté en 5 volts » ; il y a donc « une tension d'un peu moins de 5 volts » sur les sorties vers le support de la puce, ce qui est « en général trop pour les entrées des EEPROM et peut les casser » (FAIT, traduit de l'anglais). La page décrit une modification de la carte noire ; elle <strong>ne parle pas du 1,8 V</strong> (FAIT).</li>
+<li><strong>Wikipédia EN « CH341A »</strong> (lue) : « les programmateurs CH341A ne sortent en général que 5 V » ; avec des puces qui demandent 3,3 V sur les lignes de données, « cela peut les casser de façon irréversible » (FAIT). La page ne parle pas du 1,8 V.</li>
+<li><strong>Wiki OpenIPC sur GitHub</strong> (lu) : sur les versions antérieures à « 1.7 », les lignes de données restent à 5 V même quand le cavalier est mis sur 3,3 V (FAIT). La page ne parle pas du 1,8 V.</li>
+</ul>
+<p><strong>Et le 1,8 V ?</strong> Aucune source <strong>lue</strong> ne décrit l'adaptateur 1,8 V du CH341A. Ce qu'on a :</p>
+<ul>
+<li>EXTRAIT DE RECHERCHE (liste de diffusion flashrom, page non lue : elle redirige hors de la liste de sites de ce rédacteur) : un utilisateur a écrit une Winbond « W25Q64.W » (une puce 1,8 V) avec un CH341A <strong>et un adaptateur 1,8 V</strong> ; une autre réponse rappelle que le CH341A est en 5 V ou 3,3 V et qu'il faut « un adaptateur adapté ».</li>
+<li>EXTRAIT DE RECHERCHE (guide d'un projet sur github.io, non ouvert) : le cavalier 3,3 V / 5 V ne suffit pas pour une puce 1,8 V ; il faut un vrai 1,8 V, avec un adaptateur ou une version « 1.7 » à interrupteur 1,8 V.</li>
+<li>AVIS : ces extraits vont dans le même sens que le calcul de la section 4. Mais <strong>quel</strong> adaptateur, <strong>quelle</strong> version de programmateur, et s'il convertit bien <strong>les lignes de données</strong> et pas seulement l'alimentation : <strong>À VÉRIFIER avant achat</strong> (un document de travail de l’atelier le signale déjà).</li>
+</ul>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - MAUVAISE TENSION = PUCE DÉTRUITE. Avant de brancher le programmateur : 1) marquage lu, 2) fiche officielle ouverte, 3) tension de travail ET maximum absolu notés, 4) programmateur ou adaptateur réglé sur CETTE tension, alimentation ET lignes de données. Si tu ne sais pas ce que sort ton programmateur sur ses lignes de données, tu ne branches pas. Pourquoi : une W25Q16JW a un maximum absolu de 2,5 V (FAIT, fiche Winbond) ; un CH341A de base peut sortir près de 5 V sur ses lignes (FAIT, flashrom). La puce n'a pas de deuxième chance, et si tu la grilles, la réparation passe du logiciel à la soudure (puce neuve à poser : M11, niveau 5).</p>
+</blockquote>
+<p><strong>Choisir la puce dans le logiciel.</strong> Dans C16, l'auteur choisit la puce « la plus proche » dans la liste du logiciel : W25Q16 pour une 25Q16JW (FAIT). Ça a marché, mais ce n'est pas une méthode (AVIS, examen C16, corrigé). Le logiciel utilisé : NON DOCUMENTÉ DANS LA SOURCE. <strong>flashrom</strong> est un logiciel libre qui sait piloter le CH341A (FAIT, sa documentation lue) ; sa licence et son usage sur ton système : À VÉRIFIER avant mai. Aucun téléchargement cet hiver.</p>
+<h2>9. LE MONTAGE : PUCE, PINCE, PROGRAMMATEUR, PC</h2>
+<p>Schéma simple (recopie-le)</p>
+<pre><code>  CARTE GRAPHIQUE DÉBRANCHÉE DE TOUT              (pas de 12 V, pas de PCIe)
+  posée sur le tapis antistatique relié à la terre
+   +--------------------------------------------+
+   |    [ puce BIOS ]  &lt;- pince SOIC-8           |
+   |     o 1     8      fil ROUGE sur la patte 1 |
+   +-------|------------------------------------+
+           | nappe
+   [ ADAPTATEUR 1,8 V ]  &lt;- seulement si la fiche dit 1,65-1,95 V
+           |
+   [ PROGRAMMATEUR CH341A ] --- câble USB ---&gt; [ PC de l'atelier ]
+                                               logiciel : LIRE, LIRE, COMPARER,
+                                               puis seulement EFFACER, ÉCRIRE, VÉRIFIER
+</code></pre>
+<p><a href="../VISUELS/SCHEMA_M13_montage_programmateur.svg" target="_blank"><img alt="LE MONTAGE DU PROGRAMMATEUR" src="../VISUELS/SCHEMA_M13_montage_programmateur.svg" /></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>Le même montage au propre (un document de travail de l’atelier), avec l'ordre des gestes de la section 10 : regarde-le après avoir recopié le tien.</p>
+<p>AVIS : dessin à la main. Ce qui compte : <strong>rien d'autre ne nourrit la carte</strong> que le programmateur ; <strong>fil rouge = patte 1</strong> (FAIT, C16) ; l'adaptateur s'intercale <strong>seulement</strong> quand la fiche dit 1,8 V.</p>
+<p><strong>Pince <span class='mot' role='button' tabindex='0' data-p='bios_soic8' title='Voir : puce du BIOS'>SOIC-8</span></strong> : une pince à ressort qui se pose sur les pattes de la puce, <strong>sans dessouder</strong> (FAIT, C16). Il a fallu à l'auteur de C16 « quelques essais » pour bien la poser (FAIT). AVIS : c'est le point faible du montage ; une patte qui touche mal donne des lectures fausses, d'où les deux lectures comparées (section 6).</p>
+<p><strong>Électricité statique</strong> (AVIS) : la carte et le programmateur sont posés sur le <strong>tapis antistatique relié à la terre</strong> (G0-01). Le bracelet est une précaution de plus, utile quand tu tiens la carte démontée à la main près de la puce (M01) ; ce n'est pas une règle absolue de ce module.</p>
+<h2>10. LA PINCE SUR UNE CARTE DÉBRANCHÉE</h2>
+<p><strong>La règle</strong> : la pince se pose sur une carte <strong>débranchée de tout</strong> : pas dans le PC, pas de câble d'alimentation, pas de <span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>peigne</span> dans un emplacement (PROGRAMME S13, encadré ; un document de travail de l’atelier : « carte débranchée de tout » ; C16 : réécriture « carte non alimentée », FAIT).</p>
+<p><strong>Pourquoi</strong> (AVIS, sauf mention) :</p>
+<ul>
+<li>Carte alimentée, la puce est déjà nourrie et pilotée par la carte. Le programmateur et la carte se battraient sur les mêmes fils : lectures fausses, et deux alimentations reliées l'une à l'autre.</li>
+<li>Le programmateur, lui, envoie son alimentation sur la patte 8. Sur la carte, cette patte est reliée à un rail (le rail qui nourrit la puce, 1,8 V ou 3,3 V selon la puce : AVIS). Le programmateur peut donc nourrir <strong>d'autres</strong> pièces que la puce. Sur d'autres appareils, OpenIPC rapporte que l'alimentation passée par la pince peut faire <strong>démarrer le processeur</strong> de l'appareil, ce qui <strong>perturbe la lecture et l'écriture</strong> (FAIT, wiki OpenIPC, à propos de caméras, pas de cartes graphiques). Sur une carte graphique : NON DOCUMENTÉ ; C16 a réussi puce en place.</li>
+<li>Une pince qu'on pose ou qu'on enlève peut riper et toucher deux pattes à la fois. Sur une carte éteinte, ça ne court-circuite rien de vivant (AVIS).</li>
+</ul>
+<p>Ce qu'on ne fait pas : <strong>retirer ou poser la pince programmateur branché à l'USB.</strong> Pourquoi (AVIS) : flashrom décrit des tensions présentes sur les sorties du programmateur branché (FAIT) ; une pince qui glisse pendant ce temps peut relier deux pattes vivantes, c'est un court possible. Ordre (AVIS) : pince posée, vérifiée, <strong>puis</strong> USB ; USB débranché, <strong>puis</strong> pince retirée.</p>
+<h2>11. LA COUPURE DE COURANT PENDANT UN FLASH</h2>
+<p><strong>Ce qui se passe dans la puce</strong> (FAIT, fiche W25Q16JW) :</p>
+<ul>
+<li>L'effacement met toute la zone effacée « à l'état effacé, tout à 1 (FFh) ». Une écriture ne peut se faire que dans une zone déjà effacée.</li>
+<li>La fiche prévient : une coupure inattendue pendant un effacement ou une écriture mise en pause peut <strong>corrompre</strong> les données de la page, du secteur ou du bloc concerné, et recommande de se protéger contre les coupures accidentelles.</li>
+</ul>
+<p><strong>Ce que ça veut dire pour toi</strong> (AVIS) : un flash, c'est <strong>effacer, puis écrire</strong>. Une coupure entre les deux laisse une puce <strong>vide</strong>. Une coupure pendant l'écriture laisse un BIOS <strong>à moitié écrit</strong>. Dans les deux cas, la carte est muette au prochain démarrage (cas C16 : programme bloqué, fermé, carte muette, FAIT).</p>
+<p>Les « coupures » ne sont pas seulement une panne de courant (AVIS) :</p>
+<ul>
+<li>fermer le logiciel parce qu'il « a l'air bloqué » (c'est ce qu'a fait l'auteur de C16, FAIT) ;</li>
+<li>un câble USB qui bouge, une mise en veille du PC, une mise à jour de Windows qui redémarre ;</li>
+<li>éteindre la multiprise par réflexe.</li>
+</ul>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - JAMAIS DE COUPURE PENDANT UN FLASH. Avant d'écrire : PC branché sur le secteur (pas sur batterie faible), mise en veille désactivée, aucune mise à jour en attente, câbles qui ne bougent pas. Pendant : tu ne touches à RIEN, même si la barre ne bouge plus. Pourquoi : PARCOURS G1-05 donne la même règle pour le BIOS de la carte mère, « ne jamais couper pendant » ; une coupure laisse une puce vide ou à moitié écrite (fiche Winbond) et une carte muette (C16). Combien de temps attendre un logiciel qui semble bloqué : NON DOCUMENTÉ ; G4-06 devra le dire.</p>
+</blockquote>
+<p><strong>Et si c'est arrivé ?</strong> (AVIS, d'après C16) : on ne panique pas, on ne rebranche pas dix fois. La carte n'est probablement pas morte : sa puce est mal écrite. Ça se rattrape au programmateur (section 8), <strong>avec ta sauvegarde</strong> (section 6). C'est pour ça que la sauvegarde vient en premier.</p>
+<h2>12. LE BIOS DE MINAGE, LE BIOS MODIFIÉ, LA FAUSSE CARTE</h2>
+<p><strong>BIOS de minage</strong> : un BIOS changé par un mineur de cryptomonnaies pour faire travailler la carte autrement (mémoire, puissance) (AVIS ; <code>CARTE_PANNES_GPU.html</code> : « Cartes reflashées pour le minage »). <strong>BIOS modifié</strong> : tout BIOS qui n'est pas celui d'origine du modèle exact (AVIS). <strong>Fausse carte</strong> : une puce plus ancienne vendue sous un nom plus récent (BANC_TEST, identification).</p>
+<p><strong>Comment on le repère</strong> (FAIT, PARCOURS) :</p>
+<ul>
+<li><strong>P38</strong> « BIOS de minage ou BIOS modifié » : « GPU-Z, comparer à la version d'origine, reprogrammer (G4-06) ».</li>
+<li><strong>G1-09</strong> « Reconnaître une fausse carte ou un BIOS de minage » : « GPU-Z : puce, cœurs, mémoire, version du BIOS comparées à la base TechPowerUp ».</li>
+<li><strong>P39</strong> : mauvais pilote pour la carte (fausse carte vendue sous un autre nom) : « G1-09 avant tout diagnostic ».</li>
+</ul>
+<p><strong>Comparer à quoi ?</strong> (AVIS) Par ordre de confiance :</p>
+<ol>
+<li><strong>Une carte saine du même modèle exact</strong> que tu as mesurée toi-même (fiche du modèle, G3-04) : sa version de BIOS, sa mémoire, ses limites.</li>
+<li><strong>La page du fabricant de la carte</strong> (Zotac, ASUS, Sapphire...) quand elle publie les versions : À VÉRIFIER modèle par modèle.</li>
+<li><strong>La base de TechPowerUp</strong> citée par G1-09. Problème : <strong>techpowerup.com refuse l'équipe</strong> (CONSIGNES) ; et d'après des EXTRAITS DE RECHERCHE, les fichiers y sont envoyés par des utilisateurs, d'abord classés « non vérifiés », et « vérifié » veut dire que l'administrateur a regardé l'envoi et que le BIOS a été vu sur plusieurs cartes. Que tu la consultes toi-même en mai : <strong>décision de l’atelier</strong> (question en fin de rapport).</li>
+</ol>
+<p><strong>Ce qui doit t'alerter dans GPU-Z</strong> (AVIS, exercice 1) : un nom de carte qui ne correspond pas à la puce ou au nombre de cœurs ; une quantité ou un fabricant de mémoire qui ne correspondent pas au modèle ; une version de BIOS différente de celle de la carte saine de référence ; un <strong>fabricant de carte</strong> (« subvendor ») qui n'est pas celui de l'autocollant. Le nom exact des champs de GPU-Z : À VÉRIFIER à l'écran (M07).</p>
+<p><strong>Pour le rachat</strong> (AVIS) : une carte au BIOS de minage n'est pas forcément abîmée ; elle demande seulement de remettre le BIOS d'origine <strong>du modèle exact</strong>. Mais elle a souvent travaillé jour et nuit : M07 (test complet) et M08 (mémoire) passent avant tout verdict.</p>
+<h2>13. LA SIGNATURE DES BIOS NVIDIA RÉCENTS</h2>
+<p>Ce qui a été trouvé (18/12/2026) :</p>
+<ul>
+<li>EXTRAIT DE RECHERCHE (articles de presse de 2023 : Tom's Hardware, Hot Hardware ; techpowerup.com ; pages non ouvertes) : depuis la génération Maxwell (GeForce 900), une <strong>puce de sécurité intégrée</strong> à la <span class='mot' role='button' tabindex='0' data-p='puce_graphique' title='Voir : puce graphique'>puce graphique</span> <strong>vérifie la signature</strong> du BIOS et refuse de démarrer avec un BIOS non autorisé ; des outils publiés en 2023 auraient contourné cette vérification jusqu'aux RTX 20, et seulement le « cross-flash » (BIOS d'une autre marque de la même puce) sur RTX 30 et 40 ; les articles se contredisent sur ce qui est vraiment possible.</li>
+<li>EXTRAIT DE RECHERCHE (Wikipédia EN « Nvidia », page non ouverte) : depuis Maxwell en 2014, NVIDIA exige un micrologiciel <strong>signé</strong> avec sa clé privée pour débloquer toutes les fonctions de ses cartes. AVIS : la phrase vise les micrologiciels chargés par le pilote ; qu'elle couvre le BIOS de la carte : NON DOCUMENTÉ.</li>
+<li><strong>Dans une source LUE par l'équipe : NON DOCUMENTÉ.</strong></li>
+</ul>
+<p>Ce que l'équipe en tire (AVIS, à revoir si G4-06 trouve une source officielle) :</p>
+<ul>
+<li><strong>Tu ne modifies jamais un BIOS toi-même.</strong> Tu remets un BIOS <strong>d'origine</strong>, du <strong>modèle exact</strong>. Pourquoi : un BIOS modifié peut être refusé par une carte récente (presse, non vérifié), et une carte vendue avec un BIOS bricolé est une carte que l'acheteur ne peut plus faire suivre par le fabricant (HYPOTHÈSE).</li>
+<li><strong>Pas de cross-flash</strong> (BIOS d'une autre marque) sur une carte de client ou à revendre. C16 est exactement ça (KFA2 sur une Zotac) : l'auteur lui-même prévient « ne modifie rien que tu ne peux pas réparer ou remplacer » (FAIT, C16).</li>
+</ul>
+<h2>14. FICHIERS BIOS ET OUTILS : SOURCES SÛRES SEULEMENT</h2>
+<p><strong>D'où peut venir un fichier BIOS</strong> (AVIS, du plus sûr au moins sûr) :</p>
+<ol>
+<li><strong>Ta propre sauvegarde de cette carte</strong> (section 6). Rien n'est plus exact.</li>
+<li><strong>L'autre BIOS de la même carte</strong> (double BIOS, section 5), une fois sauvegardé.</li>
+<li><strong>Ta sauvegarde d'une carte saine du même modèle exact</strong> (même fabricant, même référence, même mémoire).</li>
+<li><strong>Le site du fabricant de la carte</strong>, quand il publie une mise à jour pour ce modèle (À VÉRIFIER : tous ne le font pas).</li>
+<li><strong>Une bibliothèque en ligne</strong> (TechPowerUp) : fichiers envoyés par des utilisateurs, beaucoup « non vérifiés » (EXTRAIT DE RECHERCHE, section 12) ; site interdit à l'équipe. Dernier recours, seulement si l’atelier le décide, jamais pour une carte de client sans le lui dire.</li>
+</ol>
+<p>Ce qu'on ne fait pas : un BIOS reçu par un forum, un Discord ou un inconnu. Pourquoi : on ne sait ni ce qu'il contient ni pour quelle carte il a été lu (AVIS).</p>
+<p><strong>Outils internes ou fuités : NON RECOMMANDÉS</strong> (FAIT, G_tests 3.5 ; M07 section 8) :</p>
+<ul>
+<li>MODS, l'outil de diagnostic interne de NVIDIA : une copie circule sur des chaînes de réparation et des serveurs Discord ; une documentation est marquée « NVIDIA CONFIDENTIAL » ; un article de PC Gamer avertit que la copie qui circule vient de milieux douteux, avec un risque de <strong>logiciel malveillant</strong> ; il n'est <strong>pas publiquement licencié</strong>. À ne pas utiliser.</li>
+<li>Même règle pour les versions « débloquées » ou « modifiées » d'un outil de flash. EXTRAIT DE RECHERCHE : igorslab.de (site interdit à l'équipe) titre sur une « version modifiée de l'outil amdvbflash » pour les cartes AMD récentes ; un article d'un site de téléchargement prévient que ces versions contournent des contrôles et rendent un mauvais flash plus facile. AVIS : NON RECOMMANDÉ, pour les mêmes raisons que MODS.</li>
+<li>Un mode d'emploi marqué « Confidential » ou « NDA » (section 7) : même famille de problème.</li>
+</ul>
+<p><strong>Pourquoi</strong> (AVIS) : un outil d'origine douteuse sur le PC de l'atelier, c'est un risque pour tout ce qui est dessus ; un outil utilisé hors licence fragilise ta parole devant un acheteur (M07 section 8) ; et un outil qui contourne les contrôles de la carte retire justement le garde-fou qui t'empêche d'écrire le mauvais BIOS.</p>
+<h2>15. L'ACTIVITÉ SPI AU DÉMARRAGE (NIVEAU 5)</h2>
+<p>Quand les tensions de la carte sont présentes mais qu'il n'y a pas d'image, une des vérifications listées est « l'<strong>activité SPI de la <span class='mot' role='button' tabindex='0' data-p='bios_soic8' title='Voir : puce du BIOS'>puce BIOS</span> au démarrage</strong> » (FAIT, G_tests 3.1, point 4, d'après le guide PNW Computers, SOURCES S20, source unique). Avec le quartz 27 MHz, les paires PCIe et la ligne de réinitialisation, c'est le guide <strong>G5-03</strong> (« Oscilloscope, quartz 27 MHz, diode sur le <span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>peigne</span> », FAIT, PARCOURS), <strong>niveau 5</strong>.</p>
+<p>AVIS : ça veut dire regarder à l'<strong>oscilloscope</strong> si l'horloge et les données de la puce bougent pendant que la carte s'allume (la « conversation » SPI de la section 2). Si la puce n'est jamais lue, le problème est avant elle (alimentation de la puce, <span class='mot' role='button' tabindex='0' data-p='puce_graphique' title='Voir : puce graphique'>puce graphique</span>) ; si elle est lue mais que rien ne vient, son contenu est suspect.</p>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - C'est une mesure sur carte ALIMENTÉE. Ce n'est pas un geste de débutant (CONSIGNES, règle 7) : niveau 5, après G5-03 écrit et relu, jamais cet hiver, jamais en mai avant les niveaux 3 et 4. Pourquoi : une sonde qui ripe sur une carte sous tension relie deux pattes vivantes ; c'est la puce, ou plus, qui part.</p>
+</blockquote>
+<p>La page PNW elle-même n'a pas été relue pour ce module : son adresse redirige maintenant vers un autre domaine, hors de la liste de sites de ce rédacteur (noté au rapport). Le contenu cité vient de G_tests 3.1 et de SOURCES S20, déjà dans le dépôt.</p>
+<hr />
+<h2>16. MOTS DU MODULE (POUR TON CARNET)</h2>
+<p>BIOS de la carte - VBIOS - micrologiciel - mémoire flash - SPI - /CS (sélection) - DO, DI (données) - CLK (horloge) - /WP (protection en écriture) - /HOLD, /RESET - VCC - GND - <span class='mot' role='button' tabindex='0' data-p='bios_soic8' title='Voir : puce du BIOS'>SOIC-8</span> - patte 1 - point de la patte 1 - marquage - fiche technique - plage de travail (operating range) - maximum absolu (absolute maximum rating) - 1,8 V (1,65 à 1,95 V) - 3,3 V (2,7 à 3,6 V) - double BIOS - interrupteur de BIOS - sauvegarde - lecture - effacement (FFh) - écriture - vérification - flash logiciel - nvflash - amdvbflash - programmateur - CH341A - adaptateur 1,8 V - lignes de données - pince SOIC-8 - fil rouge - flashrom - BIOS de minage - BIOS modifié - cross-flash - fausse carte - subvendor - signature du BIOS - bibliothèque de BIOS - vérifié / non vérifié - outil fuité - activité SPI - oscilloscope.</p>
+<h2>17. CE QUE TU NE FAIS PAS (RÉSUMÉ)</h2>
+<table>
+<thead>
+<tr>
+<th>Tu ne fais pas</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Écrire sans avoir lu la puce deux fois</td>
+<td>Sans sauvegarde comparée, aucun retour en arrière (section 6).</td>
+</tr>
+<tr>
+<td>Brancher sans avoir lu la tension sur la fiche</td>
+<td>Une lettre (JW / JV) sépare 1,8 V de 3,3 V ; 2,5 V de maximum absolu (section 4).</td>
+</tr>
+<tr>
+<td>Poser la pince sur une carte branchée</td>
+<td>Deux sources d'alimentation sur les mêmes fils (section 10).</td>
+</tr>
+<tr>
+<td>Fermer le logiciel pendant un flash</td>
+<td>C'est ce qui a tué la carte de C16 (section 11).</td>
+</tr>
+<tr>
+<td>Mettre le BIOS d'une autre marque</td>
+<td>Pari ; C16 ; signature (section 13).</td>
+</tr>
+<tr>
+<td>Télécharger un outil « débloqué » ou fuité</td>
+<td>G_tests 3.5 (section 14).</td>
+</tr>
+<tr>
+<td>Apprendre sur une carte de client</td>
+<td>Un flash raté = une carte morte (section 19).</td>
+</tr>
+</tbody>
+</table>
+<h2>18. EXERCICES (SANS OUTIL)</h2>
+<h3>EXERCICE 1 - UNE FICHE GPU-Z DÉCRITE (20 MIN)</h3>
+<p><strong>DONNÉES INVENTÉES par l'équipe pour l'exercice.</strong> Une carte arrive, vendue « RTX 3060 Ti, marque A, jamais minée ». L'autocollant au dos dit « marque A ». Ta fiche du modèle (relevée sur une carte saine du même modèle, inventée aussi) dit : BIOS version 94.04.25.00.XX, mémoire 8 Go GDDR6 Samsung, fabricant de carte « marque A ».</p>
+<p>Ce que montre GPU-Z sur la carte reçue (inventé) :</p>
+<ul>
+<li>Nom : NVIDIA GeForce RTX 3060 Ti</li>
+<li>Version du BIOS : 94.04.3A.00.YY</li>
+<li>Mémoire : 8192 Mo GDDR6 (Samsung)</li>
+<li>Fabricant de la carte (subvendor) : « marque B »</li>
+<li>Lien PCIe : x16 4.0 en charge</li>
+</ul>
+<p>Questions : a. Qu'est-ce qui est conforme ? b. Qu'est-ce qui est suspect ? c. Que fais-tu avant tout autre test ?</p>
+<p>Corrigé (AVIS, d'après P38, G1-09 et section 12) :
+a. Nom, mémoire (quantité, type, fabricant) et lien PCIe sont conformes à la fiche du modèle.
+b. <strong>Deux choses</strong> : la <strong>version du BIOS</strong> n'est pas celle de la carte saine de référence, et le <strong>fabricant de carte</strong> lu par GPU-Z (« marque B ») n'est pas celui de l'autocollant (« marque A »). Hypothèse la plus simple : un BIOS d'une autre marque a été écrit sur la carte (cross-flash, comme dans C16), peut-être pour le minage. Ce n'est pas une preuve : le BIOS de référence peut aussi avoir été mis à jour par le fabricant (À VÉRIFIER sur sa page).
+c. <strong>Sauvegarder le BIOS actuel</strong> tel qu'il est (même suspect), noter tout dans la fiche d'entrée, puis faire le test complet (M07). Remettre un BIOS d'origine du modèle exact = G4-06, plus tard, avec la sauvegarde d'une carte saine du même modèle (section 14).</p>
+<h3>EXERCICE 2 - DEUX BIOS À COMPARER (15 MIN)</h3>
+<p><strong>DONNÉES INVENTÉES.</strong> Tu as lu deux fois la puce de la carte morte au programmateur. Puis tu as un fichier trouvé sur le disque d'un ami, « même modèle ».</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Lecture 1</th>
+<th>Lecture 2</th>
+<th>Fichier de l'ami</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Taille</td>
+<td>2 097 152 octets</td>
+<td>2 097 152 octets</td>
+<td>2 097 152 octets</td>
+</tr>
+<tr>
+<td>Empreinte (somme de contrôle)</td>
+<td>7A3F...</td>
+<td>7A3F...</td>
+<td>C019...</td>
+</tr>
+<tr>
+<td>Version lisible dans le fichier</td>
+<td>94.02.42.40.XX</td>
+<td>94.02.42.40.XX</td>
+<td>94.02.42.80.ZZ</td>
+</tr>
+</tbody>
+</table>
+<p>Questions : a. La pince tenait-elle ? b. Pourquoi la taille de 2 097 152 octets est-elle normale pour une W25Q16JW ? c. Le fichier de l'ami peut-il remplacer ta sauvegarde ?</p>
+<p>Corrigé :
+a. <strong>Oui</strong> : les deux lectures ont la même empreinte. Si elles différaient, tu reposerais la pince et relirais avant toute autre chose (section 6).
+b. La W25Q16JW fait <strong>16 mégabits = 2 mégaoctets</strong> (FAIT, fiche Winbond : « 16M-bit / 2M-byte »). ESTIMATION : 2 x 1 024 x 1 024 = 2 097 152 octets. Un fichier lu d'une autre taille voudrait dire une mauvaise puce choisie dans le logiciel (AVIS).
+c. <strong>Non.</strong> Version différente, empreinte différente : ce n'est pas le même BIOS. Ta sauvegarde est le BIOS exact de cette carte ; celui de l'ami, une supposition (section 14). Tu gardes les deux fichiers, rangés et nommés, et tu n'écris rien sans décision.</p>
+<h3>EXERCICE 3 - LA SAUVEGARDE EN 5 ÉTAPES, À REMETTRE EN ORDRE (10 MIN)</h3>
+<p>Range ces étapes dans le bon ordre :</p>
+<ul>
+<li>A. Comparer les deux lectures : identiques ?</li>
+<li>B. Lire le marquage de la puce et trouver sa tension sur la fiche officielle.</li>
+<li>C. Ranger la copie en deux endroits, avec une fiche texte.</li>
+<li>D. Carte débranchée de tout, pince posée, fil rouge sur la patte 1, puis USB branché.</li>
+<li>E. Lire la puce deux fois dans deux fichiers.</li>
+</ul>
+<p>Corrigé : <strong>B, D, E, A, C.</strong> Pourquoi B avant D : la tension se choisit <strong>avant</strong> de brancher quoi que ce soit (section 4). Pourquoi A avant C : une copie fausse rangée en deux endroits reste fausse. Ensuite seulement, et seulement si une écriture est décidée : effacer, écrire, <strong>vérifier</strong> (C16), selon G4-06. Compare à G4-06 quand il sera écrit.</p>
+<h3>EXERCICE 4 - LIRE LE MARQUAGE, TROUVER LA TENSION (25 MIN)</h3>
+<p>Pour chaque marquage, écris : fabricant, référence complète probable, tension de travail, et la source de ta réponse.</p>
+<ol>
+<li>25Q16JWNIQ</li>
+<li>25Q16JVSIQ</li>
+<li>MX25U6432F</li>
+<li>25Q16JWSIQ</li>
+<li>GD25LQ16E</li>
+</ol>
+<p>Corrigé :</p>
+<ol>
+<li>Winbond (le « W » n'est pas gravé), <strong>W25Q16JWSNIQ</strong>, <span class='mot' role='button' tabindex='0' data-p='bios_soic8' title='Voir : puce du BIOS'>SOIC-8</span> 150 mil, <strong>1,65 à 1,95 V</strong>, maximum absolu 2,5 V (FAIT, fiche W25Q16JW, sections 9 et 11). C'est la puce de C16.</li>
+<li>Winbond, <strong>W25Q16JVSSIQ</strong>, SOIC-8 208 mil, <strong>2,7 à 3,6 V</strong> (FAIT, fiche W25Q16JV). Piège : une seule lettre la sépare du n° 1.</li>
+<li>Macronix, <strong>MX25U6432F</strong>, 64 mégabits, « U » = <strong>1,65 à 2,0 V</strong>, maximum absolu 2,5 V (FAIT, fiche Macronix). Référence complète avec boîtier : À VÉRIFIER sur la puce (lignes suivantes du marquage).</li>
+<li>Winbond, <strong>W25Q16JWSSIQ</strong>, SOIC-8 208 mil, <strong>1,65 à 1,95 V</strong> (FAIT, fiche W25Q16JW, tableau des marquages).</li>
+<li>GigaDevice, GD25LQ16E, <strong>1,65 à 2,0 V</strong> d'après un EXTRAIT DE RECHERCHE (fiche non ouverte) : <strong>réponse NON VÉRIFIÉE</strong>. En mai, tu ouvres la fiche avant de brancher.</li>
+</ol>
+<p>Seuil (AVIS, proposé, pas mesuré) : 5 sur 5 pour les tensions. Ici, une erreur, c'est une puce grillée.</p>
+<h3>EXERCICE 5 - SITUATIONS À JUGER (20 MIN)</h3>
+<p>Pour chacune : que fais-tu, et <strong>pourquoi</strong> ?</p>
+<p>a. Mai. Une carte de client ne donne pas d'image. Elle a un petit interrupteur sur le bord.
+b. Le flash logiciel est à 60 % depuis vingt minutes. Tu as envie de fermer le logiciel.
+c. La puce est marquée « 25Q16JW... ». Ton programmateur n'a pas d'adaptateur 1,8 V. Le client est pressé.
+d. Un inconnu sur un forum te propose « le bon BIOS » pour la carte, et un outil « débloqué » pour l'écrire.
+e. Tu veux t'entraîner à écrire un BIOS. Tu as la carte saine du banc et la carte morte.
+f. Tu as posé la pince. La carte est encore dans le banc, le banc est éteint mais branché à la multiprise.</p>
+<p>Corrigé (AVIS, d'après les sections citées) :
+a. D'abord A01 dans l'ordre : loupe, mesures à froid (c01 à c13), banc. Si la carte n'est pas vue au banc : <strong>banc coupé</strong>, tu notes la position d'origine, tu essaies l'autre position, tu redémarres (A01, c19 ; section 5). Pourquoi : une carte sans image peut cacher un court ; aucune carte ne va au banc sans mesure à froid (G0-04 r06).
+b. <strong>Tu ne touches à rien.</strong> Fermer le logiciel, c'est ce qui a tué la carte de C16 (section 11). Combien de temps attendre : NON DOCUMENTÉ, G4-06 le dira ; en attendant, tu attends.
+c. <strong>Tu ne branches pas.</strong> Une W25Q16JW a un maximum absolu de 2,5 V (section 4). Pas d'adaptateur = pas d'écriture. Le client attend, sa carte vit.
+d. <strong>Non aux deux.</strong> Fichier d'origine inconnue (section 14), outil hors licence et peut-être piégé (G_tests 3.5).
+e. <strong>Sur la carte saine : lire et sauvegarder seulement. Écrire : sur la carte morte d'abord</strong>, puis la carte saine seulement si G4-06 le prévoit (PROGRAMME S13 : « lire et sauvegarder le BIOS de la carte saine du banc ; flash seulement après G4-06 » ; PARCOURS, principe : niveau suivant seulement après du matériel « qui ne coûte rien »). Pourquoi : la carte saine est ta référence de banc ; la perdre, c'est perdre ton étalon.
+f. <strong>Tu retires la pince, tu sors la carte du banc</strong>, tu la poses sur le tapis, puis tu reposes la pince (section 10). « Éteint » n'est pas « débranché ».</p>
+<h2>19. CAS CLINIQUE DE LA SEMAINE : C16</h2>
+<p>Fais d'abord l'examen l’examen du cas C16, SANS avoir lu le cas. Ensuite seulement, lis le récit du cas C16 (document de travail de l’atelier). <strong>Pourquoi :</strong> dans l'autre sens, l'examen mesure ta mémoire, pas ton raisonnement.</p>
+<p>Ce que ce cas t'apprend pour M13 (AVIS, sauf mention) :</p>
+<ul>
+<li><strong>Une carte « morte » peut être une carte saine au programme cassé.</strong> Une RTX 3090 muette, revenue sans changer une seule pièce (FAIT, C16).</li>
+<li><strong>La panne est née d'un flash logiciel interrompu</strong>, sur un BIOS d'une autre marque (FAIT, C16). Les deux règles de ce module y sont : pas de coupure, pas de BIOS d'une autre marque.</li>
+<li><strong>L'ordre au programmateur</strong> : lecture, effacement, écriture, vérification (FAIT, C16). Ce module ajoute : <strong>deux</strong> lectures comparées avant d'effacer.</li>
+<li><strong>Le doute du cas est levé par la fiche</strong> : la puce « 25Q16JWNIQ » est une W25Q16JWSNIQ, <strong>1,65 à 1,95 V</strong>, maximum absolu <strong>2,5 V</strong> (FAIT, fiche Winbond lue le 18/12/2026, section 4 de ce module). L'auteur ne parle d'aucun adaptateur 1,8 V (FAIT, C16). Donc, ou il a omis un détail, ou il a écrit une puce 1,8 V avec un programmateur à 3,3 V (voire 5 V sur les lignes) et elle a survécu. <strong>On ne sait pas lequel.</strong> Ce n'est <strong>pas</strong> une permission : une puce qui survit une fois au-dessus de son maximum absolu peut en sortir affaiblie, et la suivante peut mourir (AVIS ; la fiche dit seulement que l'exposition au-delà « peut causer un dommage permanent »).</li>
+<li><strong>Pour l'Atelier</strong> : un flash raté sur une carte de client = une carte morte entre tes mains. D'où l'ordre de mai : lire et sauvegarder la carte saine, écrire d'abord sur la carte morte (section 20).</li>
+</ul>
+<h2>20. À SAVOIR FAIRE À LA FIN (À VOIX HAUTE, SANS NOTES)</h2>
+<ul>
+<li>[ ] Dire en deux phrases ce qu'est le BIOS de la carte et ce que fait une carte dont le BIOS est abîmé.</li>
+<li>[ ] Dessiner la puce <span class='mot' role='button' tabindex='0' data-p='bios_soic8' title='Voir : puce du BIOS'>SOIC-8</span> vue de dessus : patte 1, sens de comptage, VCC (8), GND (4).</li>
+<li>[ ] Décoder « 25Q16JWNIQ » et « 25Q16JVSIQ », donner leur tension et dire pourquoi une lettre change tout.</li>
+<li>[ ] Expliquer pourquoi un CH341A de base est dangereux pour une puce 1,8 V (alimentation ET lignes de données).</li>
+<li>[ ] Réciter la sauvegarde en 5 étapes (exercice 3) et dire pourquoi on lit deux fois.</li>
+<li>[ ] Dire la différence entre flash logiciel et programmateur, et quand on prend l'un ou l'autre.</li>
+<li>[ ] Dire ce qu'on fait d'une carte double BIOS sans image (et banc dans quel état).</li>
+<li>[ ] Dire comment on soupçonne un BIOS de minage, et d'où doit venir un fichier BIOS.</li>
+<li>[ ] Dire pourquoi les outils fuités ou « débloqués » sont exclus.</li>
+</ul>
+<p>Contrôle : la page de questions M13 (questions dans le fichier de questions de l’école). PROGRAMME, section 2 : acquis à 4 bonnes réponses sur 5 et l'exercice juste (AVIS : seuil proposé, pas mesuré). Pour ce module, l'exercice 4 (tensions) doit être juste à 100 %.</p>
+<h2>21. CE QUI ATTEND MAI (À L'ÉTABLI)</h2>
+<p>Dans cet ordre :</p>
+<ol>
+<li><strong>G1-07 et G1-09 sur la carte saine du banc</strong> : relever dans GPU-Z la version du BIOS, la mémoire, le fabricant de carte. Les écrire dans la fiche du modèle (G3-04).</li>
+<li><strong>Sauvegarder le BIOS de la carte saine</strong> (lecture seule, par logiciel si la carte le permet), en deux endroits, nommé. <strong>Aucune écriture.</strong></li>
+<li><strong>Sur la carte morte</strong> : repérer la puce au microscope, photographier le marquage, ouvrir la fiche officielle, noter la tension. Si un programmateur est acheté (et l'adaptateur que la fiche exige) : lire la puce deux fois, comparer.</li>
+<li><strong>G4-06 « Reprogrammer le BIOS de la carte »</strong> (niveau 4), quand il sera écrit au format d’un document de travail de l’atelier, avec des commandes tirées d'une source officielle : premières écritures <strong>sur la carte morte</strong>.</li>
+<li><strong>Compétence <code>flash_bios</code></strong> notée dans l'Atelier. Pas de flash sur une carte de client avant.</li>
+<li>Plus tard, niveau 5 : <strong>G5-03</strong> (activité SPI à l'oscilloscope, quartz 27 MHz).</li>
+</ol>
+<p>Avant mai (questions pour l’atelier, pas pour toi seul) : quelle source accepter pour nvflash et amdvbflash, et sous quelle licence ; la base TechPowerUp de G1-09 est-elle permise en consultation ; quel programmateur et quel adaptateur 1,8 V (À VÉRIFIER, un document de travail de l’atelier).</p>
+<p>GUIDES ET ARBRES DU PARCOURS PRÉPARÉS : G1-09, G4-06, G5-03 ; A01 (étape c19), A08, A09, A11 ; P38, P39 ; même règle que G1-05 ; compétence <code>flash_bios</code>.</p>
+<h2>22. SOURCES</h2>
+<ul>
+<li>Winbond, « W25Q16JW, 1.8V 16M-bit serial flash memory », fiche technique, révision G, 30/06/2021, https://www.winbond.com/resource-files/W25Q16JW%20RevG%2006302021%20Plus.pdf , EN ANGLAIS, <strong>lue le 18/12/2026</strong> (texte extrait du PDF : plage 1,65-1,95 V ; maximum absolu VCC -0,6 à 2,5 V, autres pattes jusqu'à VCC + 0,4 V ; brochage <span class='mot' role='button' tabindex='0' data-p='bios_soic8' title='Voir : puce du BIOS'>SOIC-8</span> section 3.3 ; « W = 1.65V to 1.95V » ; marquages 25Q16JWNIQ et 25Q16JWSIQ ; effacement à FFh ; coupure pendant une pause d'effacement ou d'écriture ; 100 000 cycles ; 20 ans ; 16 Mbit / 2 Mo).</li>
+<li>Winbond, page produit « W25Q-JW », https://www.winbond.com/hq/product/code-storage-flash/qspi-nor/w25q-jw , lue le 18/12/2026 (« Voltage: 1.8V »).</li>
+<li>Winbond, « W25Q16JV », fiche technique, révision D, 12/08/2016, https://www.winbond.com/resource-files/w25q16jv%20spi%20revd%2008122016.pdf , EN ANGLAIS, <strong>lue le 18/12/2026</strong> (2,7 à 3,6 V ; maximum absolu VCC 4,6 V ; marquages 25Q16JVNIQ, 25Q16JVSIQ).</li>
+<li>Macronix, « MX25U6432F, 1.8V, 64Mb », fiche technique, révision 1.2, 03/12/2025, https://www.macronix.com/Lists/Datasheet/Attachments/9209/MX25U6432F,%201.8V,%2064Mb,%20v1.2.pdf , EN ANGLAIS, <strong>lue le 18/12/2026</strong> (1,65 à 2,0 V ; maximum absolu VCC 2,5 V ; brochage 8 pattes ; « 25U: Serial NOR Flash (1.65V-2.0V) »).</li>
+<li>flashrom, documentation « CH341A/B », https://www.flashrom.org/supported_hw/supported_prog/ch341ab.html , EN ANGLAIS, <strong>lue le 18/12/2026</strong> (5 V sur les sorties de la carte noire, risque de casser les EEPROM ; pas de 1,8 V).</li>
+<li>Wikipédia EN, « CH341A », https://en.wikipedia.org/wiki/CH341A , <strong>lue le 18/12/2026</strong>.</li>
+<li>OpenIPC wiki (GitHub), « hardware-programmer-ch341a-voltage-fix », https://github.com/OpenIPC/wiki/blob/master/en/hardware-programmer-ch341a-voltage-fix.md , EN ANGLAIS, <strong>lue le 18/12/2026</strong> (lignes à 5 V avant la version 1.7 ; alimentation par la pince qui peut faire démarrer le processeur de l'appareil). Documentation seulement, rien téléchargé.</li>
+<li>WCH, page produit CH341, https://www.wch-ic.com/products/CH341.html , ouverte le 18/12/2026 : aucune caractéristique lisible ; 5 V / 3,3 V en EXTRAIT DE RECHERCHE.</li>
+<li>EXTRAITS DE RECHERCHE du 18/12/2026 (pages non ouvertes) : nvflash (guru3d, softpedia, paquet AUR) ; amdvbflash (majorgeeks, sourceforge, Scribd « User Guide NDA », amd.com bulletin de sécurité « AMD Video BIOS Vulnerabilities ») ; signature des BIOS NVIDIA (Tom's Hardware, Hot Hardware, techpowerup.com, août 2023 ; Wikipédia EN « Nvidia ») ; bibliothèque de BIOS TechPowerUp (« unverified uploads », forum techpowerup.com) ; GPU-Z et sauvegarde du BIOS (forum techpowerup.com) ; GigaDevice GD25LQ et GD25Q (gigadevice.com) ; Macronix MX25L 3 V (macronix.com) ; liste de diffusion flashrom (adaptateur 1,8 V) ; igorslab.de (version modifiée d'amdvbflash).</li>
+<li>PNW Computers, « GPU card diagnostics » : <strong>non relue</strong> (l'adresse redirige vers un autre domaine, hors de la liste de ce rédacteur) ; citée à travers G_tests 3.1 et SOURCES S20.</li>
+<li>Fichiers du dépôt : un document de travail de l’atelier, le module M02 (section 8), le module M04 (rail 1,8 V), le module M07 (GPU-Z, section 8 licences), le module M10 (modèle), un document de travail de l’atelier (3.1, 3.5), la carte des pannes de l’atelier (« BIOS corrompu »), l’étude du banc de test de l’atelier, cas C16 et son examen un fichier de données de l’école.</li>
+<li>un document de travail de l’atelier (G1-05, G1-09, G3-04, G4-06, G5-03, A08, A09, A11, P38, P39, principe des niveaux), l’arbre A01 (étape c19), un document de travail de l’atelier, lus le 18/12/2026.</li>
+</ul><div id='fenetre-piece' class='voile' hidden><div class='fen' role='dialog' aria-modal='true' aria-labelledby='fp-titre'><div id='fp-corps'></div><button id='fp-fermer' class='fermer'>FERMER</button></div></div><script>var PIECES={"puce_graphique": {"mot": "puce graphique", "anglais": "GPU / die", "definition": "Le cerveau de la carte : le gros carré au centre, qui fait tous les calculs de l'image.", "image": "PIECES/PIECE_puce_graphique.png", "ressemble": "Un carré de silicium posé au milieu d'un carré plus grand (son substrat), entouré d'une couronne de petits condensateurs (M02 section 6). Sur la carte d'école, la puce AD107 fait 159 mm² (M09 section 1), soit environ 1,3 cm de côté : à peu près un timbre-poste (AVIS).", "reconnaitre": "Au centre de la carte, entourée des puces mémoire. C'est elle qui reçoit la pâte thermique, radiateur démonté (M02 section 6, M09 section 3).", "sert": "Elle calcule l'image. Image de M08 : la puce est un cuisinier, la mémoire est son plan de travail. Elle vit sur le rail du cœur, environ 1 V (M04).", "meurt": "Elle meurt par un court-circuit dans le silicium. Cause citée : un MOSFET haut en court qui lui a envoyé 12 V au lieu d'environ 1 V ; la puce est alors « probablement morte » (source unique). À froid : 0 ohm entre le 12 V et la self du cœur. Hors de portée : la carte devient donneuse probable (M15 section 6).", "module": "M02 section 6, M09 sections 1 et 9, M15 section 6", "etroit": "ETROIT/PIECE_puce_graphique.png"}, "substrat": {"mot": "substrat", "anglais": "substrate / package", "definition": "La petite plaque sur laquelle la puce graphique est collée, et qui la relie au circuit par ses billes.", "image": "PIECES/PIECE_puce_graphique.png", "ressemble": "Un carré plus grand que la puce, tout autour d'elle (vert sur le modèle 3D). Sur le modèle 3D : environ 3 cm de côté, un peu plus grand qu'une pièce de 2 euros (AVIS), avec de petits composants posés dessus.", "reconnaitre": "Le cadre autour de la puce graphique. M15 le dessine dans la coupe sous le nom « support de la puce », entre le silicium et les billes.", "sert": "Il fait le lien entre la puce, minuscule, et le circuit imprimé : il porte la puce en haut et les billes de soudure en dessous (M15 section 7).", "meurt": "Les modules citent un « dégât visible sur la puce ou sur son support » parmi les signes d'une puce morte (M15 section 6). Il craint aussi l'air chaud soufflé en passant (M11, exercice 2, point g).", "module": "M15 sections 6 et 7, M11 section 15 (exercice 2)", "etroit": "ETROIT/PIECE_puce_graphique.png"}, "billes": {"mot": "billes de soudure", "anglais": "solder balls / BGA", "definition": "Une grille de petites boules de soudure sous la puce : ce sont ses pattes. On ne les voit pas.", "image": "SCHEMA_M15_puce_sur_billes.svg", "ressemble": "Une grille de petites boules d'étain, toutes pareilles, cachées sous la puce graphique et sous chaque puce mémoire. Invisible à la loupe, la puce posée (M15 section 7).", "reconnaitre": "Tu ne les vois jamais sur une carte montée : seulement sur le schéma en coupe de M15 ou sur une puce retirée. Leur contrôle se fait aux rayons X (M15 section 7).", "sert": "Elles relient électriquement chaque contact de la puce au circuit imprimé, à la place des pattes (boîtier BGA, M15 section 7).", "meurt": "Une bille fêlée touche à froid et lâche à chaud : artefacts ou écran noir qui apparaissent à chaud et changent quand on appuie sur la carte. Refusion temporaire, rebillage : hors programme en 2027 (M15 section 7).", "module": "M15 section 7, M08 section 10"}, "puces_memoire": {"mot": "puce mémoire", "anglais": "VRAM / GDDR6 memory chip", "definition": "Les puces carrées autour de la puce graphique : la mémoire de travail de la carte (la VRAM).", "image": "PIECES/PIECE_puces_memoire.png", "ressemble": "Des rectangles plats et sombres, tous identiques, avec un marquage gravé (H56G42AS6DX014 sur la carte d'école, M08). Sur le modèle 3D : environ 14 x 11 mm, à peu près un ongle de pouce (AVIS). Carte d'école : 4 puces GDDR6 de 2 Go (M02 section 7).", "reconnaitre": "Collées tout autour de la puce graphique, en couronne, avec des pistes courtes (M08 section 1). Zone violette de R1. Sur une grosse carte (RTX 3090), il y en a aussi au dos (M02 section 7).", "sert": "Ranger ce que la puce calcule : textures, image en cours. Chaque puce porte un morceau du bus : 4 puces de 32 bits = bus de 128 bits sur la carte d'école (M08 section 3).", "meurt": "Erreurs mémoire, artefacts dispersés (petits carrés, points). Souvent trop chaude (pads secs). Attention : « erreur sur F0 » ne veut pas dire « F0 est morte » (cas C14). La changer = niveau 5 (M08 sections 3, 4, 9 et 10).", "module": "M02 section 7, M08 sections 1, 3, 4, 9 et 10", "etroit": "ETROIT/PIECE_puces_memoire.png"}, "mosfet": {"mot": "MOSFET", "anglais": "MOSFET / power stage / DrMOS", "definition": "Un interrupteur électronique sans pièce qui bouge. Il hache le 12 V très vite pour en faire environ 1 V.", "image": "PIECES/PIECE_mosfet.png", "ressemble": "Un petit boîtier noir et plat. Ses contacts sont au ras du boîtier, sur le bord, et un grand pad est soudé dessous, invisible (M11 section 8). Sur le modèle 3D : 4 petits contacts visibles d'un seul côté ; environ 5 x 6 mm, la moitié d'un ongle (AVIS).", "reconnaitre": "Juste à côté des selfs, dans l'étage d'alimentation : deux par phase (un haut, un bas), ou un seul boîtier par phase si c'est un DrMOS (M04 sections 4 et 5). Point 3 de R2.", "sert": "Le MOSFET haut envoie le 12 V vers la self, le MOSFET bas laisse la self pousser son courant depuis la masse. Image de M04 : un robinet qu'on ouvre et ferme très vite.", "meurt": "En court : il reste un fil. Court franc sur le 12 V (cas C01, C11). Un MOSFET haut en court met le 12 V sur la puce : 0 ohm entre 12 V et self du cœur. Le changer = niveau 5 (M04 section 8, M11 section 8).", "module": "M02 section 5, M04 sections 4, 5 et 8, M11 section 8", "etroit": "ETROIT/PIECE_mosfet.png"}, "self": {"mot": "self", "anglais": "inductor / choke", "definition": "Le petit cube (gris ou noir selon la carte) de l'étage d'alimentation. Il lisse le courant haché par les MOSFET.", "image": "PIECES/PIECE_self.png", "ressemble": "Un petit cube (M02 section 5 le dit gris ; sur le modèle 3D, il est presque noir), avec un capot métallique (M06 section 6) et deux pattes soudées visibles sur les côtés (M04 section 6). Sur le modèle 3D : environ 8 x 10 mm, un ongle de petit doigt (AVIS).", "reconnaitre": "Les plus gros cubes de l'étage d'alimentation, serrés autour de la puce. Une self = une phase, en général : 5 selfs de phase sur la carte d'école, 4 pour le cœur et 1 pour la mémoire (M04 section 7). La photo d'Igor's Lab en montre 2 autres hors des phases (repères L911 près de la prise et « 1R0 » en bas à gauche) : un élève qui compte trouve 7 cubes. Points 3 et 4 de R1.", "sert": "Elle stocke l'énergie quand le MOSFET haut est fermé et la rend quand il est ouvert (M04 section 2). Image de M04 : le tuyau lourd qui garde son élan. C'est aussi le point de mesure le plus facile d'un rail (M04 section 6).", "meurt": "Comment une self meurt : NON DOCUMENTÉ dans les modules. Un sifflement aigu en charge (sifflement de bobine) vient des selfs ; quand il est anormal : critère pas encore écrit (M09 section 10).", "module": "M02 section 5, M04 sections 2, 6 et 7, M09 section 10", "etroit": "ETROIT/PIECE_self.png"}, "condensateur_polymere": {"mot": "condensateur polymère", "anglais": "polymer capacitor", "definition": "Un petit réservoir d'énergie de l'étage d'alimentation : en entrée, il garde du 12 V ; en sortie, de la basse tension.", "image": "PIECES/PIECE_condensateur_polymere.png", "ressemble": "Un petit cylindre métallique debout, avec un marquage sur le dessus. Carte d'école : « 270 16V » à l'entrée, « 820 3V » à la sortie (M02 section 5) ; le modèle 3D n'écrit pas ce marquage. Sur le modèle 3D : environ 5 mm de diamètre et 8 mm de haut (AVIS). Le mot « polymère » vient du modèle 3D, pas des modules.", "reconnaitre": "Près des selfs et des MOSFET. Lis le marquage : 16 V = côté entrée (12 V), 3 V = côté sortie, près de la puce (M02 section 12, réponse a ; M04 section 6).", "sert": "Image de M04 : le seau sous le robinet. Le condensateur de sortie lisse la tension ; celui d'entrée tient une réserve de 12 V tout près des MOSFET (M04 sections 2 et 6).", "meurt": "Panne propre à ce type : NON DOCUMENTÉ dans les modules. Un condensateur d'entrée en court fait un court sur le 12 V : sur la carte en court, c'est « MOSFET ou condensateur » jusqu'à l'injection (M15 section 8).", "module": "M02 sections 5 et 12, M04 sections 2 et 6, M15 section 8", "etroit": "ETROIT/PIECE_condensateur_polymere.png"}, "condensateur_ceramique": {"mot": "condensateur céramique", "anglais": "ceramic capacitor / MLCC", "definition": "Un composant minuscule à deux bouts, par dizaines autour et derrière la puce. Une toute petite réserve d'énergie.", "image": "PIECES/PIECE_condensateur_ceramique.png", "ressemble": "Un petit pavé à deux bouts métalliques, en général sans aucun marquage (M11 section 7). Un 0402 mesure 1,0 x 0,5 mm (M11 section 1) : un grain de sable (AVIS). Il faut un microscope.", "reconnaitre": "La couronne de petits composants autour de la puce graphique (M02 section 6), et des champs entiers au dos de la puce (M11 section 1).", "sert": "Garder un peu d'énergie tout près de la puce pour que sa tension ne tremble pas : c'est la couronne de condensateurs autour d'elle (M04 section 11, exercice 2, corrigé).", "meurt": "Il se fissure (carte tordue, cycles de chaleur) et se met en court : le rail lit presque 0 ohm (cas C18, M11 section 7). Il s'arrache si on frotte autour de la puce (M09 section 6). Le changer : G4-03.", "module": "M11 sections 1 et 7, M09 section 6, M02 section 6, M04 section 11", "etroit": "ETROIT/PIECE_condensateur_ceramique.png"}, "controleur": {"mot": "contrôleur", "anglais": "PWM controller / multiphase controller", "definition": "La petite puce chef d'orchestre de l'étage d'alimentation : elle dit aux MOSFET quand s'ouvrir et se fermer.", "image": "PIECES/PIECE_controleur.png", "ressemble": "Une petite puce carrée noire, sans pattes visibles (M11 section 1). Sur le modèle 3D : environ 5 x 5 mm, plus petite qu'un ongle de petit doigt (AVIS). Carte d'école : un Richtek RT8845A (M02 section 5).", "reconnaitre": "Près de l'étage du cœur, mais à part, sans gros composants autour. Sur la photo d'Igor's Lab, zone « NVVDD PWM » en haut au centre, à gauche des puces mémoire (M04 section 7 le place « en haut à gauche » sur R2 : écart signalé, à revoir).", "sert": "Il décide du rapport cyclique de chaque phase, décale les phases entre elles, mesure la tension de sortie et corrige. Il commande, il ne transporte pas l'énergie (M04 section 7).", "meurt": "Un contrôleur mort donne un rail absent, pas un court (M04 section 7). Mais un rail absent n'est pas forcément le contrôleur : dans le cas C12, changer le contrôleur n'a rien donné (M04 section 9). Le changer : G5-04, microscope.", "module": "M02 section 5, M04 sections 7 et 9, M11 section 8", "etroit": "ETROIT/PIECE_controleur.png"}, "phase": {"mot": "phase", "anglais": "phase (power phase)", "definition": "Un ensemble MOSFET + self qui travaille à tour de rôle avec les autres pour nourrir un rail.", "image": "PIECES/PIECE_phase_complete.png", "ressemble": "Pas une pièce, un groupe : une self, ses MOSFET (deux, ou un DrMOS), et des condensateurs autour (M04 section 7).", "reconnaitre": "Compte les selfs posées d'un même rail : une self = une phase, en général. Carte d'école : 4 phases pour le cœur (deux à gauche, deux en bas à droite), 1 pour la mémoire (M02 section 5, M04 section 7). Une empreinte vide n'est pas une phase.", "sert": "Partager le courant : plusieurs phases conduisent à tour de rôle vers la même sortie, chacune porte moins de courant et la tension tremble moins (M04 section 7).", "meurt": "Elle meurt par ses pièces, surtout un MOSFET en court (M04 section 8). Il n'y a pas de « phase » à changer en entier : on change la pièce fautive.", "module": "M02 section 5, M04 sections 7 et 8", "etroit": "ETROIT/PIECE_phase_complete.png"}, "bios_soic8": {"mot": "puce du BIOS", "anglais": "VBIOS chip / SPI flash (SOIC-8)", "definition": "Une petite puce à 8 pattes qui garde le programme de démarrage de la carte (le BIOS de la carte, ou VBIOS).", "image": "SCHEMA_M13_puce_soic8.svg", "ressemble": "Un petit rectangle noir avec 4 pattes de chaque côté, un point creux ou un côté biseauté qui marque la patte 1, et un marquage du type « 25Q16JW... » (M13 section 3).", "reconnaitre": "Cherche une puce à 8 pattes. Sa place change selon la carte : M02 section 8 dit « souvent près du bord », M13 section 1 dit « souvent près de la puce graphique » ; les deux modules ne disent pas la même chose, donc tu la cherches sur ta carte. Sur la carte d'école, elle n'est pas repérée (M02 section 8).", "sert": "La notice de montage que la carte relit à chaque démarrage : comment réveiller la puce, quelle mémoire, quelles limites (M13 section 1).", "meurt": "Pas d'usure : c'est une écriture ratée qui la tue (coupure pendant un flash, cas C16), ou une tension trop forte (3,3 V sur une puce 1,8 V). La carte paraît morte alors que tout le reste est sain (M13 sections 1 et 4).", "module": "M02 section 8, M13 sections 1, 3, 4 et 5"}, "fusible": {"mot": "fusible", "anglais": "fuse", "definition": "Un petit composant juste après l'entrée d'énergie, qui fond et coupe le courant en cas de surcharge.", "image": "", "ressemble": "Un petit composant monté en surface (CMS) (M02 section 4, M11 section 1). Forme et couleur exactes : NON DOCUMENTÉ dans les modules.", "reconnaitre": "Juste après une prise d'alimentation ou le peigne. Toutes les cartes n'en ont pas sur chaque entrée. Sur la carte d'école, il n'est pas repéré (M02 section 4).", "sert": "Protéger : il fond avant que le courant ne brûle autre chose (M02 section 4).", "meurt": "Fondu, il lit une valeur haute ou OL au lieu de presque 0 ohm. C'est un indice, pas la panne : un court est derrière lui (cas C01 : 9 kohms, MOSFET en court). Jamais changé avant d'avoir trouvé le court (M02 section 4).", "module": "M02 section 4, M04 section 12"}, "shunt": {"mot": "shunt", "anglais": "shunt resistor", "definition": "Une résistance minuscule sur l'entrée, qui sert à la carte à mesurer le courant qu'elle tire.", "image": "", "ressemble": "Une petite résistance montée en surface, de quelques milliohms (M02 section 4). Forme exacte : NON DOCUMENTÉ dans les modules.", "reconnaitre": "En série sur une entrée d'énergie, près des prises. Sur la carte d'école, non repéré (M02 section 4).", "sert": "La carte lit la petite tension à ses bornes pour connaître son courant (M02 section 4). Certaines cartes s'en servent pour surveiller chaque broche de la prise 16 broches (M12 section 7).", "meurt": "Comment il meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 4, M12 section 7"}, "prise_8_broches": {"mot": "prise 8 broches", "anglais": "8-pin PCIe power connector", "definition": "La prise sur la tranche de la carte où l'on branche le câble 12 V de l'alimentation. 150 W au plus.", "image": "PIECES/PIECE_prise_8_broches.png", "ressemble": "Un boîtier en plastique noir (M12 section 9) avec 8 trous en 2 rangées de 4 et une broche métallique dans chaque trou (M12 section 2 ; le modèle 3D ne dessine pas les broches).", "reconnaitre": "Sur la tranche de la carte (M12 section 1) ; sur la carte d'école, le bord haut, à l'opposé du peigne (modèle 3D). Carte d'école : une seule (M02 section 3). Au dos, 8 grosses soudures traversantes sur de grands plans de cuivre (M10 section 10, AVIS).", "sert": "Amener le gros du 12 V : 3 broches 12 V, 3 masses, 2 de détection (M12 section 2).", "meurt": "Brunie (auréole brune autour d'un trou) ou fondue (plastique déformé, brillant). Elle ne se rebranche jamais « pour voir » : arbre A10. La refaire = niveau 4, G4-05 (M12 sections 9 et 10).", "module": "M02 section 3, M10 section 10, M12 sections 2, 9 et 10", "etroit": "ETROIT/PIECE_prise_8_broches.png"}, "prise_16_broches": {"mot": "prise 16 broches", "anglais": "12VHPWR / 12V-2x6 connector", "definition": "La prise d'alimentation des grosses cartes récentes : 12 broches de puissance et 4 petites. Jusqu'à 600 W.", "image": "SCHEMA_M12_prise_16_broches.svg", "ressemble": "Un boîtier plastique avec 2 rangées de 6 trous, 4 petites broches de détection dessous, et un loquet (M12 section 3). Elle est retournée sur les RTX 40 d'ASUS.", "reconnaitre": "Sur la tranche des RTX 40 et 50 surtout. Marquage « H+ » pour la 12VHPWR, « H++ » pour la 12V-2x6 (M12 section 3).", "sert": "Amener tout le 12 V d'une grosse carte par un seul câble : six broches 12 V, six masses (M12 section 3).", "meurt": "Elle fond : prise pas enfoncée à fond, broche qui touche mal, et la carte ne voit rien. Elle a très peu de marge. Ne se rebranche jamais : A10. La refaire = niveau 5, G5-06 (M12 sections 3, 7 et 9).", "module": "M12 sections 3, 7, 9 et 10"}, "peigne_pcie": {"mot": "peigne PCIe", "anglais": "PCIe edge connector / gold fingers", "definition": "La rangée de contacts dorés qui s'enfiche dans la carte mère. Il apporte du 12 V, du 3,3 V et les données.", "image": "PIECES/PIECE_peigne_pcie.png", "ressemble": "Une rangée de petites bandes dorées au bas de la carte, en deux parties séparées par une encoche (le détrompeur) (M02 section 2).", "reconnaitre": "Tout le bord bas de la carte, côté carte mère. Carte d'école : peigne x8, physiquement court, la carte n'a que 8 lignes (etiquettes.json du modèle). [!] M02 section 2 écrit « format x16 » : écart signalé, à revoir.", "sert": "Relier la carte au PC : énergie (75 W au plus, M12 section 1) et données.", "meurt": "Contacts ternes : on les nettoie. Contact arraché ou rayé jusqu'au cuivre : piège P34, réparation de niveau 5 (M05 section 2, étape c02 de l'arbre A01).", "module": "M02 section 2, M05 section 2, M12 section 1", "etroit": "ETROIT/PIECE_peigne_pcie.png"}, "sorties_video": {"mot": "sorties vidéo", "anglais": "display outputs (DisplayPort, HDMI)", "definition": "Les prises où l'on branche l'écran : DisplayPort et HDMI.", "image": "PIECES/PIECE_sorties_video.png", "ressemble": "Des prises dans un boîtier métallique (le blindage), alignées sur l'équerre. Carte d'école : 3 DisplayPort et 1 HDMI (M02 section 9).", "reconnaitre": "Sur le petit côté de la carte, celui qui se visse au boîtier du PC (l'équerre). Point 1 de R1 : leur blindage est relié à la masse (M02 section 9, M05 section 2 étape c06).", "sert": "Envoyer l'image à l'écran. Pour toi, leur blindage sert aussi de masse pour la pointe noire du multimètre, carte débranchée, à froid (M02 section 9 ; M05, étape c06).", "meurt": "Pannes typiques : NON DOCUMENTÉ dans les modules. Le geste de réparation existe (G4-04 : pattes traversantes, flux, tresse ; M10 section 10). Un défaut d'image peut venir du câble ou de l'écran, pas de la carte (M08, À RETENIR).", "module": "M02 section 9, M05 section 2, M10 section 10", "etroit": "ETROIT/PIECE_sorties_video.png"}, "equerre": {"mot": "équerre", "anglais": "I/O bracket", "definition": "La plaque de métal au bout de la carte, qui porte les sorties vidéo et se visse au boîtier du PC.", "image": "PIECES/PIECE_sorties_video.png", "ressemble": "Une plaque de métal fine et longue, percée de trous pour les prises (M02 section 9).", "reconnaitre": "Le petit bout de la carte, côté sorties vidéo. On la dévisse avec la plaque arrière au démontage (M09 section 6, étape b05).", "sert": "Tenir la carte dans le boîtier et porter les sorties vidéo. Ses vis servent de masse pour la mesure (M05 section 2, étape c06).", "meurt": "Comment elle meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 9, M05 section 2, M09 section 6", "etroit": "ETROIT/PIECE_sorties_video.png"}, "connecteur_ventilateur": {"mot": "connecteur de ventilateur", "anglais": "fan header", "definition": "La petite prise soudée sur la carte où se branche le câble d'un ventilateur.", "image": "PIECES/PIECE_connecteur_ventilateur.png", "ressemble": "Un petit boîtier en plastique, blanc ou noir, avec quelques broches fines. Sur le modèle 3D : environ 9 x 5 mm, un blanc et un noir (AVIS sur la taille).", "reconnaitre": "Sur le bord de la carte ; sur la carte d'école (modèle 3D), près du bord bas, à droite du peigne. Le câble des ventilateurs y arrive depuis le radiateur (M09 section 6, étape b08).", "sert": "Donner le courant aux ventilateurs (M09 section 10).", "meurt": "Arraché quand on tire sur les fils au démontage : il part avec ses pastilles (P23). Un ventilateur immobile en charge, les autres tournent. Le refaire : G4-01, premier vrai geste au fer (M09 sections 6 et 10, M10 section 10).", "module": "M09 sections 6 et 10, M10 section 10", "etroit": "ETROIT/PIECE_connecteur_ventilateur.png"}, "empreinte_vide": {"mot": "empreinte vide", "anglais": "unpopulated footprint", "definition": "Une place prévue pour un composant, avec ses pastilles, mais laissée vide par le fabricant.", "image": "PIECES/PIECE_empreinte_vide.png", "ressemble": "Des pastilles de cuivre nu ou étamé, entourées d'un cadre blanc imprimé, sans rien dessus (M11 exercice 2 ; modèle 3D).", "reconnaitre": "Dans l'étage d'alimentation, à côté des MOSFET : la carte d'école en a plusieurs (modèle 3D). Les pastilles sont plates, cuivrées ou argentées (étamées), pas mates couleur de fibre (M11 section 10).", "sert": "À rien sur ta carte : le même circuit sert à plusieurs modèles, plus ou moins équipés (AVIS). Une empreinte vide n'est pas une phase (M04 section 7).", "meurt": "Elle ne meurt pas : c'est normal, ce n'est pas une panne (M04 section 7). Ne la confonds pas avec une pastille arrachée, qui est mate, couleur de la fibre (M11 section 10).", "module": "M04 section 7, M11 sections 10 et 15 (exercice 2)", "etroit": "ETROIT/PIECE_empreinte_vide.png"}, "pastille": {"mot": "pastille", "anglais": "pad / solder pad", "definition": "Le petit rond ou rectangle de cuivre collé sur la carte, où se soude une patte de composant.", "image": "PIECES/PIECE_empreinte_vide.png", "ressemble": "Une petite surface plate, cuivrée ou argentée (étamée), à la taille de la patte qu'elle reçoit (M10 section 6, M11 section 10).", "reconnaitre": "Sous chaque composant. On ne la voit que quand la pièce est retirée, ou sur une empreinte vide.", "sert": "Tenir le composant et le relier à sa piste (M10 section 6).", "meurt": "Arrachée : trop chauffée ou tirée (plus de 10 secondes, tresse ou pince qui force). À sa place, une surface mate couleur de fibre. Réparation = niveau 5, G5-07 (M10 section 6, M11 section 10).", "module": "M10 section 6, M11 section 10, M12 section 10", "etroit": "ETROIT/PIECE_empreinte_vide.png"}, "circuit_imprime": {"mot": "circuit imprimé", "anglais": "PCB (printed circuit board)", "definition": "La plaque sur laquelle tout est soudé : des couches de cuivre empilées, séparées par un isolant.", "image": "PIECES/VUE_ENSEMBLE_circuit_nu.png", "ressemble": "Une plaque rigide, souvent noire ou verte (M02 section 1). Carte d'école : environ 15 x 10 cm (modèle 3D), le radiateur la dépasse largement.", "reconnaitre": "C'est la carte elle-même, une fois le radiateur retiré (image « circuit nu »).", "sert": "Porter les pièces et les relier par des pistes, en surface et dans les couches internes. Ses grands plans de cuivre portent le 12 V et la masse (M02 section 1, M10 section 7).", "meurt": "Tordu (cas C03), percé par une vis remise au mauvais trou, fissuré, pistes internes coupées sans trace visible. Circuit fissuré = hors de portée (M02 section 1, M09 section 6, M15 section 8).", "module": "M02 section 1, M09 section 6, M10 section 7, M15 section 8", "etroit": "ETROIT/VUE_ENSEMBLE_circuit_nu.png"}, "pate": {"mot": "pâte thermique", "anglais": "thermal paste", "definition": "Une couche très fine entre la puce graphique et le radiateur, qui chasse l'air pour que la chaleur passe.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une pâte étalée en couche fine sur la puce ; sa couleur dépend du produit (NON DOCUMENTÉ dans les modules). Si elle est brillante comme du mercure, c'est du métal liquide : tu t'arrêtes (M09 section 3).", "reconnaitre": "Sur la puce graphique seule, jamais sur les autres pièces (M09 section 3).", "sert": "Remplir les creux microscopiques entre la puce et la base du radiateur : l'air conduit très mal la chaleur (M09 section 2).", "meurt": "Elle sèche : le point chaud monte, à plus de 20 °C au-dessus de la puce (repère d'atelier, pas une norme). Trop peu : un coin chauffe. Trop : elle déborde sur les petits composants (M09 sections 3 et 9).", "module": "M02 section 9, M09 sections 2, 3, 5 et 9", "etroit": "ETROIT/PIECE_refroidissement.png"}, "pads": {"mot": "pad thermique", "anglais": "thermal pad", "definition": "Un coussinet mou entre une pièce (mémoire, MOSFET, self) et le radiateur, pour combler l'écart et passer la chaleur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Un coussinet mou, souvent rose, gris ou bleu (M09 section 4). Sur la carte d'école : roses (M08, image de la semaine). Neuf, il a un film sur ses deux faces.", "reconnaitre": "Sur les puces mémoire et sur l'étage d'alimentation, pas sur la puce graphique (M02 section 9). Il garde la marque de ce qu'il touchait (M09 section 4).", "sert": "Combler un vrai jour entre la base et des pièces plus basses que la puce, et porter leur chaleur vers le radiateur (M09 section 2).", "meurt": "Sec, déchiré, durci, oublié. Trop épais, il soulève le radiateur et la puce chauffe ; trop fin, la mémoire chauffe. Deux pads empilés : erreur (cas C03) (M08 section 9, M09 section 4).", "module": "M02 section 9, M08 section 9, M09 sections 4 et 5", "etroit": "ETROIT/PIECE_refroidissement.png"}, "caloducs": {"mot": "caloduc", "anglais": "heat pipe", "definition": "Un tube de cuivre fermé qui emmène la chaleur de la puce vers les ailettes du radiateur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Un tube couleur cuivre qui part de la base et traverse les ailettes. Carte d'école : 2 caloducs de 6 mm (M09 section 2).", "reconnaitre": "Dans le radiateur : ils partent de la base (au-dessus de la puce) et courent dans les ailettes (M09 section 2).", "sert": "Un peu de liquide s'évapore au bout chaud et se condense au bout froid : bien plus efficace qu'une barre de cuivre pleine (M09 section 2, AVIS).", "meurt": "Plié, écrasé ou percé, il ne transporte plus rien (M09 section 2, AVIS).", "module": "M02 section 9, M09 section 2", "etroit": "ETROIT/PIECE_refroidissement.png"}, "chambre_a_vapeur": {"mot": "chambre à vapeur", "anglais": "vapor chamber", "definition": "Une base de radiateur creuse qui marche comme un caloduc plat.", "image": "", "ressemble": "Vue de dehors, une base de radiateur plate. Ce qui la distingue est dedans (M09 section 2). La carte d'école n'en a pas : elle a des caloducs.", "reconnaitre": "À la place d'une base pleine, sur certaines cartes, dont les RX 7900 de référence d'AMD (M09 section 2, M15 section 3).", "sert": "Étaler et emporter la chaleur de la puce, comme un caloduc (M09 section 2).", "meurt": "Défaut connu des RX 7900 XT et XTX de référence : pas assez d'eau dedans, point chaud très haut même avec une pâte neuve. Elle ne se répare pas : on change le radiateur (M09 section 2, M15 section 3).", "module": "M09 section 2, M15 section 3"}, "radiateur": {"mot": "radiateur", "anglais": "heatsink / cooler", "definition": "Le gros bloc de métal à lames fines qui emporte la chaleur de la carte vers l'air.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Des lames fines d'aluminium (les ailettes) sur une base de métal qui touche la puce (M09 section 2). Carte d'école : base en aluminium ; le radiateur dépasse le circuit d'environ 10 cm (modèle 3D). Ailettes coupantes (M09 section 6).", "reconnaitre": "Toute la partie haute de la carte, sous les ventilateurs. On ne le retourne jamais : on soulève le circuit, le radiateur reste posé (M09 section 6).", "sert": "Offrir une grande surface à l'air, que les ventilateurs poussent à travers les ailettes (M09 section 2).", "meurt": "Ailettes bouchées par la poussière : ça chauffe (M09 section 2). Sans lui, jamais de courant dans la carte, même quelques secondes (M09 section 1).", "module": "M02 section 9, M09 sections 1, 2 et 6", "etroit": "ETROIT/PIECE_refroidissement.png"}, "plaque_arriere": {"mot": "plaque arrière", "anglais": "backplate", "definition": "La plaque vissée au dos de la carte, qui la rigidifie et la protège.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une plaque qui couvre le dos du circuit. Sur la carte d'école : en plastique (ABS). Sur d'autres cartes, en métal, avec des pads au dos (M09 section 2).", "reconnaitre": "Le dos de la carte. Au démontage, on la dévisse en premier, carte ventilateurs contre le tapis (M09 section 6, étape b05).", "sert": "Rigidifier la carte. En métal, elle aide aussi à refroidir la mémoire posée au dos (RTX 3090) (M09 section 2).", "meurt": "Comment elle meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 9, M09 sections 2 et 6", "etroit": "ETROIT/PIECE_refroidissement.png"}, "ventilateur": {"mot": "ventilateur", "anglais": "fan", "definition": "L'hélice qui pousse l'air à travers les ailettes du radiateur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une hélice à pales dans un cadre, posée sur le radiateur. Carte d'école : 2 ventilateurs de 95 mm (M09 section 2).", "reconnaitre": "Sur le dessus du radiateur. Son câble va au connecteur de ventilateur du circuit (M09 section 6).", "sert": "Pousser l'air frais à travers les ailettes (M09 section 2).", "meurt": "Roulement usé (grattement), pale qui frotte ou cassée (tic-tic), connecteur arraché ou câble coupé (immobile en charge). Immobile au repos : souvent le mode 0 dB, normal (M09 section 10).", "module": "M02 section 9, M09 sections 2 et 10", "etroit": "ETROIT/PIECE_refroidissement.png"}};var PHOTOS={"circuit_imprime": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Circuit imprimé nu d'une GTX 780 (2013), radiateur retiré : puce au centre, mémoire autour, étage d'alimentation à droite, sorties vidéo à gauche, peigne PCIe en bas.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "self": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les selfs sont les blocs gris carrés : une colonne de 6 blocs marqués R22 à droite de la puce, et 2 plus petits marqués R33 à leur droite.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "mosfet": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les MOSFET sont, d'après leur place, les petits boîtiers noirs carrés alignés juste à droite des selfs grises (marquage non lu : identification par la place seulement).", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "prise_8_broches": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les deux prises d'alimentation noires en haut à droite (une 6 broches et une 8 broches), soudées par leurs pattes au circuit.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "peigne_pcie": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : le peigne PCIe est la rangée de contacts dorés en bas, qui entre dans la fente de la carte mère. Les contacts dorés en haut à gauche sont un autre connecteur (SLI), pas le peigne.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "puce_graphique": [{"fichier": "PHOTOS/puce_graphique_1.jpg", "legende": "Puce graphique GA102 d'une RTX 3090 en gros plan : le carré de silicium gris argent posé sur son support vert-bleu, entouré d'un cadre blanc et des puces mémoire noires.", "auteur": "Fritzchens Fritz from Berlin", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg", "date_photo": "2020-12-20", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "substrat": [{"fichier": "PHOTOS/puce_graphique_1.jpg", "legende": "Même photo (RTX 3090) : le substrat est la plaque vert-bleu sous le silicium, couverte de petits composants beiges, posée sur le circuit imprimé noir.", "auteur": "Fritzchens Fritz from Berlin", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg", "date_photo": "2020-12-20", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "puces_memoire": [{"fichier": "PHOTOS/puces_memoire_1.jpg", "legende": "Trois puces mémoire GDDR6 (rectangles noirs repérés M1, M3, M4) juste sous la puce graphique d'une RTX 3060 12 Go.", "auteur": "Inobump", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:RTX_3060_12GB_GDDR6_with_GA104.png", "date_photo": "2023-09-19", "consulte_le": "2026-12-20", "modification": "taille d'origine (820 px de large), convertie de PNG en JPEG"}], "sorties_video": [{"fichier": "PHOTOS/sorties_video_1.jpg", "legende": "Sorties vidéo d'une carte graphique : DisplayPort (DP) et HDMI en bas à gauche, deux prises DVI à droite.", "auteur": "Nick Stathas", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg", "date_photo": "2015-11-29", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "equerre": [{"fichier": "PHOTOS/sorties_video_1.jpg", "legende": "Même photo : l'équerre est la plaque de métal percée de fentes d'aération qui porte les sorties vidéo et se visse au boîtier du PC.", "auteur": "Nick Stathas", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg", "date_photo": "2015-11-29", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}]};var BASE="../VISUELS/";
+(function(){
+var voile=document.getElementById('fenetre-piece'),corps=document.getElementById('fp-corps'),btn=document.getElementById('fp-fermer'),retour=null;
+function el(t,c,txt){var x=document.createElement(t);if(c)x.className=c;if(txt!=null)x.textContent=txt;return x;}
+function lien(href,txt){var a=el('a',null,txt);a.href=href;a.target='_blank';a.rel='noopener';return a;}
+function figure(src,alt,legende,photo,etroit){var f=el('figure');var a=lien(src,'');var i=el('img');i.src=src;i.alt=alt;i.loading='lazy';
+ var m=el('p','manque','Image pas encore prête pour cette pièce : lis la description ci-dessous.');m.style.display='none';
+ i.onerror=function(){if(photo){f.style.display='none';return;}a.style.display='none';m.style.display='block';var c=f.querySelector('figcaption');if(c)c.style.display='none';};if(etroit){var pc=el('picture'),so=el('source');so.media='(max-width:700px)';so.srcset=etroit;pc.appendChild(so);pc.appendChild(i);a.appendChild(pc);}else a.appendChild(i);f.appendChild(a);f.appendChild(m);
+ if(legende){var c=el('figcaption',null,legende);f.appendChild(c);}return f;}
+function ouvrir(id){var p=PIECES[id];if(!p)return;retour=document.activeElement;corps.innerHTML='';
+ var h=el('h2',null,p.mot.toUpperCase()+' ');h.id='fp-titre';if(p.anglais){h.appendChild(el('span','en','(anglais : '+p.anglais+')'));}corps.appendChild(h);
+ if(p.definition)corps.appendChild(el('p','def',p.definition));
+ if(p.image){var f=figure(BASE+p.image,p.mot,'Touche l\u2019image pour l\u2019ouvrir en grand.',false,p.etroit?BASE+p.etroit:'');corps.appendChild(f);}
+ else corps.appendChild(el('p','manque','Pas encore d\u2019image pour cette pièce : lis la description ci-dessous.'));
+ var dl=el('dl');[['ressemble','À QUOI ÇA RESSEMBLE'],['reconnaitre','COMMENT LA RECONNAÎTRE'],['sert','À QUOI ELLE SERT'],['meurt','COMMENT ELLE MEURT']].forEach(function(k){
+  if(p[k[0]]){dl.appendChild(el('dt',null,k[1]));dl.appendChild(el('dd',null,p[k[0]]));}});
+ if(p.module){dl.appendChild(el('dt',null,'À REVOIR DANS LE COURS'));dl.appendChild(el('dd',null,p.module));}corps.appendChild(dl);
+ (PHOTOS[id]||[]).forEach(function(ph){var f=figure(BASE+ph.fichier,ph.legende||p.mot,null,true);var c=el('figcaption');
+  if(ph.legende){c.appendChild(document.createTextNode(ph.legende));c.appendChild(el('br'));}
+  c.appendChild(document.createTextNode('Photo : '+(ph.auteur||'auteur non indiqué')+', licence '));
+  if(ph.licence_url)c.appendChild(lien(ph.licence_url,ph.licence||'voir la licence'));else c.appendChild(document.createTextNode(ph.licence||'non indiquée'));
+  if(ph.page){c.appendChild(document.createTextNode(' - '));c.appendChild(lien(ph.page,'page source'));}
+  if(ph.modification){c.appendChild(document.createTextNode(' - modification : '+ph.modification));}
+  if(ph.date_photo){c.appendChild(document.createTextNode(' - photo du '+ph.date_photo));}
+  if(ph.consulte_le){c.appendChild(document.createTextNode(' - consulté le '+ph.consulte_le));}
+  f.appendChild(c);corps.appendChild(f);});
+ voile.hidden=false;document.body.style.overflow='hidden';voile.scrollTop=0;btn.focus({preventScroll:true});}
+function fermer(){if(voile.hidden)return;voile.hidden=true;document.body.style.overflow='';
+ if(/^#voir=/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}}
+ if(retour&&retour.focus)try{retour.focus({preventScroll:true});}catch(x){}}
+document.addEventListener('click',function(ev){var t=ev.target.closest?ev.target.closest('[data-p]'):null;
+ if(t&&!voile.contains(t)){ev.preventDefault();ouvrir(t.getAttribute('data-p'));}});
+voile.addEventListener('click',function(ev){if(ev.target===voile)fermer();});
+btn.addEventListener('click',fermer);
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.key==='Esc'){fermer();return;}
+ var t=ev.target;if((ev.key==='Enter'||ev.key===' ')&&t&&t.classList&&t.classList.contains('mot')){ev.preventDefault();ouvrir(t.getAttribute('data-p'));}});
+function parHash(){var m=location.hash.match(/^#voir=([A-Za-z0-9_\-]+)/);if(m)ouvrir(m[1]);}
+window.addEventListener('hashchange',parHash);parHash();
+})();
+</script><p class='pied'>École de réparation, construit le 22/12/2026. Fichier autonome : aucune connexion nécessaire.</p></main><script src='../appli.js'></script></body></html>

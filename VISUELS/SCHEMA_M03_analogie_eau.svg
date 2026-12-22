@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" role="img" aria-labelledby="t d" font-family="system-ui, 'Segoe UI', sans-serif">
+<title id="t">L'analogie de l'eau : tension, courant, résistance</title>
+<desc id="d">Réservoir en hauteur = tension en volts ; débit dans le tuyau = courant en ampères ; robinet à moitié fermé = résistance en ohms ; en bas, la masse à 0 V.</desc>
+<defs><marker id="ah8fb2f5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8fb2f5"/></marker><marker id="as8fb2f5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8fb2f5"/></marker><marker id="ahe6e8ec" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e6e8ec"/></marker><marker id="ase6e8ec" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e6e8ec"/></marker></defs>
+<rect x="0" y="0" width="900" height="560" rx="16" fill="#1c1f25"/>
+<text x="30" y="46" font-size="25" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="30" dy="0">TENSION, COURANT, RÉSISTANCE : L'EAU</tspan></text>
+<text x="30" y="76" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Une image pour comprendre, pas une loi (M03, section 1).</tspan></text>
+<rect x="60" y="130" width="150" height="120" rx="4" fill="none" stroke="#c9ced6" stroke-width="3"/>
+<rect x="63" y="150" width="144" height="97" rx="2" fill="#3b6db3" stroke="none" stroke-width="0"/>
+<path d="M63,150 q18,-8 36,0 t36,0 t36,0 t36,0" fill="none" stroke="#8fb2f5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60" y="112" font-size="16" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="60" dy="0">RÉSERVOIR EN HAUTEUR</tspan></text>
+<rect x="207" y="222" width="300" height="22" rx="2" fill="#3b6db3" stroke="#c9ced6" stroke-width="2"/>
+<rect x="507" y="228" width="70" height="10" rx="2" fill="#3b6db3" stroke="#c9ced6" stroke-width="2"/>
+<rect x="577" y="222" width="220" height="22" rx="2" fill="#3b6db3" stroke="#c9ced6" stroke-width="2"/>
+<rect x="775" y="244" width="22" height="170" rx="2" fill="#3b6db3" stroke="#c9ced6" stroke-width="2"/>
+<rect x="522" y="196" width="40" height="26" rx="4" fill="#262a32" stroke="#e0a800" stroke-width="2"/>
+<line x1="542" y1="196" x2="542" y2="176" stroke="#e0a800" stroke-width="4" stroke-linecap="round"/>
+<line x1="522" y1="176" x2="562" y2="176" stroke="#e0a800" stroke-width="4" stroke-linecap="round"/>
+<path d="M260,233 L310,233" fill="none" stroke="#e6e8ec" stroke-width="3" marker-end="url(#ahe6e8ec)" stroke-linejoin="round"/>
+<path d="M400,233 L450,233" fill="none" stroke="#e6e8ec" stroke-width="3" marker-end="url(#ahe6e8ec)" stroke-linejoin="round"/>
+<path d="M630,233 L680,233" fill="none" stroke="#e6e8ec" stroke-width="3" marker-end="url(#ahe6e8ec)" stroke-linejoin="round"/>
+<path d="M786,300 L786,360" fill="none" stroke="#e6e8ec" stroke-width="3" marker-end="url(#ahe6e8ec)" stroke-linejoin="round"/>
+<line x1="740" y1="440" x2="832" y2="440" stroke="#c9ced6" stroke-width="3" stroke-linecap="round"/>
+<line x1="756" y1="452" x2="816" y2="452" stroke="#c9ced6" stroke-width="3" stroke-linecap="round"/>
+<line x1="772" y1="464" x2="800" y2="464" stroke="#c9ced6" stroke-width="3" stroke-linecap="round"/>
+<text x="620" y="452" font-size="16" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="620" dy="0">EN BAS :</tspan><tspan x="620" dy="20.0">MASSE, 0 V</tspan></text>
+<path d="M40,150 L40,440" fill="none" stroke="#8fb2f5" stroke-width="2" marker-end="url(#ah8fb2f5)" marker-start="url(#as8fb2f5)" stroke-linejoin="round"/>
+<line x1="30" y1="440" x2="700" y2="440" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 6" stroke-linecap="round"/>
+<text x="60" y="300" font-size="17" fill="#8fb2f5" text-anchor="start"><tspan x="60" dy="0">la pression</tspan><tspan x="60" dy="22.1">= la TENSION</tspan><tspan x="60" dy="22.1">volt (V)</tspan></text>
+<text x="60" y="386" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="60" dy="0">toujours entre</tspan><tspan x="60" dy="20.0">deux points</tspan></text>
+<text x="250" y="290" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="250" dy="0">le débit = le COURANT</tspan><tspan x="250" dy="22.1">ampère (A)</tspan></text>
+<text x="250" y="344" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="250" dy="0">il traverse les pièces</tspan></text>
+<text x="470" y="120" font-size="17" fill="#e0a800" text-anchor="start"><tspan x="470" dy="0">ROBINET À MOITIÉ FERMÉ</tspan><tspan x="470" dy="22.1">le frein = la RÉSISTANCE</tspan><tspan x="470" dy="22.1">ohm (Ω)</tspan></text>
+<text x="470" y="300" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="470" dy="0">0 ohm = un fil parfait</tspan><tspan x="470" dy="20.8">OL = coupé (circuit ouvert)</tspan></text>
+<line x1="30" y1="502" x2="870" y2="502" stroke="#3a3f4a" stroke-width="1" stroke-linecap="round"/>
+<text x="30" y="524" font-size="14" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Schéma de l'équipe, pas à l'échelle. Sources : M03 section 1 (schéma texte et définitions). AVIS du module :</tspan><tspan x="30" dy="18.2">l'analogie a ses limites (l'électricité ne « coule » pas vers le bas), mais elle suffit pour M03.</tspan></text>
+</svg>

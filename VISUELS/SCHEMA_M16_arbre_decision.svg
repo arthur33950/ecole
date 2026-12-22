@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1020" width="100%" role="img" aria-labelledby="t d" font-family="system-ui, 'Segoe UI', sans-serif">
+<title id="t">L'arbre de décision : réparer, vendre en l'état, donneuse</title>
+<desc id="d">De la carte qui arrive à la décision : premier geste, arbre du symptôme, niveau, puis calcul de p* et de H max ou comparaison de E et D.</desc>
+<defs><marker id="ah3fbf7f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3fbf7f"/></marker><marker id="as3fbf7f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3fbf7f"/></marker><marker id="ahc9ced6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9ced6"/></marker><marker id="asc9ced6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9ced6"/></marker><marker id="ahe05a4f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e05a4f"/></marker><marker id="ase05a4f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e05a4f"/></marker><marker id="ahe0a800" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0a800"/></marker><marker id="ase0a800" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0a800"/></marker></defs>
+<rect x="0" y="0" width="960" height="1020" rx="16" fill="#1c1f25"/>
+<text x="30" y="46" font-size="25" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="30" dy="0">RÉPARER, VENDRE EN L'ÉTAT OU DONNEUSE ?</tspan></text>
+<text x="30" y="76" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">L'arbre de décision en une page (M16, section 3 ; AVIS de l'équipe).</tspan></text>
+<rect x="170" y="100" width="260" height="44" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="300.0" y="127.76" font-size="16" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="300.0" dy="0">CARTE QUI ARRIVE</tspan></text>
+<path d="M300,144 L300,170" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<rect x="80" y="174" width="440" height="66" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="300.0" y="202.51999999999998" font-size="16" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="300.0" dy="0">PREMIER GESTE (section 1)</tspan></text>
+<text x="300.0" y="222.99999999999997" font-size="16" fill="#e6e8ec" text-anchor="middle"><tspan x="300.0" dy="0">tapis, fiche G0-05, loupe A01 c01, mesures à froid</tspan></text>
+<path d="M520,207 L580,207" fill="none" stroke="#e05a4f" stroke-width="3" marker-end="url(#ahe05a4f)" stroke-linejoin="round"/>
+<rect x="584" y="176" width="346" height="62" rx="8" fill="#3a2422" stroke="#e05a4f" stroke-width="2"/>
+<text x="757.0" y="202.51999999999998" font-size="16" fill="#e05a4f" text-anchor="middle" font-weight="700"><tspan x="757.0" dy="0">BRÛLÉE OU EN COURT ?</tspan></text>
+<text x="757.0" y="222.99999999999997" font-size="16" fill="#e6e8ec" text-anchor="middle"><tspan x="757.0" dy="0">on ne branche PAS (A10 / A13)</tspan></text>
+<path d="M300,240 L300,270" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<rect x="80" y="274" width="440" height="66" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="300.0" y="302.52" font-size="16" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="300.0" dy="0">ARBRE DU SYMPTÔME (section 7)</tspan></text>
+<text x="300.0" y="323.0" font-size="16" fill="#e6e8ec" text-anchor="middle"><tspan x="300.0" dy="0">famille de panne probable</tspan></text>
+<path d="M300,340 L300,370" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<path d="M300,374 L520,426 L300,478 L80,426 Z" fill="#1f2a3d" stroke="#8fb2f5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="300" y="420" font-size="16" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="300" dy="0">LE GESTE EST-IL</tspan></text>
+<text x="300" y="441" font-size="16" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="300" dy="0">À MON NIVEAU ? (section 6)</tspan></text>
+<path d="M80,426 L60,426 L60,520" fill="none" stroke="#e0a800" stroke-width="3" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<text x="66" y="414" font-size="16" fill="#e0a800" text-anchor="start" font-weight="700"><tspan x="66" dy="0">NON</tspan></text>
+<path d="M520,426 L700,426 L700,520" fill="none" stroke="#3fbf7f" stroke-width="3" marker-end="url(#ah3fbf7f)" stroke-linejoin="round"/>
+<text x="560" y="414" font-size="16" fill="#3fbf7f" text-anchor="start" font-weight="700"><tspan x="560" dy="0">OUI</tspan></text>
+<rect x="30" y="524" width="300" height="64" rx="8" fill="#262a32" stroke="#e0a800" stroke-width="2"/>
+<text x="180.0" y="551.52" font-size="16" fill="#e0a800" text-anchor="middle" font-weight="700"><tspan x="180.0" dy="0">COMPARER E ET D</tspan></text>
+<text x="180.0" y="572.0" font-size="16" fill="#e6e8ec" text-anchor="middle"><tspan x="180.0" dy="0">le plus haut gagne</tspan></text>
+<text x="30" y="614" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Règle 1 : sans le niveau, la ligne</tspan><tspan x="30" dy="20.0">« je répare » n'existe pas.</tspan></text>
+<rect x="520" y="524" width="410" height="64" rx="8" fill="#262a32" stroke="#3fbf7f" stroke-width="2"/>
+<text x="725.0" y="551.52" font-size="16" fill="#3fbf7f" text-anchor="middle" font-weight="700"><tspan x="725.0" dy="0">CALCULER p* (section 4)</tspan></text>
+<text x="725.0" y="572.0" font-size="16" fill="#e6e8ec" text-anchor="middle"><tspan x="725.0" dy="0">et H max (section 5)</tspan></text>
+<path d="M620,588 L620,640" fill="none" stroke="#3fbf7f" stroke-width="3" marker-end="url(#ah3fbf7f)" stroke-linejoin="round"/>
+<path d="M830,588 L830,640" fill="none" stroke="#e0a800" stroke-width="3" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<rect x="520" y="644" width="200" height="96" rx="8" fill="#1f3329" stroke="#3fbf7f" stroke-width="2"/>
+<text x="620.0" y="667.04" font-size="16" fill="#3fbf7f" text-anchor="middle" font-weight="700"><tspan x="620.0" dy="0">RÉPARER</tspan></text>
+<text x="620.0" y="687.52" font-size="16" fill="#e6e8ec" text-anchor="middle"><tspan x="620.0" dy="0">limite écrite</tspan></text>
+<text x="620.0" y="708.0" font-size="16" fill="#e6e8ec" text-anchor="middle"><tspan x="620.0" dy="0">(p* crédible, H max</tspan></text>
+<text x="620.0" y="728.48" font-size="16" fill="#e6e8ec" text-anchor="middle"><tspan x="620.0" dy="0">raisonnable)</tspan></text>
+<rect x="730" y="644" width="200" height="96" rx="8" fill="#262a32" stroke="#e0a800" stroke-width="2"/>
+<text x="830.0" y="677.28" font-size="16" fill="#e0a800" text-anchor="middle" font-weight="700"><tspan x="830.0" dy="0">SINON</tspan></text>
+<text x="830.0" y="697.76" font-size="16" fill="#e6e8ec" text-anchor="middle"><tspan x="830.0" dy="0">comparer E et D,</tspan></text>
+<text x="830.0" y="718.24" font-size="16" fill="#e6e8ec" text-anchor="middle"><tspan x="830.0" dy="0">le plus haut gagne</tspan></text>
+<rect x="30" y="780" width="900" height="162" rx="10" fill="#20242b" stroke="#6b7280" stroke-width="1"/>
+<text x="48" y="810" font-size="16" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="48" dy="0">LA FORMULE (section 3)</tspan></text>
+<text x="48" y="838" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="48" dy="0">VALEUR SI JE RÉPARE = p x R + (1 - p) x X - P - H x T</tspan><tspan x="48" dy="21.6">VALEUR SI JE VENDS EN L'ÉTAT = E</tspan><tspan x="48" dy="21.6">VALEUR SI DONNEUSE = D</tspan></text>
+<text x="48" y="922" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="48" dy="0">Égalité, ou écart de quelques euros : tu vends en l'état (AVIS). Le prix d'achat n'entre pas (règle 2).</tspan></text>
+<line x1="30" y1="962" x2="930" y2="962" stroke="#3a3f4a" stroke-width="1" stroke-linecap="round"/>
+<text x="30" y="984" font-size="14" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Schéma de l'équipe (AVIS), repris du schéma texte de M16 section 3. Seuil p* : section 4 ; limite de temps H max : section 5 ;</tspan><tspan x="30" dy="18.2">niveau : section 6 ; arbres A01 à A14 : section 7 (PARCOURS).</tspan></text>
+</svg>

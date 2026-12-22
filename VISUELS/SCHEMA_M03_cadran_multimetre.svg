@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 780" width="100%" role="img" aria-labelledby="t d" font-family="system-ui, 'Segoe UI', sans-serif">
+<title id="t">Le cadran d'un multimètre générique</title>
+<desc id="d">Multimètre sans marque : écran, sélecteur (OFF, V continu, V alternatif, ohm, bip, diode, A), prises A barrée, COM noir, V-ohm rouge.</desc>
+<defs></defs>
+<rect x="0" y="0" width="900" height="780" rx="16" fill="#1c1f25"/>
+<text x="30" y="46" font-size="25" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="30" dy="0">LE MULTIMÈTRE : CADRAN ET PRISES</tspan></text>
+<text x="30" y="76" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Appareil générique, sans marque (M03, section 5, d'après G0-03 m01, m02, m08).</tspan></text>
+<rect x="290" y="100" width="300" height="500" rx="26" fill="#262a32" stroke="#c9ced6" stroke-width="3"/>
+<rect x="330" y="128" width="220" height="74" rx="8" fill="#1a2a22" stroke="#aab0bb" stroke-width="2"/>
+<text x="440.0" y="180" font-size="40" fill="#b9e4c9" text-anchor="middle" font-weight="700"><tspan x="440.0" dy="0">0.000</tspan></text>
+<circle cx="440.0" cy="350" r="64" fill="#323743" stroke="#c9ced6" stroke-width="3"/>
+<line x1="440.0" y1="282.0" x2="440.0" y2="272.0" stroke="#aab0bb" stroke-width="3" stroke-linecap="round"/>
+<text x="440" y="256" font-size="17" fill="#aab0bb" text-anchor="middle" font-weight="700"><tspan x="440" dy="0">OFF</tspan></text>
+<line x1="488.0832611206852" y1="301.9167388793148" x2="495.1543289325507" y2="294.8456710674493" stroke="#e0a800" stroke-width="3" stroke-linecap="round"/>
+<text x="511" y="285" font-size="17" fill="#e0a800" text-anchor="middle" font-weight="700"><tspan x="511" dy="0">V=</tspan></text>
+<line x1="508.0" y1="350.0" x2="518.0" y2="350.0" stroke="#3fbf7f" stroke-width="3" stroke-linecap="round"/>
+<text x="540" y="356" font-size="17" fill="#3fbf7f" text-anchor="middle" font-weight="700"><tspan x="540" dy="0">ohm</tspan></text>
+<line x1="488.0832611206852" y1="398.0832611206852" x2="495.1543289325507" y2="405.1543289325507" stroke="#3fbf7f" stroke-width="3" stroke-linecap="round"/>
+<text x="511" y="427" font-size="17" fill="#3fbf7f" text-anchor="middle" font-weight="700"><tspan x="511" dy="0">bip</tspan></text>
+<line x1="440.0" y1="418.0" x2="440.0" y2="428.0" stroke="#3fbf7f" stroke-width="3" stroke-linecap="round"/>
+<text x="440" y="456" font-size="17" fill="#3fbf7f" text-anchor="middle" font-weight="700"><tspan x="440" dy="0">diode</tspan></text>
+<line x1="391.9167388793148" y1="398.0832611206852" x2="384.8456710674493" y2="405.1543289325507" stroke="#e05a4f" stroke-width="3" stroke-linecap="round"/>
+<text x="369" y="427" font-size="17" fill="#e05a4f" text-anchor="middle" font-weight="700"><tspan x="369" dy="0">A</tspan></text>
+<line x1="381.11027254265815" y1="316.0" x2="372.4500185048138" y2="311.0" stroke="#e05a4f" stroke-width="3" stroke-linecap="round"/>
+<text x="353" y="306" font-size="17" fill="#e05a4f" text-anchor="middle" font-weight="700"><tspan x="353" dy="0">V~</tspan></text>
+<line x1="440.0" y1="350" x2="496.0" y2="350" stroke="#e6e8ec" stroke-width="6" stroke-linecap="round"/>
+<circle cx="440.0" cy="350" r="8" fill="#e6e8ec" stroke="#e6e8ec" stroke-width="2"/>
+<circle cx="350" cy="530" r="22" fill="#15171b" stroke="#e05a4f" stroke-width="3"/>
+<text x="350" y="496" font-size="16" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="350" dy="0">A</tspan></text>
+<circle cx="440" cy="530" r="22" fill="#15171b" stroke="#e6e8ec" stroke-width="3"/>
+<text x="440" y="496" font-size="16" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="440" dy="0">COM</tspan></text>
+<circle cx="530" cy="530" r="22" fill="#15171b" stroke="#e05a4f" stroke-width="3"/>
+<text x="530" y="496" font-size="16" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="530" dy="0">V ohm</tspan></text>
+<line x1="332" y1="512" x2="368" y2="548" stroke="#e05a4f" stroke-width="5" stroke-linecap="round"/>
+<line x1="368" y1="512" x2="332" y2="548" stroke="#e05a4f" stroke-width="5" stroke-linecap="round"/>
+<path d="M440,552 C440,620 370,620 340,660" fill="none" stroke="#8a8f99" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M530,552 C530,620 590,620 610,660" fill="none" stroke="#e05a4f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="320" y="642" font-size="16" fill="#e6e8ec" text-anchor="end"><tspan x="320" dy="0">noir</tspan></text>
+<text x="620" y="630" font-size="16" fill="#e05a4f" text-anchor="start"><tspan x="620" dy="0">rouge</tspan></text>
+<text x="30" y="150" font-size="17" fill="#3fbf7f" text-anchor="start" font-weight="700"><tspan x="30" dy="0">TU T'EN SERS</tspan></text>
+<text x="30" y="178" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="30" dy="0">ohm : carte débranchée (cet hiver</tspan><tspan x="30" dy="20.0">et en mai).</tspan></text>
+<text x="30" y="228" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="30" dy="0">bip : relié ou pas. Pour</tspan><tspan x="30" dy="20.0">diagnostiquer, note une valeur en</tspan><tspan x="30" dy="20.0">ohms.</tspan></text>
+<text x="30" y="298" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="30" dy="0">diode : comparer des lignes entre</tspan><tspan x="30" dy="20.0">elles (M05).</tspan></text>
+<text x="30" y="362" font-size="17" fill="#e0a800" text-anchor="start" font-weight="700"><tspan x="30" dy="0">PLUS TARD</tspan></text>
+<text x="30" y="390" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="30" dy="0">V= : tension continue, carte</tspan><tspan x="30" dy="20.0">alimentée : pas avant le guide</tspan><tspan x="30" dy="20.0">G3-03.</tspan></text>
+<text x="630" y="150" font-size="17" fill="#e05a4f" text-anchor="start" font-weight="700"><tspan x="630" dy="0">JAMAIS</tspan></text>
+<text x="630" y="178" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="630" dy="0">Prise A : posée sur une tension,</tspan><tspan x="630" dy="20.0">elle fait un court franc. Le cordon</tspan><tspan x="630" dy="20.0">rouge n'y va jamais.</tspan></text>
+<text x="630" y="248" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="630" dy="0">V~ : l'alternatif, le secteur. Tu ne</tspan><tspan x="630" dy="20.0">mesures jamais la prise murale</tspan><tspan x="630" dy="20.0">(M01).</tspan></text>
+<text x="630" y="318" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="630" dy="0">Ohm sur une carte alimentée.</tspan></text>
+<text x="630" y="470" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="630" dy="0">COM : le cordon noir y reste</tspan><tspan x="630" dy="20.0">toujours. V ohm : le rouge y reste</tspan><tspan x="630" dy="20.0">toujours.</tspan></text>
+<line x1="30" y1="722" x2="870" y2="722" stroke="#3a3f4a" stroke-width="1" stroke-linecap="round"/>
+<text x="30" y="744" font-size="14" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Schéma de l'équipe, pas à l'échelle ; l'ordre des positions du sélecteur change d'un appareil à l'autre.</tspan><tspan x="30" dy="18.2">Sources : M03 section 5 (schéma texte, G0-03 m01, m02, m08), section 6 (bip, diode).</tspan></text>
+</svg>

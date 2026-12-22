@@ -1,0 +1,808 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>M10 SOUDURE 1 LE FER</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;color:#e6e8ec;background:#111316}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;margin:.3em 0 .2em}
+h2{font-size:1.1em;margin:1.2em 0 .4em;letter-spacing:.02em}
+.meta{font-size:.85em;color:#9aa1ad}
+.carte{background:#1c1f25;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.donne{border-left:5px solid #5b8def}
+.q{font-weight:600;margin:.6em 0 .3em}
+.rep{display:none;background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;margin:6px 0;border-radius:6px}
+.rep.vu{display:block}
+button{font:inherit;font-size:.95em;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5b8def;background:#1c1f25;color:#8fb2f5;cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+button.suite{background:#3d6fd6;color:#fff}
+.cache{display:none}
+.danger{background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+.note{background:#2e2712;border-left:5px solid #e0a800;padding:8px 10px;border-radius:6px;margin:10px 0}
+ul{padding-left:1.2em}
+a{color:#8fb2f5;word-break:break-all}
+.pied{font-size:.8em;color:#8a909b;margin-top:24px}
+.prog{font-size:.85em;color:#9aa1ad}
+.choix button{display:block;width:100%;text-align:left;margin:6px 0}
+.choix button.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.choix button.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+textarea.saisie{width:100%;min-height:64px;font:inherit;font-size:.95em;padding:8px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.verdict{display:none;padding:8px 10px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.juste{display:block;background:#16291f;border-left:5px solid #2e8b57;color:#bfe8cf}
+.verdict.faux{display:block;background:#33191a;border-left:5px solid #c0392b;color:#f3c1bb}
+.verdict .fin{font-weight:400;font-size:.9em}
+.corriger{font-size:.8em;padding:5px 9px;border-color:#5a606b;color:#9aa1ad}
+.barre{position:sticky;top:0;z-index:5;background:#0b0c0e;border-bottom:1px solid #2a2e35;padding:8px 14px;font-size:.92em}
+.barre b{color:#fff}
+.barre button{font-size:.85em;padding:5px 10px}
+.alerte{display:none;background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+
+table{border-collapse:collapse;width:100%;font-size:.9em;display:block;overflow-x:auto}
+th,td{border:1px solid #3a3f48;padding:5px 7px;vertical-align:top}
+th{background:#252a33}
+pre{background:#1c1f25;border:1px solid #3a3f48;padding:8px;overflow-x:auto;font-size:.8em;line-height:1.25}
+code{font-size:.9em}
+blockquote{margin:10px 0;padding:8px 10px;background:#33191a;border-left:5px solid #c0392b;border-radius:6px}
+img{max-width:100%;height:auto;border-radius:6px}
+.img-q{text-align:center;margin:6px 0}.img-q img{max-height:60vh;background:#0b0c0e}
+@media (max-width:700px){.img-q img{max-height:none}}
+.nav-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:12px 0}
+.nav-ctrl a{flex:1 1 140px;padding:12px;border:1px solid #3a3f48;border-radius:8px;background:#252a33;text-align:center;text-decoration:none}
+.nav-ctrl a.suiv{font-weight:bold;border-color:#8fb7ff}
+
+.mot{border-bottom:1px dotted #8fb2f5;cursor:pointer;border-radius:2px}
+.mot:hover,.mot:focus{background:#1f2b44;outline:none}
+.bande{background:#16202f;border-left:5px solid #5b8def;border-radius:8px;padding:8px 10px;margin:10px 0 14px}
+.bande div{margin-top:4px}
+.bande summary{cursor:pointer;padding:2px 0;list-style-position:outside}
+.bande details p.meta{margin:.3em 0 0}
+@media (max-width:700px){.fen figure img{max-height:none}}
+.bande button.piece{font-size:.85em;padding:6px 10px;margin:3px 4px 3px 0}
+.voile{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;
+ padding:10px;overflow-y:auto}
+.voile[hidden]{display:none}
+.fen{background:#1c1f25;border:1px solid #3a3f48;border-radius:12px;max-width:600px;width:100%;min-width:0;overflow-wrap:anywhere;margin:auto 0;padding:12px 14px;
+ box-shadow:0 4px 24px rgba(0,0,0,.7)}
+.fen h2{margin:.1em 0 .1em;font-size:1.2em}
+.fen .en{color:#9aa1ad;font-size:.85em;font-weight:400}
+.fen .def{font-size:1.02em;margin:.3em 0 .6em}
+.fen figure{margin:8px 0;text-align:center}
+.fen figure img{max-width:100%;max-height:52vh;background:#0b0c0e;border-radius:8px}
+.fen figcaption{font-size:.8em;color:#9aa1ad;text-align:left;margin-top:4px}
+.fen dl{margin:6px 0}.fen dt{font-weight:700;color:#8fb2f5;font-size:.88em;margin-top:6px}.fen dd{margin:0 0 2px}
+.fen .manque{font-size:.85em;color:#9aa1ad;font-style:italic}
+.fen .fermer{display:block;width:100%;text-align:center;margin-top:10px;font-weight:700;padding:11px;position:sticky;bottom:0;
+ background:#1c1f25;box-shadow:0 -6px 10px #1c1f25}
+@media (max-width:520px){.bande button.piece{font-size:.8em;padding:4px 8px;margin:2px 3px 2px 0}.voile{padding:6px}}
+</style><link rel='manifest' href='../manifest.webmanifest'><meta name='theme-color' content='#0b0c0e'><link rel='icon' href='../icons/icon-192.png'><link rel='apple-touch-icon' href='../icons/icon-192.png'><meta name='mobile-web-app-capable' content='yes'></head><body><main><p class='meta'><a href='../CONTROLES/index.html'>Retour</a></p><h1>M10 - SOUDURE 1 : LE FER</h1><nav id='bande-pieces' class='bande'><details><summary><b>LES PIÈCES DE CE MODULE</b> <span class='meta'>(7 pièces : touche pour déplier ou replier)</span></summary><p class='meta'>Touche une pièce pour la voir ; dans le texte, les mots soulignés en pointillé s'ouvrent aussi.</p><div><button class='piece' data-p='pastille'>pastille</button><button class='piece' data-p='ventilateur'>ventilateur</button><button class='piece' data-p='sorties_video'>sorties vidéo</button><button class='piece' data-p='prise_8_broches'>prise 8 broches</button><button class='piece' data-p='circuit_imprime'>circuit imprimé</button><button class='piece' data-p='connecteur_ventilateur'>connecteur de ventilateur</button><button class='piece' data-p='fusible'>fusible</button></div></details></nav><script>(function(){var d=document.querySelector('#bande-pieces details');if(d&&window.matchMedia&&matchMedia('(min-width:701px)').matches)d.open=true;})();</script>
+<p>Semaine S10, du 08/03 au 14/03/2027. Environ 6 h 30 (ESTIMATION, même volume que M04-M06, plus 30 min pour le cas C21 ajouté le 19/12/2026). Rédigé le 17/12/2026 d'après un document de travail de l’atelier, le module M01, un document de travail de l’atelier, le PARCOURS (G4-01, G4-04, G4-05, G5-01) et six sources lues le 17/12/2026 : iFixit guide 750 (français, lu en entier), INRS ED 122 (lue en entier), INRS « Protection collective contre les risques chimiques », HSE « Solderer », Adafruit « Common problems », Wikipédia (« Solder », « Soldering », « Brasage »), Kester (article de 2006 sur les alliages sans plomb), Hakko (choix de la panne).</p>
+<p>Étiquettes : <strong>FAIT</strong> (source donnée), <strong>ESTIMATION</strong> (calcul montré), <strong>AVIS</strong> (avis de l'équipe), <strong>HYPOTHÈSE</strong> (plausible, pas sourcé), <strong>À VÉRIFIER</strong>, <strong>EXTRAIT DE RECHERCHE</strong> (page non visitée), <strong>NON DOCUMENTÉ</strong>.</p>
+<p>Ce module ne parle que du <strong>FER</strong>. L'air chaud, les petits composants de surface et le préchauffage sont le module M11. Chaque règle est suivie de son <strong>Pourquoi</strong>.</p>
+<h2>À RETENIR</h2>
+<ul>
+<li>Une soudure n'est pas une colle. L'étain fondu <strong>mouille</strong> le cuivre et la patte, et forme avec eux une fine couche d'alliage : c'est elle qui tient et qui conduit (FAIT, Wikipédia FR « Brasage » : interdiffusion, alliage des deux métaux).</li>
+<li><strong>Sn63Pb37 fond à 183 °C</strong> (FAIT, Wikipédia EN « Solder »). Le <strong>sans plomb</strong> fond plus haut : <strong>217 à 220 °C</strong> pour le SAC305 (FAIT, Kester), <strong>227 °C</strong> pour l'étain-cuivre (FAIT, Wikipédia EN). Il <strong>mouille aussi plus lentement</strong> (FAIT, Kester). D'où plus de chaleur.</li>
+<li><strong>Le flux</strong> décape le métal, empêche l'oxyde de revenir pendant la chauffe et aide l'étain à s'étaler (FAIT, INRS ED 122). Sans flux, l'étain fait des boules.</li>
+<li>Réglages de départ d'iFixit pour souder un traversant : <strong>300 °C au plomb, 375 °C sans plomb</strong> ; <strong>jamais plus de 10 secondes de chauffe continue</strong>, sinon la <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> peut casser (FAIT, iFixit guide 750, lu le 17/12/2026).</li>
+<li>Bonne soudure : une <strong>tente concave</strong> qui entoure la patte. Une <strong>boule ronde</strong> = l'étain n'a pas pris sur la patte (FAIT, iFixit guide 750, étape 10).</li>
+<li>Fumées de flux : <strong>aspiration à filtre HEPA près du fer, à chaque soudure, sans exception</strong>, même pour un ou deux points (décision de l’atelier du 17/12/2026 ; M01 section 5). Fenêtre entrouverte <strong>en plus</strong>, jamais à la place.</li>
+<li>Cet hiver : <strong>tu lis, tu regardes, tu classes</strong>. En mai : G5-01 sur un <strong>kit d'entraînement</strong>, puis G4-01 sur la <strong>carte morte</strong>. Jamais une carte de client avant (cas C07).</li>
+</ul>
+<blockquote>
+<p><strong>[!] DANGER</strong> - FUMÉES DE FLUX : AUCUNE SOUDURE SANS ASPIRATION, SANS EXCEPTION. Pas une séance, pas un point, pas une « petite retouche » sans aspiration à filtre HEPA, buse placée à quelques centimètres de la panne. Fenêtre entrouverte en plus, pas à la place. Un ventilateur, une fenêtre seule ou un masque ne remplacent pas l'aspiration. Pourquoi : la fumée de colophane est « l'une des premières causes d'asthme professionnel » (HSE) ; l'asthme allergique s'installe séance après séance, et une fois installé il ne part pas (M01 section 5). Sans aspiration, tu attends l'aspiration (décision de l’atelier du 17/12/2026).</p>
+</blockquote>
+<h2>PLAN DE LA SEMAINE</h2>
+<table>
+<thead>
+<tr>
+<th>Séance</th>
+<th>Durée</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. COURS</td>
+<td>2 h</td>
+<td>Sections 1 à 15, carnet ouvert. Recopie les deux schémas (section 11 et section 15).</td>
+</tr>
+<tr>
+<td>B. EXERCICES</td>
+<td>2 h 30</td>
+<td>Section 17 : les 12 soudures décrites, la vidéo avec grille, la liste du coin soudure, les cinq situations.</td>
+</tr>
+<tr>
+<td>C. CAS ET CONTRÔLE</td>
+<td>2 h</td>
+<td>L’examen du cas C21 AVANT de lire le cas C21 (section 18), puis la page de questions M10. Si le temps le permet : examen C07 puis lecture du cas C07 (lecture complémentaire, section 18).</td>
+</tr>
+</tbody>
+</table>
+<h2>CETTE SEMAINE : SANS LES MAINS / EN MAI : À L'ÉTABLI</h2>
+<table>
+<thead>
+<tr>
+<th>SANS LES MAINS CET HIVER (S10)</th>
+<th>À L'ÉTABLI EN MAI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lire les sections 1 à 15 et recopier les schémas.</td>
+<td>G5-01 « Souder au fer et à l'air chaud (entraînement) » sur un KIT d'entraînement, aspiration en marche.</td>
+</tr>
+<tr>
+<td>Regarder une vidéo de soudure traversante avec la grille de l'exercice 2. VIDÉOS NON VISIONNÉES PAR L'ÉQUIPE : à toi de juger.</td>
+<td>Tes 10 premières soudures sur le kit, photographiées ; la meilleure et la pire annotées (PROGRAMME S10, visuels).</td>
+</tr>
+<tr>
+<td>Classer les 12 soudures décrites de l'exercice 1.</td>
+<td>G4-01 « Remplacer un <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateur</span> ou son câble » sur la CARTE MORTE (connecteur traversant).</td>
+</tr>
+<tr>
+<td>Écrire la liste du coin soudure et la comparer à un document de travail de l’atelier (exercice 3).</td>
+<td>G4-04 (<span class='mot' role='button' tabindex='0' data-p='sorties_video' title='Voir : sorties vidéo'>prise HDMI</span> ou DisplayPort : pattes traversantes, flux, tresse) et G4-05 (<span class='mot' role='button' tabindex='0' data-p='prise_8_broches' title='Voir : prise 8 broches'>prise 8 broches</span> : dessoudage traversant, pompe) sur la carte morte.</td>
+</tr>
+<tr>
+<td>Dessiner ton coin soudure vu de dessus (section 15).</td>
+<td>Compétence <code>flux_et_nettoyage</code> notée dans l'Atelier (liste des compétences du module diagnostic).</td>
+</tr>
+<tr>
+<td>Faire l'examen C21 puis lire le cas ; si le temps le permet, l'examen C07 et le cas C07.</td>
+<td>Aucune carte de client tant que G5-01 n'est pas validé sur le kit.</td>
+</tr>
+</tbody>
+</table>
+<p>Aucun achat cet hiver (CONSIGNES, section 1). Aucun outil n'est allumé avant mai.</p>
+<hr />
+<h2>1. CE QU'EST UNE SOUDURE</h2>
+<p><strong>Le mot.</strong> À l'atelier on dit « soudure ». Le mot exact est <strong>brasage tendre</strong> : on assemble deux pièces de métal avec un <strong>métal d'apport</strong> qui fond <strong>plus bas</strong> qu'elles ; les pièces elles-mêmes ne fondent pas (FAIT, INRS ED 122 ; Wikipédia FR « Brasage »). « Tendre » veut dire que le métal d'apport fond sous <strong>450 °C</strong> (FAIT, INRS ED 122). Le métal d'apport, c'est le fil que tout le monde appelle « l'étain ».</p>
+<p><strong>Le mouillage.</strong> Quand l'étain fondu touche un cuivre propre et assez chaud, il <strong>s'étale</strong> dessus au lieu de rester en goutte. Wikipédia FR appelle ça le degré d'étalement du liquide sur le solide (FAIT). Pense à une goutte d'eau : sur une poêle grasse, elle reste en boule ; sur une vitre propre, elle s'étale. L'étain fait pareil sur le cuivre.</p>
+<p><strong>La liaison.</strong> Au contact, les atomes de l'étain et ceux du cuivre se mélangent sur une très fine épaisseur : c'est l'<strong>interdiffusion</strong>, qui forme un <strong>alliage des deux métaux</strong> à la frontière (FAIT, Wikipédia FR « Brasage »). Cette couche s'appelle une <strong>couche intermétallique</strong>. C'est elle qui fait que la soudure tient et conduit le courant.</p>
+<p>Ce qu'il faut savoir sur cette couche, au niveau débutant :</p>
+<ul>
+<li>Les composés intermétalliques sont « souvent durs et cassants » (FAIT, Wikipédia EN « Solder » : « Intermetallics are often hard and brittle »).</li>
+<li>Une couche trop épaisse fragilise le joint. Qu'une chauffe trop longue l'épaississe : HYPOTHÈSE de l'équipe, non trouvée dans les sources lues. Retiens seulement : <strong>chauffer juste assez, pas plus longtemps</strong> (la règle des 10 secondes, section 6, a sa propre source).</li>
+</ul>
+<p>Pourquoi tout ça compte (AVIS) : une soudure qui n'a pas <strong>mouillé</strong> n'a pas de couche de liaison. Elle peut avoir l'air pleine et ne rien tenir : c'est la <strong>soudure froide</strong> (section 11). « Un joint soudé à froid peut ne pas conduire du tout, ou conduire par intermittence » (FAIT, Wikipédia EN « Soldering » : « may not conduct at all, or may conduct only intermittently »). Une panne intermittente est la pire à trouver.</p>
+<h2>2. LES ALLIAGES : AVEC ET SANS PLOMB</h2>
+<table>
+<thead>
+<tr>
+<th>Alliage</th>
+<th>Composition</th>
+<th>Fusion</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sn63Pb37</strong></td>
+<td>63 % étain, 37 % plomb</td>
+<td><strong>183 °C</strong>, en un point net (eutectique)</td>
+<td>FAIT, Wikipédia EN « Solder » ; Wikipédia FR « Brasage » écrit « aux environs de 179 °C à 183 °C »</td>
+</tr>
+<tr>
+<td><strong>Sn60Pb40</strong></td>
+<td>60 % étain, 40 % plomb</td>
+<td><strong>188 °C</strong></td>
+<td>FAIT, Wikipédia EN « Solder »</td>
+</tr>
+<tr>
+<td><strong>SAC305</strong></td>
+<td>96,5 % étain, 3 % argent, 0,5 % cuivre</td>
+<td><strong>217 à 220 °C</strong></td>
+<td>FAIT, Kester, « Tin-copper based solder options for lead-free assembly », 2006, tableau 2 ; la fiche technique Kester SAC305 de 2023 donne 217 à 219 °C (EXTRAIT DE RECHERCHE, fiche non ouverte)</td>
+</tr>
+<tr>
+<td><strong>Sn99,3Cu0,7</strong></td>
+<td>99,3 % étain, 0,7 % cuivre</td>
+<td><strong>227 °C</strong> (eutectique)</td>
+<td>FAIT, Wikipédia EN « Solder » ; Kester donne « ~227 °C » pour les alliages étain-cuivre</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Eutectique</strong> : un alliage qui passe de solide à liquide <strong>d'un coup</strong>, à une seule température, au lieu de passer par un état pâteux (FAIT pour Sn63Pb37 : point unique, Wikipédia EN). AVIS : c'est confortable pour un débutant, car la soudure fige net ; elle ne reste pas pâteuse quand la patte bouge.</p>
+<p><strong>Les fils de ta liste</strong> (FAIT, un document de travail de l’atelier, prix relevés le 15/12/2026) : ESO59 et ESO56, <strong>60/40</strong> avec âme décapante (au plomb) ; ESP002, <strong>99,3 % étain, 0,7 % cuivre</strong>, flux RA (sans plomb).</p>
+<p><strong>Les cartes d'usine sont au sans plomb.</strong> La directive européenne RoHS (2011/65/UE) interdit le plomb dans les équipements électriques et électroniques, à quelques exceptions près (FAIT, INRS ED 122, tableau III ; la première directive RoHS est entrée en vigueur le 1er juillet 2006, FAIT, Wikipédia EN « Solder »). Ta carte graphique arrive donc avec des soudures sans plomb. Quel alliage exact sur quelle carte : NON DOCUMENTÉ.</p>
+<p><strong>Pourquoi le sans plomb demande plus de chaleur</strong> (deux raisons, sourcées) :</p>
+<ol>
+<li><strong>Il fond plus haut.</strong> ESTIMATION : 217 - 183 = <strong>34 °C</strong> de plus pour le SAC305 ; 227 - 183 = <strong>44 °C</strong> de plus pour l'étain-cuivre. Wikipédia EN écrit que la plupart des remplaçants sans plomb fondent « de 50 à 200 °C » plus haut que le 60/40 ou le 63/37 (FAIT) ; nos deux alliages font moins (34 et 44 °C, calcul ci-dessus) : cette phrase de l'article est trop large pour eux, garde les points de fusion du tableau (AVIS). Et « le brasage sans plomb demande des températures plus élevées que l'étain-plomb » (FAIT, Wikipédia EN « Soldering »).</li>
+<li><strong>Il mouille plus lentement.</strong> « Les soudures sans plomb mouillent plus lentement que le Sn63Pb37 » (FAIT, Kester 2006 : « lead-free solders wet more slowly than Sn63Pb37 »). Il faut donc un peu plus de chaleur, de flux, ou de temps de contact (FAIT, Kester : temps de contact un peu allongé ; un document de travail de l’atelier : « plus de chaleur et plus de flux », Adafruit).</li>
+</ol>
+<p><strong>Piège pour l'œil</strong> : une soudure sans plomb peut être <strong>terne</strong> et pourtant bonne. iFixit : les joints sans plomb « peuvent être brillants ou ternes » (FAIT, guide 750, étape 10) ; Kester décrit l'aspect du SAC305 comme « Dull », terne (FAIT, tableau 2). Règle (AVIS) : sur du sans plomb, <strong>juge la forme (tente concave), pas la brillance</strong>. Sur du plomb, un joint terne est suspect (iFixit, étape 10 : « s'il n'est pas brillant, il ne s'est peut-être pas formé correctement »).</p>
+<p><strong>Mélanger les alliages</strong> (reprendre une soudure d'usine sans plomb avec du fil au plomb) : ce que ça donne en solidité sur une carte graphique est NON DOCUMENTÉ dans nos sources. iFixit prévient seulement qu'une soudure « à basse température » mélangée à la soudure standard fragilise les joints (FAIT, étape 22). À VÉRIFIER avant mai ; d'ici là, AVIS : sur la carte morte, essaie les deux et note ce que tu vois.</p>
+<h2>3. LE FLUX</h2>
+<p><strong>Rôle</strong> (FAIT, INRS ED 122) : le flux « permet de décaper les pièces à assembler, de faciliter le mouillage de l'alliage d'apport et d'éviter la formation d'oxydes lors du brasage ». Wikipédia EN dit la même chose : il retire les oxydes existants et empêche l'oxydation pendant la chauffe (FAIT, « Soldering »).</p>
+<p>Pourquoi il est indispensable (AVIS) : le cuivre à l'air se couvre d'une fine peau d'<strong>oxyde</strong>. L'étain ne mouille pas l'oxyde. Et plus tu chauffes, plus l'oxyde se reforme vite. Le flux enlève cette peau et protège le métal juste le temps de souder.</p>
+<p><strong>Où il est</strong> :</p>
+<ul>
+<li><strong>Dans le fil</strong> : le fil « à âme décapante » contient du flux au centre, de 0,6 % à 3,9 % selon les produits (FAIT, INRS ED 122). La fumée qui monte quand tu fais fondre le fil, « c'est principalement le flux à noyau colophane » (FAIT, iFixit, étape 8).</li>
+<li><strong>À part</strong> : en gel, liquide ou pâte, posé avec une seringue (FAIT, INRS ED 122). Ta liste : EDSYN FL 22, gel « sans nettoyage », et Chip Quik SMD291 pour comparer (FAIT, un document de travail de l’atelier).</li>
+</ul>
+<p><strong>Le flux s'use.</strong> iFixit : le flux « s'évapore avec le temps » ; il faut alors refaire fondre du fil ou ajouter du flux (FAIT, étape 8). Conséquence (AVIS) : sur une soudure qu'on reprend, il n'y a plus de flux. Reprendre sans en rajouter, c'est souder sur de l'oxyde.</p>
+<p><strong>Les familles</strong> (FAIT, INRS ED 122) :</p>
+<ul>
+<li><strong>résineux</strong>, à base de <strong>colophane</strong> (résine de pin) : le plus courant en soudure à la main ; non corrosif, mais <strong>allergisant</strong> ;</li>
+<li><strong>organiques non résineux</strong> ;</li>
+<li><strong>inorganiques</strong> (chlorures, fluorures...) : certains sont « très corrosifs ».</li>
+</ul>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - Jamais de flux de plomberie ni de « flux décapant » au chlorure de zinc sur une carte. Pourquoi : iFixit dit que les flux de plomberie sont « souvent beaucoup trop corrosifs » ; le chlorure de zinc ronge les pistes après coup ; et avec du plomb, un flux au chlorure forme un chlorure de plomb « beaucoup plus volatil », donc respirable (FAIT, INRS ED 122 ; un document de travail de l’atelier section 9, qui a trouvé ce flux vendu pour « <span class='mot' role='button' tabindex='0' data-p='circuit_imprime' title='Voir : circuit imprimé'>circuits imprimés</span> » sans avertissement).</p>
+</blockquote>
+<p><strong>Les résidus.</strong> Ce que le flux laisse après la soudure :</p>
+<ul>
+<li>Flux <strong>colophane</strong> classique : résidu non corrosif et non conducteur aux températures normales (FAIT, Wikipédia EN « Soldering »).</li>
+<li>Flux <strong>RA</strong> (colophane activée, celui du fil ESP002) : son résidu « est corrosif et doit être nettoyé » (FAIT, même article).</li>
+<li>Flux <strong>sans nettoyage</strong> (<em>no-clean</em>) : son résidu n'est pas conducteur et ne fait pas de court-circuit (FAIT, même article). AVIS : « sans nettoyage » ne veut pas dire « sans fumée ». Que l'EDSYN FL 22 contienne ou non de la colophane : NON DOCUMENTÉ dans un document de travail de l’atelier, À VÉRIFIER sur sa fiche de données de sécurité avant mai. L'aspiration reste obligatoire quel que soit le flux.</li>
+</ul>
+<p>AVIS : même un résidu sans nettoyage se nettoie sur une carte que tu revends. Pourquoi : il colle la poussière, il cache la soudure à l'inspection, et un acheteur qui voit une carte collante pense « bricolée » (cas C07, ce qu'il faut retenir).</p>
+<p><strong>Le nettoyage</strong> (FAIT, iFixit, étapes 12 et 29) : un peu d'<strong>alcool isopropylique à plus de 90 %</strong>, une <strong>brosse à poils doux</strong>, puis un <strong>chiffon non pelucheux</strong> pour absorber flux et alcool.</p>
+<blockquote>
+<p><strong>[!] DANGER</strong> - ALCOOL ISOPROPYLIQUE ET FER CHAUD. On ne nettoie JAMAIS à l'alcool avec le fer allumé ou encore chaud. Ordre : tu finis de souder, tu éteins le fer, tu le laisses refroidir sur son support, flacon loin de lui ; seulement ensuite tu nettoies ; puis au moins 10 minutes de séchage avant de rallumer quoi que ce soit (M01 section 6, règles 1 et 2 ; G0-04). Pourquoi : les vapeurs d'alcool s'enflamment dès 12 °C au contact d'une flamme ou d'une étincelle, et le fer est une « surface chaude » à tenir à l'écart (FDS citée en M01) ; la panne travaille à 300-375 °C, et les vapeurs s'allument toutes seules à 399 °C (M01).</p>
+</blockquote>
+<h2>4. LE FER, LA PANNE, L'ÉTAMAGE</h2>
+<p><strong>Le fer à température réglée.</strong> Ton fer de mai est une <strong>station régulée</strong> : tu choisis une température, la station la tient (FAIT, un document de travail de l’atelier : Quick 707D+, fer 70 W, 100-480 °C, ou JBC BT-2BWA10, 90-450 °C). Un fer sans régulation (kits à 20-40 EUR) est à proscrire (FAIT, un document de travail de l’atelier section 9, d'après Adafruit). Pourquoi : température inconnue, donc soit trop froid (tu restes longtemps, la <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> se décolle), soit trop chaud (panne oxydée, composants brûlés).</p>
+<p><strong>La panne</strong> : la pointe du fer, la seule partie qui touche la soudure. Elle se change selon le travail.</p>
+<p><strong>Choisir la panne</strong> (FAIT, Hakko, « How to select the right shape and size of the tip », EN ANGLAIS, lu le 17/12/2026) :</p>
+<ul>
+<li>choisir une panne avec <strong>assez de masse thermique</strong> pour la carte et le composant ;</li>
+<li><strong>plus la surface de contact est grande, mieux la chaleur passe</strong> ;</li>
+<li>une panne <strong>trop petite ou trop fine</strong> ne transmet pas assez de chaleur ;</li>
+<li>une panne <strong>plus grande que la pastille</strong> peut l'abîmer en la surchauffant.</li>
+</ul>
+<p>iFixit dit pareil pour le dessoudage : prends la panne « ayant la plus grande surface possible et pouvant encore passer entre les points de soudure » (FAIT, étape 15).</p>
+<p>Règle (AVIS, d'après Hakko et iFixit) : <strong>la plus grosse panne qui tient sur la pastille sans toucher la voisine</strong>. Pourquoi : une grosse panne chauffe vite et fort ; tu restes donc <strong>moins longtemps</strong>, et c'est le temps qui arrache les pastilles (section 6). Pour une <span class='mot' role='button' tabindex='0' data-p='prise_8_broches' title='Voir : prise 8 broches'>prise 8 broches</span>, une panne biseautée large (la C245-907 de 2,2 x 1,0 mm du JBC, FAIT un document de travail de l’atelier) ; pour un <span class='mot' role='button' tabindex='0' data-p='connecteur_ventilateur' title='Voir : connecteur de ventilateur'>connecteur de ventilateur</span> aux pattes rapprochées, plus fine. Les tailles exactes à choisir sur ta carte : À VÉRIFIER à l'établi.</p>
+<p><strong>Étamer la panne</strong> : faire fondre un peu d'étain sur la panne propre. Cette opération « facilite le transfert de la chaleur » (FAIT, iFixit, étape 8). Wikipédia EN : la panne doit être propre et pré-étamée pour un transfert de chaleur rapide (FAIT, « Soldering »).</p>
+<p>Pourquoi (AVIS) : une panne sèche ne touche la patte que par un point. Une panne étamée la touche par une petite flaque d'étain liquide, qui épouse la forme et fait passer la chaleur d'un coup.</p>
+<p><strong>Ranger la panne étamée.</strong> Laisse une goutte de soudure sur la panne avant d'éteindre : elle « protège la panne de l'encrassement et de l'oxydation, et prolonge sa durée de vie » (FAIT, iFixit, étape 11). « Trop chaud conduit à l'oxydation » (FAIT, iFixit « Soldering Best Practices », cité par un document de travail de l’atelier).</p>
+<p><strong>Nettoyer la panne</strong> : éponge humide passée rapidement, ou <strong>laine de laiton</strong> dans laquelle on plante la panne (FAIT, iFixit, étape 7). La laine de laiton enlève l'excès d'étain et l'oxyde « sans le choc thermique d'une éponge mouillée » (FAIT, iFixit « Soldering Best Practices », cité par un document de travail de l’atelier). Ta liste : nettoyeur sec XY460 (un document de travail de l’atelier).</p>
+<p><strong>Panne noire</strong> : elle ne mouille plus l'étain. On appuie alors plus fort et plus longtemps, et la pastille s'arrache (FAIT, un document de travail de l’atelier section 9). Parade : le rénovateur de panne BS2 de ta liste (un document de travail de l’atelier).</p>
+<blockquote>
+<p><strong>[!] DANGER</strong> - LE FER. La panne travaille entre 300 et 375 °C (iFixit) et ta station peut monter à 450-480 °C (un document de travail de l’atelier). Règles, avec leur pourquoi :
+- Le fer va <strong>toujours sur son support</strong>, jamais posé sur la table, même une seconde. Pourquoi : un fer posé roule, brûle la table, le câble, ou ta main qui le reprend par le mauvais bout (M01 section 3).
+- <strong>Un fer qui tombe, on ne le rattrape jamais.</strong> Tu recules les mains et les jambes, tu le laisses tomber, puis tu le ramasses par le manche (AVIS de l'équipe, règle d'atelier non trouvée dans les sources lues). Pourquoi : le réflexe attrape ce qui tombe, et la main se referme sur la partie la plus proche, souvent la panne.
+- Le <strong>câble</strong> ne passe jamais près de la panne. Pourquoi : l'INRS cite comme défaut fréquent l'isolant du câble « détérioré par un contact avec la partie chaude du fer » (FAIT, ED 122), et un câble dénudé, c'est le 230 V.
+- <strong>Rien d'inflammable</strong> autour : papier, solvant, plastique ; on travaille sur le tapis silicone (FAIT, INRS ED 122 : « loin de tout matériau combustible » ; un document de travail de l’atelier : tapis 500 °C). Pourquoi : à 300 °C et plus, ces matières prennent feu au contact.
+- <strong>Lunettes de sécurité</strong> à protections latérales. Pourquoi : iFixit écrit que « les projections de soudure cassent les lunettes » ordinaires (FAIT, guide 750, étape 3) ; une projection peut aussi arriver par le côté, d'où les protections latérales (AVIS).
+- <strong>Jamais de soudure sur une carte branchée</strong> (FAIT, iFixit, étape 1 ; INRS ED 122 : électrisation « lors du brasage de composants sous tension »).
+- Fer <strong>éteint</strong> dès que tu quittes l'établi. Extincteur CO2 à deux pas (M01 section 8).</p>
+</blockquote>
+<h2>5. LES TEMPÉRATURES DE TRAVAIL</h2>
+<p>Réglages de départ, FAIT, iFixit guide 750 (français, lu en entier le 17/12/2026 ; le PROGRAMME les citait d'après un extrait de recherche : ils sont maintenant <strong>vérifiés</strong>) :</p>
+<table>
+<thead>
+<tr>
+<th>Geste</th>
+<th>Au plomb</th>
+<th>Sans plomb</th>
+<th>Étape du guide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Souder un composant traversant</td>
+<td><strong>300 °C</strong></td>
+<td><strong>375 °C</strong></td>
+<td>7</td>
+</tr>
+<tr>
+<td>Dessouder un traversant (tresse, pompe)</td>
+<td><strong>350 °C</strong></td>
+<td><strong>375 °C</strong></td>
+<td>15</td>
+</tr>
+<tr>
+<td>Souder un petit composant de surface au fer</td>
+<td>350 °C</td>
+<td>400 °C</td>
+<td>27 (pour M11)</td>
+</tr>
+</tbody>
+</table>
+<p>Si la <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> est grande ou la panne étroite : « augmenter la température de 50 °C ou passer à une panne plus grande » (FAIT, iFixit, étape 9).</p>
+<p>Deuxième source, pour le sans plomb : Kester écrit que pour un fil étain-cuivre ou SAC, la panne devra être « entre 700 et 800 °F » (FAIT, Kester 2006), soit <strong>371 à 427 °C</strong> (ESTIMATION : (700 - 32) / 1,8 = 371 ; (800 - 32) / 1,8 = 427). Cohérent avec les 375 °C d'iFixit.</p>
+<p><strong>Pourquoi la panne est bien plus chaude que le point de fusion</strong> (AVIS) : 300 °C pour un étain qui fond à 183 °C. La panne doit <strong>donner</strong> de la chaleur à la patte et au cuivre, qui la font fuir partout. Plus l'écart est grand, plus la chaleur passe vite. L'INRS rapporte d'ailleurs que les températures atteintes au joint en brasage tendre se situent « entre 180 et 250 °C » (FAIT, ED 122) : c'est la soudure, pas la panne.</p>
+<p><strong>Pourquoi ne pas monter à fond</strong> : « ne surchauffe jamais le fer » (FAIT, HSE, « Never overheat the soldering iron ») ; trop chaud oxyde la panne (iFixit) ; et le flux brûle avant d'avoir travaillé (Adafruit : joint surchauffé = résidu de flux brûlé, section 11). AVIS : un fer trop chaud fait aussi plus de fumée. Monter la température ne remplace jamais une panne plus grosse ou plus de flux.</p>
+<p>Ces chiffres sont des <strong>points de départ</strong>, pas des lois. Ta notice de fer et l'étiquette de ton fil passent avant (AVIS). Le plomb, lui, ne commence à se volatiliser que vers <strong>550 °C</strong> (FAIT, INRS ED 122) : loin au-dessus de tes réglages (section 13).</p>
+<h2>6. LE TEMPS DE CONTACT ET LA PASTILLE ARRACHÉE</h2>
+<p><strong><span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>Pastille</span></strong> : le petit rond (ou rectangle) de cuivre où se soude la patte. Elle est <strong>collée</strong> sur la plaque du <span class='mot' role='button' tabindex='0' data-p='circuit_imprime' title='Voir : circuit imprimé'>circuit imprimé</span> (AVIS, explication de l'équipe : le cuivre est fixé sur la fibre isolante de la carte).</p>
+<p>Les durées, FAIT (iFixit guide 750) :</p>
+<ul>
+<li>Chauffer la pastille et la patte <strong>environ 1 seconde</strong> avant d'apporter le fil ; la soudure se fait « en quelques secondes » ; le tout « pendant 2 à 3 secondes » (étape 9).</li>
+<li><strong>« Ne chauffez pas la zone pendant plus de 10 secondes, au risque d'endommager les pastilles de soudure et les composants, et de désolidariser les composants adjacents »</strong> (étape 9). Même règle pour la tresse : chauffer « plus de 10 secondes » risque de « casser la pastille » (étape 17). Et pour les petits composants : laisser refroidir, puis réessayer (étape 28).</li>
+</ul>
+<p>Pourquoi la pastille s'arrache (AVIS, mécanisme non détaillé dans les sources lues) : la chaleur ramollit ce qui tient le cuivre sur la carte. Si en plus tu <strong>appuies</strong>, ou si tu <strong>tires</strong> sur une patte ou une tresse encore soudée, la pastille part avec. Adafruit : une pastille décollée vient le plus souvent d'un <strong>dessoudage</strong> ou d'un joint <strong>trop travaillé</strong> (FAIT, « Common problems », <em>Lifted Pad</em>).</p>
+<p>Les causes de chauffe trop longue (AVIS, d'après un document de travail de l’atelier section 9 et iFixit) :</p>
+<ul>
+<li>panne trop petite ou noire, donc la chaleur ne passe pas ;</li>
+<li>pas de flux, donc l'étain ne mouille pas et tu insistes ;</li>
+<li>fer trop faible pour un gros plan de cuivre (section 7) ;</li>
+<li>tu tires la patte avant que <strong>toute</strong> la soudure soit fondue.</li>
+</ul>
+<p>Règle : <strong>10 secondes, tu lèves, tu laisses refroidir, tu changes quelque chose</strong> (flux, panne, température), puis tu réessaies (AVIS, d'après iFixit étapes 9 et 28). Pourquoi : rester plus longtemps avec les mêmes réglages ne donnera pas un autre résultat, seulement plus de chaleur dans la pastille.</p>
+<p>Une pastille arrachée ne se « recolle » pas au fer : la réparation (fil fin, vernis UV) est le guide G5-07, niveau 5, au module M11 (PROGRAMME S11). C'est exactement ce que le propriétaire du cas C07 a provoqué (section 18).</p>
+<h2>7. PLANS DE CUIVRE ET MASSE THERMIQUE</h2>
+<p><strong>Plan de cuivre</strong> : une grande surface de cuivre dans la carte, souvent toute une couche, qui sert de <strong>masse</strong> (0 V) ou porte un <strong>rail</strong> (le 12 V, par exemple). Une carte graphique en a plusieurs, empilés dans son épaisseur (AVIS ; le nombre de couches d'une carte donnée est NON DOCUMENTÉ ici).</p>
+<p><strong>Pourquoi ils posent problème</strong> (AVIS, explication de l'équipe) : le cuivre conduit très bien la chaleur. Une patte reliée à un plan de masse est reliée à une énorme plaque qui <strong>aspire</strong> la chaleur de ta panne et la répand dans toute la carte. La soudure ne fond pas, ou fige dès que tu lèves le fer. Image : remplir une baignoire percée avec un verre d'eau.</p>
+<p><strong>Masse thermique</strong> : la quantité de chaleur qu'il faut pour faire monter un objet en température. Wikipédia EN parle de la « grande masse thermique » de la tête d'un fer pour souder de grandes surfaces (FAIT, « Soldering »). Hakko : choisir la panne selon la masse thermique de la carte et du composant (FAIT).</p>
+<p>Ce qu'on fait contre un plan de cuivre (FAIT pour les deux premières, AVIS pour le reste) :</p>
+<ol>
+<li><strong>Panne plus grande</strong> ou <strong>+50 °C</strong> (iFixit, étape 9).</li>
+<li><strong>Plus de puissance</strong> : un document de travail de l’atelier juge 70 W « juste » pour une <span class='mot' role='button' tabindex='0' data-p='prise_8_broches' title='Voir : prise 8 broches'>prise 8 broches</span> sur les plans épais d'une carte graphique (AVIS de l'auteur d’un document de travail de l’atelier), d'où la variante JBC de 140 W.</li>
+<li><strong>Ajouter un peu d'étain frais et de flux</strong> : la soudure liquide aide à transférer la chaleur (FAIT, iFixit, étape 22).</li>
+<li><strong>Préchauffer la carte</strong> par dessous : c'est le module M11 (air chaud, préchauffeur) et le guide G4-05. Cette semaine, tu sais seulement que ça existe.</li>
+</ol>
+<p>Ce qu'on ne fait <strong>pas</strong> : appuyer plus fort et rester 30 secondes. Pourquoi : c'est la recette de la <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> arrachée (section 6), et la chaleur file dans les composants voisins.</p>
+<p>AVIS, pour lire une carte : sur une prise 8 broches, les broches de <strong>masse</strong> et de <strong>12 V</strong> sont reliées à de grands plans ; elles seront les plus dures à souder et à dessouder (brochage exact : À VÉRIFIER sur la fiche du modèle, M12).</p>
+<h2>8. LE GESTE : SOUDER UN COMPOSANT TRAVERSANT (SUR PAPIER)</h2>
+<p><strong>Composant traversant</strong> : ses pattes passent dans des trous de la carte et se soudent de l'autre côté (FAIT, iFixit, étape 2). Sur une carte graphique : <span class='mot' role='button' tabindex='0' data-p='prise_8_broches' title='Voir : prise 8 broches'>prise 8 broches</span>, <span class='mot' role='button' tabindex='0' data-p='connecteur_ventilateur' title='Voir : connecteur de ventilateur'>connecteur de ventilateur</span>, <span class='mot' role='button' tabindex='0' data-p='sorties_video' title='Voir : sorties vidéo'>sorties vidéo</span> (PROGRAMME S10 ; PARCOURS G4-01, G4-04, G4-05). Les trous sont <strong>métallisés</strong> : un tube de cuivre relie les deux faces (AVIS).</p>
+<p>La séquence, à apprendre par cœur cet hiver (FAIT, iFixit étapes 4 à 11, et Adafruit « Making a good solder joint » ; les « Pourquoi » sont des AVIS) :</p>
+<ol>
+<li><strong>Aspiration en marche, buse à quelques centimètres du point.</strong> Lunettes. Carte tenue (étau ou troisième main) et inclinée pour bien voir. Pourquoi : la fumée part dans la buse avant d'arriver à ton nez ; une carte qui bouge fait une soudure perturbée (section 11).</li>
+<li><strong>Fer à la bonne température, panne nettoyée, puis étamée.</strong> Pourquoi : section 4.</li>
+<li><strong>Panne posée en même temps sur la <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> ET sur la patte</strong>, environ 1 seconde (iFixit). Pourquoi : si tu ne chauffes que la patte, l'étain prend la patte et pas la pastille ; et inversement (Adafruit, <em>Insufficient Wetting</em>).</li>
+<li><strong>Le fil d'étain sur le joint, côté opposé à la panne, pas sur la panne</strong> (Adafruit : « apply solder to the joint, not the tip »). Pourquoi : si le joint fait fondre le fil, il est assez chaud pour que l'étain le mouille. Fondu sur la panne, l'étain coule sur un métal froid et fait une boule.</li>
+<li><strong>Laisser couler</strong> jusqu'à une <strong>flaque concave</strong> qui entoure la patte et remplit le trou (iFixit, étape 9 ; Adafruit).</li>
+<li><strong>Retirer le fil d'abord, puis le fer</strong> (iFixit, étape 9). Pourquoi : retirer le fer d'abord fige le fil dans le joint.</li>
+<li><strong>Ne rien bouger pendant que ça refroidit</strong> (Adafruit : « allow it to cool undisturbed »). Pourquoi : section 11, soudure perturbée.</li>
+<li><strong>Contrôler</strong> (section 11), <strong>couper la patte</strong> juste au-dessus du joint si elle dépasse (iFixit, étape 11 ; Adafruit : une patte trop longue est un court-circuit possible).</li>
+<li><strong>Remettre une goutte sur la panne, fer sur son support.</strong></li>
+<li><strong>Nettoyer le flux</strong> à la fin de la séance, <strong>fer éteint et refroidi</strong> (section 3, encadré).</li>
+</ol>
+<p>Pour un composant à plusieurs pattes (connecteur, prise) : souder d'abord <strong>deux pattes opposées</strong>, vérifier l'alignement, puis souder les autres (FAIT, iFixit, étape 13). Pourquoi : si le connecteur est de travers, tu n'as que deux soudures à reprendre.</p>
+<h2>9. DESSOUDER : TRESSE ET POMPE</h2>
+<p>Avant de remettre une pièce, il faut retirer l'ancienne et <strong>vider ses trous</strong>.</p>
+<p><strong>La tresse à dessouder</strong> : une tresse de fils de cuivre fins, imprégnée de flux, qui <strong>boit</strong> l'étain fondu (AVIS ; Wikipédia EN : les tresses contiennent beaucoup de flux, FAIT). La méthode (FAIT, iFixit étapes 17-18) :</p>
+<ol>
+<li>Une perle de <strong>flux</strong> sur la soudure.</li>
+<li>Une partie <strong>propre</strong> de la tresse sur le joint.</li>
+<li>La panne appuyée <strong>sur la tresse</strong> 2 à 3 secondes : la chaleur traverse la tresse et fait fondre l'étain dessous, qui monte dedans.</li>
+<li>Tresse saturée = elle passe du <strong>cuivré à l'argenté</strong> : on avance sur une partie propre.</li>
+<li>On <strong>lève la tresse et la panne ensemble</strong>.</li>
+<li>Toujours la limite : plus de 10 secondes de chauffe peut casser la <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span>.</li>
+</ol>
+<p>Pourquoi lever les deux ensemble (AVIS) : si tu enlèves le fer d'abord, l'étain fige dans la tresse et la soude à la pastille. En la tirant, tu arraches la pastille.</p>
+<p>Si la tresse ne boit pas : monter un peu la température, ou elle est vieille et oxydée : plus de flux, ou une tresse neuve (FAIT, iFixit, étape 17). Ta liste : jeu de 4 tresses de 1 à 2,5 mm (un document de travail de l’atelier). AVIS : tresse à peu près de la largeur de la pastille.</p>
+<p><strong>La pompe à dessouder</strong> : un piston à ressort qui <strong>aspire</strong> l'étain fondu (FAIT, iFixit étapes 19-21) :</p>
+<ol>
+<li>Armer le piston.</li>
+<li>Faire fondre la soudure avec la panne.</li>
+<li>Buse de la pompe au plus près de l'étain fondu ; elle est en plastique résistant à la chaleur.</li>
+<li>Bouton : la pompe aspire.</li>
+<li>S'il reste de l'étain : rechauffer et recommencer.</li>
+</ol>
+<p>Astuce (FAIT, iFixit, étape 22) : si la pompe n'enlève pas tout, <strong>ajouter un peu d'étain frais</strong> puis réessayer ; il aide la chaleur à passer. AVIS : ça paraît absurde (ajouter pour enlever), mais l'étain frais apporte aussi du flux neuf.</p>
+<p><strong>Laquelle ?</strong> (AVIS, d'après un document de travail de l’atelier et G4-04 / G4-05) : la <strong>pompe</strong> vide vite un gros trou (<span class='mot' role='button' tabindex='0' data-p='prise_8_broches' title='Voir : prise 8 broches'>prise 8 broches</span>) ; la <strong>tresse</strong> nettoie ce qui reste et les pattes rapprochées (<span class='mot' role='button' tabindex='0' data-p='sorties_video' title='Voir : sorties vidéo'>sortie vidéo</span>). On s'en sert souvent l'une après l'autre.</p>
+<p>Ne jamais <strong>forcer</strong> une patte qui tient encore : chauffe, retire l'étain, et si la patte colle encore un peu, chauffe directement la pastille en la dégageant <strong>doucement</strong> à la pince (FAIT, iFixit, étapes 18 et 21). Pourquoi : une patte tirée de force emporte sa pastille et le tube de cuivre du trou.</p>
+<h2>10. LES DEUX TRAVERSANTS DE TA CARTE GRAPHIQUE</h2>
+<p><strong>Le <span class='mot' role='button' tabindex='0' data-p='connecteur_ventilateur' title='Voir : connecteur de ventilateur'>connecteur de ventilateur</span></strong> (G4-01). Le PARCOURS décrit la panne : « Connecteur de ventilateur arraché : souder un nouveau connecteur traversant » ; le problème P23 dit comment l'éviter au démontage : « tirer le connecteur, pas les fils » (FAIT, PARCOURS). AVIS : pattes fines et proches, peu de cuivre autour en général ; c'est le <strong>premier vrai geste au fer</strong> du PARCOURS. Que toutes les cartes aient un connecteur de ventilateur traversant : NON DOCUMENTÉ (certains peuvent être montés en surface, HYPOTHÈSE) ; tu le vérifies sur ta carte morte.</p>
+<p><strong>La <span class='mot' role='button' tabindex='0' data-p='prise_8_broches' title='Voir : prise 8 broches'>prise 8 broches</span></strong> (G4-05, puis M12). Le PARCOURS : « Dessoudage traversant, pompe, préchauffage » (FAIT). AVIS : huit grosses pattes sur de grands plans de cuivre (section 7). C'est le travail le plus lourd au fer de ton niveau 4 : fer puissant, grosse panne, pompe, et préchauffage appris en M11. Pourquoi elle fond et comment la contrôler : M12.</p>
+<p><strong>Les <span class='mot' role='button' tabindex='0' data-p='sorties_video' title='Voir : sorties vidéo'>sorties vidéo</span> HDMI et DisplayPort</strong> (G4-04) : « Pattes traversantes, flux, tresse » (FAIT, PARCOURS). AVIS : pattes de signal fines et rapprochées, et grosses pattes de fixation du boîtier métallique sur la masse.</p>
+<h2>11. RECONNAÎTRE UNE BONNE SOUDURE ET LES DÉFAUTS</h2>
+<p>Schéma simple : coupe d'une soudure traversante (recopie-le dans ton carnet)</p>
+<pre><code>        BONNE : TENTE CONCAVE                 MAUVAISE : BOULE RONDE
+                 |  &lt;- patte                           |  &lt;- patte
+                 |                                   .-+-.
+                /|\                                 (  |  )   &lt;- l'étain fait une boule,
+               / | \   &lt;- flanc creux,              (  |  )      il ne touche pas la patte
+              /  |  \     l'étain monte                '-+-'      ou pas la pastille
+      =======/===|===\=======  &lt;- pastille     ========|========  &lt;- pastille
+      -------|   |   |-------                  --------|  |-------
+             |   |   |  &lt;- trou rempli                 |  |  &lt;- trou à moitié vide
+      -------|   |   |-------                  --------|  |-------
+      ======= \  |  / =======  face opposée    ========|  |=======
+</code></pre>
+<p>AVIS : dessin à la main, proportions fausses. Ce qui compte : <strong>le flanc creux</strong> à gauche, <strong>le ventre bombé</strong> à droite.</p>
+<p><a href="../VISUELS/SCHEMA_M10_soudure_traversante.svg" target="_blank"><img alt="UNE SOUDURE TRAVERSANTE, EN COUPE" src="../VISUELS/SCHEMA_M10_soudure_traversante.svg" /></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>La même coupe en image (schéma de l'équipe, pas à l'échelle).</p>
+<p><strong>La bonne soudure</strong> (FAIT, iFixit étape 10 ; Adafruit) :</p>
+<ul>
+<li><strong>concave</strong>, en <strong>tente</strong>, qui entoure <strong>toute</strong> la patte ; « la meilleure preuve d'un bon mouillage » est « une belle surface concave » (Adafruit) ;</li>
+<li>au plomb : <strong>brillante</strong> ; sans plomb : brillante <strong>ou terne</strong> (iFixit ; Kester) ;</li>
+<li>l'étain s'étale jusqu'au bord de la <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span>, sans déborder ;</li>
+<li>sur un trou métallisé, l'étain remplit le trou (AVIS, d'après Kester qui parle du remplissage du trou en soudure à la vague).</li>
+</ul>
+<p><strong>Les défauts</strong> (FAIT, Adafruit « Common problems », EN ANGLAIS, lu le 17/12/2026, sauf mention) :</p>
+<table>
+<thead>
+<tr>
+<th>Défaut</th>
+<th>À quoi il ressemble</th>
+<th>Cause</th>
+<th>Remède</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Soudure froide</strong></td>
+<td>Surface rugueuse ou grumeleuse</td>
+<td>L'étain n'a pas fondu complètement</td>
+<td>Rechauffer jusqu'à ce que l'étain coule, retirer l'excès avec la panne</td>
+</tr>
+<tr>
+<td><strong>Boule, pas collée</strong> (mouillage insuffisant)</td>
+<td>« Bourrelet rond au lieu d'une tente concave » (iFixit) ; l'étain tient à la patte mais pas à la pastille, ou l'inverse</td>
+<td>Carte sale, ou chaleur sur la patte seule (ou la pastille seule)</td>
+<td>Panne au pied du joint, sur les deux, flux, jusqu'à ce que l'étain coule sur la pastille</td>
+</tr>
+<tr>
+<td><strong>Soudure perturbée</strong></td>
+<td>Surface givrée, cristalline ou rugueuse</td>
+<td>La patte a bougé pendant que l'étain figeait</td>
+<td>Rechauffer et laisser refroidir sans bouger</td>
+</tr>
+<tr>
+<td><strong>Trop d'étain</strong></td>
+<td>Grosse goutte qui peut ne mouiller ni la patte ni la pastille</td>
+<td>Trop de fil apporté</td>
+<td>Retirer l'excès avec la panne chaude ; sinon pompe ou tresse</td>
+</tr>
+<tr>
+<td><strong>Manque d'étain</strong></td>
+<td>Pas assez d'étain ; difficile à contrôler à l'œil</td>
+<td>Trop peu de fil</td>
+<td>Rechauffer et ajouter de l'étain</td>
+</tr>
+<tr>
+<td><strong>Pont</strong></td>
+<td>Deux joints voisins reliés par l'étain</td>
+<td>Trop d'étain sur des joints proches</td>
+<td>Flux et panne passée entre les deux ; sinon tresse ou pompe (iFixit, étape 10 ; Adafruit)</td>
+</tr>
+<tr>
+<td><strong>Surchauffée</strong></td>
+<td>L'étain n'a pas bien coulé, résidu de flux brûlé (brun ou noir)</td>
+<td>Trop chaud ou trop long (AVIS pour la cause)</td>
+<td>Nettoyer le flux brûlé (alcool et brosse, fer éteint et froid), puis reprendre avec du flux neuf (AVIS)</td>
+</tr>
+<tr>
+<td><strong>Pastille arrachée</strong></td>
+<td>La pastille est décollée de la carte, soulevée, ou partie avec la patte</td>
+<td>Dessoudage, ou joint trop travaillé</td>
+<td>Hors de ton niveau : G5-07 (fil fin, vernis UV), M11</td>
+</tr>
+<tr>
+<td><strong>Patte trop longue</strong></td>
+<td>La patte dépasse loin au-dessus du joint</td>
+<td>Pas coupée</td>
+<td>Couper juste au-dessus du joint ; sinon court-circuit possible</td>
+</tr>
+</tbody>
+</table>
+<p>Pourquoi le <strong>pont</strong> est le plus dangereux pour la carte (AVIS) : il relie deux broches qui ne doivent pas l'être. Sur une <span class='mot' role='button' tabindex='0' data-p='prise_8_broches' title='Voir : prise 8 broches'>prise 8 broches</span>, un pont entre 12 V et masse est un <strong>court franc</strong> (M03, M05) : la carte ne doit pas aller sur le banc avant que tu l'aies cherché. Pourquoi la <strong>soudure froide</strong> est la plus traîtresse : elle peut marcher au banc, puis lâcher chez l'acheteur (Wikipédia EN : conduction intermittente).</p>
+<h2>12. LES FUMÉES : TROIS PROTECTIONS PAR ORDRE D'EFFICACITÉ</h2>
+<p>Ce que disent les sources (FAIT) :</p>
+<ul>
+<li>HSE (« Solderer », EN ANGLAIS, relu le 17/12/2026) : la fumée de flux à base de colophane « est l'une des premières causes d'asthme professionnel » ; « Use fume extraction » ; « a soldering booth is best » (une cabine de soudure est l'idéal) ; les boîtiers de table sont « d'une utilité limitée sauf s'ils ont un filtre HEPA » ; « garde la tête hors du panache » ; « entretiens régulièrement le système d'aspiration » ; « ne surchauffe jamais le fer » ; le HSE demande aussi « une surveillance régulière de la santé » des soudeurs, et pose la question : « Dois-tu utiliser un flux contenant de la colophane ? Il existe d'autres agents. »</li>
+<li>INRS ED 122 (lue en entier le 17/12/2026) : colophane = « affection respiratoire de mécanisme allergique du type asthme », et eczémas (tableau I) ; « En électronique, la soudure à l'étain-plomb expose surtout aux fumées de colophane » ; il faut un « dispositif de captage des fumées au plus près de la source d'émission [...] afin que les fumées ne parviennent pas jusqu'au visage de l'opérateur » ; les fumées « doivent ensuite être évacuées directement à l'extérieur du local de travail » ; « L'usage de la soufflette doit être proscrit » ; le recours à un appareil de protection respiratoire « doit être exceptionnel et de courte durée ».</li>
+<li>INRS, « Protection collective contre les risques chimiques » (mise à jour du 22/06/2026, lue le 17/12/2026) : les mesures collectives passent « en priorité » avant les mesures de protection individuelle ; l'aspiration « doit se faire au plus près du point d'émission » ; la ventilation générale ne peut être la technique principale que si une ventilation locale est « techniquement impossible ».</li>
+</ul>
+<p><strong>Les trois protections, de la plus efficace à la moins efficace</strong> (ordre FAIT d'après les deux fiches INRS ; formulation de l'équipe) :</p>
+<table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Protection</th>
+<th>Ce que c'est chez toi</th>
+<th>Pourquoi ce rang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Captage à la source</strong></td>
+<td>L'aspiration à filtre HEPA, buse à quelques centimètres de la panne (ELE-FU2 ou ZD-601, un document de travail de l’atelier)</td>
+<td>Elle prend la fumée <strong>avant</strong> qu'elle se mélange à l'air de la pièce et avant qu'elle monte vers ton visage (INRS).</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Ventilation générale</strong></td>
+<td>La fenêtre entrouverte, <strong>en plus</strong> de l'aspiration</td>
+<td>Elle <strong>dilue</strong> ce qui a échappé à l'aspiration et sort l'air de la pièce (INRS : évacuer à l'extérieur). Mais elle ne réduit pas ce que tu respires au-dessus du fer : la fumée passe d'abord devant ton nez (AVIS).</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Protection individuelle</strong></td>
+<td>Un masque, <strong>en plus</strong> de l'aspiration, jamais à sa place : il ne rend aucune soudure possible sans aspiration (décision de l’atelier du 17/12/2026)</td>
+<td>« Exceptionnel et de courte durée » (INRS) : il ne protège que si le bon filtre est bien ajusté, et il ne protège pas les autres personnes de la pièce (AVIS). B_metier (section 5) rapporte que le HSE dit de ne pas compter sur un masque à la place de l'aspiration (cette phrase n'est pas sur la page « Solderer » relue : À VÉRIFIER sur la source de B_metier).</td>
+</tr>
+</tbody>
+</table>
+<p>AVIS, le plus important : <strong>ces trois rangs ne se remplacent pas, ils s'empilent</strong>. Le rang 1 est <strong>obligatoire</strong> à chaque soudure. Les rangs 2 et 3 n'ouvrent <strong>aucune</strong> exception au rang 1. Avant les trois, on réduit la fumée à la source : <strong>pas de surchauffe</strong> (HSE). Choisir un flux sans colophane : le HSE dit que d'autres agents existent, mais lesquels sont moins dangereux est NON DOCUMENTÉ sur la page ; il ne dispense <strong>pas</strong> d'aspiration.</p>
+<p>Pourquoi un aspirateur de table <strong>et</strong> une fenêtre (AVIS, repris de M01) : l'aspirateur filtre puis rejette l'air dans la pièce ; le filtre HEPA retient les fines particules, un filtre au charbon seul surtout les odeurs. L'INRS demande en plus d'évacuer dehors : c'est le rôle de la fenêtre.</p>
+<p>Ce qui <strong>ne compte pas</strong> comme protection :</p>
+<ul>
+<li><strong>souffler</strong> sur la fumée, ou la chasser avec une soufflette (INRS : « proscrit ») ; pourquoi : tu la répands dans la pièce et souvent vers toi ;</li>
+<li>un <strong>ventilateur</strong> à la place de l'aspiration (M01 section 5) ; pourquoi : il brasse la fumée au lieu de la capter ;</li>
+<li>la <strong>fenêtre seule</strong> ; pourquoi : rang 2, elle n'a rien capté au-dessus du fer ;</li>
+<li>un <strong>masque à la place de l'aspiration</strong> ; pourquoi : rang 3, l'INRS le veut « exceptionnel et de courte durée », et il ne capte rien : la fumée reste dans la pièce.</li>
+</ul>
+<blockquote>
+<p><strong>[!] DANGER</strong> - ASTHME PROFESSIONNEL. Aspiration HEPA en marche, buse près de la panne, avant d'allumer le fer, à chaque soudure, sans aucune exception, même pour un point (décision de l’atelier du 17/12/2026). Fenêtre entrouverte en plus. Tête de côté, jamais au-dessus du panache. Si l'aspiration est absente ou en panne : pas de soudure, tu attends qu'elle soit là. Pourquoi : la colophane rend asthmatique par allergie ; l'allergie s'installe en silence, séance après séance, et une fois installée une toute petite dose suffit à déclencher une crise (HSE, INRS ED 122, M01 section 5). « Juste un point » est précisément la dose qu'on ne compte pas.</p>
+</blockquote>
+<h2>13. LE PLOMB</h2>
+<p>Ce que dit l'INRS (FAIT, ED 122) :</p>
+<ul>
+<li>« Le risque d'intoxication au plomb (saturnisme) est extrêmement faible lors du brasage manuel avec un fer électrique et un alliage 60 % étain – 40 % plomb. »</li>
+<li>« Le plomb commence à se volatiliser vers 550 °C » : bien au-dessus de tes 300-375 °C.</li>
+<li>Le vrai chemin du plomb, ce sont <strong>les mains et la bouche</strong> : « se laver les mains et le visage avant les repas » ; « ne pas manger, boire, fumer [...] au poste de travail » ; « éviter de tenir le fil de brasure dans la bouche ou de le couper avec les dents ».</li>
+<li>Gratter ou limer des soudures peut faire respirer des poussières de métal et salir les mains.</li>
+<li>Scories et gouttes de métal : dans un <strong>récipient à couvercle</strong>.</li>
+<li>Les oxydes de plomb sont classés toxiques pour la reproduction (tableau II).</li>
+</ul>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - PLOMB. Rien à manger ni à boire sur l'établi. Mains (et visage) lavés après chaque séance, avant de manger. Le fil ne va jamais à la bouche, il se coupe à la pince. Tresse usée et gouttes d'étain dans un pot à couvercle, jamais à la poubelle de cuisine. Pourquoi : le plomb passe des doigts à la nourriture puis au corps, sans que tu le voies (INRS ED 122 ; M01 section 4). Même au sans plomb, garde les mêmes gestes : tu reprends des cartes dont tu ne connais pas l'alliage (AVIS).</p>
+</blockquote>
+<h2>14. LA CARTE, LE CLIENT ET L'ÉLECTRICITÉ STATIQUE</h2>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - DÉCHARGES ÉLECTROSTATIQUES (ESD). Statique au poste de soudure (tapis silicone, tapis antistatique, bracelet) : DÉCISION DE L’ATELIER EN ATTENTE, voir G5-01 s01. Restent obligatoires dans tous les cas : tapis antistatique relié à la terre, fer et station sur une prise avec terre. (M01 section 2 ; G0-01) Pourquoi : la carte qu'on soude a ses puces à nu, et une décharge que tu ne sens pas peut les affaiblir pour toujours (M01). Que la panne de ta station soit reliée à la terre (station dite « antistatique ») : NON DOCUMENTÉ dans un document de travail de l’atelier, À VÉRIFIER sur la notice avant mai. Même question pour le <strong>tapis silicone</strong> (AVIS du contre-examen) : un silicone ordinaire est isolant ; s'il n'est pas vendu comme antistatique, la carte posée dessus n'est plus reliée à la terre. À VÉRIFIER sur la fiche du tapis avant mai ; d'ici là, ta règle est celle que tu écris à G5-01 s01.</p>
+<p><strong>[!] DANGER</strong> - JAMAIS SUR UNE CARTE DE CLIENT AVANT G5-01. Aucune soudure sur une carte qui a de la valeur (carte de client, carte à revendre) tant que tu n'as pas fait et validé G5-01 sur un kit d'entraînement, puis G4-01 sur une carte morte. Pourquoi : le cas C07 montre ce qu'un fer d'amateur fait à une carte de 5 000 dollars : <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> arrachée, pistes déchirées, composants manquants, carte qui ne démarre plus (section 18).</p>
+</blockquote>
+<p>Note pour le chef d'équipe (signalée, pas tranchée ici) : le PARCOURS classe G5-01 au <strong>niveau 5</strong>, alors que G4-01 (niveau 4) demande déjà de souder. un document de travail de l’atelier (point 12) l'a déjà relevé. Dans cette école, l'ordre est : <strong>G5-01 d'abord, puis G4-01</strong> (PROGRAMME S10).</p>
+<h2>15. LE COIN SOUDURE VU DE DESSUS</h2>
+<p>Schéma simple (recopie-le en grand, avec ta vraie pièce)</p>
+<pre><code>                      FENÊTRE (entrouverte EN PLUS de l'aspiration)
+                 ^  ^  ^   air de la pièce qui sort
+   +-----------------------------------------------------------------+
+   |                                                                 |
+   | [ASPIRATION HEPA]==tuyau==+                                     |
+   |                           |    [ CARTE sur tapis silicone ]     |
+   | [SUPPORT DU FER]          |    (statique : DÉCISION EN ATTENTE, |
+   | [laine de laiton]         |     G5-01 s01 ; tapis antistatique  |
+   | [STATION, prise à terre]  |     à la terre obligatoire)         |
+   |                           |          x  &lt;- panne du fer sur     |
+   |                           |          |     le point de soudure  |
+   |                           +====&gt;( buse )  &lt;- 3 à 5 cm du point, |
+   |                                            ENTRE la panne et    |
+   |                                            ton visage (AVIS)    |
+   |                                                                 |
+   | [flux, tresse, pompe, fil]          [pot à couvercle]           |
+   |                                                                 |
+   +-----------------------------------------------------------------+
+              TOI : tête de CÔTÉ, pas au-dessus de la carte
+              (la buse est entre la carte et toi)
+   alcool : PAS sur cette zone pendant la soudure (flacon fermé, ailleurs)
+   [EXTINCTEUR CO2] au mur, sur le chemin de la porte
+</code></pre>
+<p><a href="../VISUELS/SCHEMA_M10_coin_soudure.svg" target="_blank"><img alt="LE COIN SOUDURE VU DE DESSUS" src="../VISUELS/SCHEMA_M10_coin_soudure.svg" /></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>Le coin soudure en image (schéma de l'équipe ; la buse est placée entre la panne et ton visage, comme le dit la liste ci-dessous ; 3 à 5 cm = AVIS de l'équipe).</p>
+<p>Pourquoi chaque place (AVIS, d'après M01 section 9, INRS, HSE) :</p>
+<ul>
+<li><strong>Buse entre la panne et ton visage, à quelques centimètres</strong> : la fumée monte tout droit ; la buse la prend avant ton nez. 3 à 5 cm est une distance de l'équipe, pas une valeur sourcée (AVIS) ; la notice de ton aspirateur passe avant.</li>
+<li><strong>Support du fer du côté de ta main qui tient le fer</strong> : tu poses le fer sans croiser les bras au-dessus de la carte.</li>
+<li><strong>Pas d'alcool sur la zone</strong> pendant la soudure : section 3.</li>
+<li><strong>Pot à couvercle</strong> à portée : section 13.</li>
+<li><strong>Fenêtre</strong> : elle sort l'air de la pièce, en plus de l'aspiration (section 12).</li>
+</ul>
+<hr />
+<h2>16. MOTS DU MODULE (POUR TON CARNET)</h2>
+<p>brasage tendre - métal d'apport - étain - mouillage - interdiffusion - couche intermétallique - alliage - eutectique - Sn63Pb37 - Sn60Pb40 - SAC305 - étain-cuivre (Sn99,3Cu0,7) - RoHS - sans plomb - flux - colophane - âme décapante - flux sans nettoyage (no-clean) - flux RA - résidu - oxyde - station régulée - panne - étamer - laine de laiton - rénovateur de panne - masse thermique - plan de cuivre - <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> - trou métallisé - composant traversant - tresse à dessouder - pompe à dessouder - soudure froide - soudure perturbée - pont - pastille arrachée - captage à la source - ventilation générale - protection individuelle - filtre HEPA - panache - asthme professionnel - saturnisme.</p>
+<h2>17. EXERCICES (SANS OUTIL)</h2>
+<h3>EXERCICE 1 - LES 12 SOUDURES DÉCRITES (40 MIN)</h3>
+<p>Le PROGRAMME prévoyait 12 photos. L'équipe n'a <strong>pas</strong> de photos libres de droits vérifiées : voici 12 <strong>descriptions</strong>, comme si tu regardais à la loupe. Pour chacune, écris : <strong>bonne</strong>, <strong>froide</strong>, <strong>boule (pas collée)</strong>, <strong>perturbée</strong>, <strong>trop d'étain</strong>, <strong>manque d'étain</strong>, <strong>pont</strong>, <strong>surchauffée</strong> ou <strong><span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> arrachée</strong>. Puis ce que tu fais. Corrige-toi seulement après les 12.</p>
+<ol>
+<li>Patte de connecteur, soudure au plomb. Flanc creux qui monte le long de la patte, brillant, l'étain couvre toute la pastille jusqu'au bord.</li>
+<li>Patte d'une prise, carte d'usine sans plomb. Forme en tente concave, toute la patte entourée, aspect gris mat.</li>
+<li>L'étain forme une bille ronde posée sur la patte. Entre la bille et la pastille, on voit une ligne sombre ; le cuivre de la pastille est visible tout autour.</li>
+<li>Deux pattes voisines d'un <span class='mot' role='button' tabindex='0' data-p='connecteur_ventilateur' title='Voir : connecteur de ventilateur'>connecteur de ventilateur</span>. Un filet d'étain brillant va de l'une à l'autre.</li>
+<li>Surface rugueuse, comme du sucre, avec des grumeaux. L'élève dit : « le fer était à peine chaud, ça collait mal ».</li>
+<li>Une grosse goutte bombée recouvre toute la patte : on ne voit plus du tout la patte ni le bord de la pastille.</li>
+<li>On voit le trou et la patte ; un mince anneau d'étain ne fait que la moitié du tour, une partie de la pastille est encore cuivrée.</li>
+<li>Autour du joint, une croûte brun foncé, presque noire. L'étain a mal coulé. L'élève a laissé la panne 15 secondes.</li>
+<li>Le joint est terne, givré, avec de fines craquelures ; l'élève raconte que le câble a bougé juste quand il a levé le fer.</li>
+<li>Après un dessoudage à la tresse, la pastille de cuivre est soulevée d'un côté, on peut glisser une feuille dessous ; la piste qui y arrive est tordue.</li>
+<li>Patte de connecteur au plomb : tente concave, brillante, mais la patte dépasse de 8 mm au-dessus du joint, penchée vers la patte voisine.</li>
+<li><span class='mot' role='button' tabindex='0' data-p='prise_8_broches' title='Voir : prise 8 broches'>Prise 8 broches</span>. Sept broches en tente concave. La huitième, reliée au grand plan de masse : étain en boule terne, qui ne descend pas dans le trou.</li>
+</ol>
+<p>Corrigé (classement d'après iFixit guide 750 étape 10 et Adafruit « Common problems » ; les remèdes en AVIS sont de l'équipe) :</p>
+<ol>
+<li><strong>Bonne.</strong> Tente concave, brillante au plomb, pastille couverte.</li>
+<li><strong>Bonne.</strong> Sans plomb : terne permis (iFixit : « brillants ou ternes » ; Kester : SAC305 « Dull »). Tu juges la forme. Piège classique : ne la reprends pas.</li>
+<li><strong>Boule, pas collée</strong> (mouillage insuffisant sur la pastille). Remède : flux, panne au pied du joint sur la pastille et la patte, jusqu'à ce que l'étain coule sur la pastille.</li>
+<li><strong>Pont.</strong> Remède : flux, panne passée entre les deux ; sinon tresse. Puis vérifier au multimètre que les deux pattes ne sont plus reliées (AVIS, mode continuité, M03).</li>
+<li><strong>Froide.</strong> L'étain n'a pas complètement fondu. Remède : rechauffer jusqu'à ce qu'il coule, avec un peu de flux (AVIS pour le flux).</li>
+<li><strong>Trop d'étain.</strong> On ne peut même pas vérifier le mouillage dessous. Remède : retirer l'excès à la panne, ou tresse ; puis juger la forme.</li>
+<li><strong>Manque d'étain</strong> (et mouillage incomplet de la pastille). Remède : flux, rechauffer, ajouter de l'étain.</li>
+<li><strong>Surchauffée.</strong> Flux brûlé, 15 s (au-delà des 10 s d'iFixit). Remède : fer éteint et froid, nettoyer le flux brûlé ; reprendre avec du flux neuf, plus vite, panne plus adaptée. Vérifier que la pastille tient (AVIS).</li>
+<li><strong>Perturbée.</strong> Remède : rechauffer et laisser refroidir sans bouger ; tenir le câble ou la carte (AVIS).</li>
+<li><strong>Pastille arrachée.</strong> Hors de ton niveau : G5-07 (M11). Sur une carte de client, c'est une carte qui change de prix (AVIS). Cause probable : tresse tirée avant d'être levée avec le fer, ou chauffe trop longue (section 9).</li>
+<li><strong>Bonne soudure, mais patte trop longue</strong> : risque de court-circuit avec la voisine (Adafruit). Remède : couper juste au-dessus du joint.</li>
+<li><strong>Boule sur un plan de masse</strong> : le plan a aspiré la chaleur (section 7), c'est une soudure froide ou pas collée. Remède : panne plus grosse, +50 °C ou fer plus puissant, étain frais et flux (iFixit) ; préchauffage en M11. Surtout pas : rester 30 secondes.</li>
+</ol>
+<p>Seuil (AVIS, seuil proposé, pas mesuré) : 10 sur 12. Les numéros 2 et 12 sont ceux qui comptent le plus pour une carte graphique.</p>
+<h3>EXERCICE 2 - UNE VIDÉO, AVEC LA GRILLE (40 MIN)</h3>
+<p>Choisis une vidéo de soudure traversante. Propositions trouvées par recherche (titres et adresses tels que donnés par le moteur, en français) ; <strong>VIDÉOS NON VISIONNÉES PAR L'ÉQUIPE</strong> : leur qualité est inconnue, et c'est justement ton travail de la juger.</p>
+<ul>
+<li>« Apprendre la Soudure Électronique : Tuto Complet pour Débutants + Montage d'un Kit Électronique », https://www.youtube.com/watch?v=7tC7KFNNV5M</li>
+<li>« Tuto 06 - La soudure sur <span class='mot' role='button' tabindex='0' data-p='circuit_imprime' title='Voir : circuit imprimé'>circuit imprimé</span> », https://www.youtube.com/watch?v=jXfP6UijN1U</li>
+<li>« Comment souder (pour l'électronique) quand on débute ? TUTO », https://www.youtube.com/watch?v=V_HkMbssIGE</li>
+</ul>
+<p>Grille à remplir (une ligne par point) :</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Ce que tu as vu</th>
+<th>Conforme au cours ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aspiration visible, buse près du fer ?</td>
+<td></td>
+<td>Section 12</td>
+</tr>
+<tr>
+<td>Lunettes ? Fer reposé sur son support entre deux points ?</td>
+<td></td>
+<td>Section 4</td>
+</tr>
+<tr>
+<td>Température annoncée ? Plomb ou sans plomb ?</td>
+<td></td>
+<td>Section 5</td>
+</tr>
+<tr>
+<td>Panne nettoyée et étamée avant ?</td>
+<td></td>
+<td>Section 4</td>
+</tr>
+<tr>
+<td>Panne sur la pastille ET la patte ?</td>
+<td></td>
+<td>Section 8</td>
+</tr>
+<tr>
+<td>Fil apporté sur le joint ou sur la panne ?</td>
+<td></td>
+<td>Section 8</td>
+</tr>
+<tr>
+<td>Flux ajouté en plus du fil ?</td>
+<td></td>
+<td>Section 3</td>
+</tr>
+<tr>
+<td>Combien de secondes de contact (compte à voix haute) ?</td>
+<td></td>
+<td>Section 6</td>
+</tr>
+<tr>
+<td>Forme finale : tente ou boule ?</td>
+<td></td>
+<td>Section 11</td>
+</tr>
+<tr>
+<td>Nettoyage du flux à la fin ? Fer éteint à ce moment-là ?</td>
+<td></td>
+<td>Section 3</td>
+</tr>
+</tbody>
+</table>
+<p>Corrigé : il n'y a pas de corrigé unique. Ta grille est réussie si tu as relevé <strong>au moins un écart</strong> entre la vidéo et le cours, et que tu sais dire pourquoi il compte (AVIS). Beaucoup de vidéos d'amateurs soudent sans aspiration visible : ce n'est <strong>pas</strong> une permission pour toi (section 12).</p>
+<h3>EXERCICE 3 - LA LISTE DE TON COIN SOUDURE (25 MIN)</h3>
+<p>Sans regarder un document de travail de l’atelier, écris la liste de tout ce qu'il faut sur ton coin soudure en mai, et à côté de chaque objet, <strong>à quoi il sert</strong> en une ligne. Puis compare.</p>
+<p>Corrigé (FAIT, un document de travail de l’atelier, prix demandés relevés le 15/12/2026 ; rien ne s'achète avant mai) :</p>
+<ul>
+<li><strong>Aspiration à filtre HEPA</strong> : ELE-FU2 (177,52 EUR) ou ZD-601 (61,00 EUR, classe du filtre et débit non documentés). La seule ligne où un document de travail de l’atelier refuse de descendre.</li>
+<li><strong>Station de soudage régulée</strong> : Quick 707D+ (fer 70 W + air chaud, 215,00 EUR) ou fer JBC BT-2BWA10 (331,76 EUR, ESTIMATION). Son <strong>support</strong> : fourni avec la station ? NON DOCUMENTÉ, À VÉRIFIER.</li>
+<li><strong>Nettoyeur de panne sec</strong> (laine de laiton) XY460, 9,00 EUR ; <strong>rénovateur de panne</strong> BS2, 8,90 EUR.</li>
+<li><strong>Fil</strong> : ESO59 (60/40, 0,5 mm) et ESO56 (60/40, 0,8 mm), 12,50 EUR chacun ; ESP002 sans plomb, 9,95 EUR.</li>
+<li><strong>Flux</strong> : EDSYN FL 22 (15,12 EUR), et Chip Quik SMD291 pour comparer (17,59 EUR).</li>
+<li><strong>Tresse</strong> : jeu de 4 (9,95 EUR) ; <strong>pompe</strong> PPD05N (6,80 EUR).</li>
+<li><strong>Lunettes</strong> EN166 à protections latérales (2,90 EUR) ; <strong>tapis silicone</strong> 500 °C (27,22 EUR).</li>
+<li><strong>Pot à couvercle</strong> pour les déchets : NON COMPTÉ dans un document de travail de l’atelier (AVIS : un bocal en verre suffit).</li>
+<li><strong>Extincteur CO2</strong>, tapis et bracelet antistatiques : déjà comptés avec le banc.</li>
+<li><strong>Kit d'entraînement</strong> : un document de travail de l’atelier ne relève que des kits <strong>CMS</strong> (Eleshop 9,92 EUR ; Chip Quik 34,71 EUR). Un kit d'entraînement <strong>traversant</strong> pour G5-01 au fer : NON RELEVÉ, à signaler au chef d'équipe. La carte morte sert aussi de terrain d'entraînement traversant (G4-01).</li>
+</ul>
+<p>Ce que tu as oublié et pourquoi ça compte : écris-le dans ton carnet.</p>
+<h3>EXERCICE 4 - CINQ SITUATIONS (20 MIN)</h3>
+<p>Pour chacune : que fais-tu, et <strong>pourquoi</strong> ?</p>
+<p>a. Mai, 22 h. L'aspiration n'est pas encore livrée. Il ne reste qu'un point à refaire sur la carte morte. « C'est juste un point, j'ouvre la fenêtre. »
+b. Tu viens de finir trois soudures. Le flux colle. Le flacon d'alcool est à côté, le fer est encore sur son support, allumé.
+c. Le fer glisse du support et tombe vers tes genoux.
+d. La fumée monte vers ton visage. Tu as envie de souffler dessus.
+e. Une broche de la prise 8 broches ne fond pas après 10 secondes.</p>
+<p>Corrigé (AVIS, d'après les sections citées) :
+a. <strong>Pas de soudure.</strong> Tu attends l'aspiration. La fenêtre est le rang 2, elle ne capte rien au-dessus du fer (section 12). Aucune exception, même pour un point (décision de l’atelier du 17/12/2026).
+b. <strong>Tu éteins le fer, tu le laisses refroidir sur son support, tu éloignes ou fermes le flacon.</strong> Ensuite seulement tu nettoies, puis au moins 10 minutes de séchage avant de rallumer (section 3 ; M01 section 6).
+c. <strong>Tu ne le rattrapes pas.</strong> Tu recules, tu le laisses tomber, tu le ramasses par le manche, tu vérifies qu'il n'a rien brûlé (section 4).
+d. <strong>Tu ne souffles pas</strong> : tu répands la fumée (INRS : soufflette proscrite). Tu ramènes la buse plus près du point et tu te mets de côté (section 12).
+e. <strong>Tu lèves le fer et tu laisses refroidir.</strong> Puis tu changes quelque chose : flux neuf, panne plus grosse, +50 °C ou fer plus puissant, étain frais (sections 6 et 7). Tu ne restes pas 30 secondes.</p>
+<h2>18. CAS CLINIQUE DE LA SEMAINE : C21 (ET C07 EN LECTURE COMPLÉMENTAIRE)</h2>
+<p>Le PROGRAMME prévoyait le thème « <span class='mot' role='button' tabindex='0' data-p='connecteur_ventilateur' title='Voir : connecteur de ventilateur'>connecteur de ventilateur</span> arraché, ressoudé ». Aucun récit sourcé de connecteur ressoudé jusqu'au bout n'a été trouvé (recherches du 17/12 et du 19/12/2026). Le cas de la semaine est <strong>C21</strong>, ajouté le 19/12/2026 : un <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateur</span> qui ferraille sur une carte d'occasion. Il ne contient aucune soudure : il montre ce qui se passe <strong>avant</strong> le fer, quand on touche au connecteur et au câble d'un ventilateur.</p>
+<p>Fais d'abord l'examen l’examen du cas C21, SANS avoir lu le cas. Ensuite seulement, lis le récit du cas C21 (document de travail de l’atelier). <strong>Pourquoi :</strong> dans l'autre sens, l'examen mesure ta mémoire, pas ton raisonnement.</p>
+<p><strong>À LIRE APRÈS L'EXAMEN SEULEMENT.</strong></p>
+<p>Ce que C21 t'apprend pour M10 (AVIS, sauf mention) :</p>
+<ul>
+<li><strong>Une panne à quelques euros peut coûter une carte.</strong> Un ventilateur qui ferraillait a été remplacé par des ventilateurs de boîtier câblés à la main, et la carte a fini « bonne pour la ferraille », revendue 400 EUR (FAIT, cas C21, source 1).</li>
+<li><strong>On ne coupe jamais un câble d'origine.</strong> Le propriétaire a coupé le câble 7 broches d'origine et dénudé les fils (FAIT, cas C21, source 1). Un connecteur abîmé se change selon G4-01 : connecteur neuf soudé au fer, aspiration des fumées en marche, jamais sur une carte de client avant G5-01 (AVIS).</li>
+<li><strong>Un connecteur de ventilateur porte du 12 V et des fils de signal reliés à la puce</strong>, sans <span class='mot' role='button' tabindex='0' data-p='fusible' title='Voir : fusible'>fusible</span> selon les intervenants (FAIT qu'ils le disent, cas C21, source 1 ; non mesuré). La cause de la mort de la carte reste NON PROUVÉE (cas C21). Avant de souder un connecteur neuf, tu notes le brochage de l'ancien et tu le vérifies sur la fiche (AVIS).</li>
+<li><strong>Tout travail sur un connecteur de ventilateur se fait carte débranchée.</strong> Selon un intervenant, deux broches du milieu qui se touchent, par exemple en mesurant sous tension, suffisent à casser : « pas de protection, pas de fusible » (FAIT qu'il le dit, cas C21, source 1).</li>
+<li><strong>Pour le rachat</strong> : câble coupé, fils dénudés, ventilateurs de boîtier attachés, autocollant de garantie détruit = carte bricolée, au prix d'une carte morte (AVIS, d'après cas C21, source 1).</li>
+</ul>
+<p><strong>LECTURE COMPLÉMENTAIRE : C07</strong> (ancien cas de la semaine, gardé : ce qu'une soudure d'amateur peut détruire). L’examen du cas C07 d'abord, puis le récit du cas C07 (document de travail de l’atelier).</p>
+<p><strong>À LIRE APRÈS L'EXAMEN C07 SEULEMENT.</strong></p>
+<p>Ce que C07 t'apprend pour M10 (AVIS, sauf mention) :</p>
+<ul>
+<li><strong>On n'apprend pas sur une carte qui a de la valeur.</strong> Le propriétaire s'est entraîné à souder des résistances 0402 sur sa RTX 5090 Lightning Z, environ 5 100 dollars (FAIT, cas C07, source 1). Résultat : <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> arrachée, pistes déchirées près de la puce, composants manquants, plus de démarrage (FAIT, même source).</li>
+<li><strong>Ce qui détruit, ce n'est pas l'étain, c'est le geste</strong> : chaleur trop longue, outil qui ripe, patte ou tresse tirée (sections 6 et 9). Une pastille arrachée n'est pas une soudure ratée qu'on reprend : c'est une réparation de niveau 5 (G5-07).</li>
+<li><strong>La reprise a demandé un professionnel, un microscope, et beaucoup de temps</strong> ; coût et durée NON DOCUMENTÉS DANS LA SOURCE ; la réussite complète (remontage et test de charge) n'est pas documentée non plus (FAIT, cas C07 : résultat « partiel »).</li>
+<li><strong>Pour le rachat</strong> : une carte « bricolée par son propriétaire » se reconnaît (pastilles nues, résidus de flux, composants de travers) et se rachète au prix d'une carte morte (cas C07, ce qu'il faut retenir).</li>
+<li><strong>Ta règle n°1 en mai</strong> : G5-01 sur un kit, puis G4-01 sur la carte morte. Jamais l'inverse.</li>
+</ul>
+<h2>19. À SAVOIR FAIRE À LA FIN (À VOIX HAUTE, SANS NOTES)</h2>
+<ul>
+<li>[ ] Dire en trois phrases ce qu'est une soudure : métal d'apport, mouillage, couche de liaison.</li>
+<li>[ ] Donner le point de fusion du Sn63Pb37 et d'un alliage sans plomb, et deux raisons pour lesquelles le sans plomb demande plus de chaleur.</li>
+<li>[ ] Expliquer le rôle du flux et pourquoi on en rajoute sur une soudure qu'on reprend.</li>
+<li>[ ] Dire pourquoi un plan de cuivre empêche la soudure de fondre, et trois choses à faire (et une à ne pas faire).</li>
+<li>[ ] Reconnaître dans une description une bonne soudure et au moins quatre défauts (froide, boule, trop d'étain, pont, manque, <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastille</span> arrachée).</li>
+<li>[ ] Réciter la séquence du traversant (section 8) et celle de la tresse (section 9).</li>
+<li>[ ] Citer les trois protections contre les fumées par ordre d'efficacité, et dire pourquoi aucune ne remplace le captage à la source.</li>
+<li>[ ] Dire les deux règles du plomb (mains, nourriture) et la règle de l'alcool (fer éteint et froid).</li>
+</ul>
+<p>Contrôle : la page de questions M10 (questions dans le fichier de questions de l’école). PROGRAMME, section 2 : acquis à 4 bonnes réponses sur 5 et l'exercice juste (AVIS : seuil proposé, pas mesuré).</p>
+<h2>20. CE QUI ATTEND MAI (À L'ÉTABLI)</h2>
+<p>Dans cet ordre, et seulement avec l'aspiration installée et testée :</p>
+<ol>
+<li><strong>Installer le coin soudure</strong> d'après ton schéma (section 15) ; G0-04 relu.</li>
+<li><strong>G5-01 « Souder au fer et à l'air chaud (entraînement) »</strong> sur un <strong>kit d'entraînement</strong> : étamer, souder, dessouder à la tresse et à la pompe, contrôler. Tes 10 premières soudures photographiées, la meilleure et la pire annotées. G5-01 rédigé le 21/12/2026, statut pilote, jamais suivi : à relire avant mai.</li>
+<li><strong>G4-01 « Remplacer un <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateur</span> ou son câble »</strong> sur la <strong>carte morte</strong> : retirer puis remettre un <span class='mot' role='button' tabindex='0' data-p='connecteur_ventilateur' title='Voir : connecteur de ventilateur'>connecteur de ventilateur</span> traversant.</li>
+<li><strong>G4-04</strong> (sortie HDMI ou DisplayPort : pattes traversantes, flux, tresse) et <strong>G4-05</strong> (<span class='mot' role='button' tabindex='0' data-p='prise_8_broches' title='Voir : prise 8 broches'>prise 8 broches</span> : dessoudage traversant, pompe, préchauffage) sur la carte morte ; G4-05 après M11 et M12.</li>
+<li><strong>Compétence <code>flux_et_nettoyage</code></strong> : c'est une compétence de la liste du module diagnostic de l'Atelier (<code>dia.competences</code>), pas une ligne du PARCOURS. Tu y notes tes leçons (exemple trouvé dans les tests de l'Atelier : « poser le flux avant »).</li>
+</ol>
+<p>GUIDES ET ARBRES DU PARCOURS PRÉPARÉS : G5-01, G4-01, G4-04, G4-05 ; problème P23 (connecteur de ventilateur arraché) ; compétence <code>flux_et_nettoyage</code>. Prépare aussi M11 (G4-03, G5-07) et M12 (G5-06).</p>
+<h2>21. SOURCES</h2>
+<ul>
+<li>iFixit, Arthur Shi, « Comment souder et dessouder des connexions » (guide 750), PDF français, https://documents.cdn.ifixit.com/pdf/ifixit/guide_750_fr.pdf , <strong>lu en entier le 17/12/2026</strong> (30 étapes : températures 300/375 °C, 350/375 °C, 350/400 °C ; 1 s puis 2 à 3 s ; 10 s au plus ; tente concave ; bourrelet rond ; brillant ou terne au sans plomb ; étamage ; tresse et pompe ; nettoyage à l'alcool et brosse). Les températures de l'extrait de recherche cité par PROGRAMME S10 sont confirmées.</li>
+<li>INRS, « Le brasage tendre », fiche pratique de sécurité ED 122, 2e édition, octobre 2020, https://www.inrs.fr/dam/inrs/CataloguePapier/ED/TI-ED-122.pdf , français, <strong>lue en entier le 17/12/2026</strong> (le PROGRAMME la disait illisible : elle a été lue cette fois).</li>
+<li>INRS, « Prévenir les risques chimiques : protection collective contre les risques chimiques », https://www.inrs.fr/risques/chimiques/protection-collective.html , français, mise à jour du 22/06/2026, lue le 17/12/2026.</li>
+<li>HSE, « Solderer », https://www.hse.gov.uk/asthma/solderers.htm , EN ANGLAIS, relu le 17/12/2026. La page ne parle pas des masques.</li>
+<li>Adafruit, « Adafruit Guide To Excellent Soldering », pages « Common problems » (https://learn.adafruit.com/adafruit-guide-excellent-soldering/common-problems) et « Making a good solder joint » (https://learn.adafruit.com/adafruit-guide-excellent-soldering/making-a-good-solder-joint), EN ANGLAIS, lues le 17/12/2026.</li>
+<li>Wikipédia EN, « Solder », https://en.wikipedia.org/wiki/Solder , lu le 17/12/2026 (183 °C, 188 °C, 217 °C eutectique SAC, 227 °C, intermétalliques, RoHS 1er juillet 2006).</li>
+<li>Wikipédia EN, « Soldering », https://en.wikipedia.org/wiki/Soldering , lu le 17/12/2026 (les 100 000 premiers caractères seulement ; flux, résidus, sans plomb plus chaud, joint froid, étamage, tresse).</li>
+<li>Wikipédia FR, « Brasage », https://fr.wikipedia.org/wiki/Brasage , lu le 17/12/2026 (mouillage, interdiffusion, intermétalliques, 450 °C, eutectique 63/37 « 179 à 183 °C »).</li>
+<li>Kester (paru dans Global SMT &amp; Packaging, novembre-décembre 2006), « Tin-copper based solder options for lead-free assembly », https://www.kester.com/Portals/0/Documents/Knowledge%20Base/Tin-Copper_Based_Solders-for_Electronic_Assembly.pdf , EN ANGLAIS, lu le 17/12/2026 (SAC305 217-220 °C, aspect terne ; étain-cuivre ~227 °C ; panne 700-800 °F ; le sans plomb mouille plus lentement). Fiche technique Kester SAC305 de 2023 (217-219 °C) : EXTRAIT DE RECHERCHE, non ouverte.</li>
+<li>Hakko, « How to select the right shape and size of the tip for micro soldering », https://www.hakko.com/english/support/maintenance/detail.php?seq=171 , EN ANGLAIS, lu le 17/12/2026.</li>
+<li>Vidéos YouTube de l'exercice 2 : titres et adresses tirés d'un résultat de recherche du 17/12/2026, VIDÉOS NON VISIONNÉES PAR L'ÉQUIPE.</li>
+<li>Fichiers du dépôt : le module M01 (sections 2 à 9), un document de travail de l’atelier (tableaux 4.2 et consommables, sections 8 et 9, point 12), un document de travail de l’atelier (section 5), un document de travail de l’atelier (S10, S11), cas C21 (cas de la semaine, ajouté le 19/12/2026) et C07 (lecture complémentaire), un document de travail de l’atelier.</li>
+<li>un document de travail de l’atelier (G4-01, G4-04, G4-05, G5-01, G5-07, P23), le guide G0-04, et la liste des compétences <code>dia.competences</code> (un document de travail de l’atelier), lus le 17/12/2026.</li>
+</ul><div id='fenetre-piece' class='voile' hidden><div class='fen' role='dialog' aria-modal='true' aria-labelledby='fp-titre'><div id='fp-corps'></div><button id='fp-fermer' class='fermer'>FERMER</button></div></div><script>var PIECES={"puce_graphique": {"mot": "puce graphique", "anglais": "GPU / die", "definition": "Le cerveau de la carte : le gros carré au centre, qui fait tous les calculs de l'image.", "image": "PIECES/PIECE_puce_graphique.png", "ressemble": "Un carré de silicium posé au milieu d'un carré plus grand (son substrat), entouré d'une couronne de petits condensateurs (M02 section 6). Sur la carte d'école, la puce AD107 fait 159 mm² (M09 section 1), soit environ 1,3 cm de côté : à peu près un timbre-poste (AVIS).", "reconnaitre": "Au centre de la carte, entourée des puces mémoire. C'est elle qui reçoit la pâte thermique, radiateur démonté (M02 section 6, M09 section 3).", "sert": "Elle calcule l'image. Image de M08 : la puce est un cuisinier, la mémoire est son plan de travail. Elle vit sur le rail du cœur, environ 1 V (M04).", "meurt": "Elle meurt par un court-circuit dans le silicium. Cause citée : un MOSFET haut en court qui lui a envoyé 12 V au lieu d'environ 1 V ; la puce est alors « probablement morte » (source unique). À froid : 0 ohm entre le 12 V et la self du cœur. Hors de portée : la carte devient donneuse probable (M15 section 6).", "module": "M02 section 6, M09 sections 1 et 9, M15 section 6", "etroit": "ETROIT/PIECE_puce_graphique.png"}, "substrat": {"mot": "substrat", "anglais": "substrate / package", "definition": "La petite plaque sur laquelle la puce graphique est collée, et qui la relie au circuit par ses billes.", "image": "PIECES/PIECE_puce_graphique.png", "ressemble": "Un carré plus grand que la puce, tout autour d'elle (vert sur le modèle 3D). Sur le modèle 3D : environ 3 cm de côté, un peu plus grand qu'une pièce de 2 euros (AVIS), avec de petits composants posés dessus.", "reconnaitre": "Le cadre autour de la puce graphique. M15 le dessine dans la coupe sous le nom « support de la puce », entre le silicium et les billes.", "sert": "Il fait le lien entre la puce, minuscule, et le circuit imprimé : il porte la puce en haut et les billes de soudure en dessous (M15 section 7).", "meurt": "Les modules citent un « dégât visible sur la puce ou sur son support » parmi les signes d'une puce morte (M15 section 6). Il craint aussi l'air chaud soufflé en passant (M11, exercice 2, point g).", "module": "M15 sections 6 et 7, M11 section 15 (exercice 2)", "etroit": "ETROIT/PIECE_puce_graphique.png"}, "billes": {"mot": "billes de soudure", "anglais": "solder balls / BGA", "definition": "Une grille de petites boules de soudure sous la puce : ce sont ses pattes. On ne les voit pas.", "image": "SCHEMA_M15_puce_sur_billes.svg", "ressemble": "Une grille de petites boules d'étain, toutes pareilles, cachées sous la puce graphique et sous chaque puce mémoire. Invisible à la loupe, la puce posée (M15 section 7).", "reconnaitre": "Tu ne les vois jamais sur une carte montée : seulement sur le schéma en coupe de M15 ou sur une puce retirée. Leur contrôle se fait aux rayons X (M15 section 7).", "sert": "Elles relient électriquement chaque contact de la puce au circuit imprimé, à la place des pattes (boîtier BGA, M15 section 7).", "meurt": "Une bille fêlée touche à froid et lâche à chaud : artefacts ou écran noir qui apparaissent à chaud et changent quand on appuie sur la carte. Refusion temporaire, rebillage : hors programme en 2027 (M15 section 7).", "module": "M15 section 7, M08 section 10"}, "puces_memoire": {"mot": "puce mémoire", "anglais": "VRAM / GDDR6 memory chip", "definition": "Les puces carrées autour de la puce graphique : la mémoire de travail de la carte (la VRAM).", "image": "PIECES/PIECE_puces_memoire.png", "ressemble": "Des rectangles plats et sombres, tous identiques, avec un marquage gravé (H56G42AS6DX014 sur la carte d'école, M08). Sur le modèle 3D : environ 14 x 11 mm, à peu près un ongle de pouce (AVIS). Carte d'école : 4 puces GDDR6 de 2 Go (M02 section 7).", "reconnaitre": "Collées tout autour de la puce graphique, en couronne, avec des pistes courtes (M08 section 1). Zone violette de R1. Sur une grosse carte (RTX 3090), il y en a aussi au dos (M02 section 7).", "sert": "Ranger ce que la puce calcule : textures, image en cours. Chaque puce porte un morceau du bus : 4 puces de 32 bits = bus de 128 bits sur la carte d'école (M08 section 3).", "meurt": "Erreurs mémoire, artefacts dispersés (petits carrés, points). Souvent trop chaude (pads secs). Attention : « erreur sur F0 » ne veut pas dire « F0 est morte » (cas C14). La changer = niveau 5 (M08 sections 3, 4, 9 et 10).", "module": "M02 section 7, M08 sections 1, 3, 4, 9 et 10", "etroit": "ETROIT/PIECE_puces_memoire.png"}, "mosfet": {"mot": "MOSFET", "anglais": "MOSFET / power stage / DrMOS", "definition": "Un interrupteur électronique sans pièce qui bouge. Il hache le 12 V très vite pour en faire environ 1 V.", "image": "PIECES/PIECE_mosfet.png", "ressemble": "Un petit boîtier noir et plat. Ses contacts sont au ras du boîtier, sur le bord, et un grand pad est soudé dessous, invisible (M11 section 8). Sur le modèle 3D : 4 petits contacts visibles d'un seul côté ; environ 5 x 6 mm, la moitié d'un ongle (AVIS).", "reconnaitre": "Juste à côté des selfs, dans l'étage d'alimentation : deux par phase (un haut, un bas), ou un seul boîtier par phase si c'est un DrMOS (M04 sections 4 et 5). Point 3 de R2.", "sert": "Le MOSFET haut envoie le 12 V vers la self, le MOSFET bas laisse la self pousser son courant depuis la masse. Image de M04 : un robinet qu'on ouvre et ferme très vite.", "meurt": "En court : il reste un fil. Court franc sur le 12 V (cas C01, C11). Un MOSFET haut en court met le 12 V sur la puce : 0 ohm entre 12 V et self du cœur. Le changer = niveau 5 (M04 section 8, M11 section 8).", "module": "M02 section 5, M04 sections 4, 5 et 8, M11 section 8", "etroit": "ETROIT/PIECE_mosfet.png"}, "self": {"mot": "self", "anglais": "inductor / choke", "definition": "Le petit cube (gris ou noir selon la carte) de l'étage d'alimentation. Il lisse le courant haché par les MOSFET.", "image": "PIECES/PIECE_self.png", "ressemble": "Un petit cube (M02 section 5 le dit gris ; sur le modèle 3D, il est presque noir), avec un capot métallique (M06 section 6) et deux pattes soudées visibles sur les côtés (M04 section 6). Sur le modèle 3D : environ 8 x 10 mm, un ongle de petit doigt (AVIS).", "reconnaitre": "Les plus gros cubes de l'étage d'alimentation, serrés autour de la puce. Une self = une phase, en général : 5 selfs de phase sur la carte d'école, 4 pour le cœur et 1 pour la mémoire (M04 section 7). La photo d'Igor's Lab en montre 2 autres hors des phases (repères L911 près de la prise et « 1R0 » en bas à gauche) : un élève qui compte trouve 7 cubes. Points 3 et 4 de R1.", "sert": "Elle stocke l'énergie quand le MOSFET haut est fermé et la rend quand il est ouvert (M04 section 2). Image de M04 : le tuyau lourd qui garde son élan. C'est aussi le point de mesure le plus facile d'un rail (M04 section 6).", "meurt": "Comment une self meurt : NON DOCUMENTÉ dans les modules. Un sifflement aigu en charge (sifflement de bobine) vient des selfs ; quand il est anormal : critère pas encore écrit (M09 section 10).", "module": "M02 section 5, M04 sections 2, 6 et 7, M09 section 10", "etroit": "ETROIT/PIECE_self.png"}, "condensateur_polymere": {"mot": "condensateur polymère", "anglais": "polymer capacitor", "definition": "Un petit réservoir d'énergie de l'étage d'alimentation : en entrée, il garde du 12 V ; en sortie, de la basse tension.", "image": "PIECES/PIECE_condensateur_polymere.png", "ressemble": "Un petit cylindre métallique debout, avec un marquage sur le dessus. Carte d'école : « 270 16V » à l'entrée, « 820 3V » à la sortie (M02 section 5) ; le modèle 3D n'écrit pas ce marquage. Sur le modèle 3D : environ 5 mm de diamètre et 8 mm de haut (AVIS). Le mot « polymère » vient du modèle 3D, pas des modules.", "reconnaitre": "Près des selfs et des MOSFET. Lis le marquage : 16 V = côté entrée (12 V), 3 V = côté sortie, près de la puce (M02 section 12, réponse a ; M04 section 6).", "sert": "Image de M04 : le seau sous le robinet. Le condensateur de sortie lisse la tension ; celui d'entrée tient une réserve de 12 V tout près des MOSFET (M04 sections 2 et 6).", "meurt": "Panne propre à ce type : NON DOCUMENTÉ dans les modules. Un condensateur d'entrée en court fait un court sur le 12 V : sur la carte en court, c'est « MOSFET ou condensateur » jusqu'à l'injection (M15 section 8).", "module": "M02 sections 5 et 12, M04 sections 2 et 6, M15 section 8", "etroit": "ETROIT/PIECE_condensateur_polymere.png"}, "condensateur_ceramique": {"mot": "condensateur céramique", "anglais": "ceramic capacitor / MLCC", "definition": "Un composant minuscule à deux bouts, par dizaines autour et derrière la puce. Une toute petite réserve d'énergie.", "image": "PIECES/PIECE_condensateur_ceramique.png", "ressemble": "Un petit pavé à deux bouts métalliques, en général sans aucun marquage (M11 section 7). Un 0402 mesure 1,0 x 0,5 mm (M11 section 1) : un grain de sable (AVIS). Il faut un microscope.", "reconnaitre": "La couronne de petits composants autour de la puce graphique (M02 section 6), et des champs entiers au dos de la puce (M11 section 1).", "sert": "Garder un peu d'énergie tout près de la puce pour que sa tension ne tremble pas : c'est la couronne de condensateurs autour d'elle (M04 section 11, exercice 2, corrigé).", "meurt": "Il se fissure (carte tordue, cycles de chaleur) et se met en court : le rail lit presque 0 ohm (cas C18, M11 section 7). Il s'arrache si on frotte autour de la puce (M09 section 6). Le changer : G4-03.", "module": "M11 sections 1 et 7, M09 section 6, M02 section 6, M04 section 11", "etroit": "ETROIT/PIECE_condensateur_ceramique.png"}, "controleur": {"mot": "contrôleur", "anglais": "PWM controller / multiphase controller", "definition": "La petite puce chef d'orchestre de l'étage d'alimentation : elle dit aux MOSFET quand s'ouvrir et se fermer.", "image": "PIECES/PIECE_controleur.png", "ressemble": "Une petite puce carrée noire, sans pattes visibles (M11 section 1). Sur le modèle 3D : environ 5 x 5 mm, plus petite qu'un ongle de petit doigt (AVIS). Carte d'école : un Richtek RT8845A (M02 section 5).", "reconnaitre": "Près de l'étage du cœur, mais à part, sans gros composants autour. Sur la photo d'Igor's Lab, zone « NVVDD PWM » en haut au centre, à gauche des puces mémoire (M04 section 7 le place « en haut à gauche » sur R2 : écart signalé, à revoir).", "sert": "Il décide du rapport cyclique de chaque phase, décale les phases entre elles, mesure la tension de sortie et corrige. Il commande, il ne transporte pas l'énergie (M04 section 7).", "meurt": "Un contrôleur mort donne un rail absent, pas un court (M04 section 7). Mais un rail absent n'est pas forcément le contrôleur : dans le cas C12, changer le contrôleur n'a rien donné (M04 section 9). Le changer : G5-04, microscope.", "module": "M02 section 5, M04 sections 7 et 9, M11 section 8", "etroit": "ETROIT/PIECE_controleur.png"}, "phase": {"mot": "phase", "anglais": "phase (power phase)", "definition": "Un ensemble MOSFET + self qui travaille à tour de rôle avec les autres pour nourrir un rail.", "image": "PIECES/PIECE_phase_complete.png", "ressemble": "Pas une pièce, un groupe : une self, ses MOSFET (deux, ou un DrMOS), et des condensateurs autour (M04 section 7).", "reconnaitre": "Compte les selfs posées d'un même rail : une self = une phase, en général. Carte d'école : 4 phases pour le cœur (deux à gauche, deux en bas à droite), 1 pour la mémoire (M02 section 5, M04 section 7). Une empreinte vide n'est pas une phase.", "sert": "Partager le courant : plusieurs phases conduisent à tour de rôle vers la même sortie, chacune porte moins de courant et la tension tremble moins (M04 section 7).", "meurt": "Elle meurt par ses pièces, surtout un MOSFET en court (M04 section 8). Il n'y a pas de « phase » à changer en entier : on change la pièce fautive.", "module": "M02 section 5, M04 sections 7 et 8", "etroit": "ETROIT/PIECE_phase_complete.png"}, "bios_soic8": {"mot": "puce du BIOS", "anglais": "VBIOS chip / SPI flash (SOIC-8)", "definition": "Une petite puce à 8 pattes qui garde le programme de démarrage de la carte (le BIOS de la carte, ou VBIOS).", "image": "SCHEMA_M13_puce_soic8.svg", "ressemble": "Un petit rectangle noir avec 4 pattes de chaque côté, un point creux ou un côté biseauté qui marque la patte 1, et un marquage du type « 25Q16JW... » (M13 section 3).", "reconnaitre": "Cherche une puce à 8 pattes. Sa place change selon la carte : M02 section 8 dit « souvent près du bord », M13 section 1 dit « souvent près de la puce graphique » ; les deux modules ne disent pas la même chose, donc tu la cherches sur ta carte. Sur la carte d'école, elle n'est pas repérée (M02 section 8).", "sert": "La notice de montage que la carte relit à chaque démarrage : comment réveiller la puce, quelle mémoire, quelles limites (M13 section 1).", "meurt": "Pas d'usure : c'est une écriture ratée qui la tue (coupure pendant un flash, cas C16), ou une tension trop forte (3,3 V sur une puce 1,8 V). La carte paraît morte alors que tout le reste est sain (M13 sections 1 et 4).", "module": "M02 section 8, M13 sections 1, 3, 4 et 5"}, "fusible": {"mot": "fusible", "anglais": "fuse", "definition": "Un petit composant juste après l'entrée d'énergie, qui fond et coupe le courant en cas de surcharge.", "image": "", "ressemble": "Un petit composant monté en surface (CMS) (M02 section 4, M11 section 1). Forme et couleur exactes : NON DOCUMENTÉ dans les modules.", "reconnaitre": "Juste après une prise d'alimentation ou le peigne. Toutes les cartes n'en ont pas sur chaque entrée. Sur la carte d'école, il n'est pas repéré (M02 section 4).", "sert": "Protéger : il fond avant que le courant ne brûle autre chose (M02 section 4).", "meurt": "Fondu, il lit une valeur haute ou OL au lieu de presque 0 ohm. C'est un indice, pas la panne : un court est derrière lui (cas C01 : 9 kohms, MOSFET en court). Jamais changé avant d'avoir trouvé le court (M02 section 4).", "module": "M02 section 4, M04 section 12"}, "shunt": {"mot": "shunt", "anglais": "shunt resistor", "definition": "Une résistance minuscule sur l'entrée, qui sert à la carte à mesurer le courant qu'elle tire.", "image": "", "ressemble": "Une petite résistance montée en surface, de quelques milliohms (M02 section 4). Forme exacte : NON DOCUMENTÉ dans les modules.", "reconnaitre": "En série sur une entrée d'énergie, près des prises. Sur la carte d'école, non repéré (M02 section 4).", "sert": "La carte lit la petite tension à ses bornes pour connaître son courant (M02 section 4). Certaines cartes s'en servent pour surveiller chaque broche de la prise 16 broches (M12 section 7).", "meurt": "Comment il meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 4, M12 section 7"}, "prise_8_broches": {"mot": "prise 8 broches", "anglais": "8-pin PCIe power connector", "definition": "La prise sur la tranche de la carte où l'on branche le câble 12 V de l'alimentation. 150 W au plus.", "image": "PIECES/PIECE_prise_8_broches.png", "ressemble": "Un boîtier en plastique noir (M12 section 9) avec 8 trous en 2 rangées de 4 et une broche métallique dans chaque trou (M12 section 2 ; le modèle 3D ne dessine pas les broches).", "reconnaitre": "Sur la tranche de la carte (M12 section 1) ; sur la carte d'école, le bord haut, à l'opposé du peigne (modèle 3D). Carte d'école : une seule (M02 section 3). Au dos, 8 grosses soudures traversantes sur de grands plans de cuivre (M10 section 10, AVIS).", "sert": "Amener le gros du 12 V : 3 broches 12 V, 3 masses, 2 de détection (M12 section 2).", "meurt": "Brunie (auréole brune autour d'un trou) ou fondue (plastique déformé, brillant). Elle ne se rebranche jamais « pour voir » : arbre A10. La refaire = niveau 4, G4-05 (M12 sections 9 et 10).", "module": "M02 section 3, M10 section 10, M12 sections 2, 9 et 10", "etroit": "ETROIT/PIECE_prise_8_broches.png"}, "prise_16_broches": {"mot": "prise 16 broches", "anglais": "12VHPWR / 12V-2x6 connector", "definition": "La prise d'alimentation des grosses cartes récentes : 12 broches de puissance et 4 petites. Jusqu'à 600 W.", "image": "SCHEMA_M12_prise_16_broches.svg", "ressemble": "Un boîtier plastique avec 2 rangées de 6 trous, 4 petites broches de détection dessous, et un loquet (M12 section 3). Elle est retournée sur les RTX 40 d'ASUS.", "reconnaitre": "Sur la tranche des RTX 40 et 50 surtout. Marquage « H+ » pour la 12VHPWR, « H++ » pour la 12V-2x6 (M12 section 3).", "sert": "Amener tout le 12 V d'une grosse carte par un seul câble : six broches 12 V, six masses (M12 section 3).", "meurt": "Elle fond : prise pas enfoncée à fond, broche qui touche mal, et la carte ne voit rien. Elle a très peu de marge. Ne se rebranche jamais : A10. La refaire = niveau 5, G5-06 (M12 sections 3, 7 et 9).", "module": "M12 sections 3, 7, 9 et 10"}, "peigne_pcie": {"mot": "peigne PCIe", "anglais": "PCIe edge connector / gold fingers", "definition": "La rangée de contacts dorés qui s'enfiche dans la carte mère. Il apporte du 12 V, du 3,3 V et les données.", "image": "PIECES/PIECE_peigne_pcie.png", "ressemble": "Une rangée de petites bandes dorées au bas de la carte, en deux parties séparées par une encoche (le détrompeur) (M02 section 2).", "reconnaitre": "Tout le bord bas de la carte, côté carte mère. Carte d'école : peigne x8, physiquement court, la carte n'a que 8 lignes (etiquettes.json du modèle). [!] M02 section 2 écrit « format x16 » : écart signalé, à revoir.", "sert": "Relier la carte au PC : énergie (75 W au plus, M12 section 1) et données.", "meurt": "Contacts ternes : on les nettoie. Contact arraché ou rayé jusqu'au cuivre : piège P34, réparation de niveau 5 (M05 section 2, étape c02 de l'arbre A01).", "module": "M02 section 2, M05 section 2, M12 section 1", "etroit": "ETROIT/PIECE_peigne_pcie.png"}, "sorties_video": {"mot": "sorties vidéo", "anglais": "display outputs (DisplayPort, HDMI)", "definition": "Les prises où l'on branche l'écran : DisplayPort et HDMI.", "image": "PIECES/PIECE_sorties_video.png", "ressemble": "Des prises dans un boîtier métallique (le blindage), alignées sur l'équerre. Carte d'école : 3 DisplayPort et 1 HDMI (M02 section 9).", "reconnaitre": "Sur le petit côté de la carte, celui qui se visse au boîtier du PC (l'équerre). Point 1 de R1 : leur blindage est relié à la masse (M02 section 9, M05 section 2 étape c06).", "sert": "Envoyer l'image à l'écran. Pour toi, leur blindage sert aussi de masse pour la pointe noire du multimètre, carte débranchée, à froid (M02 section 9 ; M05, étape c06).", "meurt": "Pannes typiques : NON DOCUMENTÉ dans les modules. Le geste de réparation existe (G4-04 : pattes traversantes, flux, tresse ; M10 section 10). Un défaut d'image peut venir du câble ou de l'écran, pas de la carte (M08, À RETENIR).", "module": "M02 section 9, M05 section 2, M10 section 10", "etroit": "ETROIT/PIECE_sorties_video.png"}, "equerre": {"mot": "équerre", "anglais": "I/O bracket", "definition": "La plaque de métal au bout de la carte, qui porte les sorties vidéo et se visse au boîtier du PC.", "image": "PIECES/PIECE_sorties_video.png", "ressemble": "Une plaque de métal fine et longue, percée de trous pour les prises (M02 section 9).", "reconnaitre": "Le petit bout de la carte, côté sorties vidéo. On la dévisse avec la plaque arrière au démontage (M09 section 6, étape b05).", "sert": "Tenir la carte dans le boîtier et porter les sorties vidéo. Ses vis servent de masse pour la mesure (M05 section 2, étape c06).", "meurt": "Comment elle meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 9, M05 section 2, M09 section 6", "etroit": "ETROIT/PIECE_sorties_video.png"}, "connecteur_ventilateur": {"mot": "connecteur de ventilateur", "anglais": "fan header", "definition": "La petite prise soudée sur la carte où se branche le câble d'un ventilateur.", "image": "PIECES/PIECE_connecteur_ventilateur.png", "ressemble": "Un petit boîtier en plastique, blanc ou noir, avec quelques broches fines. Sur le modèle 3D : environ 9 x 5 mm, un blanc et un noir (AVIS sur la taille).", "reconnaitre": "Sur le bord de la carte ; sur la carte d'école (modèle 3D), près du bord bas, à droite du peigne. Le câble des ventilateurs y arrive depuis le radiateur (M09 section 6, étape b08).", "sert": "Donner le courant aux ventilateurs (M09 section 10).", "meurt": "Arraché quand on tire sur les fils au démontage : il part avec ses pastilles (P23). Un ventilateur immobile en charge, les autres tournent. Le refaire : G4-01, premier vrai geste au fer (M09 sections 6 et 10, M10 section 10).", "module": "M09 sections 6 et 10, M10 section 10", "etroit": "ETROIT/PIECE_connecteur_ventilateur.png"}, "empreinte_vide": {"mot": "empreinte vide", "anglais": "unpopulated footprint", "definition": "Une place prévue pour un composant, avec ses pastilles, mais laissée vide par le fabricant.", "image": "PIECES/PIECE_empreinte_vide.png", "ressemble": "Des pastilles de cuivre nu ou étamé, entourées d'un cadre blanc imprimé, sans rien dessus (M11 exercice 2 ; modèle 3D).", "reconnaitre": "Dans l'étage d'alimentation, à côté des MOSFET : la carte d'école en a plusieurs (modèle 3D). Les pastilles sont plates, cuivrées ou argentées (étamées), pas mates couleur de fibre (M11 section 10).", "sert": "À rien sur ta carte : le même circuit sert à plusieurs modèles, plus ou moins équipés (AVIS). Une empreinte vide n'est pas une phase (M04 section 7).", "meurt": "Elle ne meurt pas : c'est normal, ce n'est pas une panne (M04 section 7). Ne la confonds pas avec une pastille arrachée, qui est mate, couleur de la fibre (M11 section 10).", "module": "M04 section 7, M11 sections 10 et 15 (exercice 2)", "etroit": "ETROIT/PIECE_empreinte_vide.png"}, "pastille": {"mot": "pastille", "anglais": "pad / solder pad", "definition": "Le petit rond ou rectangle de cuivre collé sur la carte, où se soude une patte de composant.", "image": "PIECES/PIECE_empreinte_vide.png", "ressemble": "Une petite surface plate, cuivrée ou argentée (étamée), à la taille de la patte qu'elle reçoit (M10 section 6, M11 section 10).", "reconnaitre": "Sous chaque composant. On ne la voit que quand la pièce est retirée, ou sur une empreinte vide.", "sert": "Tenir le composant et le relier à sa piste (M10 section 6).", "meurt": "Arrachée : trop chauffée ou tirée (plus de 10 secondes, tresse ou pince qui force). À sa place, une surface mate couleur de fibre. Réparation = niveau 5, G5-07 (M10 section 6, M11 section 10).", "module": "M10 section 6, M11 section 10, M12 section 10", "etroit": "ETROIT/PIECE_empreinte_vide.png"}, "circuit_imprime": {"mot": "circuit imprimé", "anglais": "PCB (printed circuit board)", "definition": "La plaque sur laquelle tout est soudé : des couches de cuivre empilées, séparées par un isolant.", "image": "PIECES/VUE_ENSEMBLE_circuit_nu.png", "ressemble": "Une plaque rigide, souvent noire ou verte (M02 section 1). Carte d'école : environ 15 x 10 cm (modèle 3D), le radiateur la dépasse largement.", "reconnaitre": "C'est la carte elle-même, une fois le radiateur retiré (image « circuit nu »).", "sert": "Porter les pièces et les relier par des pistes, en surface et dans les couches internes. Ses grands plans de cuivre portent le 12 V et la masse (M02 section 1, M10 section 7).", "meurt": "Tordu (cas C03), percé par une vis remise au mauvais trou, fissuré, pistes internes coupées sans trace visible. Circuit fissuré = hors de portée (M02 section 1, M09 section 6, M15 section 8).", "module": "M02 section 1, M09 section 6, M10 section 7, M15 section 8", "etroit": "ETROIT/VUE_ENSEMBLE_circuit_nu.png"}, "pate": {"mot": "pâte thermique", "anglais": "thermal paste", "definition": "Une couche très fine entre la puce graphique et le radiateur, qui chasse l'air pour que la chaleur passe.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une pâte étalée en couche fine sur la puce ; sa couleur dépend du produit (NON DOCUMENTÉ dans les modules). Si elle est brillante comme du mercure, c'est du métal liquide : tu t'arrêtes (M09 section 3).", "reconnaitre": "Sur la puce graphique seule, jamais sur les autres pièces (M09 section 3).", "sert": "Remplir les creux microscopiques entre la puce et la base du radiateur : l'air conduit très mal la chaleur (M09 section 2).", "meurt": "Elle sèche : le point chaud monte, à plus de 20 °C au-dessus de la puce (repère d'atelier, pas une norme). Trop peu : un coin chauffe. Trop : elle déborde sur les petits composants (M09 sections 3 et 9).", "module": "M02 section 9, M09 sections 2, 3, 5 et 9", "etroit": "ETROIT/PIECE_refroidissement.png"}, "pads": {"mot": "pad thermique", "anglais": "thermal pad", "definition": "Un coussinet mou entre une pièce (mémoire, MOSFET, self) et le radiateur, pour combler l'écart et passer la chaleur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Un coussinet mou, souvent rose, gris ou bleu (M09 section 4). Sur la carte d'école : roses (M08, image de la semaine). Neuf, il a un film sur ses deux faces.", "reconnaitre": "Sur les puces mémoire et sur l'étage d'alimentation, pas sur la puce graphique (M02 section 9). Il garde la marque de ce qu'il touchait (M09 section 4).", "sert": "Combler un vrai jour entre la base et des pièces plus basses que la puce, et porter leur chaleur vers le radiateur (M09 section 2).", "meurt": "Sec, déchiré, durci, oublié. Trop épais, il soulève le radiateur et la puce chauffe ; trop fin, la mémoire chauffe. Deux pads empilés : erreur (cas C03) (M08 section 9, M09 section 4).", "module": "M02 section 9, M08 section 9, M09 sections 4 et 5", "etroit": "ETROIT/PIECE_refroidissement.png"}, "caloducs": {"mot": "caloduc", "anglais": "heat pipe", "definition": "Un tube de cuivre fermé qui emmène la chaleur de la puce vers les ailettes du radiateur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Un tube couleur cuivre qui part de la base et traverse les ailettes. Carte d'école : 2 caloducs de 6 mm (M09 section 2).", "reconnaitre": "Dans le radiateur : ils partent de la base (au-dessus de la puce) et courent dans les ailettes (M09 section 2).", "sert": "Un peu de liquide s'évapore au bout chaud et se condense au bout froid : bien plus efficace qu'une barre de cuivre pleine (M09 section 2, AVIS).", "meurt": "Plié, écrasé ou percé, il ne transporte plus rien (M09 section 2, AVIS).", "module": "M02 section 9, M09 section 2", "etroit": "ETROIT/PIECE_refroidissement.png"}, "chambre_a_vapeur": {"mot": "chambre à vapeur", "anglais": "vapor chamber", "definition": "Une base de radiateur creuse qui marche comme un caloduc plat.", "image": "", "ressemble": "Vue de dehors, une base de radiateur plate. Ce qui la distingue est dedans (M09 section 2). La carte d'école n'en a pas : elle a des caloducs.", "reconnaitre": "À la place d'une base pleine, sur certaines cartes, dont les RX 7900 de référence d'AMD (M09 section 2, M15 section 3).", "sert": "Étaler et emporter la chaleur de la puce, comme un caloduc (M09 section 2).", "meurt": "Défaut connu des RX 7900 XT et XTX de référence : pas assez d'eau dedans, point chaud très haut même avec une pâte neuve. Elle ne se répare pas : on change le radiateur (M09 section 2, M15 section 3).", "module": "M09 section 2, M15 section 3"}, "radiateur": {"mot": "radiateur", "anglais": "heatsink / cooler", "definition": "Le gros bloc de métal à lames fines qui emporte la chaleur de la carte vers l'air.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Des lames fines d'aluminium (les ailettes) sur une base de métal qui touche la puce (M09 section 2). Carte d'école : base en aluminium ; le radiateur dépasse le circuit d'environ 10 cm (modèle 3D). Ailettes coupantes (M09 section 6).", "reconnaitre": "Toute la partie haute de la carte, sous les ventilateurs. On ne le retourne jamais : on soulève le circuit, le radiateur reste posé (M09 section 6).", "sert": "Offrir une grande surface à l'air, que les ventilateurs poussent à travers les ailettes (M09 section 2).", "meurt": "Ailettes bouchées par la poussière : ça chauffe (M09 section 2). Sans lui, jamais de courant dans la carte, même quelques secondes (M09 section 1).", "module": "M02 section 9, M09 sections 1, 2 et 6", "etroit": "ETROIT/PIECE_refroidissement.png"}, "plaque_arriere": {"mot": "plaque arrière", "anglais": "backplate", "definition": "La plaque vissée au dos de la carte, qui la rigidifie et la protège.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une plaque qui couvre le dos du circuit. Sur la carte d'école : en plastique (ABS). Sur d'autres cartes, en métal, avec des pads au dos (M09 section 2).", "reconnaitre": "Le dos de la carte. Au démontage, on la dévisse en premier, carte ventilateurs contre le tapis (M09 section 6, étape b05).", "sert": "Rigidifier la carte. En métal, elle aide aussi à refroidir la mémoire posée au dos (RTX 3090) (M09 section 2).", "meurt": "Comment elle meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 9, M09 sections 2 et 6", "etroit": "ETROIT/PIECE_refroidissement.png"}, "ventilateur": {"mot": "ventilateur", "anglais": "fan", "definition": "L'hélice qui pousse l'air à travers les ailettes du radiateur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une hélice à pales dans un cadre, posée sur le radiateur. Carte d'école : 2 ventilateurs de 95 mm (M09 section 2).", "reconnaitre": "Sur le dessus du radiateur. Son câble va au connecteur de ventilateur du circuit (M09 section 6).", "sert": "Pousser l'air frais à travers les ailettes (M09 section 2).", "meurt": "Roulement usé (grattement), pale qui frotte ou cassée (tic-tic), connecteur arraché ou câble coupé (immobile en charge). Immobile au repos : souvent le mode 0 dB, normal (M09 section 10).", "module": "M02 section 9, M09 sections 2 et 10", "etroit": "ETROIT/PIECE_refroidissement.png"}};var PHOTOS={"circuit_imprime": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Circuit imprimé nu d'une GTX 780 (2013), radiateur retiré : puce au centre, mémoire autour, étage d'alimentation à droite, sorties vidéo à gauche, peigne PCIe en bas.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "self": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les selfs sont les blocs gris carrés : une colonne de 6 blocs marqués R22 à droite de la puce, et 2 plus petits marqués R33 à leur droite.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "mosfet": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les MOSFET sont, d'après leur place, les petits boîtiers noirs carrés alignés juste à droite des selfs grises (marquage non lu : identification par la place seulement).", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "prise_8_broches": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les deux prises d'alimentation noires en haut à droite (une 6 broches et une 8 broches), soudées par leurs pattes au circuit.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "peigne_pcie": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : le peigne PCIe est la rangée de contacts dorés en bas, qui entre dans la fente de la carte mère. Les contacts dorés en haut à gauche sont un autre connecteur (SLI), pas le peigne.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "puce_graphique": [{"fichier": "PHOTOS/puce_graphique_1.jpg", "legende": "Puce graphique GA102 d'une RTX 3090 en gros plan : le carré de silicium gris argent posé sur son support vert-bleu, entouré d'un cadre blanc et des puces mémoire noires.", "auteur": "Fritzchens Fritz from Berlin", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg", "date_photo": "2020-12-20", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "substrat": [{"fichier": "PHOTOS/puce_graphique_1.jpg", "legende": "Même photo (RTX 3090) : le substrat est la plaque vert-bleu sous le silicium, couverte de petits composants beiges, posée sur le circuit imprimé noir.", "auteur": "Fritzchens Fritz from Berlin", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg", "date_photo": "2020-12-20", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "puces_memoire": [{"fichier": "PHOTOS/puces_memoire_1.jpg", "legende": "Trois puces mémoire GDDR6 (rectangles noirs repérés M1, M3, M4) juste sous la puce graphique d'une RTX 3060 12 Go.", "auteur": "Inobump", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:RTX_3060_12GB_GDDR6_with_GA104.png", "date_photo": "2023-09-19", "consulte_le": "2026-12-20", "modification": "taille d'origine (820 px de large), convertie de PNG en JPEG"}], "sorties_video": [{"fichier": "PHOTOS/sorties_video_1.jpg", "legende": "Sorties vidéo d'une carte graphique : DisplayPort (DP) et HDMI en bas à gauche, deux prises DVI à droite.", "auteur": "Nick Stathas", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg", "date_photo": "2015-11-29", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "equerre": [{"fichier": "PHOTOS/sorties_video_1.jpg", "legende": "Même photo : l'équerre est la plaque de métal percée de fentes d'aération qui porte les sorties vidéo et se visse au boîtier du PC.", "auteur": "Nick Stathas", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg", "date_photo": "2015-11-29", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}]};var BASE="../VISUELS/";
+(function(){
+var voile=document.getElementById('fenetre-piece'),corps=document.getElementById('fp-corps'),btn=document.getElementById('fp-fermer'),retour=null;
+function el(t,c,txt){var x=document.createElement(t);if(c)x.className=c;if(txt!=null)x.textContent=txt;return x;}
+function lien(href,txt){var a=el('a',null,txt);a.href=href;a.target='_blank';a.rel='noopener';return a;}
+function figure(src,alt,legende,photo,etroit){var f=el('figure');var a=lien(src,'');var i=el('img');i.src=src;i.alt=alt;i.loading='lazy';
+ var m=el('p','manque','Image pas encore prête pour cette pièce : lis la description ci-dessous.');m.style.display='none';
+ i.onerror=function(){if(photo){f.style.display='none';return;}a.style.display='none';m.style.display='block';var c=f.querySelector('figcaption');if(c)c.style.display='none';};if(etroit){var pc=el('picture'),so=el('source');so.media='(max-width:700px)';so.srcset=etroit;pc.appendChild(so);pc.appendChild(i);a.appendChild(pc);}else a.appendChild(i);f.appendChild(a);f.appendChild(m);
+ if(legende){var c=el('figcaption',null,legende);f.appendChild(c);}return f;}
+function ouvrir(id){var p=PIECES[id];if(!p)return;retour=document.activeElement;corps.innerHTML='';
+ var h=el('h2',null,p.mot.toUpperCase()+' ');h.id='fp-titre';if(p.anglais){h.appendChild(el('span','en','(anglais : '+p.anglais+')'));}corps.appendChild(h);
+ if(p.definition)corps.appendChild(el('p','def',p.definition));
+ if(p.image){var f=figure(BASE+p.image,p.mot,'Touche l\u2019image pour l\u2019ouvrir en grand.',false,p.etroit?BASE+p.etroit:'');corps.appendChild(f);}
+ else corps.appendChild(el('p','manque','Pas encore d\u2019image pour cette pièce : lis la description ci-dessous.'));
+ var dl=el('dl');[['ressemble','À QUOI ÇA RESSEMBLE'],['reconnaitre','COMMENT LA RECONNAÎTRE'],['sert','À QUOI ELLE SERT'],['meurt','COMMENT ELLE MEURT']].forEach(function(k){
+  if(p[k[0]]){dl.appendChild(el('dt',null,k[1]));dl.appendChild(el('dd',null,p[k[0]]));}});
+ if(p.module){dl.appendChild(el('dt',null,'À REVOIR DANS LE COURS'));dl.appendChild(el('dd',null,p.module));}corps.appendChild(dl);
+ (PHOTOS[id]||[]).forEach(function(ph){var f=figure(BASE+ph.fichier,ph.legende||p.mot,null,true);var c=el('figcaption');
+  if(ph.legende){c.appendChild(document.createTextNode(ph.legende));c.appendChild(el('br'));}
+  c.appendChild(document.createTextNode('Photo : '+(ph.auteur||'auteur non indiqué')+', licence '));
+  if(ph.licence_url)c.appendChild(lien(ph.licence_url,ph.licence||'voir la licence'));else c.appendChild(document.createTextNode(ph.licence||'non indiquée'));
+  if(ph.page){c.appendChild(document.createTextNode(' - '));c.appendChild(lien(ph.page,'page source'));}
+  if(ph.modification){c.appendChild(document.createTextNode(' - modification : '+ph.modification));}
+  if(ph.date_photo){c.appendChild(document.createTextNode(' - photo du '+ph.date_photo));}
+  if(ph.consulte_le){c.appendChild(document.createTextNode(' - consulté le '+ph.consulte_le));}
+  f.appendChild(c);corps.appendChild(f);});
+ voile.hidden=false;document.body.style.overflow='hidden';voile.scrollTop=0;btn.focus({preventScroll:true});}
+function fermer(){if(voile.hidden)return;voile.hidden=true;document.body.style.overflow='';
+ if(/^#voir=/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}}
+ if(retour&&retour.focus)try{retour.focus({preventScroll:true});}catch(x){}}
+document.addEventListener('click',function(ev){var t=ev.target.closest?ev.target.closest('[data-p]'):null;
+ if(t&&!voile.contains(t)){ev.preventDefault();ouvrir(t.getAttribute('data-p'));}});
+voile.addEventListener('click',function(ev){if(ev.target===voile)fermer();});
+btn.addEventListener('click',fermer);
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.key==='Esc'){fermer();return;}
+ var t=ev.target;if((ev.key==='Enter'||ev.key===' ')&&t&&t.classList&&t.classList.contains('mot')){ev.preventDefault();ouvrir(t.getAttribute('data-p'));}});
+function parHash(){var m=location.hash.match(/^#voir=([A-Za-z0-9_\-]+)/);if(m)ouvrir(m[1]);}
+window.addEventListener('hashchange',parHash);parHash();
+})();
+</script><p class='pied'>École de réparation, construit le 22/12/2026. Fichier autonome : aucune connexion nécessaire.</p></main><script src='../appli.js'></script></body></html>

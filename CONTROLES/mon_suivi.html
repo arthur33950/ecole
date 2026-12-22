@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>MON SUIVI - ÉCOLE DE RÉPARATION</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;color:#e6e8ec;background:#111316}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;margin:.3em 0 .2em}
+h2{font-size:1.1em;margin:1.2em 0 .4em;letter-spacing:.02em}
+.meta{font-size:.85em;color:#9aa1ad}
+.carte{background:#1c1f25;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.donne{border-left:5px solid #5b8def}
+.q{font-weight:600;margin:.6em 0 .3em}
+.rep{display:none;background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;margin:6px 0;border-radius:6px}
+.rep.vu{display:block}
+button{font:inherit;font-size:.95em;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5b8def;background:#1c1f25;color:#8fb2f5;cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+button.suite{background:#3d6fd6;color:#fff}
+.cache{display:none}
+.danger{background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+.note{background:#2e2712;border-left:5px solid #e0a800;padding:8px 10px;border-radius:6px;margin:10px 0}
+ul{padding-left:1.2em}
+a{color:#8fb2f5;word-break:break-all}
+.pied{font-size:.8em;color:#8a909b;margin-top:24px}
+.prog{font-size:.85em;color:#9aa1ad}
+.choix button{display:block;width:100%;text-align:left;margin:6px 0}
+.choix button.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.choix button.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+textarea.saisie{width:100%;min-height:64px;font:inherit;font-size:.95em;padding:8px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.verdict{display:none;padding:8px 10px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.juste{display:block;background:#16291f;border-left:5px solid #2e8b57;color:#bfe8cf}
+.verdict.faux{display:block;background:#33191a;border-left:5px solid #c0392b;color:#f3c1bb}
+.verdict .fin{font-weight:400;font-size:.9em}
+.corriger{font-size:.8em;padding:5px 9px;border-color:#5a606b;color:#9aa1ad}
+.barre{position:sticky;top:0;z-index:5;background:#0b0c0e;border-bottom:1px solid #2a2e35;padding:8px 14px;font-size:.92em}
+.barre b{color:#fff}
+.barre button{font-size:.85em;padding:5px 10px}
+.alerte{display:none;background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+
+table{border-collapse:collapse;width:100%;font-size:.9em;display:block;overflow-x:auto}
+th,td{border:1px solid #3a3f48;padding:5px 7px;vertical-align:top}
+th{background:#252a33}
+pre{background:#1c1f25;border:1px solid #3a3f48;padding:8px;overflow-x:auto;font-size:.8em;line-height:1.25}
+code{font-size:.9em}
+blockquote{margin:10px 0;padding:8px 10px;background:#33191a;border-left:5px solid #c0392b;border-radius:6px}
+img{max-width:100%;height:auto;border-radius:6px}
+.img-q{text-align:center;margin:6px 0}.img-q img{max-height:60vh;background:#0b0c0e}
+@media (max-width:700px){.img-q img{max-height:none}}
+.nav-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:12px 0}
+.nav-ctrl a{flex:1 1 140px;padding:12px;border:1px solid #3a3f48;border-radius:8px;background:#252a33;text-align:center;text-decoration:none}
+.nav-ctrl a.suiv{font-weight:bold;border-color:#8fb7ff}
+.jauge{height:6px;background:#2a2e35;border-radius:3px;margin-top:3px;min-width:60px}.jauge i{display:block;height:6px;background:#2e8b57;border-radius:3px}td{font-size:.92em}</style><link rel='manifest' href='../manifest.webmanifest'><meta name='theme-color' content='#0b0c0e'><link rel='icon' href='../icons/icon-192.png'><link rel='apple-touch-icon' href='../icons/icon-192.png'><meta name='mobile-web-app-capable' content='yes'></head><body><main><div id='alerte' class='alerte'>[!] Ce navigateur refuse de garder les scores (stockage local bloqué ou plein). Les exercices marchent, mais le score sera perdu à la fermeture. Ouvre la page dans Edge, sans navigation InPrivate.</div><p class='meta'><a href='index.html'>Retour aux contrôles</a></p><h1>MON SUIVI</h1><div class='note'>Ton score par module, par cas et pour l'exercice 3D, avec la date de ta dernière réponse. « Score » = réponses justes de ta tentative en cours ; « meilleure » = meilleure tentative COMPLÈTE (nombre de tentatives entre parenthèses). Les scores sont gardés dans CE navigateur, sur CET appareil (stockage local) : ils ne passent pas seuls d'un appareil à l'autre, et disparaissent si tu effaces les données de navigation ou si tu travailles en navigation privée. Pour les passer sur un autre appareil ou en garder une copie : « SAUVEGARDER OU REPRENDRE MES SCORES », plus bas.</div><div id='vide' class='note' style='display:none'>Aucun score pour l'instant : commence par le contrôle de M00 (LA CARTE EN IMAGES).</div><div class='carte'><h2>MODULES (QUESTIONS DE RAISONNEMENT)</h2><p class='meta' id='tot-module'></p><table><thead><tr><th>Ensemble</th><th>Score</th><th>Répondues</th><th>Dernière réponse</th><th>Meilleure</th><th></th></tr></thead><tbody id='tb-module'></tbody></table></div><div class='carte'><h2>EXAMENS SUR CAS CLINIQUES</h2><p class='meta' id='tot-cas'></p><table><thead><tr><th>Ensemble</th><th>Score</th><th>Répondues</th><th>Dernière réponse</th><th>Meilleure</th><th></th></tr></thead><tbody id='tb-cas'></tbody></table></div><div class='carte'><h2>EXERCICE 3D</h2><p class='meta' id='tot-3d'></p><table><thead><tr><th>Ensemble</th><th>Score</th><th>Répondues</th><th>Dernière réponse</th><th>Meilleure</th><th></th></tr></thead><tbody id='tb-3d'></tbody></table></div><div class='danger'><b>REMETTRE À ZÉRO.</b> Un bouton par ligne ci-dessus, ou tout d'un coup : <button onclick='toutEffacer()'>Tout remettre à zéro</button></div><div class='carte' id='sauvegarde'><h2>SAUVEGARDER OU REPRENDRE MES SCORES</h2><p>Pour passer tes scores d'un appareil à l'autre (PC vers téléphone, ou l'inverse), ou en garder une copie : <b>télécharge</b> le fichier ici, envoie-le sur l'autre appareil, puis <b>reprends-le</b> là-bas.</p><p><button id='btn-telecharger' onclick='telecharger()'>Télécharger mes scores (fichier .json)</button></p><p><label for='fichier-import'><b>Reprendre un fichier de scores :</b></label><br><input type='file' id='fichier-import' accept='.json,application/json' onchange='lireFichier(this)'></p><p id='etat-import' class='note' style='display:none'></p><p id='choix-import' style='display:none'><button id='btn-fusionner' onclick="appliquerImport('fusionner')">Fusionner</button> <button id='btn-remplacer' class='corriger' onclick="appliquerImport('remplacer')">Remplacer</button> <button onclick='annulerImport()'>Annuler</button></p><p class='meta'>Le fichier ne contient que tes réponses et tes scores. Un fichier mal formé est refusé sans rien changer.</p></div><p><button class='corriger' onclick='exporter()'>Afficher mes scores en texte (pour les copier)</button></p><textarea id='export' class='saisie' style='display:none;min-height:160px'></textarea><p class='pied'>École de réparation, construit le 22/12/2026. Fichier autonome : aucune connexion nécessaire.</p></main><script>var CATALOGUE=[{"id": "M00", "titre": "M00 - LA CARTE EN IMAGES", "type": "module", "total": 13, "lien": "M00_questions.html"}, {"id": "M01", "titre": "M01 - SÉCURITÉ ET POSTE DE TRAVAIL", "type": "module", "total": 15, "lien": "M01_questions.html"}, {"id": "M02", "titre": "M02 - LIRE UNE CARTE GRAPHIQUE", "type": "module", "total": 12, "lien": "M02_questions.html"}, {"id": "M03", "titre": "M03 - ÉLECTRICITÉ UTILE ET MULTIMÈTRE", "type": "module", "total": 13, "lien": "M03_questions.html"}, {"id": "M04", "titre": "M04 - L'ÉTAGE D'ALIMENTATION ET LES RAILS", "type": "module", "total": 14, "lien": "M04_questions.html"}, {"id": "M05", "titre": "M05 - DIAGNOSTIC À FROID", "type": "module", "total": 13, "lien": "M05_questions.html"}, {"id": "M06", "titre": "M06 - ALIMENTATION DE LABORATOIRE, INJECTION DE TENSION, CAMÉRA THERMIQUE", "type": "module", "total": 14, "lien": "M06_questions.html"}, {"id": "M07", "titre": "M07 - LOGICIELS DE TEST ET BANC", "type": "module", "total": 15, "lien": "M07_questions.html"}, {"id": "M08", "titre": "M08 - MÉMOIRE VIDÉO ET ARTEFACTS", "type": "module", "total": 14, "lien": "M08_questions.html"}, {"id": "M09", "titre": "M09 - THERMIQUE ET MÉCANIQUE", "type": "module", "total": 15, "lien": "M09_questions.html"}, {"id": "M10", "titre": "M10 - SOUDURE 1 : LE FER", "type": "module", "total": 15, "lien": "M10_questions.html"}, {"id": "M11", "titre": "M11 - SOUDURE 2 : L'AIR CHAUD ET LES PETITS COMPOSANTS", "type": "module", "total": 15, "lien": "M11_questions.html"}, {"id": "M12", "titre": "M12 - PRISES D'ALIMENTATION", "type": "module", "total": 15, "lien": "M12_questions.html"}, {"id": "M13", "titre": "M13 - LE BIOS DE LA CARTE", "type": "module", "total": 14, "lien": "M13_questions.html"}, {"id": "M14", "titre": "M14 - PANNES CLASSIQUES NVIDIA", "type": "module", "total": 15, "lien": "M14_questions.html"}, {"id": "M15", "titre": "M15 - PANNES CLASSIQUES AMD ET PUCE MORTE", "type": "module", "total": 14, "lien": "M15_questions.html"}, {"id": "M16", "titre": "M16 - DÉCIDER, ET EXAMEN BLANC", "type": "module", "total": 15, "lien": "M16_questions.html"}, {"id": "S17", "titre": "S17 - PRÉPARER MAI", "type": "module", "total": 12, "lien": "S17_questions.html"}, {"id": "C01", "titre": "C01 - RTX 3090 non détectée", "type": "cas", "total": 8, "lien": "examens_cas/C01_examen.html", "semaine": "S4", "reserve": false}, {"id": "C02", "titre": "C02 - RTX 3070 : artefacts après une chute", "type": "cas", "total": 8, "lien": "examens_cas/C02_examen.html", "semaine": "", "reserve": true}, {"id": "C03", "titre": "C03 - RTX 3090 déjà passée chez un autre réparateur : pas d'image", "type": "cas", "total": 8, "lien": "examens_cas/C03_examen.html", "semaine": "S9", "reserve": false}, {"id": "C04", "titre": "C04 - RTX 4090 : arrêts soudains et carte mal détectée", "type": "cas", "total": 8, "lien": "examens_cas/C04_examen.html", "semaine": "S12", "reserve": false}, {"id": "C05", "titre": "C05 - RX 6800 / 6900 : un lot de cartes en panne arrivé d'un coup", "type": "cas", "total": 8, "lien": "examens_cas/C05_examen.html", "semaine": "S15", "reserve": false}, {"id": "C06", "titre": "C06 - Deux RTX 5090 en panne après un changement de refroidissement", "type": "cas", "total": 8, "lien": "examens_cas/C06_examen.html", "semaine": "S14", "reserve": false}, {"id": "C07", "titre": "C07 - RTX 5090 Lightning Z : ne démarre plus après un essai de soudure du propriétaire", "type": "cas", "total": 8, "lien": "examens_cas/C07_examen.html", "semaine": "S10", "reserve": false}, {"id": "C08", "titre": "C08 - RTX 3080 tombée et déjà modifiée : erreurs mémoire", "type": "cas", "total": 10, "lien": "examens_cas/C08_examen.html", "semaine": "", "reserve": true}, {"id": "C09", "titre": "C09 - RTX 5090 tombée avant sa première installation", "type": "cas", "total": 8, "lien": "examens_cas/C09_examen.html", "semaine": "", "reserve": true}, {"id": "C11", "titre": "C11 - RTX 2070 Super : « un court-circuit », selon le propriétaire", "type": "cas", "total": 10, "lien": "examens_cas/C11_examen.html", "semaine": "S6", "reserve": false}, {"id": "C12", "titre": "C12 - RTX 2070 : détectée, mais écran noir", "type": "cas", "total": 10, "lien": "examens_cas/C12_examen.html", "semaine": "S5", "reserve": false}, {"id": "C13", "titre": "C13 - RTX 3050 de PC Dell : artefacts, puis plus rien après un travail sur la mémoire", "type": "cas", "total": 10, "lien": "examens_cas/C13_examen.html", "semaine": "", "reserve": true}, {"id": "C14", "titre": "C14 - RTX 2080 Ti : image présente, erreurs au test mémoire", "type": "cas", "total": 10, "lien": "examens_cas/C14_examen.html", "semaine": "S8", "reserve": false}, {"id": "C15", "titre": "C15 - RTX 3080 Ti : écran noir, un atelier a déjà échoué", "type": "cas", "total": 10, "lien": "examens_cas/C15_examen.html", "semaine": "S11", "reserve": false}, {"id": "C16", "titre": "C16 - RTX 3090 : le PC ne démarre plus avec la carte", "type": "cas", "total": 8, "lien": "examens_cas/C16_examen.html", "semaine": "S13", "reserve": false}, {"id": "C17", "titre": "C17 - RTX 5090 Founders Edition : prise d'alimentation fondue", "type": "cas", "total": 8, "lien": "examens_cas/C17_examen.html", "semaine": "S7", "reserve": false}, {"id": "C18", "titre": "C18 - Radeon HD 7850 : le PC ne démarre plus avec la carte", "type": "cas", "total": 10, "lien": "examens_cas/C18_examen.html", "semaine": "S3", "reserve": false}, {"id": "C19", "titre": "C19 - Trois GTX 980 du même modèle, en panne", "type": "cas", "total": 8, "lien": "examens_cas/C19_examen.html", "semaine": "", "reserve": true}, {"id": "C20", "titre": "C20 - RTX 5080 neuve : pas d'image, ventilateurs qui tournent", "type": "cas", "total": 10, "lien": "examens_cas/C20_examen.html", "semaine": "S7", "reserve": false}, {"id": "C21", "titre": "C21 - Asus RTX 3080 Strix d'occasion : un ventilateur qui ferraille", "type": "cas", "total": 10, "lien": "examens_cas/C21_examen.html", "semaine": "S10", "reserve": false}, {"id": "EXAMEN_BLANC", "titre": "EXAMEN BLANC DE S16", "type": "cas", "total": 25, "lien": "examen_blanc/EXAMEN_BLANC.html", "semaine": "S16", "reserve": true}, {"id": "X3D", "titre": "EXERCICE 3D - la carte d'école (zones et points de mesure)", "type": "3d", "total": 13, "lien": "../EXERCICE_3D/carte_3d.html"}];var SET={id:'',titre:'',type:'',total:0,lien:''};var EXOS={};
+var ECOLE_CLE='ecole_reparation_v1';
+function ecLire(){try{var t=localStorage.getItem(ECOLE_CLE);var d=t?JSON.parse(t):null;if(!d||typeof d!=='object')d={};if(!d.sets||typeof d.sets!=='object')d.sets={};return d;}catch(x){return {sets:{}};}}
+function ecEcrire(d){try{localStorage.setItem(ECOLE_CLE,JSON.stringify(d));return true;}catch(x){var a=document.getElementById('alerte');if(a)a.style.display='block';return false;}}
+function ecTesterStockage(){try{localStorage.setItem('ecole_test','1');localStorage.removeItem('ecole_test');return true;}catch(x){var a=document.getElementById('alerte');if(a)a.style.display='block';return false;}}
+function ecNorm(t){t=String(t==null?'':t).toLowerCase().replace(/\u03c9/g,' ohm ').replace(/\u0153/g,'oe').replace(/\u00e6/g,'ae');
+ t=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');t=t.replace(/(\d),(\d)/g,'$1.$2');t=t.replace(/[^a-z0-9.]/g,' ');
+ t=t.replace(/(^|[^0-9])\./g,'$1 ').replace(/\.(?![0-9])/g,' ');t=t.replace(/(\d)([a-z])/g,'$1 $2');t=t.replace(/([a-z])(\d)/g,'$1 $2');
+ return ' '+t.replace(/\s+/g,' ').trim()+' ';}
+function ecTrouve(n,x){if(!x)return false;var d=/[0-9]$/.test(x),num=d&&x.slice(x.lastIndexOf(' ')+1).indexOf('.')<0,c=' '+x,i=n.indexOf(c);while(i>=0){var s=n.charAt(i+c.length),t=n.charAt(i+c.length+1);if(!d)return true;if(num){if(!/[0-9]/.test(s)&&(s!=='.'||/[0-4]/.test(t)))return true;}else if(!/[0-9]/.test(s)||/[0-4]/.test(s))return true;i=n.indexOf(c,i+1);}return false;}
+function ecGroupes(rep,mc){var n=ecNorm(rep),ok=[],manque=[];mc.forEach(function(g){var t=g.some(function(a){return ecTrouve(n,ecNorm(a).trim());});(t?ok:manque).push(g[0]);});return {ok:ok,manque:manque};}
+function ecDate(iso){if(!iso)return '-';var d=new Date(iso);function z(n){return (n<10?'0':'')+n;}return z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+' '+z(d.getHours())+'h'+z(d.getMinutes());}
+function ecScoreSet(s){var sc=0,n=0,m=0;if(s&&s.rep){for(var k in s.rep){n++;if(s.rep[k].ok)sc++;if(!s.rep[k].auto)m++;}}return {score:sc,repondues:n,main:m};}
+function ecPreparer(){var d=ecLire();var s=d.sets[SET.id];if(!s){s=d.sets[SET.id]={rep:{},hist:[]};}s.titre=SET.titre;s.type=SET.type;s.total=SET.total;s.lien=SET.lien;
+ for(var k in s.rep){if(!EXOS[k])delete s.rep[k];}ecEcrire(d);return s;}
+function ecNoter(qid,ok,auto,val){var d=ecLire();var s=d.sets[SET.id]||(d.sets[SET.id]={rep:{},hist:[]});var now=new Date().toISOString();
+ s.rep[qid]={ok:!!ok,auto:!!auto,date:now,val:(typeof val==='string'?val.slice(0,400):val)};s.derniere=now;s.total=SET.total;
+ var r=ecScoreSet(s);if(r.repondues>=SET.total){if(!s.complet){s.complet=true;s.hist=s.hist||[];s.hist.push({date:now,score:r.score,total:SET.total});}else if(s.hist&&s.hist.length){var h=s.hist[s.hist.length-1];h.score=r.score;}}
+ ecEcrire(d);ecBarre();}
+function ecBarre(){var b=document.getElementById('barre-score');if(!b)return;var s=ecLire().sets[SET.id];var r=ecScoreSet(s);
+ var h=(s&&s.hist&&s.hist.length)?(' - tentatives complètes : '+s.hist.length+', meilleure : '+Math.max.apply(null,s.hist.map(function(x){return x.score;}))+' / '+SET.total):'';
+ b.innerHTML='Score : <b>'+r.score+' juste sur '+SET.total+'</b> ('+r.repondues+' répondue'+(r.repondues>1?'s':'')+(r.main?', dont '+r.main+' corrigée'+(r.main>1?'s':'')+' à la main':'')+') - dernière réponse : '+ecDate(s&&s.derniere)+h;}
+function ecRecommencer(){if(!confirm('Effacer tes réponses de cette page et recommencer ? (L\'historique des tentatives complètes est gardé.)'))return;var d=ecLire();var s=d.sets[SET.id];if(s){s.rep={};s.complet=false;}ecEcrire(d);location.reload();}
+function ecVerdict(sec,ok,txt){var v=sec.querySelector('.verdict');v.className='verdict '+(ok?'juste':'faux');v.innerHTML=(ok?'JUSTE. ':'FAUX. ')+'<span class="fin">'+txt+'</span>';
+ var r=sec.querySelector('.rep');if(r)r.classList.add('vu');}
+function ecAfficher(sec,qid,rep){var e=EXOS[qid];
+ if(e.type==='choix'){var bs=sec.querySelectorAll('.choix button');bs.forEach(function(b,i){b.disabled=true;if(i===e.bonne)b.classList.add('bon');else if(i===rep.val)b.classList.add('mauvais');});
+  ecVerdict(sec,rep.ok,rep.ok?'Bonne réponse.':'La bonne réponse est en vert. Lis le corrigé.');}
+ else{var ta=sec.querySelector('textarea');ta.value=(typeof rep.val==='string')?rep.val:'';ta.disabled=true;var bv=sec.querySelector('.valider');if(bv)bv.disabled=true;
+  var g=ecGroupes(ta.value,e.mc);var txt=(rep.auto?'Correction automatique : ':'Corrigé à la main par toi. Mots-clés : ')+g.ok.length+' idée'+(g.ok.length>1?'s':'')+' trouvée'+(g.ok.length>1?'s':'')+' sur '+e.mc.length+' (il en fallait '+e.min+').';
+  if(g.manque.length&&!rep.ok)txt+=' Idée'+(g.manque.length>1?'s':'')+' absente'+(g.manque.length>1?'s':'')+' : « '+g.manque.join(' », « ')+' ».';
+  ecVerdict(sec,rep.ok,txt);var c=sec.querySelector('.corriger');if(c){c.style.display='inline-block';c.textContent=rep.ok?'Le correcteur se trompe : compter FAUX':'Le correcteur se trompe : compter JUSTE';}}}
+function ecChoix(b){var sec=b.closest('.exo');var qid=sec.dataset.q;var e=EXOS[qid];var i=parseInt(b.dataset.i,10);var ok=(i===e.bonne);ecNoter(qid,ok,true,i);ecAfficher(sec,qid,{ok:ok,auto:true,val:i});ecApres(sec);}
+function ecValider(b){var sec=b.closest('.exo');var qid=sec.dataset.q;var e=EXOS[qid];var ta=sec.querySelector('textarea');var t=ta.value.trim();
+ if(t.length<2){ta.focus();ta.placeholder='Écris ta réponse avant de valider (quelques mots suffisent).';return;}
+ var g=ecGroupes(t,e.mc);var ok=g.ok.length>=e.min;ecNoter(qid,ok,true,t);ecAfficher(sec,qid,{ok:ok,auto:true,val:t});ecApres(sec);}
+function ecCorriger(b){var sec=b.closest('.exo');var qid=sec.dataset.q;var s=ecLire().sets[SET.id];var r=s&&s.rep[qid];if(!r)return;
+ if(!confirm(r.ok?'Compter cette réponse FAUSSE ?':'Ta réponse dit vraiment la même chose que le corrigé ? Compter JUSTE ?'))return;
+ ecNoter(qid,!r.ok,false,r.val);ecAfficher(sec,qid,{ok:!r.ok,auto:false,val:r.val});}
+function ecApres(sec){if(typeof apresReponse==='function')apresReponse(sec);}
+function ecRestaurer(){var s=ecPreparer();document.querySelectorAll('.exo').forEach(function(sec){var r=s.rep[sec.dataset.q];if(r)ecAfficher(sec,sec.dataset.q,r);});ecBarre();if(typeof apresRestauration==='function')apresRestauration(s);}
+function toutvoir(){document.querySelectorAll('.cache').forEach(function(e){e.classList.remove('cache')});document.querySelectorAll('.rep').forEach(function(e){e.classList.add('vu')});document.querySelectorAll('button.suite').forEach(function(b){b.style.display='none'});}
+
+function ligne(c,s){var r=ecScoreSet(s);var tr=document.createElement('tr');
+ var best=(s&&s.hist&&s.hist.length)?Math.max.apply(null,s.hist.map(function(x){return x.score;}))+' / '+c.total+' ('+s.hist.length+')':'-';
+ var pct=c.total?Math.round(100*r.score/c.total):0;
+ var etat=!s||!r.repondues?'<span class="meta">pas commencé</span>':(r.repondues<c.total?'en cours':'fini');
+ tr.innerHTML='<td><a href="'+c.lien+'">'+c.titre.replace(/</g,'&lt;')+'</a>'+(c.semaine?' <span class="meta">'+c.semaine+'</span>':'')+(c.reserve?' <span class="meta">réserve S16</span>':'')+'</td>'+
+ '<td><b>'+r.score+' / '+c.total+'</b> <span class="meta">'+(r.repondues?pct+' %':'')+'</span><div class="jauge"><i style="width:'+pct+'%"></i></div></td>'+
+ '<td>'+r.repondues+' / '+c.total+(r.main?' <span class="meta">('+r.main+' à la main)</span>':'')+'<br>'+etat+'</td>'+
+ '<td>'+ecDate(s&&s.derniere)+'</td><td>'+best+'</td>'+
+ '<td><button class="corriger" onclick="effacer(\''+c.id+'\')">Remettre à zéro</button></td>';return tr;}
+function dessiner(){var d=ecLire();['module','cas','3d'].forEach(function(t){var tb=document.getElementById('tb-'+t);tb.innerHTML='';var tot=0,sc=0,rep=0;
+ CATALOGUE.filter(function(c){return c.type===t;}).forEach(function(c){var s=d.sets[c.id];tb.appendChild(ligne(c,s));var r=ecScoreSet(s);tot+=c.total;sc+=r.score;rep+=r.repondues;});
+ document.getElementById('tot-'+t).textContent=sc+' juste sur '+tot+' questions ('+rep+' répondues)';});
+ var n=0;for(var k in d.sets){if(ecScoreSet(d.sets[k]).repondues)n++;}document.getElementById('vide').style.display=n?'none':'block';}
+function effacer(id){var c=CATALOGUE.filter(function(x){return x.id===id;})[0];if(!confirm('Remettre à zéro « '+(c?c.titre:id)+' » ? Réponses ET historique effacés.'))return;var d=ecLire();delete d.sets[id];ecEcrire(d);dessiner();}
+function toutEffacer(){if(!confirm('Remettre À ZÉRO TOUS les scores (modules, cas, exercice 3D) ? Cette action ne se défait pas.'))return;if(!confirm('Vraiment tout effacer ?'))return;try{localStorage.removeItem(ECOLE_CLE);}catch(x){}dessiner();}
+function exporter(){var t=JSON.stringify(ecLire(),null,1);var z=document.getElementById('export');z.style.display='block';z.value=t;z.select();}
+// 21/12/2026 : SAUVEGARDE PAR FICHIER. Le fichier garde la structure de la clé telle quelle (champ « donnees »),
+// avec une enveloppe qui dit ce qu'il est. Import : contrôle de forme, puis FUSION ou REMPLACEMENT, avec confirmation.
+var EC_FORMAT='ecole_reparation_scores';
+function ecJour(){var d=new Date();function z(n){return (n<10?'0':'')+n;}return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());}
+function telecharger(){var d=ecLire();var env={format:EC_FORMAT,version:1,cle:ECOLE_CLE,exporte_le:new Date().toISOString(),donnees:d};
+ var t=JSON.stringify(env,null,1);var nom='scores_ecole_reparation_'+ecJour()+'.json';
+ try{var b=new Blob([t],{type:'application/json'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=nom;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1500);etatImport('[OK] Fichier « '+nom+' » préparé : regarde dans tes téléchargements. '+bilan(d));}
+ catch(x){exporter();etatImport('[!] Téléchargement refusé par ce navigateur : copie le texte affiché plus bas.');}}
+function bilan(d){var n=0,r=0;for(var k in d.sets){n++;r+=ecScoreSet(d.sets[k]).repondues;}return n+' ensemble'+(n>1?'s':'')+', '+r+' réponse'+(r>1?'s':'')+'.';}
+function etatImport(t){var z=document.getElementById('etat-import');z.textContent=t;z.style.display=t?'block':'none';}
+// contrôle de forme : rend {donnees} ou {erreur}
+function verifierForme(o){if(!o||typeof o!=='object'||Array.isArray(o))return {erreur:'le fichier ne contient pas un objet JSON.'};
+ if(o.format!==undefined&&o.format!==EC_FORMAT)return {erreur:'ce fichier n\'est pas une sauvegarde de l\'école (format « '+String(o.format).slice(0,40)+' »).'};
+ var d=(o.format===EC_FORMAT)?o.donnees:o;
+ if(!d||typeof d!=='object'||!d.sets||typeof d.sets!=='object'||Array.isArray(d.sets))return {erreur:'il manque la liste des scores (« sets »).'};
+ var lim=Date.now()+864e5;var ok_date=function(x){if(typeof x!=='string'&&typeof x!=='number')return false;var t=Date.parse(x);return !isNaN(t)&&t<=lim;};
+ var n=0;for(var k in d.sets){if(!ecPropre(d.sets,k))continue;n++;var s=d.sets[k];if(!ecCle(k))return {erreur:'nom d\'ensemble refusé (« '+String(k).slice(0,40)+' »).'};
+  if(!s||typeof s!=='object'||Array.isArray(s))return {erreur:'l\'ensemble « '+k+' » est mal formé.'};
+  if(s.rep!==undefined&&(typeof s.rep!=='object'||s.rep===null||Array.isArray(s.rep)))return {erreur:'les réponses de « '+k+' » sont mal formées.'};
+  if(s.derniere!==undefined&&s.derniere!==null&&!ok_date(s.derniere))return {erreur:'date illisible ou dans le futur dans « '+k+' ».'};
+  for(var q in (s.rep||{})){if(!ecPropre(s.rep,q))continue;if(!ecCle(q))return {erreur:'nom de question refusé dans « '+k+' ».'};
+   var r=s.rep[q];if(!r||typeof r!=='object'||Array.isArray(r)||typeof r.ok!=='boolean')return {erreur:'la réponse « '+q+' » de « '+k+' » est mal formée.'};
+   if(r.date!==undefined&&!ok_date(r.date))return {erreur:'date illisible ou dans le futur dans « '+k+' ».'};
+   if(r.val!==undefined&&r.val!==null&&!(typeof r.val==='string'&&r.val.length<=4000)&&!(typeof r.val==='number'&&isFinite(r.val)))return {erreur:'la réponse « '+q+' » de « '+k+' » est mal formée.'};}
+  if(s.hist!==undefined){if(!Array.isArray(s.hist))return {erreur:'l\'historique de « '+k+' » est mal formé.'};
+   for(var i=0;i<s.hist.length;i++){var h=s.hist[i];if(!h||typeof h!=='object'||Array.isArray(h)||typeof h.score!=='number'||!isFinite(h.score)||h.score<0||h.score>500)return {erreur:'l\'historique de « '+k+' » est mal formé.'};
+    if(h.total!==undefined&&(typeof h.total!=='number'||!isFinite(h.total)))return {erreur:'l\'historique de « '+k+' » est mal formé.'};
+    if(h.date!==undefined&&!ok_date(h.date))return {erreur:'date illisible ou dans le futur dans « '+k+' ».'};}}}
+ if(!n)return {erreur:'le fichier ne contient aucun score.'};
+ return {donnees:{sets:d.sets}};}
+// clés permises : lettres, chiffres, _ et - (1 à 40 signes), jamais __proto__, constructor, prototype
+function ecCle(k){return typeof k==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(k)&&k!=='__proto__'&&k!=='constructor'&&k!=='prototype';}
+function ecPropre(o,k){return Object.prototype.hasOwnProperty.call(o,k);}
+function plusRecent(a,b){return (Date.parse(a||0)||0)>=(Date.parse(b||0)||0);}
+// fusion : pour chaque question, la réponse la plus récente gagne ; historiques réunis sans doublon
+function fusionner(loc,imp){var out=JSON.parse(JSON.stringify(loc));for(var k in imp.sets){if(!ecPropre(imp.sets,k)||!ecCle(k))continue;
+  var a=ecPropre(out.sets,k)?out.sets[k]:undefined,b=imp.sets[k];
+  if(!a){out.sets[k]=JSON.parse(JSON.stringify(b));if(!out.sets[k].rep)out.sets[k].rep={};continue;}
+  a.rep=a.rep||{};var br=b.rep||{};for(var q in br){if(!ecPropre(br,q)||!ecCle(q))continue;var aq=ecPropre(a.rep,q)?a.rep[q]:undefined;if(!aq||!plusRecent(aq.date,br[q].date))a.rep[q]=br[q];}
+  var vus=Object.create(null),h=[];(a.hist||[]).concat(b.hist||[]).forEach(function(x){var c=x.date+'|'+x.score+'|'+x.total;if(!vus[c]){vus[c]=1;h.push(x);}});
+  h.sort(function(x,y){return (Date.parse(x.date)||0)-(Date.parse(y.date)||0);});a.hist=h;
+  if(!plusRecent(a.derniere,b.derniere))a.derniere=b.derniere;
+  ['titre','type','total','lien'].forEach(function(c){if(a[c]===undefined&&b[c]!==undefined)a[c]=b[c];});
+  var r=ecScoreSet(a);a.complet=!!(a.total&&r.repondues>=a.total);}
+ return out;}
+var IMPORT=null;
+function lireFichier(inp){var f=inp.files&&inp.files[0];IMPORT=null;document.getElementById('choix-import').style.display='none';if(!f)return;
+ if(f.size>5*1024*1024){etatImport('[!] Fichier trop gros ('+Math.round(f.size/1024)+' Ko) : ce n\'est pas une sauvegarde de l\'école.');inp.value='';return;}
+ var lr=new FileReader();lr.onload=function(){var o;try{o=JSON.parse(lr.result);}catch(x){etatImport('[!] Fichier illisible : ce n\'est pas du JSON.');inp.value='';return;}
+  importerTexte(o);inp.value='';};lr.onerror=function(){etatImport('[!] Lecture du fichier impossible.');};lr.readAsText(f);}
+function importerTexte(o){var v=verifierForme(o);if(v.erreur){etatImport('[!] Import refusé : '+v.erreur+' Rien n\'a été changé.');return false;}
+ IMPORT=v.donnees;etatImport('Fichier lu : '+bilan(IMPORT)+' Choisis : FUSIONNER (garde tes scores actuels et ajoute ceux du fichier ; pour une même question, la réponse la plus récente gagne) ou REMPLACER (tes scores actuels sont effacés).');
+ document.getElementById('choix-import').style.display='block';return true;}
+function appliquerImport(mode){if(!IMPORT)return;var loc=ecLire();
+ var msg=mode==='remplacer'?'REMPLACER tous tes scores actuels ('+bilan(loc)+') par ceux du fichier ('+bilan(IMPORT)+') ?':'FUSIONNER le fichier ('+bilan(IMPORT)+') avec tes scores actuels ('+bilan(loc)+') ?';
+ if(!confirm(msg))return;var res=mode==='remplacer'?{sets:JSON.parse(JSON.stringify(IMPORT.sets))}:fusionner(loc,IMPORT);
+ for(var k in loc){if(k!=='sets'&&res[k]===undefined)res[k]=loc[k];}
+ if(!ecEcrire(res)){etatImport('[!] Écriture refusée par le navigateur : rien n\'a été changé.');return;}
+ IMPORT=null;document.getElementById('choix-import').style.display='none';etatImport('[OK] Import fait ('+(mode==='remplacer'?'remplacement':'fusion')+') : '+bilan(ecLire()));dessiner();}
+function annulerImport(){IMPORT=null;document.getElementById('choix-import').style.display='none';etatImport('Import annulé : rien n\'a été changé.');}
+ecTesterStockage();dessiner();
+</script><script src='../appli.js'></script></body></html>

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 890" width="100%" role="img" aria-labelledby="t d" font-family="system-ui, 'Segoe UI', sans-serif">
+<title id="t">Les six familles d'artefacts</title>
+<desc id="d">Planche dessinée (illustration, pas une capture) des six familles d'artefacts de M08 section 5, chacune avec ses causes possibles, de la plus probable à la moins probable.</desc>
+<defs></defs>
+<rect x="0" y="0" width="960" height="890" rx="16" fill="#1c1f25"/>
+<text x="30" y="46" font-size="25" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="30" dy="0">LES SIX FAMILLES D'ARTEFACTS</tspan></text>
+<text x="30" y="76" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Illustration dessinée par l'équipe, pas une capture d'écran (M08, section 5).</tspan></text>
+<text x="30" y="116" font-size="16" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="30" dy="0">1. DAMIERS, PETITS CARRÉS</tspan></text>
+<rect x="30" y="132" width="270" height="140" rx="4" fill="#3b5f8a" stroke="#6b7280" stroke-width="2"/>
+<path d="M30,232 Q100,192 170,222 T300,212 L300,272 L30,272 Z" fill="#3f6b45" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="250" cy="166" r="16" fill="#d9c77a" stroke="none" stroke-width="2"/>
+<rect x="70" y="162" width="10" height="10" fill="#e07bb0"/>
+<rect x="80" y="172" width="10" height="10" fill="#3fbf7f"/>
+<rect x="90" y="162" width="10" height="10" fill="#e07bb0"/>
+<rect x="180" y="192" width="10" height="10" fill="#111"/>
+<rect x="190" y="202" width="10" height="10" fill="#3fbf7f"/>
+<rect x="200" y="192" width="10" height="10" fill="#3fbf7f"/>
+<rect x="120" y="227" width="10" height="10" fill="#111"/>
+<rect x="130" y="237" width="10" height="10" fill="#3fbf7f"/>
+<rect x="140" y="227" width="10" height="10" fill="#e07bb0"/>
+<rect x="230" y="232" width="10" height="10" fill="#111"/>
+<rect x="240" y="242" width="10" height="10" fill="#3fbf7f"/>
+<rect x="250" y="232" width="10" height="10" fill="#111"/>
+<rect x="260" y="182" width="10" height="10" fill="#3fbf7f"/>
+<rect x="270" y="192" width="10" height="10" fill="#3fbf7f"/>
+<rect x="280" y="182" width="10" height="10" fill="#3fbf7f"/>
+<text x="30" y="300" font-size="15" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">causes possibles :</tspan></text>
+<text x="30" y="322" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="30" dy="0">Mémoire (puce, chaleur, fréquence</tspan><tspan x="30" dy="20.0">trop poussée) ; puce graphique.</tspan></text>
+<text x="335" y="116" font-size="16" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="335" dy="0">2. POINTS, NEIGE, SYMBOLES</tspan></text>
+<rect x="335" y="132" width="270" height="140" rx="4" fill="#3b5f8a" stroke="#6b7280" stroke-width="2"/>
+<path d="M335,232 Q405,192 475,222 T605,212 L605,272 L335,272 Z" fill="#3f6b45" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="555" cy="166" r="16" fill="#d9c77a" stroke="none" stroke-width="2"/>
+<rect x="563" y="245" width="3" height="3" fill="#f2f2f2"/>
+<rect x="376" y="199" width="3" height="3" fill="#f2f2f2"/>
+<rect x="387" y="246" width="3" height="3" fill="#f2f2f2"/>
+<rect x="371" y="169" width="3" height="3" fill="#f2f2f2"/>
+<rect x="455" y="153" width="3" height="3" fill="#f2f2f2"/>
+<rect x="544" y="150" width="3" height="3" fill="#f2f2f2"/>
+<rect x="454" y="149" width="3" height="3" fill="#f2f2f2"/>
+<rect x="409" y="212" width="3" height="3" fill="#f2f2f2"/>
+<rect x="555" y="174" width="3" height="3" fill="#f2f2f2"/>
+<rect x="401" y="216" width="3" height="3" fill="#f2f2f2"/>
+<rect x="433" y="164" width="3" height="3" fill="#f2f2f2"/>
+<rect x="437" y="233" width="3" height="3" fill="#f2f2f2"/>
+<rect x="390" y="154" width="3" height="3" fill="#f2f2f2"/>
+<rect x="371" y="190" width="3" height="3" fill="#f2f2f2"/>
+<rect x="595" y="247" width="3" height="3" fill="#f2f2f2"/>
+<rect x="501" y="257" width="3" height="3" fill="#f2f2f2"/>
+<rect x="573" y="230" width="3" height="3" fill="#f2f2f2"/>
+<rect x="494" y="201" width="3" height="3" fill="#f2f2f2"/>
+<rect x="433" y="200" width="3" height="3" fill="#f2f2f2"/>
+<rect x="382" y="214" width="3" height="3" fill="#f2f2f2"/>
+<rect x="594" y="225" width="3" height="3" fill="#f2f2f2"/>
+<rect x="570" y="211" width="3" height="3" fill="#f2f2f2"/>
+<rect x="378" y="168" width="3" height="3" fill="#f2f2f2"/>
+<rect x="555" y="180" width="3" height="3" fill="#f2f2f2"/>
+<rect x="516" y="176" width="3" height="3" fill="#f2f2f2"/>
+<rect x="591" y="245" width="3" height="3" fill="#f2f2f2"/>
+<rect x="361" y="157" width="3" height="3" fill="#f2f2f2"/>
+<rect x="501" y="225" width="3" height="3" fill="#f2f2f2"/>
+<rect x="520" y="265" width="3" height="3" fill="#f2f2f2"/>
+<rect x="574" y="155" width="3" height="3" fill="#f2f2f2"/>
+<rect x="388" y="207" width="3" height="3" fill="#f2f2f2"/>
+<rect x="583" y="154" width="3" height="3" fill="#f2f2f2"/>
+<rect x="372" y="217" width="3" height="3" fill="#f2f2f2"/>
+<rect x="569" y="210" width="3" height="3" fill="#f2f2f2"/>
+<rect x="538" y="226" width="3" height="3" fill="#f2f2f2"/>
+<rect x="352" y="256" width="3" height="3" fill="#f2f2f2"/>
+<rect x="522" y="181" width="3" height="3" fill="#f2f2f2"/>
+<rect x="400" y="264" width="3" height="3" fill="#f2f2f2"/>
+<rect x="371" y="193" width="3" height="3" fill="#f2f2f2"/>
+<rect x="488" y="171" width="3" height="3" fill="#f2f2f2"/>
+<rect x="467" y="239" width="3" height="3" fill="#f2f2f2"/>
+<rect x="541" y="265" width="3" height="3" fill="#f2f2f2"/>
+<rect x="382" y="180" width="3" height="3" fill="#f2f2f2"/>
+<rect x="570" y="240" width="3" height="3" fill="#f2f2f2"/>
+<rect x="483" y="173" width="3" height="3" fill="#f2f2f2"/>
+<rect x="561" y="209" width="3" height="3" fill="#f2f2f2"/>
+<rect x="553" y="229" width="3" height="3" fill="#f2f2f2"/>
+<rect x="535" y="197" width="3" height="3" fill="#f2f2f2"/>
+<rect x="418" y="159" width="3" height="3" fill="#f2f2f2"/>
+<rect x="431" y="176" width="3" height="3" fill="#f2f2f2"/>
+<rect x="459" y="197" width="3" height="3" fill="#f2f2f2"/>
+<rect x="347" y="262" width="3" height="3" fill="#f2f2f2"/>
+<rect x="434" y="205" width="3" height="3" fill="#f2f2f2"/>
+<rect x="485" y="139" width="3" height="3" fill="#f2f2f2"/>
+<rect x="415" y="245" width="3" height="3" fill="#f2f2f2"/>
+<rect x="530" y="219" width="3" height="3" fill="#f2f2f2"/>
+<rect x="405" y="151" width="3" height="3" fill="#f2f2f2"/>
+<rect x="574" y="238" width="3" height="3" fill="#f2f2f2"/>
+<rect x="544" y="240" width="3" height="3" fill="#f2f2f2"/>
+<rect x="542" y="164" width="3" height="3" fill="#f2f2f2"/>
+<rect x="379" y="172" width="4" height="4" fill="#3fbf7f"/>
+<rect x="383" y="172" width="4" height="4" fill="#3fbf7f"/>
+<rect x="387" y="172" width="4" height="4" fill="#3fbf7f"/>
+<rect x="375" y="176" width="4" height="4" fill="#3fbf7f"/>
+<rect x="379" y="176" width="4" height="4" fill="#3fbf7f"/>
+<rect x="387" y="176" width="4" height="4" fill="#3fbf7f"/>
+<rect x="391" y="176" width="4" height="4" fill="#3fbf7f"/>
+<rect x="375" y="180" width="4" height="4" fill="#3fbf7f"/>
+<rect x="379" y="180" width="4" height="4" fill="#3fbf7f"/>
+<rect x="383" y="180" width="4" height="4" fill="#3fbf7f"/>
+<rect x="387" y="180" width="4" height="4" fill="#3fbf7f"/>
+<rect x="391" y="180" width="4" height="4" fill="#3fbf7f"/>
+<rect x="375" y="184" width="4" height="4" fill="#3fbf7f"/>
+<rect x="383" y="184" width="4" height="4" fill="#3fbf7f"/>
+<rect x="391" y="184" width="4" height="4" fill="#3fbf7f"/>
+<rect x="499" y="222" width="4" height="4" fill="#3fbf7f"/>
+<rect x="503" y="222" width="4" height="4" fill="#3fbf7f"/>
+<rect x="507" y="222" width="4" height="4" fill="#3fbf7f"/>
+<rect x="495" y="226" width="4" height="4" fill="#3fbf7f"/>
+<rect x="499" y="226" width="4" height="4" fill="#3fbf7f"/>
+<rect x="507" y="226" width="4" height="4" fill="#3fbf7f"/>
+<rect x="511" y="226" width="4" height="4" fill="#3fbf7f"/>
+<rect x="495" y="230" width="4" height="4" fill="#3fbf7f"/>
+<rect x="499" y="230" width="4" height="4" fill="#3fbf7f"/>
+<rect x="503" y="230" width="4" height="4" fill="#3fbf7f"/>
+<rect x="507" y="230" width="4" height="4" fill="#3fbf7f"/>
+<rect x="511" y="230" width="4" height="4" fill="#3fbf7f"/>
+<rect x="495" y="234" width="4" height="4" fill="#3fbf7f"/>
+<rect x="503" y="234" width="4" height="4" fill="#3fbf7f"/>
+<rect x="511" y="234" width="4" height="4" fill="#3fbf7f"/>
+<rect x="449" y="152" width="4" height="4" fill="#3fbf7f"/>
+<rect x="453" y="152" width="4" height="4" fill="#3fbf7f"/>
+<rect x="457" y="152" width="4" height="4" fill="#3fbf7f"/>
+<rect x="445" y="156" width="4" height="4" fill="#3fbf7f"/>
+<rect x="449" y="156" width="4" height="4" fill="#3fbf7f"/>
+<rect x="457" y="156" width="4" height="4" fill="#3fbf7f"/>
+<rect x="461" y="156" width="4" height="4" fill="#3fbf7f"/>
+<rect x="445" y="160" width="4" height="4" fill="#3fbf7f"/>
+<rect x="449" y="160" width="4" height="4" fill="#3fbf7f"/>
+<rect x="453" y="160" width="4" height="4" fill="#3fbf7f"/>
+<rect x="457" y="160" width="4" height="4" fill="#3fbf7f"/>
+<rect x="461" y="160" width="4" height="4" fill="#3fbf7f"/>
+<rect x="445" y="164" width="4" height="4" fill="#3fbf7f"/>
+<rect x="453" y="164" width="4" height="4" fill="#3fbf7f"/>
+<rect x="461" y="164" width="4" height="4" fill="#3fbf7f"/>
+<text x="335" y="300" font-size="15" fill="#aab0bb" text-anchor="start"><tspan x="335" dy="0">causes possibles :</tspan></text>
+<text x="335" y="322" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="335" dy="0">Mémoire ; puce. La source ne relie pas</tspan><tspan x="335" dy="20.0">ce motif à une seule cause.</tspan></text>
+<text x="640" y="116" font-size="16" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="640" dy="0">3. TRAITS, LIGNES</tspan></text>
+<rect x="640" y="132" width="270" height="140" rx="4" fill="#3b5f8a" stroke="#6b7280" stroke-width="2"/>
+<path d="M640,232 Q710,192 780,222 T910,212 L910,272 L640,272 Z" fill="#3f6b45" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="860" cy="166" r="16" fill="#d9c77a" stroke="none" stroke-width="2"/>
+<rect x="690" y="134" width="3" height="136" fill="#3fbf7f"/>
+<rect x="694" y="134" width="3" height="136" fill="#e07bb0"/>
+<rect x="770" y="134" width="3" height="136" fill="#f2f2f2"/>
+<rect x="845" y="134" width="3" height="136" fill="#3fbf7f"/>
+<rect x="642" y="202" width="266" height="3" fill="#e07bb0"/>
+<text x="640" y="300" font-size="15" fill="#aab0bb" text-anchor="start"><tspan x="640" dy="0">causes possibles :</tspan></text>
+<text x="640" y="322" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="640" dy="0">Câble ou écran si elles bougent avec le</tspan><tspan x="640" dy="20.0">câble ; mémoire ou puce si elles sont</tspan><tspan x="640" dy="20.0">dans la capture.</tspan></text>
+<text x="30" y="421" font-size="16" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="30" dy="0">4. COULEURS FAUSSES</tspan></text>
+<rect x="30" y="437" width="270" height="140" rx="4" fill="#3b5f8a" stroke="#6b7280" stroke-width="2"/>
+<path d="M30,537 Q100,497 170,527 T300,517 L300,577 L30,577 Z" fill="#3f6b45" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="250" cy="471" r="16" fill="#d9c77a" stroke="none" stroke-width="2"/>
+<rect x="30" y="437" width="270" height="140" rx="4" fill="#e07bb0" fill-opacity="0.55"/>
+<text x="30" y="605" font-size="15" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">causes possibles :</tspan></text>
+<text x="30" y="627" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="30" dy="0">Câble, prise, réglage de l'écran ; plus</tspan><tspan x="30" dy="20.0">rarement la carte (AVIS, non sourcé).</tspan></text>
+<text x="335" y="421" font-size="16" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="335" dy="0">5. ÉCRAN FIGÉ, ÉCRAN NOIR</tspan></text>
+<rect x="335" y="437" width="270" height="140" rx="4" fill="#050506" stroke="#6b7280" stroke-width="2"/>
+<text x="470.0" y="513.0" font-size="15" fill="#5d636e" text-anchor="middle"><tspan x="470.0" dy="0">noir sous charge</tspan></text>
+<text x="335" y="605" font-size="15" fill="#aab0bb" text-anchor="start"><tspan x="335" dy="0">causes possibles :</tspan></text>
+<text x="335" y="627" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="335" dy="0">Pilote ; mémoire ; puce ; alimentation.</tspan></text>
+<text x="640" y="421" font-size="16" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="640" dy="0">6. LE PILOTE PLANTE</tspan></text>
+<rect x="640" y="437" width="270" height="140" rx="4" fill="#3b5f8a" stroke="#6b7280" stroke-width="2"/>
+<path d="M640,537 Q710,497 780,527 T910,517 L910,577 L640,577 Z" fill="#3f6b45" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="860" cy="471" r="16" fill="#d9c77a" stroke="none" stroke-width="2"/>
+<rect x="670" y="472" width="210" height="70" rx="4" fill="#e6e8ec" stroke="#c9ced6" stroke-width="1"/>
+<text x="775.0" y="503" font-size="15" fill="#15171b" text-anchor="middle"><tspan x="775.0" dy="0">le pilote a cessé</tspan></text>
+<text x="775.0" y="523" font-size="15" fill="#15171b" text-anchor="middle"><tspan x="775.0" dy="0">de répondre</tspan></text>
+<text x="640" y="605" font-size="15" fill="#aab0bb" text-anchor="start"><tspan x="640" dy="0">causes possibles :</tspan></text>
+<text x="640" y="627" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="640" dy="0">Mémoire ; fréquence trop poussée ;</tspan><tspan x="640" dy="20.0">pilote abîmé ; chaleur.</tspan></text>
+<rect x="30" y="730" width="900" height="80" rx="10" fill="#1f2a3d" stroke="#8fb2f5" stroke-width="1"/>
+<text x="46" y="756" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="46" dy="0">D'ABORD CE QUI NE COÛTE RIEN : capture d'écran, autre câble, autre écran, réglages d'usine, pilote propre.</tspan><tspan x="46" dy="21.6">Ensuite le test mémoire, puis la chaleur. Défaut dans la capture = la carte ; capture propre = câble, prise, écran.</tspan></text>
+<line x1="30" y1="832" x2="930" y2="832" stroke="#3a3f4a" stroke-width="1" stroke-linecap="round"/>
+<text x="30" y="854" font-size="14" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Illustration de l'équipe, pas une capture. Causes de la plus probable à la moins probable : AVIS. Sources : M08 section 5</tspan><tspan x="30" dy="18.2">(tableau des artefacts : CARTE_PANNES, EXTRAITS DE RECHERCHE NZXT ; règle d'ordre).</tspan></text>
+</svg>

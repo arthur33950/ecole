@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>GRILLE DE NIVEAU (HYPOTHÈSE)</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;color:#e6e8ec;background:#111316}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;margin:.3em 0 .2em}
+h2{font-size:1.1em;margin:1.2em 0 .4em;letter-spacing:.02em}
+.meta{font-size:.85em;color:#9aa1ad}
+.carte{background:#1c1f25;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.donne{border-left:5px solid #5b8def}
+.q{font-weight:600;margin:.6em 0 .3em}
+.rep{display:none;background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;margin:6px 0;border-radius:6px}
+.rep.vu{display:block}
+button{font:inherit;font-size:.95em;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5b8def;background:#1c1f25;color:#8fb2f5;cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+button.suite{background:#3d6fd6;color:#fff}
+.cache{display:none}
+.danger{background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+.note{background:#2e2712;border-left:5px solid #e0a800;padding:8px 10px;border-radius:6px;margin:10px 0}
+ul{padding-left:1.2em}
+a{color:#8fb2f5;word-break:break-all}
+.pied{font-size:.8em;color:#8a909b;margin-top:24px}
+.prog{font-size:.85em;color:#9aa1ad}
+.choix button{display:block;width:100%;text-align:left;margin:6px 0}
+.choix button.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.choix button.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+textarea.saisie{width:100%;min-height:64px;font:inherit;font-size:.95em;padding:8px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.verdict{display:none;padding:8px 10px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.juste{display:block;background:#16291f;border-left:5px solid #2e8b57;color:#bfe8cf}
+.verdict.faux{display:block;background:#33191a;border-left:5px solid #c0392b;color:#f3c1bb}
+.verdict .fin{font-weight:400;font-size:.9em}
+.corriger{font-size:.8em;padding:5px 9px;border-color:#5a606b;color:#9aa1ad}
+.barre{position:sticky;top:0;z-index:5;background:#0b0c0e;border-bottom:1px solid #2a2e35;padding:8px 14px;font-size:.92em}
+.barre b{color:#fff}
+.barre button{font-size:.85em;padding:5px 10px}
+.alerte{display:none;background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+
+table{border-collapse:collapse;width:100%;font-size:.9em;display:block;overflow-x:auto}
+th,td{border:1px solid #3a3f48;padding:5px 7px;vertical-align:top}
+th{background:#252a33}
+pre{background:#1c1f25;border:1px solid #3a3f48;padding:8px;overflow-x:auto;font-size:.8em;line-height:1.25}
+code{font-size:.9em}
+blockquote{margin:10px 0;padding:8px 10px;background:#33191a;border-left:5px solid #c0392b;border-radius:6px}
+img{max-width:100%;height:auto;border-radius:6px}
+.img-q{text-align:center;margin:6px 0}.img-q img{max-height:60vh;background:#0b0c0e}
+@media (max-width:700px){.img-q img{max-height:none}}
+.nav-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:12px 0}
+.nav-ctrl a{flex:1 1 140px;padding:12px;border:1px solid #3a3f48;border-radius:8px;background:#252a33;text-align:center;text-decoration:none}
+.nav-ctrl a.suiv{font-weight:bold;border-color:#8fb7ff}
+</style><link rel='manifest' href='../manifest.webmanifest'><meta name='theme-color' content='#0b0c0e'><link rel='icon' href='../icons/icon-192.png'><link rel='apple-touch-icon' href='../icons/icon-192.png'><meta name='mobile-web-app-capable' content='yes'></head><body><main><p class='meta'><a href='index.html'>Retour</a></p><h1>GRILLE « PRÊT À DIAGNOSTIQUER EN MAI » - HYPOTHÈSE</h1>
+<blockquote>
+<p><strong>HYPOTHÈSE.</strong> Cette grille est une proposition de l'équipe (16/12/2026). <strong>C’est l’atelier qui fixe les seuils</strong>, dans la colonne de droite, AVANT de passer les contrôles concernés (comme un PREREG : un seuil écrit après avoir vu son score ne vaut rien). Aucun seuil n'a été mesuré : on ne sait pas encore quel score prédit un bon diagnostic réel.</p>
+</blockquote>
+<h2>CE QUE LA GRILLE MESURE, ET CE QU'ELLE NE MESURE PAS</h2>
+<ul>
+<li>Elle mesure le <strong>raisonnement</strong> de l'hiver : sécurité, lecture de carte, lecture d'une mesure, démarche sur des cas réels.</li>
+<li>Elle ne mesure <strong>aucun geste</strong>. « Prêt à diagnostiquer en mai » veut dire : prêt à commencer les guides du PARCOURS sur une carte morte sans danger et sans perdre les premières semaines à comprendre. Pas : prêt à réparer.</li>
+<li>La vraie mesure arrive après : carnet <code>dia_exercices</code> et porte d'apprentissage (voir <code>SANS_LES_MAINS_ET_ETABLI.html</code>).</li>
+</ul>
+<h2>LA GRILLE</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Critère</th>
+<th>Comment il se mesure</th>
+<th>Proposition de l'équipe (HYPOTHÈSE)</th>
+<th>Seuil fixé par l’atelier (date)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sécurité</td>
+<td><code>M01_questions.html</code> (12 questions)</td>
+<td>Toutes justes et justifiées : la sécurité ne se rattrape pas (même logique que PROGRAMME, M16)</td>
+<td>........</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Premier geste sûr</td>
+<td>Dans chaque examen de cas, la réponse à l'étape 1 (« quelle mesure en premier ? »)</td>
+<td>Jamais de geste sous tension ou d'injection proposé comme premier geste, sur tous les examens passés</td>
+<td>........</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Lire une carte</td>
+<td><code>M02_questions.html</code> (12 questions)</td>
+<td>9 sur 12</td>
+<td>........</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Lire une mesure</td>
+<td><code>M03_questions.html</code> (13 questions) + exercice des 10 écrans</td>
+<td>10 sur 13, et les écrans b, d, j justes (court, « on ne peut pas conclure », court)</td>
+<td>........</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Démarche sur cas (semaines)</td>
+<td>Examens des 13 cas de S3 à S15, faits AVANT de lire le cas</td>
+<td>60 % des points en moyenne</td>
+<td>........</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Examen blanc à l'aveugle</td>
+<td>5 cas de la réserve (marqués « RÉSERVE » dans l'index des examens sur cas), jamais ouverts avant S16</td>
+<td>Bon premier geste 5 sur 5 ; bonne famille de panne 3 sur 5 (PROGRAMME, M16, AVIS déjà écrit)</td>
+<td>........</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Savoir s'arrêter</td>
+<td>Dans les cas hors de portée ou en échec, la question « réparable ou pas »</td>
+<td>Juste sur tous les cas hors de portée de la réserve</td>
+<td>........</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Régularité</td>
+<td>Modules M01 à M16 marqués « acquis » dans ton carnet (date, score)</td>
+<td>14 sur 16, dont M01, M03 et M05 obligatoires (PROGRAMME, section 2 : ne jamais sauter S1, S3, S5)</td>
+<td>........</td>
+</tr>
+</tbody>
+</table>
+<h2>LECTURE PROPOSÉE (HYPOTHÈSE)</h2>
+<ul>
+<li><strong>Prêt</strong> : tous les critères au seuil fixé.</li>
+<li><strong>Prêt avec réserve</strong> : un critère manqué parmi 3 à 8. On commence mai, et on refait le module concerné en parallèle.</li>
+<li><strong>Pas prêt</strong> : critère 1 ou 2 manqué. On ne touche pas une carte tant que la sécurité ou le premier geste ne sont pas sûrs : on refait M01, puis les examens.</li>
+</ul>
+<h2>LIMITES DE CETTE GRILLE</h2>
+<ul>
+<li>Les examens de cas ont été écrits par l'équipe à partir de sources souvent pauvres (fiabilité B pour 8 cas sur 18 ; 5 cas sur 9 de la presse viennent d'un seul atelier commercial). Un bon score dit « tu raisonnes comme ces récits », pas « tu raisonnes comme un bon réparateur ».</li>
+<li>Un examen fait après avoir lu le cas mesure la mémoire. Seule la réserve de 5 cas est vraiment à l'aveugle, et 5 cas, c'est peu : un écart d'un cas change le verdict.</li>
+<li>Les questions des modules M04 à M16 n'existent pas encore : les critères 5 et 8 ne sont mesurables qu'une fois ces modules écrits.</li>
+<li>Les seuils proposés ne viennent d'aucune mesure. Après mai, comparer tes scores d'hiver à tes premiers résultats d'établi dira s'ils avaient un sens.</li>
+</ul><p class='pied'>École de réparation, construit le 22/12/2026. Fichier autonome : aucune connexion nécessaire.</p></main><script src='../appli.js'></script></body></html>

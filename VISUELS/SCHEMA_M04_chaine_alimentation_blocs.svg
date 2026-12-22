@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" width="100%" role="img" aria-labelledby="t d" font-family="system-ui, 'Segoe UI', sans-serif">
+<title id="t">La chaîne d'alimentation d'une carte, en blocs</title>
+<desc id="d">Du 12 V de la prise et du peigne jusqu'au rail du cœur sous la puce, branche à part vers la mémoire ; le contrôleur commande sans transporter l'énergie.</desc>
+<defs><marker id="ah8fb2f5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8fb2f5"/></marker><marker id="as8fb2f5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8fb2f5"/></marker><marker id="ahc9ced6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9ced6"/></marker><marker id="asc9ced6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9ced6"/></marker><marker id="ahe0a800" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0a800"/></marker><marker id="ase0a800" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0a800"/></marker></defs>
+<rect x="0" y="0" width="960" height="680" rx="16" fill="#1c1f25"/>
+<text x="30" y="46" font-size="25" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="30" dy="0">LA CHAÎNE D'ALIMENTATION, EN BLOCS</tspan></text>
+<text x="30" y="76" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Carte d'école : le trajet de l'énergie de R2, mis à plat (M04).</tspan></text>
+<rect x="380" y="100" width="250" height="56" rx="8" fill="#262a32" stroke="#8fb2f5" stroke-width="2"/>
+<text x="505.0" y="123.52000000000001" font-size="16" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="505.0" dy="0">CONTRÔLEUR</tspan></text>
+<text x="505.0" y="144.0" font-size="16" fill="#aab0bb" text-anchor="middle"><tspan x="505.0" dy="0">RT8845A</tspan></text>
+<rect x="30" y="190" width="150" height="64" rx="8" fill="#262a32" stroke="#e0a800" stroke-width="2"/>
+<text x="105.0" y="217.51999999999998" font-size="16" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="105.0" dy="0">PRISE 8 BROCHES</tspan></text>
+<text x="105.0" y="237.99999999999997" font-size="16" fill="#aab0bb" text-anchor="middle"><tspan x="105.0" dy="0">12 V</tspan></text>
+<rect x="30" y="300" width="150" height="64" rx="8" fill="#262a32" stroke="#e0a800" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="105.0" y="327.52" font-size="16" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="105.0" dy="0">PEIGNE PCIe</tspan></text>
+<text x="105.0" y="348.0" font-size="16" fill="#aab0bb" text-anchor="middle"><tspan x="105.0" dy="0">12 V</tspan></text>
+<line x1="180" y1="222" x2="200" y2="222" stroke="#e0a800" stroke-width="4" stroke-linecap="round"/>
+<line x1="180" y1="332" x2="200" y2="332" stroke="#e0a800" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+<line x1="200" y1="222" x2="200" y2="490" stroke="#e0a800" stroke-width="4" stroke-linecap="round"/>
+<path d="M200,262 L222,262" fill="none" stroke="#e0a800" stroke-width="4" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<rect x="226" y="222" width="140" height="80" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="296.0" y="248.20000000000002" font-size="15" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="296.0" dy="0">CONDENSATEURS</tspan></text>
+<text x="296.0" y="267.40000000000003" font-size="15" fill="#aab0bb" text-anchor="middle"><tspan x="296.0" dy="0">D'ENTRÉE</tspan></text>
+<text x="296.0" y="286.6" font-size="15" fill="#aab0bb" text-anchor="middle"><tspan x="296.0" dy="0">marqués 16 V</tspan></text>
+<path d="M366,262 L396,262" fill="none" stroke="#e0a800" stroke-width="4" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<rect x="418" y="214" width="320" height="136" rx="8" fill="#262a32" stroke="#6b7280" stroke-width="1"/>
+<rect x="412" y="208" width="320" height="136" rx="8" fill="#262a32" stroke="#6b7280" stroke-width="1"/>
+<rect x="406" y="202" width="320" height="136" rx="8" fill="#262a32" stroke="#6b7280" stroke-width="1"/>
+<rect x="400" y="196" width="320" height="136" rx="8" fill="#2b3039" stroke="#c9ced6" stroke-width="2"/>
+<text x="708" y="324" font-size="15" fill="#e6e8ec" text-anchor="end" font-weight="700"><tspan x="708" dy="0">x 4 phases du cœur</tspan></text>
+<rect x="414" y="210" width="130" height="46" rx="6" fill="#262a32" stroke="#e0a800" stroke-width="2"/>
+<text x="479" y="239" font-size="15" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="479" dy="0">MOSFET HAUT</tspan></text>
+<rect x="414" y="272" width="130" height="46" rx="6" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="479" y="301" font-size="15" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="479" dy="0">MOSFET BAS</tspan></text>
+<text x="479" y="346" font-size="1" fill="#e6e8ec" text-anchor="start"><tspan x="479" dy="0"></tspan></text>
+<path d="M544,264 L590,264" fill="none" stroke="#c9ced6" stroke-width="4" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<rect x="594" y="232" width="110" height="64" rx="6" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="649" y="270" font-size="16" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="649" dy="0">SELF</tspan></text>
+<path d="M720,264 L744,264" fill="none" stroke="#c9ced6" stroke-width="4" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<rect x="748" y="222" width="162" height="80" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="829.0" y="248.20000000000002" font-size="15" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="829.0" dy="0">CONDENSATEURS</tspan></text>
+<text x="829.0" y="267.40000000000003" font-size="15" fill="#aab0bb" text-anchor="middle"><tspan x="829.0" dy="0">DE SORTIE</tspan></text>
+<text x="829.0" y="286.6" font-size="15" fill="#aab0bb" text-anchor="middle"><tspan x="829.0" dy="0">marqués 3 V</tspan></text>
+<path d="M829,302 L829,388" fill="none" stroke="#c9ced6" stroke-width="5" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<rect x="748" y="392" width="162" height="60" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="829.0" y="417.52" font-size="16" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="829.0" dy="0">PUCE</tspan></text>
+<text x="829.0" y="438.0" font-size="16" fill="#aab0bb" text-anchor="middle"><tspan x="829.0" dy="0">graphique</tspan></text>
+<text x="828" y="345" font-size="1" fill="#e6e8ec" text-anchor="start"><tspan x="828" dy="0"></tspan></text>
+<text x="840" y="318" font-size="15" fill="#e6e8ec" text-anchor="start"><tspan x="840" dy="0">rail du</tspan><tspan x="840" dy="18.0">cœur :</tspan><tspan x="840" dy="18.0">environ 1 V</tspan><tspan x="840" dy="18.0">(REPÈRE)</tspan></text>
+<path d="M479,156 L479,206" fill="none" stroke="#8fb2f5" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah8fb2f5)" stroke-linejoin="round"/>
+<text x="470" y="186" font-size="16" fill="#8fb2f5" text-anchor="end"><tspan x="470" dy="0">commande</tspan></text>
+<path d="M910,422 L946,422 L946,128 L634,128" fill="none" stroke="#8fb2f5" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah8fb2f5)" stroke-linejoin="round"/>
+<text x="800" y="120" font-size="16" fill="#8fb2f5" text-anchor="middle"><tspan x="800" dy="0">mesure la tension</tspan></text>
+<path d="M200,490 L300,490" fill="none" stroke="#e0a800" stroke-width="4" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<rect x="304" y="452" width="330" height="76" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="469.0" y="485.79999999999995" font-size="15" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="469.0" dy="0">ÉTAGE DE LA MÉMOIRE</tspan></text>
+<text x="469.0" y="504.99999999999994" font-size="15" fill="#aab0bb" text-anchor="middle"><tspan x="469.0" dy="0">1 phase : MOSFET, self, condensateurs</tspan></text>
+<path d="M634,490 L744,490" fill="none" stroke="#c9ced6" stroke-width="5" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<text x="644" y="522" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="644" dy="0">rail mémoire :</tspan><tspan x="644" dy="20.0">environ 1,35 V (REPÈRE)</tspan></text>
+<rect x="748" y="462" width="162" height="56" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="829.0" y="485.52" font-size="16" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="829.0" dy="0">PUCES</tspan></text>
+<text x="829.0" y="506.0" font-size="16" fill="#aab0bb" text-anchor="middle"><tspan x="829.0" dy="0">MÉMOIRE</tspan></text>
+<line x1="30" y1="588" x2="70" y2="588" stroke="#e0a800" stroke-width="4" stroke-linecap="round"/>
+<text x="80" y="594" font-size="15" fill="#aab0bb" text-anchor="start"><tspan x="80" dy="0">énergie 12 V</tspan></text>
+<line x1="200" y1="588" x2="240" y2="588" stroke="#c9ced6" stroke-width="4" stroke-linecap="round"/>
+<text x="250" y="594" font-size="15" fill="#aab0bb" text-anchor="start"><tspan x="250" dy="0">énergie basse tension</tspan></text>
+<line x1="430" y1="588" x2="470" y2="588" stroke="#8fb2f5" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<text x="480" y="594" font-size="15" fill="#aab0bb" text-anchor="start"><tspan x="480" dy="0">commande ou mesure : le contrôleur ne transporte pas l'énergie</tspan></text>
+<line x1="30" y1="622" x2="930" y2="622" stroke="#3a3f4a" stroke-width="1" stroke-linecap="round"/>
+<text x="30" y="644" font-size="14" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Schéma de l'équipe, pas à l'échelle. Sources : M04 (R2, sections 4, 6, 7), un document de travail de l’atelier (4 phases du cœur, 1 de la mémoire,</tspan><tspan x="30" dy="18.2">RT8845A, marquages 16 V et 3 V : Igor's Lab). « Environ 1 V » et « environ 1,35 V » : REPÈRES de rails_depart.toml, pas des normes.</tspan></text>
+</svg>

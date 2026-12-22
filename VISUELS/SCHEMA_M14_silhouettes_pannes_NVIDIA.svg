@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 3142" width="100%" role="img" aria-labelledby="t d" font-family="system-ui, 'Segoe UI', sans-serif">
+<title id="t">Où cassent les RTX 20, 30, 40 et 50 : silhouettes</title>
+<desc id="d">Une carte graphique générique vue de dessus, sans marque, avec huit zones numérotées ; puis, pour chaque génération RTX 20, 30, 40 et 50, les zones où M14 documente une panne, avec l'étiquette de la source. Les générations sans zone sourcée le disent.</desc>
+<defs></defs>
+<rect x="0" y="0" width="760" height="3142" rx="16" fill="#1c1f25"/>
+<text x="30" y="46" font-size="25" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="30" dy="0">OÙ CASSENT LES RTX 20, 30, 40 ET 50</tspan></text>
+<text x="30" y="76" font-size="17" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Silhouette générique, vue de dessus, sans marque. Seules les zones écrites dans M14</tspan><tspan x="30" dy="22.1">sont marquées, avec l'étiquette de leur source.</tspan></text>
+<text x="30" y="142.1" font-size="19" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="30" dy="0">LA CARTE GÉNÉRIQUE ET SES HUIT ZONES</tspan></text>
+<rect x="132" y="178.1" width="18" height="210" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="136" y="218.1" width="10" height="30" rx="2" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="136" y="263.1" width="10" height="30" rx="2" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="136" y="308.1" width="10" height="30" rx="2" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="150" y="188.1" width="500" height="190" rx="6" fill="#23272e" stroke="#8a919c" stroke-width="2"/>
+<rect x="220" y="378.1" width="250" height="16" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="226" y1="381.1" x2="226" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="236" y1="381.1" x2="236" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="246" y1="381.1" x2="246" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="256" y1="381.1" x2="256" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="266" y1="381.1" x2="266" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="276" y1="381.1" x2="276" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="286" y1="381.1" x2="286" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="296" y1="381.1" x2="296" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="306" y1="381.1" x2="306" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="316" y1="381.1" x2="316" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="326" y1="381.1" x2="326" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="336" y1="381.1" x2="336" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="346" y1="381.1" x2="346" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="356" y1="381.1" x2="356" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="366" y1="381.1" x2="366" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="376" y1="381.1" x2="376" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="386" y1="381.1" x2="386" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="396" y1="381.1" x2="396" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="406" y1="381.1" x2="406" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="416" y1="381.1" x2="416" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="426" y1="381.1" x2="426" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="436" y1="381.1" x2="436" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="446" y1="381.1" x2="446" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="456" y1="381.1" x2="456" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="466" y1="381.1" x2="466" y2="392.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<rect x="540" y="174.1" width="85" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="548" y="180.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="560" y="180.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="572" y="180.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="584" y="180.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="596" y="180.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="608" y="180.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="340" y="244.1" width="90" height="90" rx="4" fill="#30353f" stroke="#8a919c" stroke-width="2"/>
+<rect x="355" y="259.1" width="60" height="60" rx="3" fill="#383e49" stroke="#6b7280" stroke-width="1"/>
+<rect x="298" y="250.1" width="30" height="26" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="298" y="300.1" width="30" height="26" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="350" y="206.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="394" y="206.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="350" y="344.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="394" y="344.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="454" y="230.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="456" y="260.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="484" y="230.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="486" y="260.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="514" y="230.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="516" y="260.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="544" y="230.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="546" y="260.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="454" y="296.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="456" y="326.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="484" y="296.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="486" y="326.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="514" y="296.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="516" y="326.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="544" y="296.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="546" y="326.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="590" y="226.1" width="26" height="12" rx="1" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="592" y="310.1" width="26" height="26" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="242" y="338.1" width="32" height="16" rx="1" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="522" cy="182.1" r="13" fill="#e6e8ec" stroke="#1c1f25" stroke-width="2"/>
+<text x="522" y="188.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="522" dy="0">1</tspan></text>
+<circle cx="634" cy="233.1" r="13" fill="#e6e8ec" stroke="#1c1f25" stroke-width="2"/>
+<text x="634" y="239.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="634" dy="0">2</tspan></text>
+<circle cx="448" cy="214.1" r="13" fill="#e6e8ec" stroke="#1c1f25" stroke-width="2"/>
+<text x="448" y="220.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="448" dy="0">3</tspan></text>
+<circle cx="634" cy="323.1" r="13" fill="#e6e8ec" stroke="#1c1f25" stroke-width="2"/>
+<text x="634" y="329.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="634" dy="0">4</tspan></text>
+<circle cx="276" cy="228.1" r="13" fill="#e6e8ec" stroke="#1c1f25" stroke-width="2"/>
+<text x="276" y="234.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="276" dy="0">5</tspan></text>
+<circle cx="385" cy="289.1" r="13" fill="#e6e8ec" stroke="#1c1f25" stroke-width="2"/>
+<text x="385" y="295.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="385" dy="0">6</tspan></text>
+<circle cx="222" cy="346.1" r="13" fill="#e6e8ec" stroke="#1c1f25" stroke-width="2"/>
+<text x="222" y="352.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="222" dy="0">7</tspan></text>
+<circle cx="488" cy="388.1" r="13" fill="#e6e8ec" stroke="#1c1f25" stroke-width="2"/>
+<text x="488" y="394.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="488" dy="0">8</tspan></text>
+<text x="40" y="418.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="40" dy="0">1 prise d'alimentation</tspan></text>
+<text x="400" y="418.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="400" dy="0">2 fusible</tspan></text>
+<text x="40" y="442.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="40" dy="0">3 étage d'alimentation (MOSFET, selfs)</tspan></text>
+<text x="400" y="442.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="400" dy="0">4 contrôleur et signaux</tspan></text>
+<text x="40" y="466.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="40" dy="0">5 mémoire</tspan></text>
+<text x="400" y="466.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="400" dy="0">6 puce graphique</tspan></text>
+<text x="40" y="490.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="40" dy="0">7 BIOS</tspan></text>
+<text x="400" y="490.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="400" dy="0">8 peigne PCIe</tspan></text>
+<rect x="30" y="510.1" width="60" height="20" rx="4" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<text x="104" y="525.1" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="104" dy="0">trait plein : panne écrite par une source lue (FAIT), presse ou cas de l'école</tspan></text>
+<rect x="30" y="542.1" width="60" height="20" rx="4" fill="none" stroke="#e05a4f" stroke-width="3.5" stroke-dasharray="9 6"/>
+<text x="104" y="557.1" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="104" dy="0">tirets : EXTRAIT DE RECHERCHE seulement (page non lue)</tspan></text>
+<rect x="30" y="574.1" width="60" height="20" rx="4" fill="none" stroke="#e05a4f" stroke-width="3.5" stroke-dasharray="2 5"/>
+<text x="104" y="589.1" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="104" dy="0">pointillés : rien à réparer dans la zone (fausse panne ou défaut d'usine)</tspan></text>
+<text x="30" y="624.1" font-size="16" fill="#e0a800" text-anchor="start" font-weight="700"><tspan x="30" dy="0">Un cas de l'école = une seule carte : une piste, pas une statistique (AVIS).</tspan></text>
+<rect x="30" y="668.1" width="700" height="40" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="46" y="695.1" font-size="20" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="46" dy="0">RTX 20 (TURING, 2018-2019)</tspan></text>
+<rect x="132" y="732.1" width="18" height="210" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="136" y="772.1" width="10" height="30" rx="2" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="136" y="817.1" width="10" height="30" rx="2" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="136" y="862.1" width="10" height="30" rx="2" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="150" y="742.1" width="500" height="190" rx="6" fill="#23272e" stroke="#8a919c" stroke-width="2"/>
+<rect x="220" y="932.1" width="250" height="16" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="226" y1="935.1" x2="226" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="236" y1="935.1" x2="236" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="246" y1="935.1" x2="246" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="256" y1="935.1" x2="256" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="266" y1="935.1" x2="266" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="276" y1="935.1" x2="276" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="286" y1="935.1" x2="286" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="296" y1="935.1" x2="296" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="306" y1="935.1" x2="306" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="316" y1="935.1" x2="316" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="326" y1="935.1" x2="326" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="336" y1="935.1" x2="336" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="346" y1="935.1" x2="346" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="356" y1="935.1" x2="356" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="366" y1="935.1" x2="366" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="376" y1="935.1" x2="376" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="386" y1="935.1" x2="386" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="396" y1="935.1" x2="396" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="406" y1="935.1" x2="406" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="416" y1="935.1" x2="416" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="426" y1="935.1" x2="426" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="436" y1="935.1" x2="436" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="446" y1="935.1" x2="446" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="456" y1="935.1" x2="456" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="466" y1="935.1" x2="466" y2="946.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<rect x="540" y="728.1" width="85" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="548" y="734.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="560" y="734.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="572" y="734.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="584" y="734.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="596" y="734.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="608" y="734.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="340" y="798.1" width="90" height="90" rx="4" fill="#30353f" stroke="#8a919c" stroke-width="2"/>
+<rect x="355" y="813.1" width="60" height="60" rx="3" fill="#383e49" stroke="#6b7280" stroke-width="1"/>
+<rect x="298" y="804.1" width="30" height="26" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="298" y="854.1" width="30" height="26" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="350" y="760.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="394" y="760.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="350" y="898.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="394" y="898.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="454" y="784.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="456" y="814.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="484" y="784.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="486" y="814.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="514" y="784.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="516" y="814.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="544" y="784.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="546" y="814.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="454" y="850.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="456" y="880.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="484" y="850.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="486" y="880.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="514" y="850.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="516" y="880.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="544" y="850.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="546" y="880.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="590" y="780.1" width="26" height="12" rx="1" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="592" y="864.1" width="26" height="26" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="242" y="892.1" width="32" height="16" rx="1" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="448" y="776.1" width="126" height="126" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<rect x="216" y="928.1" width="258" height="26" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<rect x="586" y="858.1" width="40" height="38" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<rect x="293" y="799.1" width="40" height="36" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<rect x="293" y="849.1" width="40" height="36" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<rect x="345" y="755.1" width="82" height="34" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<rect x="345" y="893.1" width="82" height="34" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<circle cx="448" cy="768.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="448" y="774.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="448" dy="0">3</tspan></text>
+<circle cx="488" cy="942.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="488" y="948.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="488" dy="0">8</tspan></text>
+<circle cx="634" cy="877.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="634" y="883.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="634" dy="0">4</tspan></text>
+<circle cx="276" cy="782.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="276" y="788.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="276" dy="0">5</tspan></text>
+<text x="44" y="978.1" font-size="18" fill="#aab0bb" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">-</tspan></text>
+<text x="68" y="978.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">PANNE DE GÉNÉRATION, ZONE NON DOCUMENTÉE : RTX 2080 Ti des</tspan><tspan x="68" dy="22">premières séries, artefacts et plantages ; NVIDIA parle de « test escapes » (FAIT,</tspan><tspan x="68" dy="22">ComputerBase, 2018). La cause physique n'est pas écrite : aucune zone</tspan><tspan x="68" dy="22">marquée pour elle.</tspan></text>
+<circle cx="44" cy="1070.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="44" y="1076.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">3</tspan></text>
+<text x="68" y="1076.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">Zones 3 et 8 : court franc sur le 12 V du peigne, étage du cœur en court (FAIT, 1</tspan><tspan x="68" dy="22">cas : C11, RTX 2070 Super).</tspan></text>
+<circle cx="44" cy="1124.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="44" y="1130.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">4</tspan></text>
+<text x="68" y="1130.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">Rail du cœur absent, signal d'activation coupé (FAIT, 1 cas : C12, RTX 2070).</tspan></text>
+<circle cx="44" cy="1156.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="44" y="1162.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">5</tspan></text>
+<text x="68" y="1162.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">Erreurs mémoire sur une puce ; la coupable était une petite résistance (FAIT, 1</tspan><tspan x="68" dy="22">cas : C14, RTX 2080 Ti). Micron puis Samsung dès novembre 2018 (FAIT,</tspan><tspan x="68" dy="22">Wikipédia) : un indice, pas une panne.</tspan></text>
+<text x="44" y="1238.1" font-size="18" fill="#aab0bb" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">-</tspan></text>
+<text x="68" y="1238.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">Hors du circuit (AVIS) : à 8 ans et plus, pâte sèche, pads et ventilateurs usés par</tspan><tspan x="68" dy="22">l'âge (CARTE_PANNES).</tspan></text>
+<rect x="30" y="1298.1" width="700" height="40" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="46" y="1325.1" font-size="20" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="46" dy="0">RTX 30 (AMPERE, 2020-2022)</tspan></text>
+<rect x="132" y="1362.1" width="18" height="210" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="136" y="1402.1" width="10" height="30" rx="2" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="136" y="1447.1" width="10" height="30" rx="2" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="136" y="1492.1" width="10" height="30" rx="2" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="150" y="1372.1" width="500" height="190" rx="6" fill="#23272e" stroke="#8a919c" stroke-width="2"/>
+<rect x="220" y="1562.1" width="250" height="16" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="226" y1="1565.1" x2="226" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="236" y1="1565.1" x2="236" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="246" y1="1565.1" x2="246" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="256" y1="1565.1" x2="256" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="266" y1="1565.1" x2="266" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="276" y1="1565.1" x2="276" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="286" y1="1565.1" x2="286" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="296" y1="1565.1" x2="296" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="306" y1="1565.1" x2="306" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="316" y1="1565.1" x2="316" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="326" y1="1565.1" x2="326" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="336" y1="1565.1" x2="336" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="346" y1="1565.1" x2="346" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="356" y1="1565.1" x2="356" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="366" y1="1565.1" x2="366" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="376" y1="1565.1" x2="376" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="386" y1="1565.1" x2="386" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="396" y1="1565.1" x2="396" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="406" y1="1565.1" x2="406" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="416" y1="1565.1" x2="416" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="426" y1="1565.1" x2="426" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="436" y1="1565.1" x2="436" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="446" y1="1565.1" x2="446" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="456" y1="1565.1" x2="456" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="466" y1="1565.1" x2="466" y2="1576.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<rect x="540" y="1358.1" width="85" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="548" y="1364.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="560" y="1364.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="572" y="1364.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="584" y="1364.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="596" y="1364.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="608" y="1364.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="340" y="1428.1" width="90" height="90" rx="4" fill="#30353f" stroke="#8a919c" stroke-width="2"/>
+<rect x="355" y="1443.1" width="60" height="60" rx="3" fill="#383e49" stroke="#6b7280" stroke-width="1"/>
+<rect x="298" y="1434.1" width="30" height="26" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="298" y="1484.1" width="30" height="26" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="350" y="1390.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="394" y="1390.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="350" y="1528.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="394" y="1528.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="454" y="1414.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="456" y="1444.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="484" y="1414.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="486" y="1444.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="514" y="1414.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="516" y="1444.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="544" y="1414.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="546" y="1444.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="454" y="1480.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="456" y="1510.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="484" y="1480.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="486" y="1510.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="514" y="1480.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="516" y="1510.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="544" y="1480.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="546" y="1510.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="590" y="1410.1" width="26" height="12" rx="1" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="592" y="1494.1" width="26" height="26" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="242" y="1522.1" width="32" height="16" rx="1" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="448" y="1406.1" width="126" height="126" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<rect x="586" y="1488.1" width="40" height="38" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5" stroke-dasharray="9 6"/>
+<rect x="586" y="1406.1" width="34" height="22" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<rect x="293" y="1429.1" width="40" height="36" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<rect x="293" y="1479.1" width="40" height="36" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<rect x="345" y="1385.1" width="82" height="34" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<rect x="345" y="1523.1" width="82" height="34" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<rect x="336" y="1424.1" width="98" height="98" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5" stroke-dasharray="2 5"/>
+<rect x="236" y="1516.1" width="44" height="28" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<circle cx="448" cy="1398.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="448" y="1404.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="448" dy="0">3</tspan></text>
+<circle cx="634" cy="1507.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="634" y="1513.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="634" dy="0">4</tspan></text>
+<circle cx="634" cy="1417.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="634" y="1423.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="634" dy="0">2</tspan></text>
+<circle cx="276" cy="1412.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="276" y="1418.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="276" dy="0">5</tspan></text>
+<circle cx="385" cy="1473.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="385" y="1479.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="385" dy="0">6</tspan></text>
+<circle cx="222" cy="1530.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="222" y="1536.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="222" dy="0">7</tspan></text>
+<circle cx="44" cy="1602.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="44" y="1608.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">3</tspan></text>
+<text x="68" y="1608.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">RTX 3090 EVGA mortes sous New World (2021) : soudure défectueuse autour</tspan><tspan x="68" dy="22">des MOSFET, moins de 1 % des cartes (FAIT, PC Games Hardware).</tspan></text>
+<circle cx="44" cy="1656.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="44" y="1662.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">4</tspan></text>
+<text x="68" y="1662.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">Zones 4 et 3 : vis trop longue au mauvais trou après des pads : pistes coupées,</tspan><tspan x="68" dy="22">trois MOSFET et un contrôleur détruits (EXTRAIT DE RECHERCHE).</tspan></text>
+<circle cx="44" cy="1710.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="44" y="1716.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">2</tspan></text>
+<text x="68" y="1716.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">Fusible ouvert et MOSFET en court, carte non détectée (FAIT, 1 cas : C01, RTX</tspan><tspan x="68" dy="22">3090).</tspan></text>
+<circle cx="44" cy="1764.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="44" y="1770.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">5</tspan></text>
+<text x="68" y="1770.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">GDDR6X très chaude d'origine, vers 104 °C en jeu sur 3080 FE (FAIT d'après</tspan><tspan x="68" dy="22">SOURCES S14, page non relue). Puce mémoire aux pastilles arrachées (FAIT, 1</tspan><tspan x="68" dy="22">cas : C15).</tspan></text>
+<circle cx="44" cy="1840.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="44" y="1846.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">6</tspan></text>
+<text x="68" y="1846.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">FAUSSE PANNE : au lancement, condensateurs derrière la puce (au dos)</tspan><tspan x="68" dy="22">soupçonnés ; corrigé par le pilote 456.55 (FAIT, PC Games Hardware, 2020).</tspan></text>
+<circle cx="44" cy="1894.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="44" y="1900.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">7</tspan></text>
+<text x="68" y="1900.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">BIOS raté pendant un flash, réécrit au programmateur (FAIT, 1 cas : C16, RTX</tspan><tspan x="68" dy="22">3090).</tspan></text>
+<rect x="30" y="1960.1" width="700" height="40" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="46" y="1987.1" font-size="20" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="46" dy="0">RTX 40 (ADA, 2022-2024)</tspan></text>
+<rect x="132" y="2024.1" width="18" height="210" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="136" y="2064.1" width="10" height="30" rx="2" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="136" y="2109.1" width="10" height="30" rx="2" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="136" y="2154.1" width="10" height="30" rx="2" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="150" y="2034.1" width="500" height="190" rx="6" fill="#23272e" stroke="#8a919c" stroke-width="2"/>
+<rect x="220" y="2224.1" width="250" height="16" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="226" y1="2227.1" x2="226" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="236" y1="2227.1" x2="236" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="246" y1="2227.1" x2="246" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="256" y1="2227.1" x2="256" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="266" y1="2227.1" x2="266" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="276" y1="2227.1" x2="276" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="286" y1="2227.1" x2="286" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="296" y1="2227.1" x2="296" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="306" y1="2227.1" x2="306" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="316" y1="2227.1" x2="316" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="326" y1="2227.1" x2="326" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="336" y1="2227.1" x2="336" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="346" y1="2227.1" x2="346" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="356" y1="2227.1" x2="356" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="366" y1="2227.1" x2="366" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="376" y1="2227.1" x2="376" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="386" y1="2227.1" x2="386" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="396" y1="2227.1" x2="396" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="406" y1="2227.1" x2="406" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="416" y1="2227.1" x2="416" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="426" y1="2227.1" x2="426" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="436" y1="2227.1" x2="436" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="446" y1="2227.1" x2="446" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="456" y1="2227.1" x2="456" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="466" y1="2227.1" x2="466" y2="2238.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<rect x="540" y="2020.1" width="85" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="548" y="2026.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="560" y="2026.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="572" y="2026.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="584" y="2026.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="596" y="2026.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="608" y="2026.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="340" y="2090.1" width="90" height="90" rx="4" fill="#30353f" stroke="#8a919c" stroke-width="2"/>
+<rect x="355" y="2105.1" width="60" height="60" rx="3" fill="#383e49" stroke="#6b7280" stroke-width="1"/>
+<rect x="298" y="2096.1" width="30" height="26" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="298" y="2146.1" width="30" height="26" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="350" y="2052.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="394" y="2052.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="350" y="2190.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="394" y="2190.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="454" y="2076.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="456" y="2106.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="484" y="2076.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="486" y="2106.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="514" y="2076.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="516" y="2106.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="544" y="2076.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="546" y="2106.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="454" y="2142.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="456" y="2172.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="484" y="2142.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="486" y="2172.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="514" y="2142.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="516" y="2172.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="544" y="2142.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="546" y="2172.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="590" y="2072.1" width="26" height="12" rx="1" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="592" y="2156.1" width="26" height="26" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="242" y="2184.1" width="32" height="16" rx="1" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="535" y="2014.1" width="95" height="34" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<rect x="448" y="2068.1" width="126" height="126" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<circle cx="522" cy="2028.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="522" y="2034.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="522" dy="0">1</tspan></text>
+<circle cx="448" cy="2060.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="448" y="2066.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="448" dy="0">3</tspan></text>
+<circle cx="44" cy="2264.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="44" y="2270.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">1</tspan></text>
+<text x="68" y="2270.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">Prise 12VHPWR fondue, surtout sur RTX 4090 ; cause principale : prise pas</tspan><tspan x="68" dy="22">complètement enfoncée (FAIT, Wikipédia RTX 40). Environ 30 à 40</tspan><tspan x="68" dy="22">branchements avant un contact douteux (FAIT, même page). Cas C04.</tspan></text>
+<circle cx="44" cy="2340.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="44" y="2346.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">3</tspan></text>
+<text x="68" y="2346.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">MOSFET de pilotage en court sur le 12 V d'une 4090 (FAIT, B_metier 2.1, article</tspan><tspan x="68" dy="22">Tom's Hardware).</tspan></text>
+<text x="44" y="2400.1" font-size="18" fill="#aab0bb" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">-</tspan></text>
+<text x="68" y="2400.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">RTX 4060, 4060 Ti, 4070 : NON DOCUMENTÉ. Aucune zone.</tspan></text>
+<rect x="30" y="2438.1" width="700" height="40" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="46" y="2465.1" font-size="20" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="46" dy="0">RTX 50 (BLACKWELL, 2025-)</tspan></text>
+<rect x="132" y="2502.1" width="18" height="210" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="136" y="2542.1" width="10" height="30" rx="2" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="136" y="2587.1" width="10" height="30" rx="2" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="136" y="2632.1" width="10" height="30" rx="2" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="150" y="2512.1" width="500" height="190" rx="6" fill="#23272e" stroke="#8a919c" stroke-width="2"/>
+<rect x="220" y="2702.1" width="250" height="16" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="226" y1="2705.1" x2="226" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="236" y1="2705.1" x2="236" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="246" y1="2705.1" x2="246" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="256" y1="2705.1" x2="256" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="266" y1="2705.1" x2="266" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="276" y1="2705.1" x2="276" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="286" y1="2705.1" x2="286" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="296" y1="2705.1" x2="296" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="306" y1="2705.1" x2="306" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="316" y1="2705.1" x2="316" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="326" y1="2705.1" x2="326" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="336" y1="2705.1" x2="336" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="346" y1="2705.1" x2="346" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="356" y1="2705.1" x2="356" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="366" y1="2705.1" x2="366" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="376" y1="2705.1" x2="376" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="386" y1="2705.1" x2="386" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="396" y1="2705.1" x2="396" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="406" y1="2705.1" x2="406" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="416" y1="2705.1" x2="416" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="426" y1="2705.1" x2="426" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="436" y1="2705.1" x2="436" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="446" y1="2705.1" x2="446" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="456" y1="2705.1" x2="456" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<line x1="466" y1="2705.1" x2="466" y2="2716.1" stroke="#4b515c" stroke-width="3" stroke-linecap="round"/>
+<rect x="540" y="2498.1" width="85" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="548" y="2504.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="560" y="2504.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="572" y="2504.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="584" y="2504.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="596" y="2504.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="608" y="2504.1" width="8" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="340" y="2568.1" width="90" height="90" rx="4" fill="#30353f" stroke="#8a919c" stroke-width="2"/>
+<rect x="355" y="2583.1" width="60" height="60" rx="3" fill="#383e49" stroke="#6b7280" stroke-width="1"/>
+<rect x="298" y="2574.1" width="30" height="26" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="298" y="2624.1" width="30" height="26" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="350" y="2530.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="394" y="2530.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="350" y="2668.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="394" y="2668.1" width="28" height="24" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="454" y="2554.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="456" y="2584.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="484" y="2554.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="486" y="2584.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="514" y="2554.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="516" y="2584.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="544" y="2554.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="546" y="2584.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="454" y="2620.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="456" y="2650.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="484" y="2620.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="486" y="2650.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="514" y="2620.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="516" y="2650.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="544" y="2620.1" width="24" height="24" rx="3" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="546" y="2650.1" width="20" height="10" rx="1" fill="#1c1f25" stroke="#6b7280" stroke-width="1"/>
+<rect x="590" y="2550.1" width="26" height="12" rx="1" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="592" y="2634.1" width="26" height="26" rx="2" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="242" y="2662.1" width="32" height="16" rx="1" fill="#2c3038" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="535" y="2492.1" width="95" height="34" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5"/>
+<rect x="336" y="2564.1" width="98" height="98" rx="6" fill="none" stroke="#e05a4f" stroke-width="3.5" stroke-dasharray="2 5"/>
+<circle cx="522" cy="2506.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="522" y="2512.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="522" dy="0">1</tspan></text>
+<circle cx="385" cy="2613.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="385" y="2619.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="385" dy="0">6</tspan></text>
+<circle cx="44" cy="2742.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="44" y="2748.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">1</tspan></text>
+<text x="68" y="2748.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">Prise 12V-2x6 fondue : 5090 Founders Edition et cartes de partenaires (FAIT,</tspan><tspan x="68" dy="22">Wikipédia RTX 50). Jusqu'à 22 A sur un seul fil (FAIT, 1 cas : C17).</tspan></text>
+<circle cx="44" cy="2796.1" r="13" fill="#e05a4f" stroke="#1c1f25" stroke-width="2"/>
+<text x="44" y="2802.1" font-size="17" fill="#1c1f25" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">6</tspan></text>
+<text x="68" y="2802.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">DÉFAUT D'USINE : 8 ROP en moins dans la puce, moins de 0,5 % des cartes</tspan><tspan x="68" dy="22">selon NVIDIA (FAIT, Wikipédia). Rien à réparer.</tspan></text>
+<text x="44" y="2856.1" font-size="18" fill="#aab0bb" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">-</tspan></text>
+<text x="68" y="2856.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">FAUSSES PANNES, sans zone : écrans noirs après pilote, corrigés par le pilote</tspan><tspan x="68" dy="22">572.60 ; PhysX 32 bits retiré (FAIT, Wikipédia).</tspan></text>
+<text x="44" y="2910.1" font-size="18" fill="#aab0bb" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">-</tspan></text>
+<text x="68" y="2910.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">NON SITUÉ sur ce contour : connecteur interne d'une 5090 FE cassé au</tspan><tspan x="68" dy="22">montage d'un waterblock, irréparable (FAIT, C06) ; pistes arrachées par une</tspan><tspan x="68" dy="22">soudure d'amateur (FAIT, C07).</tspan></text>
+<text x="44" y="2986.1" font-size="18" fill="#aab0bb" text-anchor="middle" font-weight="700"><tspan x="44" dy="0">-</tspan></text>
+<text x="68" y="2986.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="68" dy="0">RTX 5060, 5070 : NON DOCUMENTÉ.</tspan></text>
+<line x1="30" y1="3020.1" x2="730" y2="3020.1" stroke="#3a3f4a" stroke-width="1" stroke-linecap="round"/>
+<text x="30" y="3044.1" font-size="15" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Schéma de l'équipe. Faits et étiquettes repris de M14 seulement (sections 3 à 6 et leurs sources :</tspan><tspan x="30" dy="19.5">Wikipédia EN, ComputerBase, PC Games Hardware, SOURCES S14, B_metier 2.1, cas de l'école).</tspan><tspan x="30" dy="19.5">Contour et emplacements GÉNÉRIQUES (AVIS) : sur une vraie carte, la prise, l'étage et le BIOS ne</tspan><tspan x="30" dy="19.5">sont pas forcément là. Simplifié : cas C03 (pads empilés, carte tordue) et chiffres de vente non</tspan><tspan x="30" dy="19.5">dessinés. Aucune zone n'est une fréquence de panne.</tspan></text>
+</svg>

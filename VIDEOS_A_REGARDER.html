@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>VIDÉOS À REGARDER</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;color:#e6e8ec;background:#111316}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;margin:.3em 0 .2em}
+h2{font-size:1.1em;margin:1.2em 0 .4em;letter-spacing:.02em}
+.meta{font-size:.85em;color:#9aa1ad}
+.carte{background:#1c1f25;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.donne{border-left:5px solid #5b8def}
+.q{font-weight:600;margin:.6em 0 .3em}
+.rep{display:none;background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;margin:6px 0;border-radius:6px}
+.rep.vu{display:block}
+button{font:inherit;font-size:.95em;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5b8def;background:#1c1f25;color:#8fb2f5;cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+button.suite{background:#3d6fd6;color:#fff}
+.cache{display:none}
+.danger{background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+.note{background:#2e2712;border-left:5px solid #e0a800;padding:8px 10px;border-radius:6px;margin:10px 0}
+ul{padding-left:1.2em}
+a{color:#8fb2f5;word-break:break-all}
+.pied{font-size:.8em;color:#8a909b;margin-top:24px}
+.prog{font-size:.85em;color:#9aa1ad}
+.choix button{display:block;width:100%;text-align:left;margin:6px 0}
+.choix button.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.choix button.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+textarea.saisie{width:100%;min-height:64px;font:inherit;font-size:.95em;padding:8px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.verdict{display:none;padding:8px 10px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.juste{display:block;background:#16291f;border-left:5px solid #2e8b57;color:#bfe8cf}
+.verdict.faux{display:block;background:#33191a;border-left:5px solid #c0392b;color:#f3c1bb}
+.verdict .fin{font-weight:400;font-size:.9em}
+.corriger{font-size:.8em;padding:5px 9px;border-color:#5a606b;color:#9aa1ad}
+.barre{position:sticky;top:0;z-index:5;background:#0b0c0e;border-bottom:1px solid #2a2e35;padding:8px 14px;font-size:.92em}
+.barre b{color:#fff}
+.barre button{font-size:.85em;padding:5px 10px}
+.alerte{display:none;background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+
+table{border-collapse:collapse;width:100%;font-size:.9em;display:block;overflow-x:auto}
+th,td{border:1px solid #3a3f48;padding:5px 7px;vertical-align:top}
+th{background:#252a33}
+pre{background:#1c1f25;border:1px solid #3a3f48;padding:8px;overflow-x:auto;font-size:.8em;line-height:1.25}
+code{font-size:.9em}
+blockquote{margin:10px 0;padding:8px 10px;background:#33191a;border-left:5px solid #c0392b;border-radius:6px}
+img{max-width:100%;height:auto;border-radius:6px}
+.img-q{text-align:center;margin:6px 0}.img-q img{max-height:60vh;background:#0b0c0e}
+@media (max-width:700px){.img-q img{max-height:none}}
+.nav-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:12px 0}
+.nav-ctrl a{flex:1 1 140px;padding:12px;border:1px solid #3a3f48;border-radius:8px;background:#252a33;text-align:center;text-decoration:none}
+.nav-ctrl a.suiv{font-weight:bold;border-color:#8fb7ff}
+</style><link rel='manifest' href='manifest.webmanifest'><meta name='theme-color' content='#0b0c0e'><link rel='icon' href='icons/icon-192.png'><link rel='apple-touch-icon' href='icons/icon-192.png'><meta name='mobile-web-app-capable' content='yes'></head><body><main><p class='meta'><a href='CONTROLES/index.html'>Retour</a></p><h1>VIDÉOS À REGARDER - LA SÉLECTION (14 VIDÉOS)</h1>
+<p>Réécrit le 20/12/2026. La première liste (plus de 200 vidéos, 19/12/2026) était trop longue pour servir : elle est gardée par l'équipe, à demander après l'examen blanc (S16). Ici, 13 vidéos choisies dans cette liste, une ou deux par module.</p>
+<p><strong>Aucune vidéo n'a été ouverte ni visionnée par l'équipe</strong> (règle de l'école : aucune requête vers YouTube). Titres et adresses viennent de résultats de recherche. « Ce qu'on doit y voir » est tiré du titre et du résumé du moteur, jamais du contenu. Chaîne et date : écrites seulement quand une source les donne ; sinon « non indiquée » ou « non trouvée » (trois recherches de vérification faites le 20/12/2026 sans résultat pour les dates).</p>
+<h2>COMMENT REGARDER</h2>
+<ol>
+<li>Mets pause avant chaque geste ou chaque mesure, et devine la suite (quelle pièce, quel rail, quelle valeur) ; puis relance et vérifie.</li>
+<li>Regarde aussi les échecs (lignes marquées ÉCHEC ou ERREURS) : ils t'apprennent quand s'arrêter, ce qui compte autant que réparer.</li>
+<li>Ne juge pas ton niveau sur l'impression que la vidéo te laisse : c'est l'illusion « plus facile à voir qu'à faire » (Kardas et O'Brien, 2018, <em>Psychological Science</em>, « Easier Seen Than Done »).</li>
+<li>Vidéos en anglais : active les sous-titres traduits en français (roue dentée &gt; Sous-titres &gt; Traduire automatiquement &gt; Français), et garde le mot anglais d'une pièce dans ton carnet.</li>
+<li>Chaque fois qu'une pièce est nommée ou montrée, retrouve-la sur les images de M00 (le module M00) : où est-elle sur la carte d'école ?</li>
+</ol>
+<p><strong>Règles de l'atelier qui priment sur toute vidéo</strong> (M01) : aucune soudure ni chauffe sans aspiration des fumées ; tapis antistatique relié à la terre et outils chauffants reliés à la terre obligatoires, bracelet = précaution en plus ; on n'ouvre jamais une alimentation de PC ; aucune mesure sur une carte alimentée comme geste de débutant ; aucune injection de tension avant le guide G3-05 (M06).</p>
+<hr />
+<h2>M00 - LA CARTE EN IMAGES</h2>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Titre exact</th>
+<th>Chaîne</th>
+<th>Date</th>
+<th>Langue</th>
+<th>Lien</th>
+<th>Ce qu'on doit y voir</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Opening a Graphics Card and Explaining What Are Each Of The Components</td>
+<td>non indiquée</td>
+<td>non trouvée</td>
+<td>EN ANGLAIS</td>
+<td><a href="https://www.youtube.com/watch?v=UgimwUuvOOI">youtube.com/watch?v=UgimwUuvOOI</a></td>
+<td>Une carte ouverte ; chaque composant nommé sous le capot. Coupe le son au début et nomme toi-même les pièces avec M00.</td>
+<td>NON VISIONNÉE PAR L'ÉQUIPE</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GPU PCB Breakdown: MSI RTX 3080 Gaming X Trio</td>
+<td>Buildzoid (« Actually Hardcore Overclocking ») selon le résumé du moteur, non confirmé sur la page</td>
+<td>non trouvée</td>
+<td>EN ANGLAIS</td>
+<td><a href="https://www.youtube.com/watch?v=UrXFH6SsAXY">youtube.com/watch?v=UrXFH6SsAXY</a></td>
+<td>Une visite commentée du circuit nu d'une RTX 3080, zone par zone, surtout l'étage d'alimentation : compte les selfs (les phases), repère les MOSFET et le contrôleur. Analyse rapide pour passionnés.</td>
+<td>NON VISIONNÉE PAR L'ÉQUIPE</td>
+</tr>
+</tbody>
+</table>
+<h2>M02 - LIRE UNE CARTE GRAPHIQUE</h2>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Titre exact</th>
+<th>Chaîne</th>
+<th>Date</th>
+<th>Langue</th>
+<th>Lien</th>
+<th>Ce qu'on doit y voir</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>Les Composants de l'Ordinateur 5: Carte Graphique</td>
+<td>non indiquée</td>
+<td>non trouvée</td>
+<td>FR</td>
+<td><a href="https://www.youtube.com/watch?v=h3Rup8xRDHQ">youtube.com/watch?v=h3Rup8xRDHQ</a></td>
+<td>La carte graphique expliquée en français, niveau grand public : à quoi elle sert dans le PC. Plus simple que M02 : à voir en premier.</td>
+<td>NON VISIONNÉE PAR L'ÉQUIPE</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Gigabyte Windforce RTX 4090 Teardown</td>
+<td>non indiquée</td>
+<td>non trouvée</td>
+<td>EN ANGLAIS</td>
+<td><a href="https://www.youtube.com/watch?v=mVB-6KyskUE">youtube.com/watch?v=mVB-6KyskUE</a></td>
+<td>Un démontage pas à pas : vis, plaque arrière, épaisseur des pads, avec chapitres. Compare l'ordre des gestes avec M09 section 6 (on soulève le circuit, le radiateur reste posé).</td>
+<td>NON VISIONNÉE PAR L'ÉQUIPE</td>
+</tr>
+</tbody>
+</table>
+<h2>M04 - L'ÉTAGE D'ALIMENTATION ET LES RAILS</h2>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Titre exact</th>
+<th>Chaîne</th>
+<th>Date</th>
+<th>Langue</th>
+<th>Lien</th>
+<th>Ce qu'on doit y voir</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>Le Hacheur Abaisseur : Fonctionnement, Schémas et Applications — Explication Simple et Claire !</td>
+<td>non indiquée</td>
+<td>non trouvée</td>
+<td>FR</td>
+<td><a href="https://www.youtube.com/watch?v=F1S5DD1vtYw">youtube.com/watch?v=F1S5DD1vtYw</a></td>
+<td>Le convertisseur abaisseur (« buck », hacheur) en français : l'interrupteur, la self, le condensateur. C'est le schéma de M04 sections 2 à 4.</td>
+<td>NON VISIONNÉE PAR L'ÉQUIPE</td>
+</tr>
+</tbody>
+</table>
+<h2>M05 - DIAGNOSTIC À FROID</h2>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Titre exact</th>
+<th>Chaîne</th>
+<th>Date</th>
+<th>Langue</th>
+<th>Lien</th>
+<th>Ce qu'on doit y voir</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>Graphic Card Step By Step Fault Finding Guide. How to Diagnose a Faulty GPU Using Basic Equipment</td>
+<td>non indiquée</td>
+<td>non trouvée</td>
+<td>EN ANGLAIS</td>
+<td><a href="https://www.youtube.com/watch?v=2Yz7HfzggYc">youtube.com/watch?v=2Yz7HfzggYc</a></td>
+<td>Contrôle visuel, puis mesures de résistance au multimètre qui révèlent une panne courante. C'est l'ordre de A01 (M05 section 2). [!] ATTENTION : si la vidéo passe à des mesures carte alimentée, arrête-la là ; à l'atelier, le diagnostic à froid se fait carte débranchée.</td>
+<td>NON VISIONNÉE PAR L'ÉQUIPE</td>
+</tr>
+</tbody>
+</table>
+<h2>M09 - THERMIQUE ET MÉCANIQUE</h2>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Titre exact</th>
+<th>Chaîne</th>
+<th>Date</th>
+<th>Langue</th>
+<th>Lien</th>
+<th>Ce qu'on doit y voir</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>Tuto rénovation carte graphique - (pate, pad thermique, nettoyage)</td>
+<td>non indiquée</td>
+<td>non trouvée</td>
+<td>FR</td>
+<td><a href="https://www.youtube.com/watch?v=vE2rR61LkFg">youtube.com/watch?v=vE2rR61LkFg</a></td>
+<td>Démontage, nettoyage, pâte, pads, remontage, avec chapitres. Vérifie trois points du cours : pâte sur la puce seule, pads de même épaisseur, ventilateurs débranchés par le connecteur. [!] ATTENTION : si la carte est retournée radiateur en l'air, ou si l'on frotte autour de la puce, c'est contraire à M09 section 6. [!] ATTENTION : alcool isopropylique = inflammable, pièce aérée, loin du fer et de toute flamme (M01).</td>
+<td>NON VISIONNÉE PAR L'ÉQUIPE</td>
+</tr>
+</tbody>
+</table>
+<h2>M10 ET M11 - SOUDURE</h2>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Titre exact</th>
+<th>Chaîne</th>
+<th>Date</th>
+<th>Langue</th>
+<th>Lien</th>
+<th>Ce qu'on doit y voir</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>EB_#3 Introduction au Fer à Souder</td>
+<td>Électro-Bidouilleur (série « EB_ »)</td>
+<td>non trouvée</td>
+<td>FR</td>
+<td><a href="https://www.youtube.com/watch?v=k3DVBm4c2LE">youtube.com/watch?v=k3DVBm4c2LE</a></td>
+<td>Choisir un fer pour l'électronique, s'en servir, accessoires utiles (M10 section 4). [!] ATTENTION : si la vidéo soude sans aspiration des fumées, c'est un écart : à l'atelier, aucune soudure sans aspiration (M10 section 12).</td>
+<td>NON VISIONNÉE PAR L'ÉQUIPE</td>
+</tr>
+<tr>
+<td>9</td>
+<td>EB_#102 Mes Techniques de Soudure de Composants à Montage en Surface</td>
+<td>Électro-Bidouilleur</td>
+<td>non trouvée</td>
+<td>FR</td>
+<td><a href="https://www.youtube.com/watch?v=39UqbbNPkoU">youtube.com/watch?v=39UqbbNPkoU</a></td>
+<td>Les techniques de soudure des petits composants posés en surface (CMS, M11 section 1). [!] ATTENTION : même règle d'aspiration ; air chaud et flux = fumées.</td>
+<td>NON VISIONNÉE PAR L'ÉQUIPE</td>
+</tr>
+<tr>
+<td>10</td>
+<td>EVGA RTX 3090 Blown DrMOS Repair</td>
+<td>non indiquée</td>
+<td>non trouvée</td>
+<td>EN ANGLAIS</td>
+<td><a href="https://www.youtube.com/watch?v=HCRa9VxYDeM">youtube.com/watch?v=HCRa9VxYDeM</a></td>
+<td>Une vraie réparation : un étage DrMOS grillé, trouvé à la caméra thermique, puis remplacé à l'air chaud (M04 section 5, M11 section 8). [!] ATTENTION : trouver la pièce à la caméra demande une carte alimentée ou une injection : interdit avant G3-05 ; changer un DrMOS = niveau 5 (G5-02). Tu regardes, tu ne refais pas. [!] Air chaud = aspiration des fumées obligatoire (M11).</td>
+<td>NON VISIONNÉE PAR L'ÉQUIPE</td>
+</tr>
+</tbody>
+</table>
+<h2>M12 - PRISES D'ALIMENTATION</h2>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Titre exact</th>
+<th>Chaîne</th>
+<th>Date</th>
+<th>Langue</th>
+<th>Lien</th>
+<th>Ce qu'on doit y voir</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11</td>
+<td>RTX 4090 Burnt Power Connector? Here's How We Fix It (12VHPWR Repair)</td>
+<td>non indiquée</td>
+<td>non trouvée</td>
+<td>EN ANGLAIS</td>
+<td><a href="https://www.youtube.com/watch?v=yT93VQqMQPU">youtube.com/watch?v=yT93VQqMQPU</a></td>
+<td>Le remplacement d'une prise 16 broches (12VHPWR) brûlée. Regarde l'état de la prise avant (M12 section 9 : brunie ou fondue ?). [!] ATTENTION : refaire cette prise = niveau 5 (G5-06), gros plans de cuivre, aspiration obligatoire.</td>
+<td>NON VISIONNÉE PAR L'ÉQUIPE</td>
+</tr>
+</tbody>
+</table>
+<h2>M14 ET M15 - PANNES CLASSIQUES, ET DEUX ÉCHECS</h2>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Titre exact</th>
+<th>Chaîne</th>
+<th>Date</th>
+<th>Langue</th>
+<th>Lien</th>
+<th>Ce qu'on doit y voir</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>Gigabyte RTX 3080 graphics card Repair [FAILED DIY attemp] #nvidia #gpurepair</td>
+<td>KrisFix, d'après la description (lien krisfix.de) relevée le 19/12 ; non confirmé par la recherche du 20/12</td>
+<td>non trouvée</td>
+<td>EN ANGLAIS</td>
+<td><a href="https://www.youtube.com/watch?v=v-miewzRoMY">youtube.com/watch?v=v-miewzRoMY</a></td>
+<td>ÉCHEC D'AMATEUR : une RTX 3080 arrivée après une tentative de réparation maison ratée. Note ce que l'amateur a cassé : ce sont les erreurs que les modules M09 à M11 t'apprennent à éviter.</td>
+<td>NON VISIONNÉE PAR L'ÉQUIPE</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Radeon 6800XT Teardown &amp; Repair Attempt (Some mistakes are made)</td>
+<td>non indiquée</td>
+<td>non trouvée</td>
+<td>EN ANGLAIS</td>
+<td><a href="https://www.youtube.com/watch?v=kOFQ8kGDFP0">youtube.com/watch?v=kOFQ8kGDFP0</a></td>
+<td>ERREURS : une tentative de réparation où l'auteur reconnaît lui-même des fautes. Pour chaque faute, dis quelle règle du cours l'aurait évitée. [!] ATTENTION : pratiques de l'auteur non vérifiées ; en cas d'écart, le cours prime.</td>
+<td>NON VISIONNÉE PAR L'ÉQUIPE</td>
+</tr>
+</tbody>
+</table>
+<h2>M16 - DÉCIDER</h2>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Titre exact</th>
+<th>Chaîne</th>
+<th>Date</th>
+<th>Langue</th>
+<th>Lien</th>
+<th>Ce qu'on doit y voir</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>CE QUI A ÉTÉ LAISSÉ DE CÔTÉ</h2>
+<ul>
+<li>Le reste de la liste du 19/12 (sécurité M01, multimètre M03, injection M06, logiciels M07, mémoire M08, BIOS M13...) : gardé par l'équipe, à demander après l'examen blanc (S16) si un module reste flou.</li>
+<li>Les vidéos proches des sujets réservés à l'examen blanc : écartées, sans les nommer.</li>
+<li>Aucune chaîne française de réparation de cartes graphiques au niveau des composants n'a été trouvée : les 5 vidéos en français (lignes 3, 5, 7, 8, 9) sont de l'électronique générale ou de l'entretien.</li>
+</ul><p class='pied'>École de réparation, construit le 22/12/2026. Fichier autonome : aucune connexion nécessaire.</p></main><script src='appli.js'></script></body></html>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 834" width="100%" role="img" aria-labelledby="t d" font-family="system-ui, 'Segoe UI', sans-serif">
+<title id="t">Coupe : préchauffeur dessous, buse dessus, ruban sur les voisins</title>
+<desc id="d">Coupe d'une carte pendant un retrait : buse d'air chaud au-dessus de la pièce, buse d'aspiration à quelques centimètres de la zone, ruban polyimide sur les voisins, plans de cuivre, préchauffeur en dessous sur le tapis silicone.</desc>
+<defs><marker id="ahaab0bb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#aab0bb"/></marker><marker id="asaab0bb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#aab0bb"/></marker><marker id="ahe05a4f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e05a4f"/></marker><marker id="ase05a4f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e05a4f"/></marker><marker id="ahe0a800" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0a800"/></marker><marker id="ase0a800" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0a800"/></marker></defs>
+<rect x="0" y="0" width="960" height="834" rx="16" fill="#1c1f25"/>
+<text x="30" y="46" font-size="25" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="30" dy="0">PRÉCHAUFFEUR DESSOUS, BUSE DESSUS</tspan></text>
+<text x="30" y="76" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Coupe d'une carte pendant un retrait, proportions fausses (M11, section 4).</tspan></text>
+<path d="M450,110 L510,110 L498,200 L462,200 Z" fill="#4a4f58" stroke="#c9ced6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="530" y="140" font-size="16" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="530" dy="0">buse d'air chaud</tspan></text>
+<path d="M468,206 L468,256" fill="none" stroke="#e05a4f" stroke-width="3" marker-end="url(#ahe05a4f)" stroke-linejoin="round"/>
+<path d="M480,206 L480,256" fill="none" stroke="#e05a4f" stroke-width="3" marker-end="url(#ahe05a4f)" stroke-linejoin="round"/>
+<path d="M492,206 L492,256" fill="none" stroke="#e05a4f" stroke-width="3" marker-end="url(#ahe05a4f)" stroke-linejoin="round"/>
+<line x1="560" y1="200" x2="560" y2="268" stroke="#6b7280" stroke-width="1" stroke-linecap="round"/>
+<line x1="552" y1="200" x2="568" y2="200" stroke="#6b7280" stroke-width="1" stroke-linecap="round"/>
+<line x1="552" y1="268" x2="568" y2="268" stroke="#6b7280" stroke-width="1" stroke-linecap="round"/>
+<text x="576" y="240" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="576" dy="0">8 à 10 mm (JBC)</tspan></text>
+<rect x="60" y="290" width="840" height="50" rx="2" fill="#2f4a3a" stroke="#c9ced6" stroke-width="2"/>
+<line x1="64" y1="302" x2="896" y2="302" stroke="#c8873a" stroke-width="2" stroke-dasharray="10 4" stroke-linecap="round"/>
+<line x1="64" y1="314" x2="896" y2="314" stroke="#c8873a" stroke-width="2" stroke-dasharray="10 4" stroke-linecap="round"/>
+<line x1="64" y1="326" x2="896" y2="326" stroke="#c8873a" stroke-width="2" stroke-dasharray="10 4" stroke-linecap="round"/>
+<text x="70" y="366" font-size="16" fill="#c8873a" text-anchor="start"><tspan x="70" dy="0">plans de cuivre dans la carte : ils aspirent la chaleur</tspan></text>
+<rect x="445" y="268" width="70" height="22" rx="2" fill="#6b7280" stroke="#c9ced6" stroke-width="1"/>
+<text x="480" y="284" font-size="13" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="480" dy="0">PIÈCE</tspan></text>
+<rect x="130" y="278" width="36" height="12" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="122" y="268" width="52" height="8" rx="1" fill="#c08a2a" stroke="#e0a800" stroke-width="1"/>
+<rect x="220" y="278" width="36" height="12" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="212" y="268" width="52" height="8" rx="1" fill="#c08a2a" stroke="#e0a800" stroke-width="1"/>
+<rect x="640" y="278" width="36" height="12" rx="1" fill="#4a4f58" stroke="#aab0bb" stroke-width="1"/>
+<rect x="632" y="268" width="52" height="8" rx="1" fill="#c08a2a" stroke="#e0a800" stroke-width="1"/>
+<rect x="760" y="252" width="100" height="38" rx="3" fill="#3a3f48" stroke="#aab0bb" stroke-width="1"/>
+<rect x="752" y="244" width="116" height="8" rx="1" fill="#c08a2a" stroke="#e0a800" stroke-width="1"/>
+<text x="810" y="236" font-size="15" fill="#e6e8ec" text-anchor="middle"><tspan x="810" dy="0">connecteur plastique</tspan></text>
+<text x="60" y="236" font-size="16" fill="#e0a800" text-anchor="start"><tspan x="60" dy="0">ruban polyimide sur les</tspan><tspan x="60" dy="20.0">petits voisins (0402)</tspan></text>
+<line x1="150" y1="248" x2="150" y2="264" stroke="#e0a800" stroke-width="1" stroke-linecap="round"/>
+<path d="M300,100 L372,196" fill="none" stroke="#3fbf7f" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M360,190 L392,178 L404,214 L380,226 Z" fill="#24382e" stroke="#3fbf7f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M440,258 L404,230" fill="none" stroke="#aab0bb" stroke-width="2" marker-end="url(#ahaab0bb)" stroke-linejoin="round"/>
+<text x="90" y="138" font-size="16" fill="#3fbf7f" text-anchor="start" font-weight="700"><tspan x="90" dy="0">buse d'aspiration</tspan><tspan x="90" dy="20.0">HEPA, en marche</tspan></text>
+<path d="M150,470 L150,386" fill="none" stroke="#e0a800" stroke-width="2" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<path d="M220,470 L220,386" fill="none" stroke="#e0a800" stroke-width="2" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<path d="M290,470 L290,386" fill="none" stroke="#e0a800" stroke-width="2" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<path d="M360,470 L360,386" fill="none" stroke="#e0a800" stroke-width="2" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<path d="M430,470 L430,386" fill="none" stroke="#e0a800" stroke-width="2" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<path d="M500,470 L500,386" fill="none" stroke="#e0a800" stroke-width="2" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<path d="M570,470 L570,386" fill="none" stroke="#e0a800" stroke-width="2" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<path d="M640,470 L640,386" fill="none" stroke="#e0a800" stroke-width="2" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<path d="M710,470 L710,386" fill="none" stroke="#e0a800" stroke-width="2" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<path d="M780,470 L780,386" fill="none" stroke="#e0a800" stroke-width="2" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<rect x="120" y="478" width="720" height="44" rx="6" fill="#3a3220" stroke="#e0a800" stroke-width="2"/>
+<text x="480" y="506" font-size="17" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="480" dy="0">PRÉCHAUFFEUR</tspan></text>
+<rect x="80" y="522" width="800" height="18" rx="3" fill="#4a3f3a" stroke="#6b7280" stroke-width="1"/>
+<text x="480" y="560" font-size="15" fill="#aab0bb" text-anchor="middle"><tspan x="480" dy="0">tapis silicone</tspan></text>
+<text x="60" y="596" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="60" dy="0">Air ou plaque chaude par DESSOUS. Carte JAMAIS posée dessus si la notice</tspan><tspan x="60" dy="20.8">demande un écart (Hakko FR-830 : plus de 10 mm).</tspan></text>
+<text x="60" y="652" font-size="16" fill="#3fbf7f" text-anchor="start"><tspan x="60" dy="0">AUCUNE CHAUFFE SANS ASPIRATION : aspiration à filtre HEPA en marche, buse d'aspiration à quelques</tspan><tspan x="60" dy="20.8">centimètres de la zone chauffée. Fenêtre entrouverte en plus, jamais à la place (M11, encadré du haut).</tspan></text>
+<rect x="30" y="700" width="900" height="40" rx="8" fill="#20242b" stroke="#6b7280" stroke-width="1"/>
+<text x="46" y="726" font-size="16" fill="#e6e8ec" text-anchor="start"><tspan x="46" dy="0">Chaleur douce par-dessous, chaleur ciblée par-dessus, ruban sur les voisins (AVIS du module).</tspan></text>
+<line x1="30" y1="776" x2="930" y2="776" stroke="#3a3f4a" stroke-width="1" stroke-linecap="round"/>
+<text x="30" y="798" font-size="14" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Schéma de l'équipe, pas à l'échelle. Sources : M11 encadré du haut (aspiration), section 4 (schéma texte ;</tspan><tspan x="30" dy="18.2">8 à 10 mm : JBC ; écart : notice Hakko FR-830) et section 5 (ruban).</tspan></text>
+</svg>

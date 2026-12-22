@@ -1,0 +1,598 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>M05 DIAGNOSTIC A FROID</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;color:#e6e8ec;background:#111316}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;margin:.3em 0 .2em}
+h2{font-size:1.1em;margin:1.2em 0 .4em;letter-spacing:.02em}
+.meta{font-size:.85em;color:#9aa1ad}
+.carte{background:#1c1f25;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.donne{border-left:5px solid #5b8def}
+.q{font-weight:600;margin:.6em 0 .3em}
+.rep{display:none;background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;margin:6px 0;border-radius:6px}
+.rep.vu{display:block}
+button{font:inherit;font-size:.95em;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5b8def;background:#1c1f25;color:#8fb2f5;cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+button.suite{background:#3d6fd6;color:#fff}
+.cache{display:none}
+.danger{background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+.note{background:#2e2712;border-left:5px solid #e0a800;padding:8px 10px;border-radius:6px;margin:10px 0}
+ul{padding-left:1.2em}
+a{color:#8fb2f5;word-break:break-all}
+.pied{font-size:.8em;color:#8a909b;margin-top:24px}
+.prog{font-size:.85em;color:#9aa1ad}
+.choix button{display:block;width:100%;text-align:left;margin:6px 0}
+.choix button.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.choix button.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+textarea.saisie{width:100%;min-height:64px;font:inherit;font-size:.95em;padding:8px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.verdict{display:none;padding:8px 10px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.juste{display:block;background:#16291f;border-left:5px solid #2e8b57;color:#bfe8cf}
+.verdict.faux{display:block;background:#33191a;border-left:5px solid #c0392b;color:#f3c1bb}
+.verdict .fin{font-weight:400;font-size:.9em}
+.corriger{font-size:.8em;padding:5px 9px;border-color:#5a606b;color:#9aa1ad}
+.barre{position:sticky;top:0;z-index:5;background:#0b0c0e;border-bottom:1px solid #2a2e35;padding:8px 14px;font-size:.92em}
+.barre b{color:#fff}
+.barre button{font-size:.85em;padding:5px 10px}
+.alerte{display:none;background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+
+table{border-collapse:collapse;width:100%;font-size:.9em;display:block;overflow-x:auto}
+th,td{border:1px solid #3a3f48;padding:5px 7px;vertical-align:top}
+th{background:#252a33}
+pre{background:#1c1f25;border:1px solid #3a3f48;padding:8px;overflow-x:auto;font-size:.8em;line-height:1.25}
+code{font-size:.9em}
+blockquote{margin:10px 0;padding:8px 10px;background:#33191a;border-left:5px solid #c0392b;border-radius:6px}
+img{max-width:100%;height:auto;border-radius:6px}
+.img-q{text-align:center;margin:6px 0}.img-q img{max-height:60vh;background:#0b0c0e}
+@media (max-width:700px){.img-q img{max-height:none}}
+.nav-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:12px 0}
+.nav-ctrl a{flex:1 1 140px;padding:12px;border:1px solid #3a3f48;border-radius:8px;background:#252a33;text-align:center;text-decoration:none}
+.nav-ctrl a.suiv{font-weight:bold;border-color:#8fb7ff}
+
+.mot{border-bottom:1px dotted #8fb2f5;cursor:pointer;border-radius:2px}
+.mot:hover,.mot:focus{background:#1f2b44;outline:none}
+.bande{background:#16202f;border-left:5px solid #5b8def;border-radius:8px;padding:8px 10px;margin:10px 0 14px}
+.bande div{margin-top:4px}
+.bande summary{cursor:pointer;padding:2px 0;list-style-position:outside}
+.bande details p.meta{margin:.3em 0 0}
+@media (max-width:700px){.fen figure img{max-height:none}}
+.bande button.piece{font-size:.85em;padding:6px 10px;margin:3px 4px 3px 0}
+.voile{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;
+ padding:10px;overflow-y:auto}
+.voile[hidden]{display:none}
+.fen{background:#1c1f25;border:1px solid #3a3f48;border-radius:12px;max-width:600px;width:100%;min-width:0;overflow-wrap:anywhere;margin:auto 0;padding:12px 14px;
+ box-shadow:0 4px 24px rgba(0,0,0,.7)}
+.fen h2{margin:.1em 0 .1em;font-size:1.2em}
+.fen .en{color:#9aa1ad;font-size:.85em;font-weight:400}
+.fen .def{font-size:1.02em;margin:.3em 0 .6em}
+.fen figure{margin:8px 0;text-align:center}
+.fen figure img{max-width:100%;max-height:52vh;background:#0b0c0e;border-radius:8px}
+.fen figcaption{font-size:.8em;color:#9aa1ad;text-align:left;margin-top:4px}
+.fen dl{margin:6px 0}.fen dt{font-weight:700;color:#8fb2f5;font-size:.88em;margin-top:6px}.fen dd{margin:0 0 2px}
+.fen .manque{font-size:.85em;color:#9aa1ad;font-style:italic}
+.fen .fermer{display:block;width:100%;text-align:center;margin-top:10px;font-weight:700;padding:11px;position:sticky;bottom:0;
+ background:#1c1f25;box-shadow:0 -6px 10px #1c1f25}
+@media (max-width:520px){.bande button.piece{font-size:.8em;padding:4px 8px;margin:2px 3px 2px 0}.voile{padding:6px}}
+</style><link rel='manifest' href='../manifest.webmanifest'><meta name='theme-color' content='#0b0c0e'><link rel='icon' href='../icons/icon-192.png'><link rel='apple-touch-icon' href='../icons/icon-192.png'><meta name='mobile-web-app-capable' content='yes'></head><body><main><p class='meta'><a href='../CONTROLES/index.html'>Retour</a></p><h1>M05 - DIAGNOSTIC À FROID</h1><nav id='bande-pieces' class='bande'><details><summary><b>LES PIÈCES DE CE MODULE</b> <span class='meta'>(14 pièces : touche pour déplier ou replier)</span></summary><p class='meta'>Touche une pièce pour la voir ; dans le texte, les mots soulignés en pointillé s'ouvrent aussi.</p><div><button class='piece' data-p='peigne_pcie'>peigne PCIe</button><button class='piece' data-p='self'>self</button><button class='piece' data-p='sorties_video'>sorties vidéo</button><button class='piece' data-p='equerre'>équerre</button><button class='piece' data-p='radiateur'>radiateur</button><button class='piece' data-p='pate'>pâte thermique</button><button class='piece' data-p='plaque_arriere'>plaque arrière</button><button class='piece' data-p='ventilateur'>ventilateur</button><button class='piece' data-p='mosfet'>MOSFET</button><button class='piece' data-p='condensateur_polymere'>condensateur polymère</button><button class='piece' data-p='fusible'>fusible</button><button class='piece' data-p='puce_graphique'>puce graphique</button><button class='piece' data-p='phase'>phase</button><button class='piece' data-p='controleur'>contrôleur</button></div></details></nav><script>(function(){var d=document.querySelector('#bande-pieces details');if(d&&window.matchMedia&&matchMedia('(min-width:701px)').matches)d.open=true;})();</script>
+<p>Semaine S5, du 01/02 au 07/02/2027. Environ 5 h (ESTIMATION, PROGRAMME section 3). Rédigé le 17/12/2026 d'après un document de travail de l’atelier, l'arbre A01 (<code>A01_pas_d_image.toml</code>), <code>rails_depart.toml</code>, un document de travail de l’atelier (sections 2.4 et 3.1) et <code>BANC_TEST.html</code> (procédure, étape 3).</p>
+<p>Étiquettes : <strong>FAIT</strong> (source donnée), <strong>ESTIMATION</strong> (calcul montré), <strong>AVIS</strong>, <strong>HYPOTHÈSE</strong>. <code>REPÈRE</code> = plage de départ de <code>rails_depart.toml</code>, écrite par l'équipe comme « hypothèse de départ, à corriger avec les premières cartes mesurées » (FAIT, en-tête du fichier). Ces plages viennent d'<strong>une seule page générique</strong> (PNW Computers, SOURCES S20, fiabilité B-) : <strong>ce ne sont pas des valeurs de fabricant</strong>.</p>
+<p>Ce module prolonge la section 7 de M03 (la résistance à la masse). Il ne la recopie pas : relis-la avant de commencer.</p>
+<h2>À RETENIR</h2>
+<ul>
+<li>Le diagnostic à froid répond à UNE question : <strong>cette carte peut-elle aller sur le banc, oui ou non ?</strong> Il ne dit pas si elle marche.</li>
+<li>On suit <strong>l'ordre de A01</strong>, sans sauter d'étape : regarder, nettoyer, attendre, vérifier le multimètre, mesurer les pointes, vérifier la masse, puis les prises, le <span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>peigne</span>, les <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>selfs</span>.</li>
+<li>Une valeur se juge <strong>pour son rail</strong>. 1 ohm sur le cœur peut être normal ; 1 ohm sur le 12 V est un court.</li>
+<li>La seule vraie référence est <strong>une carte saine du même modèle</strong>, mesurée au même point avec le même multimètre. Les REPÈRES ne servent qu'en attendant.</li>
+<li><strong>Court sur le 12 V ou sur le peigne : la carte ne va JAMAIS sur le banc.</strong></li>
+<li>Chaque règle a sa raison. Si tu ne sais pas dire le « pourquoi », tu ne connais pas encore la règle.</li>
+</ul>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - Mesure en ohm seulement carte DÉBRANCHÉE depuis au moins une minute (A01 c03). Pourquoi : les condensateurs de la carte gardent un peu de charge après le débranchement ; en mode ohm, le multimètre envoie son propre petit courant, et une charge restante fausse la lecture et peut abîmer l'appareil (M03, section 5). Une carte qui montre un court ne se branche JAMAIS « pour voir ». Pourquoi : sous 12 V, un court de 0,4 ohm laisserait passer environ 30 A et chaufferait de 360 W (ESTIMATION : 12 / 0,4 = 30 A ; 12 x 30 = 360 W) : de quoi brûler une pièce, une piste ou la prise en quelques secondes, et abîmer le banc.</p>
+</blockquote>
+<h2>PLAN DE LA SEMAINE</h2>
+<table>
+<thead>
+<tr>
+<th>Séance</th>
+<th>Durée</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. COURS</td>
+<td>1 h 30</td>
+<td>Sections 1 à 8.</td>
+</tr>
+<tr>
+<td>B. EXERCICE</td>
+<td>2 h</td>
+<td>Section 10 : six relevés à classer, A01 sur papier deux fois, une ligne de fiche, l'échelle des résistances.</td>
+</tr>
+<tr>
+<td>C. CAS ET CONTRÔLE</td>
+<td>1 h 30</td>
+<td>Examen C12 PUIS cas C12 (section 11), puis le contrôle la page de questions M05.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. CE QUE VEUT DIRE « À FROID »</h2>
+<p><strong>Diagnostic à froid</strong> : toutes les mesures se font <strong>carte débranchée</strong>, au multimètre, en <strong>ohm</strong> (et parfois en mode diode). Aucune alimentation, aucun banc.</p>
+<p>Pourquoi on commence par là (AVIS) : c'est le seul diagnostic qui <strong>ne peut rien casser</strong>. Une carte en court qu'on branche peut perdre une pièce de plus, sa prise, ou la puce elle-même. Une carte qu'on mesure à froid ne perd rien.</p>
+<p>Ce que le froid ne voit PAS (AVIS) : une pièce qui ne s'allume pas, un signal absent, une mémoire qui fait des erreurs, un BIOS abîmé. Des rails « normaux à froid » ne veulent pas dire « carte saine ». C'est la leçon du cas C12 (section 11).</p>
+<h2>2. L'ORDRE DE A01, ÉTAPE PAR ÉTAPE (c00 À c14)</h2>
+<p>A01 est l'arbre « La carte ne donne pas d'image » du PARCOURS (FAIT, <code>l’arbre A01</code>, statut PILOTE). Ce module en couvre la partie à froid, c00 à c14. La suite (c15 à c23 : banc, détection, pilote, sorties, mémoire) relève de M07.</p>
+<p>Garde R1 sous les yeux : ses six points sont ceux de l'arbre.</p>
+<p><a href="../VISUELS/ECOLE_R1_circuit_zones_points_de_mesure.png" target="_blank"><picture><source media='(max-width:700px)' srcset='../VISUELS/ETROIT/ECOLE_R1_circuit_zones_points_de_mesure.png'><img alt="R1 : zones et points de mesure" src="../VISUELS/ECOLE_R1_circuit_zones_points_de_mesure.png" /></picture></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>Points de R1 (FAIT, un document de travail de l’atelier ; emplacements représentatifs sur la carte d'école) et étape de A01 correspondante : <strong>1</strong> masse, blindage d'une <span class='mot' role='button' tabindex='0' data-p='sorties_video' title='Voir : sorties vidéo'>sortie vidéo</span> (c06) ; <strong>2</strong> le 12 V à la prise (c07) ; <strong>3</strong> une <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span> du cœur (c13) ; <strong>4</strong> la self de la mémoire (c13) ; <strong>5</strong> le 12 V du <span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>peigne</span>, contacts 1 à 3 (c09, À VÉRIFIER) ; <strong>6</strong> le 3,3 V du peigne, A9 et A10 (c10, À VÉRIFIER). La pointe noire reste sur 1 pour toutes les mesures.</p>
+<p>Pour chaque étape : ce que dit A01 (FAIT, fichier), puis <strong>Pourquoi</strong> (la raison de l'étape).</p>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Ce que dit A01</th>
+<th>Si ça ne va pas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>c00</strong> Savoir d'où vient la carte</td>
+<td>La carte est-elle déjà sur le banc, vue par le système (GPU-Z ou lspci) ?</td>
+<td>Oui : on saute directement à c20 (sorties).</td>
+</tr>
+<tr>
+<td><strong>c01</strong> Regarder à la loupe</td>
+<td>Deux faces, la prise broche par broche, l'odeur. Rien de noir, brun, fondu, arraché, fendu, pas de vert-de-gris. Une huile claire qui suinte des pads est courante et sans gravité.</td>
+<td>Brûlé, fondu, arraché, corrodé : on ne branche pas, arbre A10.</td>
+</tr>
+<tr>
+<td><strong>c02</strong> Nettoyer les contacts dorés</td>
+<td>Contacts du peigne ternes : coton à l'alcool isopropylique, 10 minutes de séchage. Bracelet au poignet, pas de doigts sur les contacts.</td>
+<td>Contact arraché ou rayé jusqu'au cuivre : problème P34, réparation de niveau 5, on note et on continue.</td>
+</tr>
+<tr>
+<td><strong>c03</strong> Attendre une minute</td>
+<td>Carte débranchée de tout depuis au moins 1 minute avant la première mesure en ohm.</td>
+<td>-</td>
+</tr>
+<tr>
+<td><strong>c04</strong> Vérifier prise et calibre</td>
+<td>Noir dans COM, rouge dans V-ohm, sélecteur sur ohm. Rien dans A ou mA.</td>
+<td>Piège P33.</td>
+</tr>
+<tr>
+<td><strong>c05</strong> Mesurer tes pointes</td>
+<td>Pointes l'une contre l'autre, noter la valeur : « c'est le zéro de tes mesures ».</td>
+<td>Piège P32.</td>
+</tr>
+<tr>
+<td><strong>c06</strong> Vérifier ta masse</td>
+<td>Noire sur une vis de l'<span class='mot' role='button' tabindex='0' data-p='equerre' title='Voir : équerre'>équerre</span>, rouge sur le blindage d'une prise HDMI ou DisplayPort : moins de 1 ohm (REPÈRE).</td>
+<td>Plus de 1 ohm : autre vis, ou le blindage comme masse, et on recommence c06.</td>
+</tr>
+<tr>
+<td><strong>c07</strong> Mesurer une prise d'alimentation</td>
+<td>Noire sur la masse, rouge sur chaque broche, une à une. Des broches à 0 (les masses), et au moins deux broches à la même valeur haute, au-dessus de 100 ohms, souvent en kohm (le 12 V).</td>
+<td>Toutes près de 0, ou le groupe le plus haut sous 100 ohms : <strong>c90</strong>, court sur l'entrée 12 V.</td>
+</tr>
+<tr>
+<td><strong>c08</strong> Prise suivante</td>
+<td>Reste-t-il une prise pas mesurée ?</td>
+<td>Oui : retour à c07.</td>
+</tr>
+<tr>
+<td><strong>c09</strong> Le 12 V du peigne</td>
+<td>Rouge sur les 3 premiers contacts de chaque face, côté équerre (A2, A3, B1, B2, B3) : même valeur haute, au-dessus de 100 ohms (À VÉRIFIER, brochage S29).</td>
+<td>Tous près de 0 : <strong>c91</strong>, court sur le peigne.</td>
+</tr>
+<tr>
+<td><strong>c10</strong> Le 3,3 V du peigne</td>
+<td>Face A, 9e et 10e contacts (A9, A10) : nettement au-dessus de 0, souvent en kohm (À VÉRIFIER).</td>
+<td>Près de 0 : <strong>c91</strong>.</td>
+</tr>
+<tr>
+<td><strong>c11</strong> Choisir de mesurer le cœur</td>
+<td>Les selfs du cœur et de la mémoire sont sous le <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span>. As-tu déjà fait G2-02 sur une carte morte ?</td>
+<td>Non : on passe au banc (c15), main sur l'interrupteur.</td>
+</tr>
+<tr>
+<td><strong>c12</strong> Démonter le radiateur</td>
+<td>G2-02 de b02 à b10, circuit composants vers le haut.</td>
+<td>-</td>
+</tr>
+<tr>
+<td><strong>c13</strong> Mesurer toutes les selfs</td>
+<td>Rouge sur la <strong>patte soudée</strong> de chaque grosse self. Groupe le plus bas (environ 0,2 à 3 ohms) = cœur ; petit groupe plus haut (environ 20 à 120 ohms) = mémoire. Photo obligatoire.</td>
+<td>Une self au niveau de tes pointes : <strong>c92</strong>, court probable. Au-dessus des plages : on note et on continue (c14), « ce n'est pas un court-circuit ».</td>
+</tr>
+<tr>
+<td><strong>c14</strong> Remonter entièrement</td>
+<td>G2-02 de b16 à b27 : <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span> neuve, câbles, vis en croix, <span class='mot' role='button' tabindex='0' data-p='plaque_arriere' title='Voir : plaque arrière'>plaque arrière</span>. <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>Ventilateurs</span> qui tournent à la main.</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>Fins de l'arbre à froid (FAIT, A01) :</p>
+<ul>
+<li><strong>c90</strong> « Court-circuit sur l'entrée 12 V » : ne jamais brancher ; le plus souvent un <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> de l'étage ou un <span class='mot' role='button' tabindex='0' data-p='condensateur_polymere' title='Voir : condensateur polymère'>condensateur d'entrée</span> en court (S20) ; carte mise de côté, suite G3-05.</li>
+<li><strong>c91</strong> « Court-circuit sur le peigne » : ne jamais brancher sur le banc, ce rail est alimenté par la carte mère du banc ; noter le rail et la valeur ; suite G3-05.</li>
+<li><strong>c92</strong> « Court-circuit probable sur une self » : ne pas brancher ; <strong>à confirmer sur une carte saine du même modèle avant toute conclusion</strong> ; remonter la carte et la mettre de côté ; suite G3-05.</li>
+</ul>
+<p><a href="../VISUELS/SCHEMA_M05_arbre_A01.svg" target="_blank"><img alt="A01 : LA CARTE NE DONNE PAS D'IMAGE" src="../VISUELS/SCHEMA_M05_arbre_A01.svg" /></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>L'arbre A01 en entier, en image (schéma de l'équipe, simplifié : étapes regroupées, pièges et variantes non dessinés ; source <code>A01_pas_d_image.toml</code>). La partie à froid, c00 à c14, est celle de cette semaine ; la suite, au banc, se fait en M07. Aucune mesure sous tension : l'arbre s'arrête à c98 (niveau 3).</p>
+<p>Les POURQUOI de chaque étape :</p>
+<ul>
+<li><strong>c00.</strong> Une carte déjà vue au banc a déjà été alimentée sans problème. Pourquoi on saute les mesures : elle n'a pas de court franc (sinon le banc se serait coupé), et le temps se passe mieux sur les sorties (A01, <code>si_non</code> de c00).</li>
+<li><strong>c01, regarder d'abord.</strong> Pourquoi : l'œil voit en 5 minutes ce que le multimètre ne voit pas (une prise fondue, une pièce arrachée), et une carte brûlée n'a rien à faire sur le banc (A10). Dans le cas C12, ce sont des pièces arrachées vues à l'œil qui ont mis le réparateur sur la piste.</li>
+<li><strong>c02, bracelet et pas de doigts.</strong> Pourquoi : une décharge électrostatique de ton corps peut griller une puce sans que tu la sentes (M01), et le gras des doigts salit les contacts que tu viens de nettoyer.</li>
+<li><strong>c02, dix minutes de séchage.</strong> Pourquoi : l'alcool isopropylique est très inflammable, liquide et vapeurs (M01, INRS FT 66, extrait de recherche) ; une carte encore mouillée ne reçoit ni courant ni pointe.</li>
+<li><strong>c03, une minute.</strong> Pourquoi : les condensateurs de la carte gardent un peu de charge ; mesurée en ohm, cette charge fausse la lecture et peut abîmer le multimètre.</li>
+<li><strong>c04, prise et calibre à chaque fois.</strong> Pourquoi : le cordon rouge resté dans la prise A est « la première cause de multimètre grillé » (A01 c04) ; en mode ampère, le multimètre est presque un fil (M03).</li>
+<li><strong>c05, le zéro des pointes.</strong> Pourquoi : les cordons font eux-mêmes quelques dixièmes d'ohm ; sur un cœur à 0,4 ohm, oublier 0,2 ohm de pointes double la valeur, et « oublier ce zéro fait prendre un cœur normal pour un court-circuit » (A01 c05).</li>
+<li><strong>c06, vérifier la masse.</strong> Pourquoi : une masse qui ne touche pas (vis peinte, oxydée) donne « ouvert » partout ; « une carte en court passerait pour saine » (A01 c06). C'est le piège le plus dangereux de l'arbre.</li>
+<li><strong>c07, broche par broche.</strong> Pourquoi : une seule broche 12 V différente des autres trahit une ligne ouverte (<span class='mot' role='button' tabindex='0' data-p='fusible' title='Voir : fusible'>fusible</span> fondu, comme dans le cas C01 vu en M04) ou un court localisé ; une mesure globale le cacherait.</li>
+<li><strong>c07, valeur qui monte.</strong> On attend qu'elle se stabilise (P31). Pourquoi : ce sont les condensateurs du rail qui se chargent avec le petit courant du multimètre ; la première valeur affichée n'est pas la vraie.</li>
+<li><strong>c07, prise 12 ou 16 broches : pointe posée, pas enfoncée.</strong> Pourquoi : une broche écartée fait ensuite un mauvais contact qui chauffe (A01 c07 ; M12).</li>
+<li><strong>c08, toutes les prises.</strong> Pourquoi : chaque prise peut avoir son propre fusible et sa propre ligne ; une prise saine ne dit rien de la voisine.</li>
+<li><strong>c09 et c10, le peigne.</strong> Pourquoi : sur le banc, ces rails sont alimentés par la <strong>carte mère du banc</strong> ; un court ici abîmerait la carte mère, pas seulement la carte testée (A01 c91).</li>
+<li><strong>c11, le choix du démontage.</strong> Pourquoi on se pose la question : un court sur le cœur ne se voit pas à l'entrée 12 V (A01 c11) ; mais démonter coûte une remise en pâte, et un démontage raté sur une carte de client coûte plus cher que le risque. Si tu ne démontes pas, tu vas au banc <strong>main sur l'interrupteur</strong>. Pourquoi : si un court du cœur existe, le banc se coupe ou sent le chaud dans la seconde, et ta main coupe avant que ça brûle.</li>
+<li><strong>c12 à c14, aucun courant tant que la carte n'est pas remontée.</strong> Pourquoi : une puce sans radiateur surchauffe en quelques secondes dès qu'elle reçoit du courant ; « surchauffe sans radiateur » est une des façons de tuer une puce (PROGRAMME S6, notion 8).</li>
+<li><strong>c13, la patte soudée, pas le dessus.</strong> Pourquoi : le dessus moulé d'une self ne conduit pas souvent (A01 c13) ; tu lirais OL et croirais à un rail coupé.</li>
+<li><strong>c13, photo obligatoire.</strong> Pourquoi : en mai, cette photo et ses valeurs commencent la fiche du modèle (section 8) ; sans photo, impossible de remesurer « au même point » la fois suivante.</li>
+</ul>
+<h2>3. LES VALEURS REPÈRES</h2>
+<p>Rappel de M03, section 7 : REPÈRES de <code>rails_depart.toml</code> (hypothèses de départ, source unique S20).</p>
+<table>
+<thead>
+<tr>
+<th>Rail</th>
+<th>Repère carte débranchée (ohm, à la masse)</th>
+<th>Ce qui est anormal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12 V d'entrée (prise ou <span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>peigne</span>)</td>
+<td>au moins 100, souvent en kohm</td>
+<td>sous 100 : court pour A01 (c90) ; près de 0 : court franc</td>
+</tr>
+<tr>
+<td>Cœur (NVVDD ; VDDC sur AMD)</td>
+<td>0,2 à 3</td>
+<td>au niveau des pointes : court probable (c92)</td>
+</tr>
+<tr>
+<td>Mémoire (FBVDD ; MVDD sur AMD)</td>
+<td>20 à 120</td>
+<td>hors plage : à comparer</td>
+</tr>
+<tr>
+<td>PEX</td>
+<td>10 à 80</td>
+<td>hors plage : à comparer</td>
+</tr>
+<tr>
+<td>1,8 V</td>
+<td>au moins 500</td>
+<td>en dessous : suspect</td>
+</tr>
+<tr>
+<td>Masse (c06)</td>
+<td>moins de 1</td>
+<td>au-dessus : la pointe noire n'est pas sur la masse</td>
+</tr>
+</tbody>
+</table>
+<p>G_tests 2.4 cite la même page (FAIT, pnw, source communautaire) et ajoute deux notes : la mémoire est « plus basse en GDDR6 qu'en GDDR5 », et « moins de 100 ohms = court-circuit majeur à l'entrée ».</p>
+<p>Règle : <strong>un REPÈRE n'est pas une norme.</strong> Pourquoi : il vient d'une seule page générique, sans modèle, sans auteur ni mesure montrée (SOURCES S20, fiabilité B-) ; une carte saine d'un modèle donné peut très bien sortir de la plage. Tant qu'aucune carte saine du modèle n'a été mesurée, une valeur hors plage se dit « à comparer », pas « en panne ».</p>
+<p>Tension du 3,3 V du peigne : aucune plage dans <code>rails_depart.toml</code>. A01 c10 dit seulement « nettement au-dessus de 0, souvent en kohm » (À VÉRIFIER).</p>
+<h2>4. POURQUOI LE CŒUR EST SI BAS</h2>
+<p>Le rail du cœur alimente la <span class='mot' role='button' tabindex='0' data-p='puce_graphique' title='Voir : puce graphique'>puce graphique</span> : des milliards de transistors branchés en parallèle, plus des dizaines de <span class='mot' role='button' tabindex='0' data-p='condensateur_polymere' title='Voir : condensateur polymère'>condensateurs de sortie</span>. Vu du multimètre, c'est un énorme chemin vers la masse. Sa résistance à froid est donc naturellement très basse (AVIS, explication de l'équipe ; PROGRAMME S5, notion 4).</p>
+<p>Ordre de grandeur (ESTIMATION sur un exemple <strong>inventé pour le calcul</strong>) : une puce qui consomme 200 W sous 1 V tire I = 200 / 1 = 200 A. La carte « se comporte » alors comme R = U / I = 1 / 200 = 0,005 ohm en fonctionnement. Le multimètre, à froid, ne mesure pas cette même chose (la puce n'est pas allumée), mais l'idée reste : <strong>un rail fait pour laisser passer des centaines d'ampères ne peut pas avoir des milliers d'ohms</strong>.</p>
+<p>À l'inverse, le 12 V d'entrée ne va pas directement à la masse : il s'arrête sur les <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> hauts de l'étage (des interrupteurs ouverts carte débranchée) et sur les condensateurs d'entrée. D'où ses centaines ou milliers d'ohms.</p>
+<p>Conséquence pour toi :</p>
+<ul>
+<li><strong>1 ohm sur le cœur</strong> : dans le repère (0,2 à 3). Pas forcément un court. On compare à une carte saine.</li>
+<li><strong>1 ohm sur le 12 V</strong> : 100 fois sous le repère. Court. On ne branche pas.</li>
+</ul>
+<p>Pourquoi un même nombre a deux sens : parce que ce qu'on juge, c'est l'écart <strong>à ce que ce rail fait d'habitude</strong>, pas le nombre seul.</p>
+<h2>5. LA COMPARAISON À UNE CARTE SAINE</h2>
+<p>C'est la seule vraie référence (PROGRAMME S5, notion 5 ; A01, variante « Valeurs de résistance » ; A01 c92). Trois conditions, chacune avec sa raison :</p>
+<ul>
+<li><strong>Même modèle</strong> (même référence de circuit, pas seulement même puce). Pourquoi : deux RTX 3070 de deux marques n'ont ni le même nombre de <span class='mot' role='button' tabindex='0' data-p='phase' title='Voir : phase'>phases</span> ni les mêmes condensateurs ; leurs valeurs à froid diffèrent.</li>
+<li><strong>Même point</strong> (la même <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span>, la même broche, photographiée). Pourquoi : deux selfs d'un même rail ne donnent pas toujours la même valeur au dixième, et une piste en plus ou en moins change la lecture.</li>
+<li><strong>Même multimètre</strong>, pointes soustraites. Pourquoi : deux appareils n'envoient pas le même courant de mesure et ne lisent pas les petites valeurs avec la même précision ; sur 0,3 ohm, l'écart entre deux appareils peut dépasser l'écart entre une carte saine et une carte en court (AVIS, non mesuré).</li>
+</ul>
+<p>Et si tu n'as pas de carte saine ? AVIS : deux recours, moins bons. a) Comparer les selfs d'un même rail entre elles sur la carte elle-même (une self très différente de ses sœurs est suspecte). b) Chercher une valeur publiée par un réparateur pour le même modèle, en la marquant comme source unique. En attendant, la carte reste « à comparer ».</p>
+<h2>6. LE COURT FRANC SUR LE 12 V : LA CARTE NE VA JAMAIS SUR LE BANC</h2>
+<p><strong>Court franc sur le 12 V</strong> : quelques ohms ou moins entre l'entrée 12 V et la masse (PROGRAMME S5, notion 6). A01 l'envoie à c90 (prise) ou c91 (<span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>peigne</span>). BANC_TEST, procédure étape 3 (FAIT) : « Arrêt : un rail proche de 0 ohm. Ne jamais brancher sur le banc : recherche de court-circuit à l'alimentation de labo. » L'arbre A13 (« le banc s'éteint dès qu'on branche la carte ») décrit ce qui arrive quand on l'oublie.</p>
+<p>Pourquoi jamais, avec le calcul (ESTIMATIONS, loi d'Ohm de M03) :</p>
+<table>
+<thead>
+<tr>
+<th>12 V à la masse</th>
+<th>Courant sous 12 V (I = 12 / R)</th>
+<th>Chaleur (P = 12 x 12 / R)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,4 ohm</td>
+<td>30 A</td>
+<td>360 W</td>
+</tr>
+<tr>
+<td>1 ohm</td>
+<td>12 A</td>
+<td>144 W</td>
+</tr>
+<tr>
+<td>3 ohms</td>
+<td>4 A</td>
+<td>48 W</td>
+</tr>
+<tr>
+<td>2 400 ohms (normal)</td>
+<td>0,005 A</td>
+<td>0,06 W</td>
+</tr>
+</tbody>
+</table>
+<p>AVIS : 360 W concentrés dans un petit <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> ou un condensateur, c'est une pièce qui brûle, une piste qui se vaporise, ou une prise qui fond. L'alimentation du banc se protège en général (BANC_TEST : « c'est elle qui coupe quand une carte en panne fait un court-circuit »), mais si le court passe par le peigne, c'est la carte mère du banc qui porte le courant.</p>
+<p>Ce qu'on fait à la place : on met la carte de côté et on cherche la pièce avec une alimentation de laboratoire limitée en courant (M06, guide G3-05 : rédigé le 21/12/2026, statut pilote, jamais suivi : aucun geste avant sa relecture, puis d'abord sur une carte morte). Cet hiver : rien.</p>
+<p>Ce que le court à l'entrée veut souvent dire : « le plus souvent un transistor (MOSFET) de l'étage d'alimentation ou un <span class='mot' role='button' tabindex='0' data-p='condensateur_polymere' title='Voir : condensateur polymère'>condensateur d'entrée</span> en court » (FAIT, A01 c90, d'après S20).</p>
+<h2>7. LE 12 V CONTRE LE CŒUR : 0 OHM, LE SIGNE GRAVE</h2>
+<p>Une mesure en plus, qui n'est pas dans A01 : la résistance <strong>entre l'entrée 12 V et la <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span> du cœur</strong> (pas entre un rail et la masse).</p>
+<ul>
+<li>FAIT (PNW Computers, cité par PROGRAMME S5 notion 7 et S4, <strong>source unique</strong>) : une valeur à <strong>0 ohm</strong> entre l'entrée 12 V et la self du cœur indique un <strong><span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET haut</span> mort en court</strong> ; la puce est alors <strong>probablement morte</strong>.</li>
+<li>FAIT (SOURCES S21, repair.wiki, extrait de recherche seulement, B-) : le cœur est trop bas à la masse pour être utile seul ; « le mesurer aussi contre le 12 V ».</li>
+<li>FAIT (G_tests 3.1, verdict) : « irréparable rentablement » quand le « 12 V a fuité dans le cœur ».</li>
+</ul>
+<p>Pourquoi c'est grave (AVIS, d'après M04) : le MOSFET haut est l'interrupteur entre le 12 V et la self. S'il est mort « fermé », le 12 V passe tout droit sur le rail du cœur, prévu pour environ 1 V (REPÈRE : 0,6 à 1,1 V au repos, <code>rails_depart.toml</code>). Si la carte a été allumée dans cet état, la puce a reçu douze fois sa tension. Le MOSFET se change ; la puce, souvent, ne se sauve pas.</p>
+<p>Comment (en mai, carte débranchée, <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> démonté) : une pointe sur une broche 12 V de la prise, l'autre sur la patte soudée d'une self du cœur, en ohm. Valeur normale attendue : <strong>NON DOCUMENTÉ DANS LA SOURCE</strong> ; HYPOTHÈSE de l'équipe : nettement au-dessus de la résistance du cœur à la masse, à relever sur la carte saine et à écrire dans la fiche du modèle.</p>
+<p>Règle : une carte à 0 ohm entre 12 V et cœur ne va pas au banc et part en « donneuse probable » jusqu'à preuve du contraire. Pourquoi : la brancher remettrait 12 V dans le cœur, et la source dit que la puce est probablement déjà morte ; le temps passé dessus a peu de chances de revenir (M15, G3-09).</p>
+<h2>8. LA FICHE DU MODÈLE (G3-04)</h2>
+<p><strong>Fiche du modèle</strong> : le tableau des valeurs d'une <strong>carte saine</strong>, point par point, rempli carte après carte (PROGRAMME S5, notion 8 ; PARCOURS G3-04 « Faire la fiche d'un modèle : valeurs relevées sur la première carte saine, photos, points de mesure » ; G3-04 rédigé le 21/12/2026, statut pilote, jamais suivi). BANC_TEST étape 3 compare les mesures à froid « au tableau de référence du modèle (à remplir carte après carte) ».</p>
+<p>Colonnes proposées (AVIS, d'après PROGRAMME S5 « rail, point, valeur, multimètre, date ») :</p>
+<table>
+<thead>
+<tr>
+<th>Modèle exact</th>
+<th>Carte (n° de série)</th>
+<th>Rail</th>
+<th>Point (photo)</th>
+<th>Pointes (ohm)</th>
+<th>Valeur brute (ohm)</th>
+<th>Valeur nette (ohm)</th>
+<th>Multimètre</th>
+<th>Date</th>
+<th>État de la carte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Pourquoi chaque colonne :</p>
+<ul>
+<li><strong>Modèle exact</strong> : une fiche ne vaut que pour un modèle (section 5).</li>
+<li><strong>N° de série et état</strong> : tu dois pouvoir dire « mesuré sur une carte qui a passé le test complet », sinon la valeur n'est pas une référence.</li>
+<li><strong>Point (photo)</strong> : remesurer exactement au même endroit.</li>
+<li><strong>Pointes, brute, nette</strong> : la valeur nette (brute moins pointes) est la seule comparable d'un jour à l'autre (P32).</li>
+<li><strong>Multimètre</strong> : deux appareils ne lisent pas pareil les petites valeurs.</li>
+<li><strong>Date</strong> : retrouver la mesure dans ton carnet, et voir si un appareil a dérivé.</li>
+</ul>
+<p>AVIS : la première carte saine de chaque modèle vaut de l'or. En mai, la carte BONNE de référence du banc est ta première fiche (PROGRAMME section 7, semaine Mai 3).</p>
+<h2>9. MOTS DU MODULE</h2>
+<p>diagnostic à froid - carte débranchée - arbre A01 - étape (c00 à c14) - fin de l'arbre (c90, c91, c92) - zéro des pointes - masse vérifiée - broche - <span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>peigne</span> - <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span> - patte soudée - repère - plage - valeur brute - valeur nette - carte saine - même modèle - fiche du modèle - court franc - court localisé - ligne ouverte - <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET haut</span> - 12 V contre cœur - donneuse - recherche de court.</p>
+<h2>10. EXERCICES (SANS OUTIL)</h2>
+<h3>EXERCICE 1 - SIX RELEVÉS À FROID (45 MIN)</h3>
+<p>Ces six relevés sont <strong>INVENTÉS POUR L'EXERCICE</strong> par l'équipe : aucun ne vient d'une vraie carte. Toutes les cartes sont débranchées depuis plus d'une minute, le multimètre est en ohm, cordons bien placés. Pour chacun, conclus <strong>« banc »</strong>, <strong>« à comparer à une carte saine »</strong> ou <strong>« recherche de court (M06) »</strong>, et donne <strong>la ligne de A01</strong> qui t'y mène.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pointes</th>
+<th>Masse (c06)</th>
+<th>Prises (c07)</th>
+<th><span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>Peigne</span> 12 V (c09)</th>
+<th>Peigne 3,3 V (c10)</th>
+<th><span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>Selfs</span> (c13)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-a</td>
+<td>0,2</td>
+<td>0,3</td>
+<td>12 V : 2 400 sur toutes les broches 12 V</td>
+<td>2 400</td>
+<td>850</td>
+<td>cœur 0,9 ; mémoire 48</td>
+</tr>
+<tr>
+<td>R-b</td>
+<td>0,2</td>
+<td>0,3</td>
+<td>12 V : 0,6 sur toutes les broches 12 V</td>
+<td>non mesuré</td>
+<td>non mesuré</td>
+<td>non mesuré</td>
+</tr>
+<tr>
+<td>R-c</td>
+<td>0,2</td>
+<td>0,2</td>
+<td>12 V : 3 100</td>
+<td>3 100</td>
+<td>1 200</td>
+<td>cœur : 0,25 sur toutes les selfs du cœur ; mémoire 60</td>
+</tr>
+<tr>
+<td>R-d</td>
+<td>0,2</td>
+<td>0,3</td>
+<td>12 V : 1 800</td>
+<td>1 800</td>
+<td>900</td>
+<td>cœur 1,1 ; mémoire 180</td>
+</tr>
+<tr>
+<td>R-e</td>
+<td>0,2</td>
+<td>0,3</td>
+<td>12 V : 2 600</td>
+<td>2 600</td>
+<td>0,8</td>
+<td>non mesuré</td>
+</tr>
+<tr>
+<td>R-f</td>
+<td>0,2</td>
+<td>0,2</td>
+<td>12 V : 2 200</td>
+<td>2 200</td>
+<td>700</td>
+<td>cœur : 0,35 sur toutes les selfs du cœur ; mémoire 55</td>
+</tr>
+</tbody>
+</table>
+<p>Corrigé (AVIS, repères de <code>rails_depart.toml</code>, valeurs nettes = brutes moins 0,2) :</p>
+<ul>
+<li><strong>R-a : banc.</strong> Masse bonne (c06), 12 V au-dessus de 100 (c07, c09), 3,3 V en kohm (c10), cœur net 0,7 et mémoire 48 dans les plages (c13). Chemin : c13 « groupes dans les plages » puis c14, c15.</li>
+<li><strong>R-b : recherche de court (M06).</strong> 12 V net 0,4 ohm : court franc. Chemin : c07 « toutes près de 0 » puis <strong>c90</strong>. On s'arrête là : rien d'autre n'est mesuré, la carte ne va jamais sur le banc.</li>
+<li><strong>R-c : à comparer à une carte saine.</strong> Cœur net 0,05 ohm, au niveau des pointes. Chemin : c13 « une self au niveau de tes pointes » puis <strong>c92</strong>, qui dit « à confirmer en mesurant la même self sur une carte saine du même modèle avant toute conclusion ». Ne pas brancher. Si la carte saine lit 0,7, c'est un court : recherche de court (M06).</li>
+<li><strong>R-d : banc</strong> (en notant la mémoire). Mémoire à 180, au-dessus de la plage 20 à 120. Chemin : c13 « valeurs au-dessus des plages » puis <strong>c14</strong> : « note et continue, ce n'est pas un court-circuit ». Pourquoi on peut quand même aller au banc : une valeur plus HAUTE que prévue ne fait pas passer un fort courant ; c'est une valeur basse qui brûle. À noter pour la fiche du modèle.</li>
+<li><strong>R-e : recherche de court (M06).</strong> 3,3 V du peigne à 0,6 ohm net. Chemin : c10 « près de 0 » puis <strong>c91</strong>. Jamais sur le banc : ce rail est alimenté par la carte mère du banc.</li>
+<li><strong>R-f : à comparer à une carte saine.</strong> Cœur net 0,15 ohm : sous le repère (0,2), mais pas au niveau des pointes. A01 n'a pas de case exacte pour ce cas : c'est précisément la variante « Valeurs de résistance » (la meilleure référence est une carte saine du même modèle) et la logique de c92. Ne pas brancher tant que la comparaison n'est pas faite. Pourquoi la prudence : brancher une carte dont le cœur est peut-être en court, c'est risquer la puce ; attendre une comparaison ne coûte que du temps.</li>
+</ul>
+<h3>EXERCICE 2 - A01 SUR PAPIER, DEUX FOIS (30 MIN)</h3>
+<p>Prends le tableau de la section 2. Écris le chemin, étape par étape, avec ce que tu vois à chaque étape.</p>
+<p>Relevé 1, « normal » (R-a ci-dessus, carte qui arrive, tu as déjà fait G2-02).
+Relevé 2, « 12 V à 0,4 ohm » (valeur nette, à la prise).</p>
+<p>Corrigé (AVIS) :</p>
+<ul>
+<li>Relevé 1 : c00 (non, elle arrive) - c01 (rien de brûlé) - c02 (contacts propres) - c03 (une minute) - c04 (COM, V-ohm, ohm) - c05 (0,2) - c06 (0,3 : masse bonne) - c07 (2 400 sur le 12 V) - c08 (toutes mesurées) - c09 (2 400) - c10 (850) - c11 (oui, je démonte) - c12 (<span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> démonté) - c13 (cœur 0,7 net, mémoire 48 : dans les plages ; photo) - c14 (remonté, <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span> neuve, <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span> qui tournent) - puis c15 (banc, M07).</li>
+<li>Relevé 2 : c00 - c01 - c02 - c03 - c04 - c05 (0,2) - c06 (masse bonne : sans ce contrôle, tu ne pourrais pas croire ta mesure) - c07 (0,4 ohm net sur le 12 V : sous 100) - <strong>c90, fin</strong>. Pas de c08 à c14 : la carte est déjà classée « court sur l'entrée 12 V ». Calcul du danger : 12 / 0,4 = 30 A, 360 W (ESTIMATION). Suite : G3-05 (M06), pas cet hiver.</li>
+</ul>
+<p>Question piège : dans le relevé 2, pourquoi ne pas démonter quand même pour mesurer le cœur ? AVIS : parce que ça ne changerait pas la décision (la carte ne va pas au banc), et que la recherche de court se fera de toute façon radiateur démonté, en M06. Un démontage de plus, c'est un risque de plus pour rien.</p>
+<h3>EXERCICE 3 - UNE LIGNE DE FICHE DE MODÈLE (15 MIN)</h3>
+<p>Situation <strong>inventée pour l'exercice</strong> : le 18/05/2027, tu mesures la carte bonne de référence du banc, numéro de série « EXEMPLE-0001 », qui a passé le test complet. Multimètre de l'atelier (appelle-le « MM1 »). Pointes : 0,2. Sur la self du cœur la plus proche de la prise (photo n° 3), l'écran se stabilise à 0,8.</p>
+<p>Remplis une ligne de la fiche de la section 8.</p>
+<p>Corrigé : Modèle exact (celui de la carte, écrit en entier) | EXEMPLE-0001 | Cœur | Self du cœur la plus proche de la prise, photo 3 | 0,2 | 0,8 | <strong>0,6</strong> | MM1 | 18/05/2027 | Saine, test complet passé.
+Erreurs fréquentes : oublier la valeur nette (0,8 - 0,2 = 0,6) ; écrire « RTX 4060 » au lieu du modèle exact du partenaire ; ne pas dire quel multimètre.</p>
+<h3>EXERCICE 4 - L'ÉCHELLE DES RÉSISTANCES (15 MIN)</h3>
+<p>Recopie ce schéma dans ton carnet, puis place dessus les six relevés de l'exercice 1 (valeurs nettes). L'échelle est <strong>par puissances de 10</strong> : chaque graduation vaut dix fois la précédente.</p>
+<pre><code> 0 ohm   0,1      1        10       100      1 k      10 k     OL
+   |------|--------|--------|--------|--------|--------|--------|
+   [=== COURT FRANC si c'est le 12 V, le 3,3 V ou le peigne ======]  &lt;- tout ce qui est sous 100 ohms sur le 12 V
+   [pointes]                                                          &lt;- le zéro de tes mesures (c05)
+          [== CŒUR NORMAL 0,2 à 3 ==]
+                            [= PEX 10 à 80 =]
+                              [= MÉMOIRE 20 à 120 =]
+                                       [=== 12 V NORMAL : 100 et plus, souvent kohm ===&gt;
+                                                  [== 1,8 V : 500 et plus ==&gt;
+                                                                       OL : rien de relié
+                                                                       (fusible ouvert ?
+                                                                       pointe mal posée ?
+                                                                       masse pas vérifiée ?)
+</code></pre>
+<p><a href="../VISUELS/SCHEMA_M05_echelle_resistances.svg" target="_blank"><img alt="L'ÉCHELLE DES RÉSISTANCES À LA MASSE" src="../VISUELS/SCHEMA_M05_echelle_resistances.svg" /></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>La même échelle en image (schéma de l'équipe ; plages = REPÈRES de <code>rails_depart.toml</code>, section 3, pas des normes). Les six relevés, c'est à toi de les placer, sur ta copie.</p>
+<p>Ce que le schéma montre (AVIS) : la zone du cœur normal est <strong>à l'intérieur</strong> de la zone « court franc » du 12 V. C'est tout le module en un dessin : la valeur seule ne suffit pas, il faut savoir quel rail on mesure.</p>
+<p>Placement des relevés (corrigé) : R-a cœur 0,7 (zone cœur normal), 12 V 2 400 (12 V normal) ; R-b 12 V 0,4 (court franc) ; R-c cœur 0,05 (au niveau des pointes) ; R-d mémoire 180 (juste au-dessus de la zone mémoire) ; R-e 3,3 V 0,6 (court) ; R-f cœur 0,15 (juste sous la zone cœur).</p>
+<h3>EXERCICE 5 (FACULTATIF) - VIDÉO AVEC GRILLE</h3>
+<p>PROGRAMME S5 propose la vidéo « The GPU REPAIR GUIDE. How to fix GPU /Graphics card not detected. AMD Radeon or Nvidia » (chaîne Learn Electronics Repair, environ 2 h 30, EN ANGLAIS, trouvée dans un résultat de recherche : https://www.letsplayindex.com/video/the-gpu-repair-guide-how-to-fix-gpu-graphics-card-not-detected-SmVdl8kew_4). VIDÉO NON VISIONNÉE PAR L'ÉQUIPE. Cherche son titre dans ton navigateur, sous-titres traduits en français, en deux fois.</p>
+<p>Grille, pour chaque mesure qu'il fait : quelle masse ? quel rail ? quelle valeur ? comparée à quoi (repère, autre self, carte saine) ? quelle conclusion ? Note aussi chaque fois qu'il mesure une carte sous tension : ce geste n'est PAS pour toi (G3-03 pas écrit).</p>
+<h2>11. CAS CLINIQUE DE LA SEMAINE : C12</h2>
+<p>Thème (PROGRAMME S5) : <strong>pas d'image, rails normaux à froid : la panne n'est pas un court.</strong></p>
+<p>Fais d'abord l'examen l’examen du cas C12 (étapes une par une, réponses cachées), SANS avoir lu le cas. Ensuite seulement, lis le récit du cas C12 (document de travail de l’atelier). Pourquoi cet ordre : dans l'autre sens, l'examen mesure ta mémoire, pas ton raisonnement.</p>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - Dans ce cas, le réparateur lit des courants à l'alimentation de laboratoire et des signaux sur une carte alimentée, puis soude des composants minuscules. Tu raisonnes sur papier : aucun de ces gestes n'est un geste de débutant (mesures sous tension : G3-03, pas écrit ; soudure fine : niveau 5, G5-04). Pourquoi : une pointe qui glisse sur une carte alimentée relie deux rails et peut tuer la carte en un instant.</p>
+</blockquote>
+<p>Ce que ce cas t'apprend pour M05 (AVIS, après l'examen) :</p>
+<ul>
+<li><strong>À froid, rien ne criait.</strong> La source ne signale aucun court sur le 12 V. Attention : elle ne donne <strong>aucune valeur de résistance</strong> (NON DOCUMENTÉ DANS LA SOURCE). « Rails normaux à froid » est donc ici une lecture de l'équipe : l'absence de court annoncé, pas une mesure publiée.</li>
+<li><strong>La panne n'était pas un court</strong> mais un rail (le cœur) qui ne recevait pas l'ordre de s'allumer : une petite chaîne de pièces logiques abîmée (FAIT, source 1). Le multimètre en ohm ne voit pas un ordre qui manque. C'est la limite du diagnostic à froid (section 1).</li>
+<li><strong>L'œil a trouvé la piste</strong> : des pièces arrachées, vues à l'inspection (FAIT, source 1). D'où A01 c01 en premier.</li>
+<li>Pour toi, en 2027, A01 aurait mené cette carte au banc (rien à froid), puis plus loin que c17 : vers c98 (« mesures sous tension : niveau 3 ») ou c97. La suite n'est pas pour cette année.</li>
+</ul>
+<p>Doute de l'équipe, gardé ouvert (un document de travail de l’atelier, « doutes laissés ouverts ») : la source dit que le signal d'activation (EN) arrivait <strong>déjà</strong> sur le <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span> avant la pose de la porte ET U514, qui a pourtant réglé la panne. U514 commandait donc peut-être une AUTRE condition du contrôleur que l'EN. La source ne tranche pas ; ne retiens pas « la porte ET coupait l'EN » comme un fait.</p>
+<h2>12. À SAVOIR FAIRE À LA FIN (À VOIX HAUTE, SANS NOTES)</h2>
+<ul>
+<li>[ ] Réciter les étapes c03 à c06 de A01 et dire <strong>pourquoi</strong> chacune existe.</li>
+<li>[ ] Classer une valeur de rail en « normale », « à comparer », « court », <strong>en disant le rail</strong>.</li>
+<li>[ ] Dire pourquoi 1 ohm sur le cœur n'est pas forcément un court, et pourquoi 1 ohm sur le 12 V l'est (avec le calcul du courant).</li>
+<li>[ ] Dire pourquoi une carte en court sur le 12 V ou le <span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>peigne</span> ne va jamais sur le banc.</li>
+<li>[ ] Dire ce que veut dire 0 ohm entre le 12 V et le cœur, et de quelle source vient l'idée (source unique).</li>
+<li>[ ] Remplir une ligne de fiche de modèle (rail, point, pointes, valeur nette, multimètre, date).</li>
+</ul>
+<p>Contrôle : 13 questions dans le fichier de questions de l’école (page la page de questions M05, notée dans la page). PROGRAMME section 2 : ne saute jamais S5.</p>
+<h2>13. CE QUI ATTEND MAI (À L'ÉTABLI)</h2>
+<ul>
+<li>G3-01 « Mesurer les résistances à la masse » : sur la carte BONNE du banc d'abord (début de sa fiche, G3-04, partie à froid), puis sur la carte morte (PROGRAMME section 7, semaine Mai 3).</li>
+<li>A01 de c00 à c14 sur la carte morte, puis le banc seulement si aucun court n'a été trouvé (semaine Mai 4).</li>
+<li>La mesure 12 V contre cœur sur la carte saine, pour avoir ta propre valeur normale (section 7).</li>
+<li>Une carte morte en court ne va pas au banc : elle attend G3-05 (M06).</li>
+</ul>
+<p>GUIDES, ARBRES ET PROBLÈMES DU PARCOURS PRÉPARÉS : G3-01, G3-04 ; A01 (c00 à c14), A13 ; P31, P32 (et P33, P34 cités par A01).</p>
+<h2>14. SOURCES</h2>
+<ul>
+<li>A01 « La carte ne donne pas d'image », <code>l’arbre A01</code>, français, lu le 17/12/2026 (statut PILOTE).</li>
+<li><code>rails_depart.toml</code>, lu le 17/12/2026 (hypothèses de départ).</li>
+<li>un document de travail de l’atelier (G3-01, G3-04, G3-06, A13, P31, P32) et un document de travail de l’atelier (S20 PNW Computers B-, S21 repair.wiki extraits B-, S29 brochage du <span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>peigne</span> B-).</li>
+<li>un document de travail de l’atelier, sections 2.4 (tableau des résistances, d'après pnw) et 3.1 (séquence et verdicts).</li>
+<li><code>BANC_TEST.html (étude de l’atelier, hors appli)</code>, section 4, étape 3 (arrêt sur un rail proche de 0 ohm).</li>
+<li>PNW Computers, « GPU card diagnostics », section 2 « Circuit &amp; Power Testing », https://pnw-computers.github.io/IT-Manual/diagnostics/gpu_card_diagnostics/ , EN ANGLAIS, lu par l'équipe du PROGRAMME (15/12). Le 17/12, l'adresse renvoie vers un autre site (redirection permanente) que cet agent n'a pas suivi : <strong>page non relue pour ce module</strong> ; les phrases attribuées à pnw sont reprises de PROGRAMME S4 et S5 et de SOURCES S20.</li>
+<li>Cas clinique C12 (des cas cliniques), source 1 : forum Hardwareluxx, EN ALLEMAND, lue par l'équipe le 15/12/2026. Cas C01 cité (vu en M04).</li>
+<li>Learn Electronics Repair, vidéo citée en exercice 5 : VIDÉO NON VISIONNÉE PAR L'ÉQUIPE.</li>
+</ul><div id='fenetre-piece' class='voile' hidden><div class='fen' role='dialog' aria-modal='true' aria-labelledby='fp-titre'><div id='fp-corps'></div><button id='fp-fermer' class='fermer'>FERMER</button></div></div><script>var PIECES={"puce_graphique": {"mot": "puce graphique", "anglais": "GPU / die", "definition": "Le cerveau de la carte : le gros carré au centre, qui fait tous les calculs de l'image.", "image": "PIECES/PIECE_puce_graphique.png", "ressemble": "Un carré de silicium posé au milieu d'un carré plus grand (son substrat), entouré d'une couronne de petits condensateurs (M02 section 6). Sur la carte d'école, la puce AD107 fait 159 mm² (M09 section 1), soit environ 1,3 cm de côté : à peu près un timbre-poste (AVIS).", "reconnaitre": "Au centre de la carte, entourée des puces mémoire. C'est elle qui reçoit la pâte thermique, radiateur démonté (M02 section 6, M09 section 3).", "sert": "Elle calcule l'image. Image de M08 : la puce est un cuisinier, la mémoire est son plan de travail. Elle vit sur le rail du cœur, environ 1 V (M04).", "meurt": "Elle meurt par un court-circuit dans le silicium. Cause citée : un MOSFET haut en court qui lui a envoyé 12 V au lieu d'environ 1 V ; la puce est alors « probablement morte » (source unique). À froid : 0 ohm entre le 12 V et la self du cœur. Hors de portée : la carte devient donneuse probable (M15 section 6).", "module": "M02 section 6, M09 sections 1 et 9, M15 section 6", "etroit": "ETROIT/PIECE_puce_graphique.png"}, "substrat": {"mot": "substrat", "anglais": "substrate / package", "definition": "La petite plaque sur laquelle la puce graphique est collée, et qui la relie au circuit par ses billes.", "image": "PIECES/PIECE_puce_graphique.png", "ressemble": "Un carré plus grand que la puce, tout autour d'elle (vert sur le modèle 3D). Sur le modèle 3D : environ 3 cm de côté, un peu plus grand qu'une pièce de 2 euros (AVIS), avec de petits composants posés dessus.", "reconnaitre": "Le cadre autour de la puce graphique. M15 le dessine dans la coupe sous le nom « support de la puce », entre le silicium et les billes.", "sert": "Il fait le lien entre la puce, minuscule, et le circuit imprimé : il porte la puce en haut et les billes de soudure en dessous (M15 section 7).", "meurt": "Les modules citent un « dégât visible sur la puce ou sur son support » parmi les signes d'une puce morte (M15 section 6). Il craint aussi l'air chaud soufflé en passant (M11, exercice 2, point g).", "module": "M15 sections 6 et 7, M11 section 15 (exercice 2)", "etroit": "ETROIT/PIECE_puce_graphique.png"}, "billes": {"mot": "billes de soudure", "anglais": "solder balls / BGA", "definition": "Une grille de petites boules de soudure sous la puce : ce sont ses pattes. On ne les voit pas.", "image": "SCHEMA_M15_puce_sur_billes.svg", "ressemble": "Une grille de petites boules d'étain, toutes pareilles, cachées sous la puce graphique et sous chaque puce mémoire. Invisible à la loupe, la puce posée (M15 section 7).", "reconnaitre": "Tu ne les vois jamais sur une carte montée : seulement sur le schéma en coupe de M15 ou sur une puce retirée. Leur contrôle se fait aux rayons X (M15 section 7).", "sert": "Elles relient électriquement chaque contact de la puce au circuit imprimé, à la place des pattes (boîtier BGA, M15 section 7).", "meurt": "Une bille fêlée touche à froid et lâche à chaud : artefacts ou écran noir qui apparaissent à chaud et changent quand on appuie sur la carte. Refusion temporaire, rebillage : hors programme en 2027 (M15 section 7).", "module": "M15 section 7, M08 section 10"}, "puces_memoire": {"mot": "puce mémoire", "anglais": "VRAM / GDDR6 memory chip", "definition": "Les puces carrées autour de la puce graphique : la mémoire de travail de la carte (la VRAM).", "image": "PIECES/PIECE_puces_memoire.png", "ressemble": "Des rectangles plats et sombres, tous identiques, avec un marquage gravé (H56G42AS6DX014 sur la carte d'école, M08). Sur le modèle 3D : environ 14 x 11 mm, à peu près un ongle de pouce (AVIS). Carte d'école : 4 puces GDDR6 de 2 Go (M02 section 7).", "reconnaitre": "Collées tout autour de la puce graphique, en couronne, avec des pistes courtes (M08 section 1). Zone violette de R1. Sur une grosse carte (RTX 3090), il y en a aussi au dos (M02 section 7).", "sert": "Ranger ce que la puce calcule : textures, image en cours. Chaque puce porte un morceau du bus : 4 puces de 32 bits = bus de 128 bits sur la carte d'école (M08 section 3).", "meurt": "Erreurs mémoire, artefacts dispersés (petits carrés, points). Souvent trop chaude (pads secs). Attention : « erreur sur F0 » ne veut pas dire « F0 est morte » (cas C14). La changer = niveau 5 (M08 sections 3, 4, 9 et 10).", "module": "M02 section 7, M08 sections 1, 3, 4, 9 et 10", "etroit": "ETROIT/PIECE_puces_memoire.png"}, "mosfet": {"mot": "MOSFET", "anglais": "MOSFET / power stage / DrMOS", "definition": "Un interrupteur électronique sans pièce qui bouge. Il hache le 12 V très vite pour en faire environ 1 V.", "image": "PIECES/PIECE_mosfet.png", "ressemble": "Un petit boîtier noir et plat. Ses contacts sont au ras du boîtier, sur le bord, et un grand pad est soudé dessous, invisible (M11 section 8). Sur le modèle 3D : 4 petits contacts visibles d'un seul côté ; environ 5 x 6 mm, la moitié d'un ongle (AVIS).", "reconnaitre": "Juste à côté des selfs, dans l'étage d'alimentation : deux par phase (un haut, un bas), ou un seul boîtier par phase si c'est un DrMOS (M04 sections 4 et 5). Point 3 de R2.", "sert": "Le MOSFET haut envoie le 12 V vers la self, le MOSFET bas laisse la self pousser son courant depuis la masse. Image de M04 : un robinet qu'on ouvre et ferme très vite.", "meurt": "En court : il reste un fil. Court franc sur le 12 V (cas C01, C11). Un MOSFET haut en court met le 12 V sur la puce : 0 ohm entre 12 V et self du cœur. Le changer = niveau 5 (M04 section 8, M11 section 8).", "module": "M02 section 5, M04 sections 4, 5 et 8, M11 section 8", "etroit": "ETROIT/PIECE_mosfet.png"}, "self": {"mot": "self", "anglais": "inductor / choke", "definition": "Le petit cube (gris ou noir selon la carte) de l'étage d'alimentation. Il lisse le courant haché par les MOSFET.", "image": "PIECES/PIECE_self.png", "ressemble": "Un petit cube (M02 section 5 le dit gris ; sur le modèle 3D, il est presque noir), avec un capot métallique (M06 section 6) et deux pattes soudées visibles sur les côtés (M04 section 6). Sur le modèle 3D : environ 8 x 10 mm, un ongle de petit doigt (AVIS).", "reconnaitre": "Les plus gros cubes de l'étage d'alimentation, serrés autour de la puce. Une self = une phase, en général : 5 selfs de phase sur la carte d'école, 4 pour le cœur et 1 pour la mémoire (M04 section 7). La photo d'Igor's Lab en montre 2 autres hors des phases (repères L911 près de la prise et « 1R0 » en bas à gauche) : un élève qui compte trouve 7 cubes. Points 3 et 4 de R1.", "sert": "Elle stocke l'énergie quand le MOSFET haut est fermé et la rend quand il est ouvert (M04 section 2). Image de M04 : le tuyau lourd qui garde son élan. C'est aussi le point de mesure le plus facile d'un rail (M04 section 6).", "meurt": "Comment une self meurt : NON DOCUMENTÉ dans les modules. Un sifflement aigu en charge (sifflement de bobine) vient des selfs ; quand il est anormal : critère pas encore écrit (M09 section 10).", "module": "M02 section 5, M04 sections 2, 6 et 7, M09 section 10", "etroit": "ETROIT/PIECE_self.png"}, "condensateur_polymere": {"mot": "condensateur polymère", "anglais": "polymer capacitor", "definition": "Un petit réservoir d'énergie de l'étage d'alimentation : en entrée, il garde du 12 V ; en sortie, de la basse tension.", "image": "PIECES/PIECE_condensateur_polymere.png", "ressemble": "Un petit cylindre métallique debout, avec un marquage sur le dessus. Carte d'école : « 270 16V » à l'entrée, « 820 3V » à la sortie (M02 section 5) ; le modèle 3D n'écrit pas ce marquage. Sur le modèle 3D : environ 5 mm de diamètre et 8 mm de haut (AVIS). Le mot « polymère » vient du modèle 3D, pas des modules.", "reconnaitre": "Près des selfs et des MOSFET. Lis le marquage : 16 V = côté entrée (12 V), 3 V = côté sortie, près de la puce (M02 section 12, réponse a ; M04 section 6).", "sert": "Image de M04 : le seau sous le robinet. Le condensateur de sortie lisse la tension ; celui d'entrée tient une réserve de 12 V tout près des MOSFET (M04 sections 2 et 6).", "meurt": "Panne propre à ce type : NON DOCUMENTÉ dans les modules. Un condensateur d'entrée en court fait un court sur le 12 V : sur la carte en court, c'est « MOSFET ou condensateur » jusqu'à l'injection (M15 section 8).", "module": "M02 sections 5 et 12, M04 sections 2 et 6, M15 section 8", "etroit": "ETROIT/PIECE_condensateur_polymere.png"}, "condensateur_ceramique": {"mot": "condensateur céramique", "anglais": "ceramic capacitor / MLCC", "definition": "Un composant minuscule à deux bouts, par dizaines autour et derrière la puce. Une toute petite réserve d'énergie.", "image": "PIECES/PIECE_condensateur_ceramique.png", "ressemble": "Un petit pavé à deux bouts métalliques, en général sans aucun marquage (M11 section 7). Un 0402 mesure 1,0 x 0,5 mm (M11 section 1) : un grain de sable (AVIS). Il faut un microscope.", "reconnaitre": "La couronne de petits composants autour de la puce graphique (M02 section 6), et des champs entiers au dos de la puce (M11 section 1).", "sert": "Garder un peu d'énergie tout près de la puce pour que sa tension ne tremble pas : c'est la couronne de condensateurs autour d'elle (M04 section 11, exercice 2, corrigé).", "meurt": "Il se fissure (carte tordue, cycles de chaleur) et se met en court : le rail lit presque 0 ohm (cas C18, M11 section 7). Il s'arrache si on frotte autour de la puce (M09 section 6). Le changer : G4-03.", "module": "M11 sections 1 et 7, M09 section 6, M02 section 6, M04 section 11", "etroit": "ETROIT/PIECE_condensateur_ceramique.png"}, "controleur": {"mot": "contrôleur", "anglais": "PWM controller / multiphase controller", "definition": "La petite puce chef d'orchestre de l'étage d'alimentation : elle dit aux MOSFET quand s'ouvrir et se fermer.", "image": "PIECES/PIECE_controleur.png", "ressemble": "Une petite puce carrée noire, sans pattes visibles (M11 section 1). Sur le modèle 3D : environ 5 x 5 mm, plus petite qu'un ongle de petit doigt (AVIS). Carte d'école : un Richtek RT8845A (M02 section 5).", "reconnaitre": "Près de l'étage du cœur, mais à part, sans gros composants autour. Sur la photo d'Igor's Lab, zone « NVVDD PWM » en haut au centre, à gauche des puces mémoire (M04 section 7 le place « en haut à gauche » sur R2 : écart signalé, à revoir).", "sert": "Il décide du rapport cyclique de chaque phase, décale les phases entre elles, mesure la tension de sortie et corrige. Il commande, il ne transporte pas l'énergie (M04 section 7).", "meurt": "Un contrôleur mort donne un rail absent, pas un court (M04 section 7). Mais un rail absent n'est pas forcément le contrôleur : dans le cas C12, changer le contrôleur n'a rien donné (M04 section 9). Le changer : G5-04, microscope.", "module": "M02 section 5, M04 sections 7 et 9, M11 section 8", "etroit": "ETROIT/PIECE_controleur.png"}, "phase": {"mot": "phase", "anglais": "phase (power phase)", "definition": "Un ensemble MOSFET + self qui travaille à tour de rôle avec les autres pour nourrir un rail.", "image": "PIECES/PIECE_phase_complete.png", "ressemble": "Pas une pièce, un groupe : une self, ses MOSFET (deux, ou un DrMOS), et des condensateurs autour (M04 section 7).", "reconnaitre": "Compte les selfs posées d'un même rail : une self = une phase, en général. Carte d'école : 4 phases pour le cœur (deux à gauche, deux en bas à droite), 1 pour la mémoire (M02 section 5, M04 section 7). Une empreinte vide n'est pas une phase.", "sert": "Partager le courant : plusieurs phases conduisent à tour de rôle vers la même sortie, chacune porte moins de courant et la tension tremble moins (M04 section 7).", "meurt": "Elle meurt par ses pièces, surtout un MOSFET en court (M04 section 8). Il n'y a pas de « phase » à changer en entier : on change la pièce fautive.", "module": "M02 section 5, M04 sections 7 et 8", "etroit": "ETROIT/PIECE_phase_complete.png"}, "bios_soic8": {"mot": "puce du BIOS", "anglais": "VBIOS chip / SPI flash (SOIC-8)", "definition": "Une petite puce à 8 pattes qui garde le programme de démarrage de la carte (le BIOS de la carte, ou VBIOS).", "image": "SCHEMA_M13_puce_soic8.svg", "ressemble": "Un petit rectangle noir avec 4 pattes de chaque côté, un point creux ou un côté biseauté qui marque la patte 1, et un marquage du type « 25Q16JW... » (M13 section 3).", "reconnaitre": "Cherche une puce à 8 pattes. Sa place change selon la carte : M02 section 8 dit « souvent près du bord », M13 section 1 dit « souvent près de la puce graphique » ; les deux modules ne disent pas la même chose, donc tu la cherches sur ta carte. Sur la carte d'école, elle n'est pas repérée (M02 section 8).", "sert": "La notice de montage que la carte relit à chaque démarrage : comment réveiller la puce, quelle mémoire, quelles limites (M13 section 1).", "meurt": "Pas d'usure : c'est une écriture ratée qui la tue (coupure pendant un flash, cas C16), ou une tension trop forte (3,3 V sur une puce 1,8 V). La carte paraît morte alors que tout le reste est sain (M13 sections 1 et 4).", "module": "M02 section 8, M13 sections 1, 3, 4 et 5"}, "fusible": {"mot": "fusible", "anglais": "fuse", "definition": "Un petit composant juste après l'entrée d'énergie, qui fond et coupe le courant en cas de surcharge.", "image": "", "ressemble": "Un petit composant monté en surface (CMS) (M02 section 4, M11 section 1). Forme et couleur exactes : NON DOCUMENTÉ dans les modules.", "reconnaitre": "Juste après une prise d'alimentation ou le peigne. Toutes les cartes n'en ont pas sur chaque entrée. Sur la carte d'école, il n'est pas repéré (M02 section 4).", "sert": "Protéger : il fond avant que le courant ne brûle autre chose (M02 section 4).", "meurt": "Fondu, il lit une valeur haute ou OL au lieu de presque 0 ohm. C'est un indice, pas la panne : un court est derrière lui (cas C01 : 9 kohms, MOSFET en court). Jamais changé avant d'avoir trouvé le court (M02 section 4).", "module": "M02 section 4, M04 section 12"}, "shunt": {"mot": "shunt", "anglais": "shunt resistor", "definition": "Une résistance minuscule sur l'entrée, qui sert à la carte à mesurer le courant qu'elle tire.", "image": "", "ressemble": "Une petite résistance montée en surface, de quelques milliohms (M02 section 4). Forme exacte : NON DOCUMENTÉ dans les modules.", "reconnaitre": "En série sur une entrée d'énergie, près des prises. Sur la carte d'école, non repéré (M02 section 4).", "sert": "La carte lit la petite tension à ses bornes pour connaître son courant (M02 section 4). Certaines cartes s'en servent pour surveiller chaque broche de la prise 16 broches (M12 section 7).", "meurt": "Comment il meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 4, M12 section 7"}, "prise_8_broches": {"mot": "prise 8 broches", "anglais": "8-pin PCIe power connector", "definition": "La prise sur la tranche de la carte où l'on branche le câble 12 V de l'alimentation. 150 W au plus.", "image": "PIECES/PIECE_prise_8_broches.png", "ressemble": "Un boîtier en plastique noir (M12 section 9) avec 8 trous en 2 rangées de 4 et une broche métallique dans chaque trou (M12 section 2 ; le modèle 3D ne dessine pas les broches).", "reconnaitre": "Sur la tranche de la carte (M12 section 1) ; sur la carte d'école, le bord haut, à l'opposé du peigne (modèle 3D). Carte d'école : une seule (M02 section 3). Au dos, 8 grosses soudures traversantes sur de grands plans de cuivre (M10 section 10, AVIS).", "sert": "Amener le gros du 12 V : 3 broches 12 V, 3 masses, 2 de détection (M12 section 2).", "meurt": "Brunie (auréole brune autour d'un trou) ou fondue (plastique déformé, brillant). Elle ne se rebranche jamais « pour voir » : arbre A10. La refaire = niveau 4, G4-05 (M12 sections 9 et 10).", "module": "M02 section 3, M10 section 10, M12 sections 2, 9 et 10", "etroit": "ETROIT/PIECE_prise_8_broches.png"}, "prise_16_broches": {"mot": "prise 16 broches", "anglais": "12VHPWR / 12V-2x6 connector", "definition": "La prise d'alimentation des grosses cartes récentes : 12 broches de puissance et 4 petites. Jusqu'à 600 W.", "image": "SCHEMA_M12_prise_16_broches.svg", "ressemble": "Un boîtier plastique avec 2 rangées de 6 trous, 4 petites broches de détection dessous, et un loquet (M12 section 3). Elle est retournée sur les RTX 40 d'ASUS.", "reconnaitre": "Sur la tranche des RTX 40 et 50 surtout. Marquage « H+ » pour la 12VHPWR, « H++ » pour la 12V-2x6 (M12 section 3).", "sert": "Amener tout le 12 V d'une grosse carte par un seul câble : six broches 12 V, six masses (M12 section 3).", "meurt": "Elle fond : prise pas enfoncée à fond, broche qui touche mal, et la carte ne voit rien. Elle a très peu de marge. Ne se rebranche jamais : A10. La refaire = niveau 5, G5-06 (M12 sections 3, 7 et 9).", "module": "M12 sections 3, 7, 9 et 10"}, "peigne_pcie": {"mot": "peigne PCIe", "anglais": "PCIe edge connector / gold fingers", "definition": "La rangée de contacts dorés qui s'enfiche dans la carte mère. Il apporte du 12 V, du 3,3 V et les données.", "image": "PIECES/PIECE_peigne_pcie.png", "ressemble": "Une rangée de petites bandes dorées au bas de la carte, en deux parties séparées par une encoche (le détrompeur) (M02 section 2).", "reconnaitre": "Tout le bord bas de la carte, côté carte mère. Carte d'école : peigne x8, physiquement court, la carte n'a que 8 lignes (etiquettes.json du modèle). [!] M02 section 2 écrit « format x16 » : écart signalé, à revoir.", "sert": "Relier la carte au PC : énergie (75 W au plus, M12 section 1) et données.", "meurt": "Contacts ternes : on les nettoie. Contact arraché ou rayé jusqu'au cuivre : piège P34, réparation de niveau 5 (M05 section 2, étape c02 de l'arbre A01).", "module": "M02 section 2, M05 section 2, M12 section 1", "etroit": "ETROIT/PIECE_peigne_pcie.png"}, "sorties_video": {"mot": "sorties vidéo", "anglais": "display outputs (DisplayPort, HDMI)", "definition": "Les prises où l'on branche l'écran : DisplayPort et HDMI.", "image": "PIECES/PIECE_sorties_video.png", "ressemble": "Des prises dans un boîtier métallique (le blindage), alignées sur l'équerre. Carte d'école : 3 DisplayPort et 1 HDMI (M02 section 9).", "reconnaitre": "Sur le petit côté de la carte, celui qui se visse au boîtier du PC (l'équerre). Point 1 de R1 : leur blindage est relié à la masse (M02 section 9, M05 section 2 étape c06).", "sert": "Envoyer l'image à l'écran. Pour toi, leur blindage sert aussi de masse pour la pointe noire du multimètre, carte débranchée, à froid (M02 section 9 ; M05, étape c06).", "meurt": "Pannes typiques : NON DOCUMENTÉ dans les modules. Le geste de réparation existe (G4-04 : pattes traversantes, flux, tresse ; M10 section 10). Un défaut d'image peut venir du câble ou de l'écran, pas de la carte (M08, À RETENIR).", "module": "M02 section 9, M05 section 2, M10 section 10", "etroit": "ETROIT/PIECE_sorties_video.png"}, "equerre": {"mot": "équerre", "anglais": "I/O bracket", "definition": "La plaque de métal au bout de la carte, qui porte les sorties vidéo et se visse au boîtier du PC.", "image": "PIECES/PIECE_sorties_video.png", "ressemble": "Une plaque de métal fine et longue, percée de trous pour les prises (M02 section 9).", "reconnaitre": "Le petit bout de la carte, côté sorties vidéo. On la dévisse avec la plaque arrière au démontage (M09 section 6, étape b05).", "sert": "Tenir la carte dans le boîtier et porter les sorties vidéo. Ses vis servent de masse pour la mesure (M05 section 2, étape c06).", "meurt": "Comment elle meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 9, M05 section 2, M09 section 6", "etroit": "ETROIT/PIECE_sorties_video.png"}, "connecteur_ventilateur": {"mot": "connecteur de ventilateur", "anglais": "fan header", "definition": "La petite prise soudée sur la carte où se branche le câble d'un ventilateur.", "image": "PIECES/PIECE_connecteur_ventilateur.png", "ressemble": "Un petit boîtier en plastique, blanc ou noir, avec quelques broches fines. Sur le modèle 3D : environ 9 x 5 mm, un blanc et un noir (AVIS sur la taille).", "reconnaitre": "Sur le bord de la carte ; sur la carte d'école (modèle 3D), près du bord bas, à droite du peigne. Le câble des ventilateurs y arrive depuis le radiateur (M09 section 6, étape b08).", "sert": "Donner le courant aux ventilateurs (M09 section 10).", "meurt": "Arraché quand on tire sur les fils au démontage : il part avec ses pastilles (P23). Un ventilateur immobile en charge, les autres tournent. Le refaire : G4-01, premier vrai geste au fer (M09 sections 6 et 10, M10 section 10).", "module": "M09 sections 6 et 10, M10 section 10", "etroit": "ETROIT/PIECE_connecteur_ventilateur.png"}, "empreinte_vide": {"mot": "empreinte vide", "anglais": "unpopulated footprint", "definition": "Une place prévue pour un composant, avec ses pastilles, mais laissée vide par le fabricant.", "image": "PIECES/PIECE_empreinte_vide.png", "ressemble": "Des pastilles de cuivre nu ou étamé, entourées d'un cadre blanc imprimé, sans rien dessus (M11 exercice 2 ; modèle 3D).", "reconnaitre": "Dans l'étage d'alimentation, à côté des MOSFET : la carte d'école en a plusieurs (modèle 3D). Les pastilles sont plates, cuivrées ou argentées (étamées), pas mates couleur de fibre (M11 section 10).", "sert": "À rien sur ta carte : le même circuit sert à plusieurs modèles, plus ou moins équipés (AVIS). Une empreinte vide n'est pas une phase (M04 section 7).", "meurt": "Elle ne meurt pas : c'est normal, ce n'est pas une panne (M04 section 7). Ne la confonds pas avec une pastille arrachée, qui est mate, couleur de la fibre (M11 section 10).", "module": "M04 section 7, M11 sections 10 et 15 (exercice 2)", "etroit": "ETROIT/PIECE_empreinte_vide.png"}, "pastille": {"mot": "pastille", "anglais": "pad / solder pad", "definition": "Le petit rond ou rectangle de cuivre collé sur la carte, où se soude une patte de composant.", "image": "PIECES/PIECE_empreinte_vide.png", "ressemble": "Une petite surface plate, cuivrée ou argentée (étamée), à la taille de la patte qu'elle reçoit (M10 section 6, M11 section 10).", "reconnaitre": "Sous chaque composant. On ne la voit que quand la pièce est retirée, ou sur une empreinte vide.", "sert": "Tenir le composant et le relier à sa piste (M10 section 6).", "meurt": "Arrachée : trop chauffée ou tirée (plus de 10 secondes, tresse ou pince qui force). À sa place, une surface mate couleur de fibre. Réparation = niveau 5, G5-07 (M10 section 6, M11 section 10).", "module": "M10 section 6, M11 section 10, M12 section 10", "etroit": "ETROIT/PIECE_empreinte_vide.png"}, "circuit_imprime": {"mot": "circuit imprimé", "anglais": "PCB (printed circuit board)", "definition": "La plaque sur laquelle tout est soudé : des couches de cuivre empilées, séparées par un isolant.", "image": "PIECES/VUE_ENSEMBLE_circuit_nu.png", "ressemble": "Une plaque rigide, souvent noire ou verte (M02 section 1). Carte d'école : environ 15 x 10 cm (modèle 3D), le radiateur la dépasse largement.", "reconnaitre": "C'est la carte elle-même, une fois le radiateur retiré (image « circuit nu »).", "sert": "Porter les pièces et les relier par des pistes, en surface et dans les couches internes. Ses grands plans de cuivre portent le 12 V et la masse (M02 section 1, M10 section 7).", "meurt": "Tordu (cas C03), percé par une vis remise au mauvais trou, fissuré, pistes internes coupées sans trace visible. Circuit fissuré = hors de portée (M02 section 1, M09 section 6, M15 section 8).", "module": "M02 section 1, M09 section 6, M10 section 7, M15 section 8", "etroit": "ETROIT/VUE_ENSEMBLE_circuit_nu.png"}, "pate": {"mot": "pâte thermique", "anglais": "thermal paste", "definition": "Une couche très fine entre la puce graphique et le radiateur, qui chasse l'air pour que la chaleur passe.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une pâte étalée en couche fine sur la puce ; sa couleur dépend du produit (NON DOCUMENTÉ dans les modules). Si elle est brillante comme du mercure, c'est du métal liquide : tu t'arrêtes (M09 section 3).", "reconnaitre": "Sur la puce graphique seule, jamais sur les autres pièces (M09 section 3).", "sert": "Remplir les creux microscopiques entre la puce et la base du radiateur : l'air conduit très mal la chaleur (M09 section 2).", "meurt": "Elle sèche : le point chaud monte, à plus de 20 °C au-dessus de la puce (repère d'atelier, pas une norme). Trop peu : un coin chauffe. Trop : elle déborde sur les petits composants (M09 sections 3 et 9).", "module": "M02 section 9, M09 sections 2, 3, 5 et 9", "etroit": "ETROIT/PIECE_refroidissement.png"}, "pads": {"mot": "pad thermique", "anglais": "thermal pad", "definition": "Un coussinet mou entre une pièce (mémoire, MOSFET, self) et le radiateur, pour combler l'écart et passer la chaleur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Un coussinet mou, souvent rose, gris ou bleu (M09 section 4). Sur la carte d'école : roses (M08, image de la semaine). Neuf, il a un film sur ses deux faces.", "reconnaitre": "Sur les puces mémoire et sur l'étage d'alimentation, pas sur la puce graphique (M02 section 9). Il garde la marque de ce qu'il touchait (M09 section 4).", "sert": "Combler un vrai jour entre la base et des pièces plus basses que la puce, et porter leur chaleur vers le radiateur (M09 section 2).", "meurt": "Sec, déchiré, durci, oublié. Trop épais, il soulève le radiateur et la puce chauffe ; trop fin, la mémoire chauffe. Deux pads empilés : erreur (cas C03) (M08 section 9, M09 section 4).", "module": "M02 section 9, M08 section 9, M09 sections 4 et 5", "etroit": "ETROIT/PIECE_refroidissement.png"}, "caloducs": {"mot": "caloduc", "anglais": "heat pipe", "definition": "Un tube de cuivre fermé qui emmène la chaleur de la puce vers les ailettes du radiateur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Un tube couleur cuivre qui part de la base et traverse les ailettes. Carte d'école : 2 caloducs de 6 mm (M09 section 2).", "reconnaitre": "Dans le radiateur : ils partent de la base (au-dessus de la puce) et courent dans les ailettes (M09 section 2).", "sert": "Un peu de liquide s'évapore au bout chaud et se condense au bout froid : bien plus efficace qu'une barre de cuivre pleine (M09 section 2, AVIS).", "meurt": "Plié, écrasé ou percé, il ne transporte plus rien (M09 section 2, AVIS).", "module": "M02 section 9, M09 section 2", "etroit": "ETROIT/PIECE_refroidissement.png"}, "chambre_a_vapeur": {"mot": "chambre à vapeur", "anglais": "vapor chamber", "definition": "Une base de radiateur creuse qui marche comme un caloduc plat.", "image": "", "ressemble": "Vue de dehors, une base de radiateur plate. Ce qui la distingue est dedans (M09 section 2). La carte d'école n'en a pas : elle a des caloducs.", "reconnaitre": "À la place d'une base pleine, sur certaines cartes, dont les RX 7900 de référence d'AMD (M09 section 2, M15 section 3).", "sert": "Étaler et emporter la chaleur de la puce, comme un caloduc (M09 section 2).", "meurt": "Défaut connu des RX 7900 XT et XTX de référence : pas assez d'eau dedans, point chaud très haut même avec une pâte neuve. Elle ne se répare pas : on change le radiateur (M09 section 2, M15 section 3).", "module": "M09 section 2, M15 section 3"}, "radiateur": {"mot": "radiateur", "anglais": "heatsink / cooler", "definition": "Le gros bloc de métal à lames fines qui emporte la chaleur de la carte vers l'air.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Des lames fines d'aluminium (les ailettes) sur une base de métal qui touche la puce (M09 section 2). Carte d'école : base en aluminium ; le radiateur dépasse le circuit d'environ 10 cm (modèle 3D). Ailettes coupantes (M09 section 6).", "reconnaitre": "Toute la partie haute de la carte, sous les ventilateurs. On ne le retourne jamais : on soulève le circuit, le radiateur reste posé (M09 section 6).", "sert": "Offrir une grande surface à l'air, que les ventilateurs poussent à travers les ailettes (M09 section 2).", "meurt": "Ailettes bouchées par la poussière : ça chauffe (M09 section 2). Sans lui, jamais de courant dans la carte, même quelques secondes (M09 section 1).", "module": "M02 section 9, M09 sections 1, 2 et 6", "etroit": "ETROIT/PIECE_refroidissement.png"}, "plaque_arriere": {"mot": "plaque arrière", "anglais": "backplate", "definition": "La plaque vissée au dos de la carte, qui la rigidifie et la protège.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une plaque qui couvre le dos du circuit. Sur la carte d'école : en plastique (ABS). Sur d'autres cartes, en métal, avec des pads au dos (M09 section 2).", "reconnaitre": "Le dos de la carte. Au démontage, on la dévisse en premier, carte ventilateurs contre le tapis (M09 section 6, étape b05).", "sert": "Rigidifier la carte. En métal, elle aide aussi à refroidir la mémoire posée au dos (RTX 3090) (M09 section 2).", "meurt": "Comment elle meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 9, M09 sections 2 et 6", "etroit": "ETROIT/PIECE_refroidissement.png"}, "ventilateur": {"mot": "ventilateur", "anglais": "fan", "definition": "L'hélice qui pousse l'air à travers les ailettes du radiateur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une hélice à pales dans un cadre, posée sur le radiateur. Carte d'école : 2 ventilateurs de 95 mm (M09 section 2).", "reconnaitre": "Sur le dessus du radiateur. Son câble va au connecteur de ventilateur du circuit (M09 section 6).", "sert": "Pousser l'air frais à travers les ailettes (M09 section 2).", "meurt": "Roulement usé (grattement), pale qui frotte ou cassée (tic-tic), connecteur arraché ou câble coupé (immobile en charge). Immobile au repos : souvent le mode 0 dB, normal (M09 section 10).", "module": "M02 section 9, M09 sections 2 et 10", "etroit": "ETROIT/PIECE_refroidissement.png"}};var PHOTOS={"circuit_imprime": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Circuit imprimé nu d'une GTX 780 (2013), radiateur retiré : puce au centre, mémoire autour, étage d'alimentation à droite, sorties vidéo à gauche, peigne PCIe en bas.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "self": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les selfs sont les blocs gris carrés : une colonne de 6 blocs marqués R22 à droite de la puce, et 2 plus petits marqués R33 à leur droite.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "mosfet": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les MOSFET sont, d'après leur place, les petits boîtiers noirs carrés alignés juste à droite des selfs grises (marquage non lu : identification par la place seulement).", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "prise_8_broches": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les deux prises d'alimentation noires en haut à droite (une 6 broches et une 8 broches), soudées par leurs pattes au circuit.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "peigne_pcie": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : le peigne PCIe est la rangée de contacts dorés en bas, qui entre dans la fente de la carte mère. Les contacts dorés en haut à gauche sont un autre connecteur (SLI), pas le peigne.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "puce_graphique": [{"fichier": "PHOTOS/puce_graphique_1.jpg", "legende": "Puce graphique GA102 d'une RTX 3090 en gros plan : le carré de silicium gris argent posé sur son support vert-bleu, entouré d'un cadre blanc et des puces mémoire noires.", "auteur": "Fritzchens Fritz from Berlin", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg", "date_photo": "2020-12-20", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "substrat": [{"fichier": "PHOTOS/puce_graphique_1.jpg", "legende": "Même photo (RTX 3090) : le substrat est la plaque vert-bleu sous le silicium, couverte de petits composants beiges, posée sur le circuit imprimé noir.", "auteur": "Fritzchens Fritz from Berlin", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg", "date_photo": "2020-12-20", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "puces_memoire": [{"fichier": "PHOTOS/puces_memoire_1.jpg", "legende": "Trois puces mémoire GDDR6 (rectangles noirs repérés M1, M3, M4) juste sous la puce graphique d'une RTX 3060 12 Go.", "auteur": "Inobump", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:RTX_3060_12GB_GDDR6_with_GA104.png", "date_photo": "2023-09-19", "consulte_le": "2026-12-20", "modification": "taille d'origine (820 px de large), convertie de PNG en JPEG"}], "sorties_video": [{"fichier": "PHOTOS/sorties_video_1.jpg", "legende": "Sorties vidéo d'une carte graphique : DisplayPort (DP) et HDMI en bas à gauche, deux prises DVI à droite.", "auteur": "Nick Stathas", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg", "date_photo": "2015-11-29", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "equerre": [{"fichier": "PHOTOS/sorties_video_1.jpg", "legende": "Même photo : l'équerre est la plaque de métal percée de fentes d'aération qui porte les sorties vidéo et se visse au boîtier du PC.", "auteur": "Nick Stathas", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg", "date_photo": "2015-11-29", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}]};var BASE="../VISUELS/";
+(function(){
+var voile=document.getElementById('fenetre-piece'),corps=document.getElementById('fp-corps'),btn=document.getElementById('fp-fermer'),retour=null;
+function el(t,c,txt){var x=document.createElement(t);if(c)x.className=c;if(txt!=null)x.textContent=txt;return x;}
+function lien(href,txt){var a=el('a',null,txt);a.href=href;a.target='_blank';a.rel='noopener';return a;}
+function figure(src,alt,legende,photo,etroit){var f=el('figure');var a=lien(src,'');var i=el('img');i.src=src;i.alt=alt;i.loading='lazy';
+ var m=el('p','manque','Image pas encore prête pour cette pièce : lis la description ci-dessous.');m.style.display='none';
+ i.onerror=function(){if(photo){f.style.display='none';return;}a.style.display='none';m.style.display='block';var c=f.querySelector('figcaption');if(c)c.style.display='none';};if(etroit){var pc=el('picture'),so=el('source');so.media='(max-width:700px)';so.srcset=etroit;pc.appendChild(so);pc.appendChild(i);a.appendChild(pc);}else a.appendChild(i);f.appendChild(a);f.appendChild(m);
+ if(legende){var c=el('figcaption',null,legende);f.appendChild(c);}return f;}
+function ouvrir(id){var p=PIECES[id];if(!p)return;retour=document.activeElement;corps.innerHTML='';
+ var h=el('h2',null,p.mot.toUpperCase()+' ');h.id='fp-titre';if(p.anglais){h.appendChild(el('span','en','(anglais : '+p.anglais+')'));}corps.appendChild(h);
+ if(p.definition)corps.appendChild(el('p','def',p.definition));
+ if(p.image){var f=figure(BASE+p.image,p.mot,'Touche l\u2019image pour l\u2019ouvrir en grand.',false,p.etroit?BASE+p.etroit:'');corps.appendChild(f);}
+ else corps.appendChild(el('p','manque','Pas encore d\u2019image pour cette pièce : lis la description ci-dessous.'));
+ var dl=el('dl');[['ressemble','À QUOI ÇA RESSEMBLE'],['reconnaitre','COMMENT LA RECONNAÎTRE'],['sert','À QUOI ELLE SERT'],['meurt','COMMENT ELLE MEURT']].forEach(function(k){
+  if(p[k[0]]){dl.appendChild(el('dt',null,k[1]));dl.appendChild(el('dd',null,p[k[0]]));}});
+ if(p.module){dl.appendChild(el('dt',null,'À REVOIR DANS LE COURS'));dl.appendChild(el('dd',null,p.module));}corps.appendChild(dl);
+ (PHOTOS[id]||[]).forEach(function(ph){var f=figure(BASE+ph.fichier,ph.legende||p.mot,null,true);var c=el('figcaption');
+  if(ph.legende){c.appendChild(document.createTextNode(ph.legende));c.appendChild(el('br'));}
+  c.appendChild(document.createTextNode('Photo : '+(ph.auteur||'auteur non indiqué')+', licence '));
+  if(ph.licence_url)c.appendChild(lien(ph.licence_url,ph.licence||'voir la licence'));else c.appendChild(document.createTextNode(ph.licence||'non indiquée'));
+  if(ph.page){c.appendChild(document.createTextNode(' - '));c.appendChild(lien(ph.page,'page source'));}
+  if(ph.modification){c.appendChild(document.createTextNode(' - modification : '+ph.modification));}
+  if(ph.date_photo){c.appendChild(document.createTextNode(' - photo du '+ph.date_photo));}
+  if(ph.consulte_le){c.appendChild(document.createTextNode(' - consulté le '+ph.consulte_le));}
+  f.appendChild(c);corps.appendChild(f);});
+ voile.hidden=false;document.body.style.overflow='hidden';voile.scrollTop=0;btn.focus({preventScroll:true});}
+function fermer(){if(voile.hidden)return;voile.hidden=true;document.body.style.overflow='';
+ if(/^#voir=/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}}
+ if(retour&&retour.focus)try{retour.focus({preventScroll:true});}catch(x){}}
+document.addEventListener('click',function(ev){var t=ev.target.closest?ev.target.closest('[data-p]'):null;
+ if(t&&!voile.contains(t)){ev.preventDefault();ouvrir(t.getAttribute('data-p'));}});
+voile.addEventListener('click',function(ev){if(ev.target===voile)fermer();});
+btn.addEventListener('click',fermer);
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.key==='Esc'){fermer();return;}
+ var t=ev.target;if((ev.key==='Enter'||ev.key===' ')&&t&&t.classList&&t.classList.contains('mot')){ev.preventDefault();ouvrir(t.getAttribute('data-p'));}});
+function parHash(){var m=location.hash.match(/^#voir=([A-Za-z0-9_\-]+)/);if(m)ouvrir(m[1]);}
+window.addEventListener('hashchange',parHash);parHash();
+})();
+</script><p class='pied'>École de réparation, construit le 22/12/2026. Fichier autonome : aucune connexion nécessaire.</p></main><script src='../appli.js'></script></body></html>

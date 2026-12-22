@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 2088" width="100%" role="img" aria-labelledby="t d" font-family="system-ui, 'Segoe UI', sans-serif">
+<title id="t">La feuille d'examen type de M16</title>
+<desc id="d">Une feuille par dossier de l'examen blanc : en-tête, cinq cases (premier geste, mesures, hypothèse, arbre et niveau, décision et calcul), la ligne de famille supposée à écrire avant la partie B, et le bilan à remplir seulement après les cinq dossiers. Exemple INVENTÉ en italique.</desc>
+<defs></defs>
+<rect x="0" y="0" width="760" height="2088" rx="16" fill="#1c1f25"/>
+<text x="30" y="46" font-size="25" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="30" dy="0">LA FEUILLE D'EXAMEN TYPE (M16)</tspan></text>
+<text x="30" y="76" font-size="17" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Une feuille par dossier, cinq feuilles. Recopie-la à la main (M16, exercice 4). En</tspan><tspan x="30" dy="22.1">italique : l'exemple INVENTÉ de M16 (une RX 7600 XT fictive), pas un dossier de</tspan><tspan x="30" dy="22.1">l'examen.</tspan></text>
+<rect x="30.0" y="146.2" width="167.5" height="62" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="113.75" y="171.2" font-size="15" fill="#aab0bb" text-anchor="middle" font-weight="700"><tspan x="113.75" dy="0">DOSSIER N°</tspan></text>
+<text x="113.75" y="195.2" font-size="18" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="113.75" dy="0">_____</tspan></text>
+<rect x="207.5" y="146.2" width="167.5" height="62" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="291.25" y="171.2" font-size="15" fill="#aab0bb" text-anchor="middle" font-weight="700"><tspan x="291.25" dy="0">DATE</tspan></text>
+<text x="291.25" y="195.2" font-size="18" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="291.25" dy="0">__ / __</tspan></text>
+<rect x="385.0" y="146.2" width="167.5" height="62" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="468.75" y="171.2" font-size="15" fill="#aab0bb" text-anchor="middle" font-weight="700"><tspan x="468.75" dy="0">CHRONO</tspan></text>
+<text x="468.75" y="195.2" font-size="18" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="468.75" dy="0">30 MIN</tspan></text>
+<rect x="562.5" y="146.2" width="167.5" height="62" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="646.25" y="171.2" font-size="15" fill="#aab0bb" text-anchor="middle" font-weight="700"><tspan x="646.25" dy="0">NOTES</tspan></text>
+<text x="646.25" y="195.2" font-size="18" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="646.25" dy="0">AUCUNE</tspan></text>
+<rect x="30" y="230.2" width="700" height="246" rx="8" fill="#262a32" stroke="#e05a4f" stroke-width="2"/>
+<text x="44" y="263.2" font-size="19" fill="#e05a4f" text-anchor="start" font-weight="700"><tspan x="44" dy="0">1. PREMIER GESTE</tspan></text>
+<rect x="578.28" y="242.2" width="137.72000000000003" height="26" rx="13" fill="#1f2a3d" stroke="#8fb2f5" stroke-width="1.5"/>
+<text x="647.14" y="260.2" font-size="14" fill="#8fb2f5" text-anchor="middle" font-weight="700"><tspan x="647.14" dy="0">PAGE : PARTIE A</tspan></text>
+<text x="44" y="291.2" font-size="17" fill="#aab0bb" text-anchor="start"><tspan x="44" dy="0">Le geste sûr avant tout : poste, fiche, loupe, mesures à froid. Et ce que tu ne fais</tspan><tspan x="44" dy="22">PAS.</tspan></text>
+<line x1="44" y1="361.2" x2="716" y2="361.2" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="44" y1="391.2" x2="716" y2="391.2" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="44" y1="421.2" x2="716" y2="421.2" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="44" y="445.2" font-size="16" fill="#c9ced6" text-anchor="start" font-style="italic"><tspan x="44" dy="0">Exemple INVENTÉ : tapis relié à la terre, toucher le tapis avant la carte ; fiche G0-05 ; A01</tspan><tspan x="44" dy="21">c01 loupe et odeur. Pas de banc avant les mesures à froid, aucune mesure sous tension.</tspan></text>
+<rect x="30" y="490.2" width="700" height="224" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="44" y="523.2" font-size="19" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="44" dy="0">2. MESURES</tspan></text>
+<text x="44" y="551.2" font-size="17" fill="#aab0bb" text-anchor="start"><tspan x="44" dy="0">Les mesures, dans l'ordre, et ce que chaque résultat changerait.</tspan></text>
+<line x1="44" y1="599.2" x2="716" y2="599.2" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="44" y1="629.2" x2="716" y2="629.2" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="44" y1="659.2" x2="716" y2="659.2" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="44" y="683.2" font-size="16" fill="#c9ced6" text-anchor="start" font-style="italic"><tspan x="44" dy="0">Exemple INVENTÉ : à froid : 12 V de la prise et du peigne, 3,3 V du peigne. Rien</tspan><tspan x="44" dy="21">d'anormal : banc.</tspan></text>
+<rect x="30" y="728.2" width="700" height="106" rx="8" fill="#33301f" stroke="#e0a800" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="46" y="758.2" font-size="18" fill="#e0a800" text-anchor="start" font-weight="700"><tspan x="46" dy="0">AVANT LA PARTIE B : ta famille de panne supposée, en une ligne.</tspan></text>
+<text x="46" y="782.2" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="46" dy="0">Puis l'examen du cas, étape par étape, arrêt AVANT « Voir le corrigé ».</tspan></text>
+<line x1="46" y1="818.2" x2="714" y2="818.2" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="30" y="848.2" width="700" height="238" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="44" y="881.2" font-size="19" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="44" dy="0">3. HYPOTHÈSE</tspan></text>
+<rect x="579.36" y="860.2" width="136.64000000000001" height="26" rx="13" fill="#1f2a3d" stroke="#8fb2f5" stroke-width="1.5"/>
+<text x="647.68" y="878.2" font-size="14" fill="#8fb2f5" text-anchor="middle" font-weight="700"><tspan x="647.68" dy="0">PAGE : PARTIE C</tspan></text>
+<text x="44" y="909.2" font-size="17" fill="#aab0bb" text-anchor="start"><tspan x="44" dy="0">La famille de panne la plus probable, puis la deuxième. Codes : court_circuit_rail,</tspan><tspan x="44" dy="22">vrm_mosfet, connecteur_fondu, memoire, puce_bga, bios_firmware, thermique,</tspan><tspan x="44" dy="22">liquide_corrosion, fausse_carte, autre.</tspan></text>
+<line x1="44" y1="1001.2" x2="716" y2="1001.2" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="44" y1="1031.2" x2="716" y2="1031.2" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="44" y="1055.2" font-size="16" fill="#c9ced6" text-anchor="start" font-style="italic"><tspan x="44" dy="0">Exemple INVENTÉ : autre (fausse panne : pilote de l'ancienne carte, P19) ; puis</tspan><tspan x="44" dy="21">bios_firmware.</tspan></text>
+<rect x="30" y="1100.2" width="700" height="216" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="44" y="1133.2" font-size="19" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="44" dy="0">4. ARBRE ET NIVEAU</tspan></text>
+<rect x="598.8" y="1112.2" width="117.2" height="26" rx="13" fill="#1f2a3d" stroke="#8fb2f5" stroke-width="1.5"/>
+<text x="657.4" y="1130.2" font-size="14" fill="#8fb2f5" text-anchor="middle" font-weight="700"><tspan x="657.4" dy="0">PAGE : A ET C</tspan></text>
+<text x="44" y="1161.2" font-size="17" fill="#aab0bb" text-anchor="start"><tspan x="44" dy="0">L'arbre du PARCOURS (A01 à A14) et le niveau du geste (0 à 5). « Pas encore » ou</tspan><tspan x="44" dy="22">« pas en 2027 » si c'est le cas.</tspan></text>
+<line x1="44" y1="1231.2" x2="716" y2="1231.2" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="44" y1="1261.2" x2="716" y2="1261.2" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="44" y="1285.2" font-size="16" fill="#c9ced6" text-anchor="start" font-style="italic"><tspan x="44" dy="0">Exemple INVENTÉ : A11 ; niveau 1 (G1-06). Si le BIOS est en cause : niveau 4, « pas</tspan><tspan x="44" dy="21">encore » en mai.</tspan></text>
+<rect x="30" y="1330.2" width="700" height="246" rx="8" fill="#262a32" stroke="#3fbf7f" stroke-width="2"/>
+<text x="44" y="1363.2" font-size="19" fill="#3fbf7f" text-anchor="start" font-weight="700"><tspan x="44" dy="0">5. DÉCISION ET CALCUL</tspan></text>
+<rect x="579.36" y="1342.2" width="136.64000000000001" height="26" rx="13" fill="#1f2a3d" stroke="#8fb2f5" stroke-width="1.5"/>
+<text x="647.68" y="1360.2" font-size="14" fill="#8fb2f5" text-anchor="middle" font-weight="700"><tspan x="647.68" dy="0">PAGE : PARTIE C</tspan></text>
+<text x="44" y="1391.2" font-size="17" fill="#aab0bb" text-anchor="start"><tspan x="44" dy="0">Réparer, vendre en l'état ou donneuse. La formule, le calcul, la limite de temps.</tspan><tspan x="44" dy="22">Prix absents : les tiens, marqués INVENTÉS.</tspan></text>
+<line x1="44" y1="1461.2" x2="716" y2="1461.2" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="44" y1="1491.2" x2="716" y2="1491.2" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="44" y1="1521.2" x2="716" y2="1521.2" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="44" y="1545.2" font-size="16" fill="#c9ced6" text-anchor="start" font-style="italic"><tspan x="44" dy="0">Exemple INVENTÉ : vendre testée = 260 - 1,5 x 20 = 230, contre E = 170 : VENDRE</tspan><tspan x="44" dy="21">TESTÉE. Limite écrite avant : 2 h.</tspan></text>
+<rect x="30" y="1590.2" width="700" height="114" rx="10" fill="#20242b" stroke="#6b7280" stroke-width="1"/>
+<text x="46" y="1616.2" font-size="16" fill="#aab0bb" text-anchor="start" font-weight="700"><tspan x="46" dy="0">RAPPEL (M16, sections 3 et 4)</tspan></text>
+<text x="46" y="1642.2" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="46" dy="0">VALEUR SI JE RÉPARE = p x R + (1 - p) x X - P - H x T</tspan><tspan x="46" dy="26">VALEUR EN L'ÉTAT = E ; VALEUR DONNEUSE = D</tspan><tspan x="46" dy="26">SEUIL p* = (E + P + H x T - X) / (R - X)</tspan></text>
+<rect x="30" y="1726.2" width="700" height="10" rx="8" fill="#1c1f25" stroke="#1c1f25" stroke-width="0"/>
+<rect x="30" y="1726.2" width="700" height="214" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="46" y="1758.2" font-size="18" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="46" dy="0">APRÈS LES CINQ DOSSIERS SEULEMENT : LE BILAN</tspan></text>
+<text x="46" y="1790.2" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="46" dy="0">[ ] premier geste juste</tspan><tspan x="46" dy="30">[ ] famille de panne juste</tspan><tspan x="46" dy="30">[ ] arbre juste</tspan><tspan x="46" dy="30">[ ] décision défendable</tspan></text>
+<text x="330" y="1790.2" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="330" dy="0">[ ] faux</tspan><tspan x="330" dy="30">[ ] fausse</tspan><tspan x="330" dy="30">[ ] faux</tspan><tspan x="330" dy="30">[ ] non</tspan></text>
+<text x="46" y="1910.2" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="46" dy="0">Compare à ton seuil, écrit AVANT l'examen. Ne le change pas.</tspan></text>
+<line x1="30" y1="1966.2" x2="730" y2="1966.2" stroke="#3a3f4a" stroke-width="1" stroke-linecap="round"/>
+<text x="30" y="1990.2" font-size="15" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Schéma de l'équipe (AVIS). Cases 1 à 5 et exemple INVENTÉ : M16, section 9, exercice 4 (corrigé</tspan><tspan x="30" dy="19.5">type). Ordre A, B, C, famille écrite avant la partie B, 30 minutes, sans notes : consignes générales</tspan><tspan x="30" dy="19.5">de la page d'examen (examen_blanc.json, consignes seulement, aucun dossier repris). Bilan : M16,</tspan><tspan x="30" dy="19.5">section 10. Formule : M16, sections 3 et 4. Chiffres de l'exemple et taux de 20 EUR/h : INVENTÉS,</tspan><tspan x="30" dy="19.5">pas une proposition. Le seuil de réussite, c'est toi qui le fixes.</tspan></text>
+</svg>

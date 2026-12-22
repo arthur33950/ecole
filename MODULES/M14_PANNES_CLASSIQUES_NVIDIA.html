@@ -1,0 +1,856 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>M14 PANNES CLASSIQUES NVIDIA</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;color:#e6e8ec;background:#111316}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;margin:.3em 0 .2em}
+h2{font-size:1.1em;margin:1.2em 0 .4em;letter-spacing:.02em}
+.meta{font-size:.85em;color:#9aa1ad}
+.carte{background:#1c1f25;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.donne{border-left:5px solid #5b8def}
+.q{font-weight:600;margin:.6em 0 .3em}
+.rep{display:none;background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;margin:6px 0;border-radius:6px}
+.rep.vu{display:block}
+button{font:inherit;font-size:.95em;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5b8def;background:#1c1f25;color:#8fb2f5;cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+button.suite{background:#3d6fd6;color:#fff}
+.cache{display:none}
+.danger{background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+.note{background:#2e2712;border-left:5px solid #e0a800;padding:8px 10px;border-radius:6px;margin:10px 0}
+ul{padding-left:1.2em}
+a{color:#8fb2f5;word-break:break-all}
+.pied{font-size:.8em;color:#8a909b;margin-top:24px}
+.prog{font-size:.85em;color:#9aa1ad}
+.choix button{display:block;width:100%;text-align:left;margin:6px 0}
+.choix button.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.choix button.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+textarea.saisie{width:100%;min-height:64px;font:inherit;font-size:.95em;padding:8px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.verdict{display:none;padding:8px 10px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.juste{display:block;background:#16291f;border-left:5px solid #2e8b57;color:#bfe8cf}
+.verdict.faux{display:block;background:#33191a;border-left:5px solid #c0392b;color:#f3c1bb}
+.verdict .fin{font-weight:400;font-size:.9em}
+.corriger{font-size:.8em;padding:5px 9px;border-color:#5a606b;color:#9aa1ad}
+.barre{position:sticky;top:0;z-index:5;background:#0b0c0e;border-bottom:1px solid #2a2e35;padding:8px 14px;font-size:.92em}
+.barre b{color:#fff}
+.barre button{font-size:.85em;padding:5px 10px}
+.alerte{display:none;background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+
+table{border-collapse:collapse;width:100%;font-size:.9em;display:block;overflow-x:auto}
+th,td{border:1px solid #3a3f48;padding:5px 7px;vertical-align:top}
+th{background:#252a33}
+pre{background:#1c1f25;border:1px solid #3a3f48;padding:8px;overflow-x:auto;font-size:.8em;line-height:1.25}
+code{font-size:.9em}
+blockquote{margin:10px 0;padding:8px 10px;background:#33191a;border-left:5px solid #c0392b;border-radius:6px}
+img{max-width:100%;height:auto;border-radius:6px}
+.img-q{text-align:center;margin:6px 0}.img-q img{max-height:60vh;background:#0b0c0e}
+@media (max-width:700px){.img-q img{max-height:none}}
+.nav-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:12px 0}
+.nav-ctrl a{flex:1 1 140px;padding:12px;border:1px solid #3a3f48;border-radius:8px;background:#252a33;text-align:center;text-decoration:none}
+.nav-ctrl a.suiv{font-weight:bold;border-color:#8fb7ff}
+
+.mot{border-bottom:1px dotted #8fb2f5;cursor:pointer;border-radius:2px}
+.mot:hover,.mot:focus{background:#1f2b44;outline:none}
+.bande{background:#16202f;border-left:5px solid #5b8def;border-radius:8px;padding:8px 10px;margin:10px 0 14px}
+.bande div{margin-top:4px}
+.bande summary{cursor:pointer;padding:2px 0;list-style-position:outside}
+.bande details p.meta{margin:.3em 0 0}
+@media (max-width:700px){.fen figure img{max-height:none}}
+.bande button.piece{font-size:.85em;padding:6px 10px;margin:3px 4px 3px 0}
+.voile{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;
+ padding:10px;overflow-y:auto}
+.voile[hidden]{display:none}
+.fen{background:#1c1f25;border:1px solid #3a3f48;border-radius:12px;max-width:600px;width:100%;min-width:0;overflow-wrap:anywhere;margin:auto 0;padding:12px 14px;
+ box-shadow:0 4px 24px rgba(0,0,0,.7)}
+.fen h2{margin:.1em 0 .1em;font-size:1.2em}
+.fen .en{color:#9aa1ad;font-size:.85em;font-weight:400}
+.fen .def{font-size:1.02em;margin:.3em 0 .6em}
+.fen figure{margin:8px 0;text-align:center}
+.fen figure img{max-width:100%;max-height:52vh;background:#0b0c0e;border-radius:8px}
+.fen figcaption{font-size:.8em;color:#9aa1ad;text-align:left;margin-top:4px}
+.fen dl{margin:6px 0}.fen dt{font-weight:700;color:#8fb2f5;font-size:.88em;margin-top:6px}.fen dd{margin:0 0 2px}
+.fen .manque{font-size:.85em;color:#9aa1ad;font-style:italic}
+.fen .fermer{display:block;width:100%;text-align:center;margin-top:10px;font-weight:700;padding:11px;position:sticky;bottom:0;
+ background:#1c1f25;box-shadow:0 -6px 10px #1c1f25}
+@media (max-width:520px){.bande button.piece{font-size:.8em;padding:4px 8px;margin:2px 3px 2px 0}.voile{padding:6px}}
+</style><link rel='manifest' href='../manifest.webmanifest'><meta name='theme-color' content='#0b0c0e'><link rel='icon' href='../icons/icon-192.png'><link rel='apple-touch-icon' href='../icons/icon-192.png'><meta name='mobile-web-app-capable' content='yes'></head><body><main><p class='meta'><a href='../CONTROLES/index.html'>Retour</a></p><h1>M14 - PANNES CLASSIQUES NVIDIA</h1><nav id='bande-pieces' class='bande'><details><summary><b>LES PIÈCES DE CE MODULE</b> <span class='meta'>(14 pièces : touche pour déplier ou replier)</span></summary><p class='meta'>Touche une pièce pour la voir ; dans le texte, les mots soulignés en pointillé s'ouvrent aussi.</p><div><button class='piece' data-p='prise_16_broches'>prise 16 broches</button><button class='piece' data-p='mosfet'>MOSFET</button><button class='piece' data-p='controleur'>contrôleur</button><button class='piece' data-p='puce_graphique'>puce graphique</button><button class='piece' data-p='pate'>pâte thermique</button><button class='piece' data-p='ventilateur'>ventilateur</button><button class='piece' data-p='condensateur_ceramique'>condensateur céramique</button><button class='piece' data-p='fusible'>fusible</button><button class='piece' data-p='puces_memoire'>puce mémoire</button><button class='piece' data-p='pastille'>pastille</button><button class='piece' data-p='prise_8_broches'>prise 8 broches</button><button class='piece' data-p='circuit_imprime'>circuit imprimé</button><button class='piece' data-p='billes'>billes de soudure</button><button class='piece' data-p='radiateur'>radiateur</button></div></details></nav><script>(function(){var d=document.querySelector('#bande-pieces details');if(d&&window.matchMedia&&matchMedia('(min-width:701px)').matches)d.open=true;})();</script>
+<p>Semaine S14, du 05/04 au 11/04/2027. Environ 4 h 30 (ESTIMATION, PROGRAMME section 3). Rédigé le 18/12/2026 d'après un document de travail de l’atelier, les « À RETENIR » de M04 à M10, un document de travail de l’atelier (section 2.1), la carte des pannes de l’atelier, le PARCOURS (A01 à A14, G0-05, G1-07, G1-09, G3-09, problèmes P14 à P19, P39, P47), les cas cliniques C01, C03, C04, C06, C07, C11, C12, C14, C15, C16, C17, et sept pages lues le 18/12/2026 : Wikipédia EN (« GeForce RTX 20 series », « RTX 30 series », « RTX 40 series », « RTX 50 series »), ComputerBase (RTX 2080 Ti, 2018), PC Games Hardware (deux articles : RTX 30 au lancement, RTX 3090 EVGA), Northridge Fix (fiche d'une prise de rechange).</p>
+<p>Étiquettes : <strong>FAIT</strong> (source donnée), <strong>ESTIMATION</strong> (calcul montré), <strong>AVIS</strong> (avis de l'équipe), <strong>HYPOTHÈSE</strong> (plausible, pas sourcé), <strong>À VÉRIFIER</strong>, <strong>EXTRAIT DE RECHERCHE</strong> (page non visitée), <strong>NON DOCUMENTÉ</strong>.</p>
+<p>Ce module est une <strong>RÉVISION</strong>. Il n'apprend presque rien de nouveau : il range ce que tu sais déjà (M04 à M13) <strong>par génération de carte</strong>, et il t'apprend à dire <strong>« je ne sais pas, pas de source »</strong>. Chaque règle est suivie de son <strong>Pourquoi</strong>.</p>
+<h2>À RETENIR</h2>
+<ul>
+<li>Une « panne classique » n'existe que si <strong>une source la documente</strong>. Pour beaucoup de cartes (RTX 4060, 4070, 5060, 5070...), l'équipe n'a <strong>rien trouvé</strong> : c'est écrit « NON DOCUMENTÉ », pas inventé.</li>
+<li><strong>RTX 20</strong> : à la sortie, des RTX 2080 Ti Founders Edition ont planté ou affiché des artefacts ; NVIDIA a reconnu des « test escapes » sur les premières cartes (FAIT, ComputerBase, 2018). NVIDIA est passé des mémoires Micron aux Samsung en novembre 2018 (FAIT, Wikipédia). La cause physique exacte : NON DOCUMENTÉE.</li>
+<li><strong>RTX 30</strong> : Wikipédia ne documente <strong>aucune</strong> panne matérielle (FAIT : absence). Les plantages du lancement (2020) ont été corrigés <strong>par un pilote</strong> (FAIT, PC Games Hardware). La GDDR6X chauffe fort d'origine (FAIT, SOURCES S14).</li>
+<li><strong>RTX 40</strong> : la panne la plus documentée est la <strong>prise <span class='mot' role='button' tabindex='0' data-p='prise_16_broches' title='Voir : prise 16 broches'>12VHPWR</span> fondue</strong> sur RTX 4090 (FAIT, Wikipédia). Cause principale retenue : la prise <strong>pas complètement enfoncée</strong> sous charge (FAIT, même page).</li>
+<li><strong>RTX 50</strong> : prises 12V-2x6 fondues (5090 FE, cartes de partenaires) ; <strong>ROP manquants</strong> (défaut d'usine, moins de 0,5 % des cartes selon NVIDIA) ; <strong>écrans noirs après pilote</strong>, corrigés par pilote (FAIT, Wikipédia). Les deux derniers ne se <strong>réparent pas</strong> au fer.</li>
+<li><strong>Fausse panne</strong> : pilote, câble, entrée de l'écran, alimentation du PC. Une partie des cartes vendues « en panne » ne l'est pas (CARTE_PANNES). Le <strong>banc</strong> trie.</li>
+<li><strong>On ne cuit jamais une carte au four.</strong> Jamais.</li>
+</ul>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - Cette semaine se fait sur papier. Aucune carte n'est touchée, aucun banc n'est allumé avant mai. <strong>Pourquoi :</strong> reconnaître une panne sur le papier ne donne pas le droit de la chercher sur une vraie carte. Les gestes viennent avec les guides du PARCOURS, dans l'ordre, à partir de mai (PROGRAMME section 7).</p>
+</blockquote>
+<h2>PLAN DE LA SEMAINE</h2>
+<table>
+<thead>
+<tr>
+<th>Séance</th>
+<th>Durée</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. COURS</td>
+<td>1 h 30</td>
+<td>Sections 1 à 8, carnet ouvert. Recopie les quatre fiches (section 3 à 6) en une page chacune.</td>
+</tr>
+<tr>
+<td>B. EXERCICES</td>
+<td>1 h 30</td>
+<td>Section 10 : fiche vide à remplir de mémoire, tri des 12 annonces inventées, symptômes et arbres.</td>
+</tr>
+<tr>
+<td>C. CAS ET CONTRÔLE</td>
+<td>1 h 30</td>
+<td>L’examen du cas C06 AVANT de lire le cas C06 (section 11) ; deux examens refaits de mémoire (exercice 4) ; puis la page de questions M14.</td>
+</tr>
+</tbody>
+</table>
+<h2>CETTE SEMAINE : SANS LES MAINS / EN MAI : À L'ÉTABLI</h2>
+<table>
+<thead>
+<tr>
+<th>SANS LES MAINS CET HIVER (S14)</th>
+<th>À L'ÉTABLI EN MAI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lire les quatre fiches par génération et les recopier.</td>
+<td>Remplir la <strong>fiche d'entrée</strong> de chaque carte qui arrive (G0-05, rédigé le 21/12/2026, statut pilote, jamais suivi).</td>
+</tr>
+<tr>
+<td>Trier des annonces inventées : panne probable, fausse panne, hors de portée.</td>
+<td>Faire l'étape <strong>A01 c01</strong> (regarder à la loupe et sentir) sur chaque carte, AVANT tout branchement.</td>
+</tr>
+<tr>
+<td>Relier chaque symptôme à un arbre du PARCOURS (A01 à A14).</td>
+<td>Suivre l'arbre du symptôme, sans sauter d'étape.</td>
+</tr>
+<tr>
+<td>Refaire deux examens de cas de mémoire.</td>
+<td>Décider réparer, vendre en l'état ou donneuse (G3-09) sur de vraies cartes.</td>
+</tr>
+<tr>
+<td>Faire l'examen C06 puis lire le cas.</td>
+<td>Aucune Founders Edition ouverte tant que G2-05 (RTX 30) et G2-06 (RTX 40 et 50) ne sont pas écrits (M09 section 8).</td>
+</tr>
+</tbody>
+</table>
+<p>Aucun achat cet hiver (CONSIGNES, section 1).</p>
+<hr />
+<h2>1. CE QU'ON APPELLE UNE « PANNE CLASSIQUE »</h2>
+<p><strong>Le mot.</strong> Une panne classique d'une génération, c'est une panne <strong>que plusieurs personnes ont vue</strong> sur ce type de carte, et <strong>qu'une source a écrite</strong>. Pas une impression de forum, pas un « tout le monde sait que ».</p>
+<p><strong>Trois sortes de sources, trois poids</strong> (AVIS, d'après CONSIGNES section 2 et un document de travail de l’atelier) :</p>
+<ul>
+<li><strong>Page lue</strong> (FAIT) : l'équipe a ouvert la page et lu la phrase. C'est ce qui vaut le plus.</li>
+<li><strong>Extrait de recherche</strong> : seulement le résumé du moteur de recherche, page non ouverte. Ça vaut un indice, pas une preuve.</li>
+<li><strong>Avis de l'équipe</strong> (AVIS) : un raisonnement, pas une source.</li>
+</ul>
+<p><strong>Règle : une panne sans source s'écrit « NON DOCUMENTÉ », jamais « probablement ».</strong>
+<strong>Pourquoi :</strong> en mai, tu vas acheter des cartes en panne avec ton argent. Si tu crois qu'une RTX 4070 « meurt toujours de son étage d'alimentation » parce que tu l'as rêvé, tu paieras trop cher une carte dont la panne est ailleurs. Un trou assumé coûte moins cher qu'une certitude inventée (AVIS).</p>
+<p><strong>Ce qui compte vraiment, ce n'est pas la génération</strong> (AVIS, d'après les cas de l'école) : sur les 11 cas NVIDIA de l'école cités dans ce module, les pannes viennent d'abord de <strong>ce qui est arrivé à la carte</strong> (un montage de waterblock, une vis, un flash de BIOS, une soudure d'amateur, une prise mal enfoncée), bien plus que de son nom. La génération te donne des <strong>pistes</strong> ; le <strong>symptôme</strong> et <strong>l'histoire de la carte</strong> te donnent l'arbre.</p>
+<h2>2. ÉTAGE PAR ÉTAGE : CE QUE TU SAIS DÉJÀ (RAPPEL DE M04 À M13)</h2>
+<p>Les grandes familles de pannes sont <strong>les mêmes sur toutes les générations</strong>. Rappel, avec le module où tu les as vues :</p>
+<table>
+<thead>
+<tr>
+<th>Famille</th>
+<th>Ce que tu sais</th>
+<th>Module</th>
+<th>Arbre de départ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Court franc sur le 12 V (<span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> ou étage intégré claqué)</td>
+<td>Presque 0 ohm entre 12 V et masse ; la carte ne va JAMAIS sur le banc</td>
+<td>M04, M05, M06</td>
+<td>A13</td>
+</tr>
+<tr>
+<td>Rail qui ne s'allume pas (<span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span>, signal d'activation)</td>
+<td>Pas de court, mais un rail absent ; les suivants restent éteints</td>
+<td>M04 (ordre d'allumage), cas C12</td>
+<td>A01</td>
+</tr>
+<tr>
+<td>Mémoire en erreur</td>
+<td>Artefacts ou plantages ; un test mémoire ne dit pas quelle puce</td>
+<td>M08</td>
+<td>A04</td>
+</tr>
+<tr>
+<td>Mémoire trop chaude</td>
+<td>Pads secs ou mal posés ; GDDR6X très chaude d'origine</td>
+<td>M08, M09</td>
+<td>A06, A04</td>
+</tr>
+<tr>
+<td>Prise d'alimentation fondue</td>
+<td>8 broches, <span class='mot' role='button' tabindex='0' data-p='prise_16_broches' title='Voir : prise 16 broches'>12VHPWR</span>, 12V-2x6 ; on ne rebranche jamais</td>
+<td>M12</td>
+<td>A10</td>
+</tr>
+<tr>
+<td>BIOS abîmé</td>
+<td>Flash raté, BIOS de minage ; programmateur et pince</td>
+<td>M13</td>
+<td>A09, A08, A11</td>
+</tr>
+<tr>
+<td><span class='mot' role='button' tabindex='0' data-p='puce_graphique' title='Voir : puce graphique'>Puce graphique</span> morte</td>
+<td>Hors de portée, carte donneuse</td>
+<td>M15 (semaine prochaine)</td>
+<td>A13 ou A01</td>
+</tr>
+<tr>
+<td>Fausse panne</td>
+<td>Pilote, câble, entrée d'écran, alimentation</td>
+<td>M07</td>
+<td>selon le symptôme</td>
+</tr>
+</tbody>
+</table>
+<p>AVIS : retiens ce tableau avant les fiches. Les fiches qui suivent ne font que dire <strong>où, sur quelles cartes, ces familles sont documentées</strong>.</p>
+<p><a href="../VISUELS/SCHEMA_M14_silhouettes_pannes_NVIDIA.svg" target="_blank"><img alt="OÙ CASSENT LES RTX 20, 30, 40 ET 50" src="../VISUELS/SCHEMA_M14_silhouettes_pannes_NVIDIA.svg" /></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>Les quatre fiches qui suivent, en silhouettes (schéma de l'équipe) : une carte générique sans marque, et pour chaque génération les zones où une source de ce module documente une panne, avec son étiquette. Emplacements génériques (AVIS) ; une zone marquée n'est pas une fréquence de panne.</p>
+<h2>3. FICHE RTX 20 (TURING, 2018-2019)</h2>
+<p><strong>Ce qui est documenté</strong></p>
+<table>
+<thead>
+<tr>
+<th>Panne</th>
+<th>Source et étiquette</th>
+<th>Comment tu la reconnais à l'arrivée</th>
+<th>Arbre</th>
+<th>Niveau du geste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RTX 2080 Ti des premières séries : artefacts ou plantages « qu'on ne peut pas arrêter », souvent après un temps d'usage ; réinstaller le pilote n'aidait pas</td>
+<td>FAIT, ComputerBase, 30/10/2018, lu le 18/12/2026. NVIDIA, mise à jour du 15/11/2018 : « Limited test escapes from early boards caused the issues » (des défauts passés au travers des tests sur les premières cartes)</td>
+<td>Artefacts, plantages en jeu</td>
+<td>A04, A05</td>
+<td>Cause physique NON DOCUMENTÉE : on ne sait pas quoi réparer</td>
+</tr>
+<tr>
+<td>Mémoire : NVIDIA passe des puces Micron aux puces Samsung à partir de novembre 2018</td>
+<td>FAIT, Wikipédia EN « GeForce RTX 20 series », lu le 18/12/2026 (« initially Micron modules upon launch, and later Samsung modules from November 2018 »)</td>
+<td>Le fabricant de la mémoire se lit dans GPU-Z (AVIS, à vérifier sur ta première carte, M07)</td>
+<td>A04</td>
+<td>Indice seulement</td>
+</tr>
+<tr>
+<td>Court franc sur le 12 V de l'emplacement PCIe, <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>étage de puissance</span> du cœur en court</td>
+<td>FAIT, cas C11 (RTX 2070 Super)</td>
+<td>Le banc s'éteint, ou court mesuré à froid</td>
+<td>A13</td>
+<td>5 (G5-02)</td>
+</tr>
+<tr>
+<td>Pas d'image, rail du cœur absent, signal d'activation coupé</td>
+<td>FAIT, cas C12 (RTX 2070)</td>
+<td>Pas d'image, pas de court</td>
+<td>A01</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Erreurs mémoire sur une puce, la coupable était une petite résistance</td>
+<td>FAIT, cas C14 (RTX 2080 Ti)</td>
+<td>Artefacts, test mémoire en erreur</td>
+<td>A04</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>Ce que la source ComputerBase dit aussi (FAIT) : un vendeur allemand comptait environ <strong>0,2 %</strong> de retours sur près de 1 000 RTX 2080, et <strong>1,4 %</strong> sur quelques centaines de RTX 2080 Ti (mise à jour du 09/11/2018). La mémoire seule « peut difficilement » être la cause, car la RTX 2080 a la même mémoire Micron sans erreur signalée. Ce sont des chiffres de 2018 sur des cartes neuves : ils ne disent <strong>rien</strong> de l'état des 2080 Ti d'occasion en 2027 (AVIS).</p>
+<p>Une explication plus précise de la panne des 2080 Ti (défaut de conception du refroidissement, colle sous la puce) circule chez Igor's Lab : EXTRAIT DE RECHERCHE, page non lue (site refusé à l'équipe), NON CONFIRMÉE par NVIDIA. Tu ne la retiens pas comme un fait.</p>
+<p><strong>Je ne sais pas, pas de source</strong></p>
+<ul>
+<li>Panne typique d'une RTX 2060, 2070, 2080 hors des trois cas de l'école : NON DOCUMENTÉ.</li>
+<li>Si les 2080 Ti des premières séries encore vivantes en 2027 sont plus fragiles que les autres : NON DOCUMENTÉ.</li>
+<li>Ce qui a lâché physiquement sur les 2080 Ti de 2018 : NON DOCUMENTÉ par NVIDIA.</li>
+</ul>
+<p><strong>Pour l'atelier</strong> (AVIS) : une RTX 20 a 8 ans ou plus en 2027. <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>Pâte</span> sèche, pads usés et <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span> fatigués sont attendus par l'âge (CARTE_PANNES : pâte sèche « toutes après 3 à 4 ans », ventilateurs « après 3 à 5 ans », ESTIMATION de fréquence qualitative). Ce n'est pas propre à Turing.</p>
+<h2>4. FICHE RTX 30 (AMPERE, 2020-2022)</h2>
+<p><strong>Ce qui est documenté</strong></p>
+<table>
+<thead>
+<tr>
+<th>Panne</th>
+<th>Source et étiquette</th>
+<th>Comment tu la reconnais à l'arrivée</th>
+<th>Arbre</th>
+<th>Niveau du geste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FAUSSE PANNE</strong> : au lancement (septembre 2020), des RTX 3080 et 3090 de partenaires plantent en jeu quand la puce monte haut en fréquence ; on soupçonne le choix des condensateurs derrière la puce (POSCAP contre <span class='mot' role='button' tabindex='0' data-p='condensateur_ceramique' title='Voir : condensateur céramique'>MLCC</span>)</td>
+<td>FAIT, PC Games Hardware, 30/09/2020, lu le 18/12/2026 : « Le dernier pilote GeForce (456.55) contient des corrections pour le problème » (MSI) ; la nouvelle courbe donne des fréquences de boost maximales « légèrement plus basses ». Gigabyte : les POSCAP « à eux seuls » ne causent pas un plantage</td>
+<td>Plantages en jeu, carte saine au repos</td>
+<td>A05</td>
+<td>1 : pilote à jour (G1-06), test au banc (G1-07)</td>
+</tr>
+<tr>
+<td>RTX 3090 EVGA mortes en jouant à New World (2021) : soudure défectueuse autour des <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> de l'étage d'alimentation</td>
+<td>FAIT, PC Games Hardware, 02/09/2021, lu le 18/12/2026 : EVGA a trouvé une « soudure autour des MOSFET » aux « défauts de qualité » ; « deux douzaines » de cartes ; « moins de 1 % » des 3090 livrées ; le contrôleur de <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateur</span>, d'abord soupçonné, est écarté ; cartes échangées par EVGA</td>
+<td>Carte morte après une forte charge ; court ou rail absent à froid</td>
+<td>A13 ou A01</td>
+<td>5 (G5-02)</td>
+</tr>
+<tr>
+<td>GDDR6X très chaude d'origine : vers 104 °C en jeu sur la RTX 3080 FE</td>
+<td>FAIT d'après SOURCES S14 (page Igor's Lab non relue par l'équipe, site interdit)</td>
+<td>Mémoire au-delà de 100 à 105 °C au banc (repère d'atelier, BANC_TEST)</td>
+<td>A06, A04</td>
+<td>2 (G2-02, pads) ; FE interdites tant que G2-05 n'est pas écrit</td>
+</tr>
+<tr>
+<td>RTX 3090 tuée par une vis trop longue remise au mauvais trou après un changement de pads : pistes coupées, trois MOSFET et un <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span> détruits, réparée par un atelier</td>
+<td>EXTRAIT DE RECHERCHE, Cowcotland (page refusée le 18/12/2026, 403) et overclocking.com</td>
+<td>Carte morte après un démontage par le propriétaire</td>
+<td>A13 ; problème P20</td>
+<td>5</td>
+</tr>
+<tr>
+<td><span class='mot' role='button' tabindex='0' data-p='fusible' title='Voir : fusible'>Fusible</span> ouvert et MOSFET en court, carte non détectée</td>
+<td>FAIT, cas C01 (RTX 3090)</td>
+<td>Non détectée, court à froid</td>
+<td>A09</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Pads empilés et carte tordue après une réparation ratée ailleurs</td>
+<td>FAIT, cas C03 (RTX 3090)</td>
+<td>Pas d'image, pas de court</td>
+<td>A01</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Rail PEX qui disparaît et <span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puce mémoire</span> aux <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastilles</span> arrachées</td>
+<td>FAIT, cas C15 (RTX 3080 Ti)</td>
+<td>Écran noir, non détectée par moments</td>
+<td>A09</td>
+<td>5</td>
+</tr>
+<tr>
+<td>BIOS raté pendant un flash, carte muette, réécrit au programmateur</td>
+<td>FAIT, cas C16 (RTX 3090)</td>
+<td>Pas d'image, non détectée, après un flash avoué</td>
+<td>A09</td>
+<td>4 (G4-06)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ce que Wikipédia ne dit pas</strong> : la page « GeForce RTX 30 series » (lue le 18/12/2026) ne parle d'<strong>aucune</strong> panne matérielle, ni des condensateurs du lancement, ni de New World, ni de la température de la mémoire (FAIT : absence). PROGRAMME l'avait déjà relevé.</p>
+<p>CARTE_PANNES classe les RTX 3080 et 3090 parmi les cartes « surtout touchées » par les pannes de mémoire et la mémoire en surchauffe (AVIS de son auteur : fréquence qualitative, pas une statistique). Ajoute les cartes de <strong>minage</strong> (AVIS, même source) : beaucoup de RTX 30 ont tourné jour et nuit en 2021.</p>
+<p><strong>Je ne sais pas, pas de source</strong></p>
+<ul>
+<li>Panne typique d'une RTX 3060 : NON DOCUMENTÉ.</li>
+<li>Proportion de RTX 30 d'anciennes cartes de minage sur le marché d'occasion en 2027 : NON DOCUMENTÉ.</li>
+<li>Si les cartes du lancement à POSCAP sont plus fragiles aujourd'hui : NON DOCUMENTÉ (la source parle d'instabilité, pas de casse).</li>
+</ul>
+<h2>5. FICHE RTX 40 (ADA, 2022-2024)</h2>
+<p><strong>Ce qui est documenté</strong></p>
+<table>
+<thead>
+<tr>
+<th>Panne</th>
+<th>Source et étiquette</th>
+<th>Comment tu la reconnais à l'arrivée</th>
+<th>Arbre</th>
+<th>Niveau du geste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prise <span class='mot' role='button' tabindex='0' data-p='prise_16_broches' title='Voir : prise 16 broches'>12VHPWR</span> (16 broches) fondue</strong>, surtout sur RTX 4090</td>
+<td>FAIT, Wikipédia EN « GeForce RTX 40 series », lu le 18/12/2026 : des propriétaires ont signalé que les prises de leur 4090 fondaient ; cause principale : la prise « pas complètement enfoncée » sous charge ; NVIDIA parle d'« erreur de l'utilisateur » et propose un échange accéléré ; la norme est révisée en <strong>12V-2x6</strong></td>
+<td>Plastique bruni ou fondu, broches noircies, odeur, carte qui s'éteint en jeu (CARTE_PANNES)</td>
+<td>A10</td>
+<td>5 (G5-06), contrôle 3 (G3-08)</td>
+</tr>
+<tr>
+<td>Volume d'un atelier : environ <strong>200 cartes RTX 4090 à prise fondue par mois</strong> en 2024</td>
+<td>FAIT, CARTE_PANNES (déclaré par l'atelier Northridge Fix, pas vérifié)</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Prise de rechange vendue par cet atelier : <strong>15,95 USD</strong>, « pour remplacer les prises abîmées ou fondues » des RTX 40</td>
+<td>FAIT, northridgefix.com, fiche produit lue le 18/12/2026 (prix DEMANDÉ ce jour-là). La fiche ASUS est à part (prise montée à l'envers, 26,95 USD : FAIT, fiche lue le 18/12/2026, voir M12)</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Adaptateurs coudés CableMod rappelés : <strong>272 signalements pour environ 25 300 unités</strong></td>
+<td>FAIT, Wikipédia RTX 40 (rappel de la commission américaine de sécurité des produits)</td>
+<td>Un adaptateur sur la prise du client = un contact de plus (cas C04)</td>
+<td>A10</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Durée de vie de la prise : environ <strong>30 à 40 branchements</strong> avant que le contact devienne douteux</td>
+<td>FAIT, Wikipédia RTX 40 (cite overclocking.com) ; SOURCES S06 (Seasonic) donne 30 cycles</td>
+<td>-</td>
+<td>-</td>
+<td>Banc : P14</td>
+</tr>
+<tr>
+<td>Prise 12VHPWR fondue, remplacée, carte saine ensuite</td>
+<td>FAIT, cas C04 (RTX 4090)</td>
+<td>Plante en charge, prise brunie</td>
+<td>A10</td>
+<td>5</td>
+</tr>
+<tr>
+<td><span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> de pilotage en court sur le 12 V d'une 4090 : retiré, le court disparaît</td>
+<td>FAIT, B_metier 2.1 (article Tom's Hardware, cité par B_metier)</td>
+<td>Court à froid sur le 12 V</td>
+<td>A13</td>
+<td>5 (G5-02)</td>
+</tr>
+<tr>
+<td>RTX 4090 déclarée irréparable (titre de presse)</td>
+<td>FAIT, B_metier 2.1 (titre Tom's Hardware)</td>
+<td>-</td>
+<td>-</td>
+<td>Hors de portée</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Je ne sais pas, pas de source</strong></p>
+<ul>
+<li>Panne typique d'une RTX 4060, 4060 Ti, 4070 (<span class='mot' role='button' tabindex='0' data-p='prise_8_broches' title='Voir : prise 8 broches'>prise 8 broches</span> sur une partie des modèles, AVIS à vérifier modèle par modèle) : NON DOCUMENTÉ.</li>
+<li>Taux de prises fondues sur RTX 4080 : NON DOCUMENTÉ (CARTE_PANNES dit « plus rarement 4080 », sans chiffre).</li>
+<li>Taux de pannes des RTX 40 chez un assembleur : « moins de 0,5 % » pour certaines cartes Ada en 2024 (B_metier, Puget Systems via Tom's Hardware) ; c'est un taux de cartes <strong>neuves</strong>, il ne dit rien de l'occasion.</li>
+</ul>
+<h2>6. FICHE RTX 50 (BLACKWELL, 2025-)</h2>
+<p><strong>Ce qui est documenté</strong></p>
+<table>
+<thead>
+<tr>
+<th>Panne</th>
+<th>Source et étiquette</th>
+<th>Comment tu la reconnais à l'arrivée</th>
+<th>Arbre</th>
+<th>Niveau du geste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prise <span class='mot' role='button' tabindex='0' data-p='prise_16_broches' title='Voir : prise 16 broches'>12V-2x6</span> fondue</strong> : RTX 5090 Founders Edition, aussi des cartes de partenaires ; la 5080 FE est citée mais marquée « citation nécessaire »</td>
+<td>FAIT, Wikipédia EN « GeForce RTX 50 series », lu le 18/12/2026</td>
+<td>Prise brunie ou fondue</td>
+<td>A10</td>
+<td>5 (G5-06)</td>
+</tr>
+<tr>
+<td>Courant mal réparti entre les fils : jusqu'à 22 A sur un seul fil</td>
+<td>FAIT, cas C17 (RTX 5090 FE)</td>
+<td>Prise qui chauffe, même bien enfoncée</td>
+<td>A10</td>
+<td>3 (G3-08)</td>
+</tr>
+<tr>
+<td><strong>DÉFAUT D'USINE</strong> : puces livrées avec <strong>8 ROP en moins</strong> (unités qui finissent l'image), donc moins de performances en jeu ; RTX 5090 / 5090D, 5080, 5070 Ti ; NVIDIA : « moins de 0,5 % des cartes », « anomalie de production » corrigée</td>
+<td>FAIT, Wikipédia RTX 50</td>
+<td>Performances basses ; nombre de ROP plus bas que la fiche du modèle dans GPU-Z (AVIS, G1-09)</td>
+<td>A12</td>
+<td><strong>Rien à réparer.</strong> Ce qui est gravé dans la puce ne se répare pas (AVIS). Remplacement par le fabricant : NON DOCUMENTÉ dans la page lue</td>
+</tr>
+<tr>
+<td><strong>FAUSSE PANNE</strong> : écran noir au démarrage après l'installation du pilote, RTX 5080 et 5090, début 2025 ; corrigé par le pilote 572.60 (27/02/2025) puis d'autres</td>
+<td>FAIT, Wikipédia RTX 50</td>
+<td>Image au démarrage, puis noir quand le système charge le pilote</td>
+<td>A11</td>
+<td>1 (G1-06 pilote propre)</td>
+</tr>
+<tr>
+<td><strong>FAUSSE PANNE</strong> : pilotes 572.xx et 576.xx accusés d'écrans bleus et de « corruptions graphiques » (artefacts !), y compris sur RTX 30 et 40</td>
+<td>FAIT, Wikipédia RTX 50</td>
+<td>Artefacts ou plantages qui changent avec la version du pilote</td>
+<td>A04, A05</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>FAUSSE PANNE</strong> : PhysX 32 bits retiré des RTX 50, vieux jeux lents ; rétabli pour certains jeux par le pilote 591.44 (04/12/2025)</td>
+<td>FAIT, Wikipédia RTX 50</td>
+<td>« Mauvaises performances » dans un vieux jeu précis</td>
+<td>A12</td>
+<td>0 : rien à faire sur la carte</td>
+</tr>
+<tr>
+<td>Connecteur interne cassé sur une 5090 FE après un montage de waterblock, pièce introuvable</td>
+<td>FAIT, cas C06</td>
+<td>Pas d'image, rails bons</td>
+<td>A01</td>
+<td><strong>Irréparable</strong> (section 11)</td>
+</tr>
+<tr>
+<td>Pistes arrachées par une soudure d'amateur</td>
+<td>FAIT, cas C07 (RTX 5090 Lightning Z)</td>
+<td>Carte qui ne démarre plus, traces de flux, <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastilles</span> nues</td>
+<td>A01</td>
+<td>5, reprise par un professionnel</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Je ne sais pas, pas de source</strong></p>
+<ul>
+<li>Panne typique d'une RTX 5060 ou 5070 : NON DOCUMENTÉ.</li>
+<li>Comment s'ouvre une Founders Edition 50 : NON DOCUMENTÉ, à documenter sur la première carte (PARCOURS G2-06). Le cas C06 montre déjà qu'elle n'est pas faite d'un seul <span class='mot' role='button' tabindex='0' data-p='circuit_imprime' title='Voir : circuit imprimé'>circuit imprimé</span>.</li>
+<li>Disponibilité des pièces de rechange des RTX 50 en 2027 : NON DOCUMENTÉ (le cas C06 dit qu'une pièce de la FE était introuvable).</li>
+</ul>
+<h2>7. CE QUI N'EST PAS UNE PANNE RÉPARABLE</h2>
+<p>Trois familles à séparer des vraies pannes. <strong>Règle : avant de chercher une panne dans la carte, élimine ce qui est hors de la carte et ce qui est gravé dans la puce.</strong>
+<strong>Pourquoi :</strong> dessouder un <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> sur une carte dont le seul défaut est un pilote, c'est risquer d'abîmer une carte saine (AVIS, d'après cas C11 : des brucelles ont abîmé la carte pendant une recherche au hasard).</p>
+<p><strong>A. LES FAUSSES PANNES (rien à réparer sur la carte)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fausse panne</th>
+<th>Comment on la trie</th>
+<th>PARCOURS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pilote d'une autre carte resté installé, pilote défectueux</td>
+<td>Pilote propre (DDU), version notée</td>
+<td>P19, G1-06, A08, A11</td>
+</tr>
+<tr>
+<td>Écran branché sur la mauvaise entrée, câble HS</td>
+<td>Changer l'entrée à la main, câble qui marche</td>
+<td>P16, A01</td>
+</tr>
+<tr>
+<td>Alimentation du PC du vendeur trop faible ou fatiguée</td>
+<td>Banc avec alimentation neuve surdimensionnée</td>
+<td>P17, A05</td>
+</tr>
+<tr>
+<td>Un câble en Y pour deux prises, prise <span class='mot' role='button' tabindex='0' data-p='prise_16_broches' title='Voir : prise 16 broches'>12VHPWR</span> mal enfoncée</td>
+<td>Un câble par prise, prise enfoncée sans jour</td>
+<td>P14</td>
+</tr>
+<tr>
+<td>« Les <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span> ne tournent pas » au repos</td>
+<td>Mode 0 dB : vérifier en charge</td>
+<td>P15, A02</td>
+</tr>
+<tr>
+<td>Le banc lui-même ne marche pas</td>
+<td>Valider le banc avec une carte bonne d'abord</td>
+<td>P47</td>
+</tr>
+</tbody>
+</table>
+<p>Source : PARCOURS (problèmes P14 à P19, P47), FAIT ; CARTE_PANNES : « Une partie des cartes « en panne » ne l'est pas (pilote, alimentation du PC, câble). » (FAIT). Combien, en pourcentage : NON DOCUMENTÉ.</p>
+<p><strong>B. LES DÉFAUTS D'USINE OU DE CONCEPTION (rien à réparer au fer)</strong></p>
+<ul>
+<li>ROP manquants sur RTX 50 (section 6) : la puce est ainsi. Tu le dis à l'acheteur, ou tu ne l'achètes pas comme une carte normale (AVIS).</li>
+<li>Fausse carte ou carte vendue sous un autre nom : G1-09 avant tout diagnostic (P39).</li>
+<li>Pièce propriétaire introuvable (C06) : la panne est peut-être simple, la réparation est impossible.</li>
+</ul>
+<p><strong>C. HORS DE PORTÉE (pour toi, en 2027)</strong></p>
+<ul>
+<li><span class='mot' role='button' tabindex='0' data-p='puce_graphique' title='Voir : puce graphique'>Puce graphique</span> morte : « Les fabricants ne vendent pas les puces » (CARTE_PANNES) ; la carte devient une donneuse. C'est M15.</li>
+<li>Rebillage de la puce : récidive fréquente quand la puce est dégradée (CARTE_PANNES) ; hors de ton niveau en 2027 (AVIS).</li>
+<li>Une carte déjà « bricolée » (C07, C03) : elle s'achète au prix d'une carte morte (AVIS des cas).</li>
+</ul>
+<h2>8. NE CUIS JAMAIS UNE CARTE AU FOUR</h2>
+<p>On lit encore sur internet qu'une carte morte « revit » après un passage au four de cuisine. <strong>Règle : jamais de four, ni de pistolet à chaleur sur toute la carte, ni de « reflow » maison.</strong></p>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - FOUR DE CUISINE : INTERDIT. Une carte ne va jamais dans un four, même « juste 10 minutes ». <strong>Pourquoi :</strong>
+- Ça tue des cartes : un atelier a dû reprendre une RX 7800 XT « cuite » par son ancien propriétaire en refaisant les <span class='mot' role='button' tabindex='0' data-p='billes' title='Voir : billes de soudure'>billes</span> de la puce ET de la mémoire (EXTRAIT DE RECHERCHE, Tom's Hardware, « Botched GPU baking job is fixed by a maestro chef », page non lue : site refusé à l'équipe). Le même résumé de recherche dit qu'un choc de chaleur peut tordre la carte ou casser des composants, la puce comprise (EXTRAIT DE RECHERCHE).
+- Même quand ça « marche », ça ne dure pas : le reflow est une solution <strong>temporaire</strong>, l'intervalle entre les pannes raccourcit (FAIT, B_metier 2.1, source blog) ; « Le simple « reflow » au pistolet ne tient pas » (CARTE_PANNES).
+- Une carte chauffée sans contrôle dégage des fumées de flux et de plastique, dans un four qui sert à cuisiner (AVIS). Les fumées de flux sont asthmogènes (M01, M10) ; tu n'en veux ni dans ta cuisine, ni dans ta nourriture.
+- Une carte cuite qui arrive sur ton établi n'est plus réparable par un professionnel au même prix : tu l'as abîmée en plus (AVIS, d'après l'extrait ci-dessus).</p>
+</blockquote>
+<p>Ce que tu fais à la place : tu suis l'arbre du symptôme, et si la panne est sous la puce, la carte est une <strong>donneuse</strong> ou va chez un professionnel (G3-09). AVIS : une annonce qui dit « déjà passée au four » se rachète comme une carte pour pièces.</p>
+<h2>9. LES GESTES DE TRI À L'ARRIVÉE (RÉVISION)</h2>
+<p>C'est ce qui attend mai : <strong>chaque</strong> carte qui arrive passe par ces gestes, dans cet ordre (PARCOURS G0-05 et A01, FAIT pour les identifiants ; G0-05 rédigé le 21/12/2026, statut pilote, jamais suivi).</p>
+<ol>
+<li><strong>La fiche d'entrée (G0-05)</strong> : « Fiche d'entrée, photos types, numéro de série, sachet antistatique, étiquette » (FAIT, PARCOURS). AVIS de l'équipe, ce que la fiche doit contenir pour ce module :</li>
+<li>le <strong>modèle exact</strong> (marque du partenaire, Founders Edition ou non) ;</li>
+<li>la <strong>plainte mot pour mot</strong> du vendeur (« pas d'image », « plante en jeu ») ;</li>
+<li><strong>l'histoire</strong> : waterblock monté ? minage ? BIOS flashé ? déjà réparée ailleurs ? passée au four ? Chaque « oui » change l'arbre et le prix (cas C03, C06, C07, C16) ;</li>
+<li>
+<p>le <strong>PC d'origine</strong> du vendeur (alimentation, câbles) : une fausse panne s'y cache souvent (section 7).
+   <strong>Pourquoi :</strong> sans fiche, tu ne sauras plus, trois semaines plus tard, ce que la carte avait en arrivant ni ce que tu lui as fait (P44, P45).</p>
+</li>
+<li>
+<p><strong>A01 c00, « Savoir d'où vient la carte »</strong> : elle arrive, donc on part de c01 (FAIT, A01).</p>
+</li>
+<li><strong>A01 c01, « Regarder la carte à la loupe »</strong> : les deux faces, la prise d'alimentation <strong>broche par broche</strong>, et l'odeur. Trace noire ou brune, plastique fondu, composant arraché, corrosion : <strong>arbre A10, on ne branche pas</strong> (FAIT, A01). Variante pour les prises 12 ou 16 broches : « une broche brunie suffit pour l'arbre A10 » (FAIT, A01).</li>
+<li><strong>Puis l'arbre du symptôme</strong> (section 10, exercice 3) : à froid d'abord (M05), le banc seulement si les mesures à froid le permettent.</li>
+</ol>
+<blockquote>
+<p><strong>[!] DANGER</strong> - CARTE FONDUE OU BRÛLÉE : ON NE LA BRANCHE JAMAIS « POUR VOIR ». Ni sur le banc, ni sur un vieux PC. Photos, zone touchée, décision (A10). <strong>Pourquoi :</strong> une prise fondue a déjà chauffé assez pour faire fondre du plastique ; rebranchée, elle peut chauffer à nouveau, brûler la carte plus loin, abîmer le câble et l'alimentation du banc, et prendre feu (cas C17 : un fil portait près de trois fois sa part ; G0-04 : carte brûlée dehors). Et la cause peut être dans le câble ou l'alimentation du client (cas C17).</p>
+<p><strong>[!] ATTENTION</strong> - Carte posée sur le <strong>tapis antistatique relié à la terre</strong> pour la loupe et les photos (G0-01). Un bracelet antistatique est une précaution en plus, surtout quand tu tiens des composants nus à la main. <strong>Pourquoi :</strong> une carte d'occasion n'est pas encore à toi le jour où elle arrive en test ; une décharge que tu ne sens pas peut l'affaiblir sans que tu le saches (M01).</p>
+</blockquote>
+<hr />
+<h2>10. EXERCICES (SANS OUTIL)</h2>
+<h3>EXERCICE 1 - LA FICHE VIDE (30 MIN)</h3>
+<p>Sur une feuille, <strong>sans regarder</strong> les sections 3 à 6, remplis ce tableau pour chaque génération (RTX 20, 30, 40, 50) : <strong>une panne documentée</strong>, <strong>sa source et son étiquette</strong> (FAIT, EXTRAIT, AVIS), <strong>le symptôme à l'arrivée</strong>, <strong>l'arbre</strong>, <strong>le niveau du geste</strong>. Ajoute pour chaque génération <strong>un « je ne sais pas, pas de source »</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Génération</th>
+<th>Panne documentée</th>
+<th>Source (étiquette)</th>
+<th>Symptôme</th>
+<th>Arbre</th>
+<th>Niveau</th>
+<th>Je ne sais pas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RTX 20</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RTX 30</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RTX 40</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RTX 50</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Corrigé (une réponse possible par ligne ; d'autres lignes des sections 3 à 6 sont justes aussi) :</p>
+<table>
+<thead>
+<tr>
+<th>Génération</th>
+<th>Panne documentée</th>
+<th>Source (étiquette)</th>
+<th>Symptôme</th>
+<th>Arbre</th>
+<th>Niveau</th>
+<th>Je ne sais pas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RTX 20</td>
+<td>2080 Ti des premières séries : artefacts, plantages</td>
+<td>FAIT, ComputerBase 2018 (« test escapes »)</td>
+<td>Artefacts, plantages</td>
+<td>A04, A05</td>
+<td>Cause NON DOCUMENTÉE</td>
+<td>Panne typique d'une 2060 / 2070</td>
+</tr>
+<tr>
+<td>RTX 30</td>
+<td>Plantages du lancement, corrigés par le pilote 456.55</td>
+<td>FAIT, PC Games Hardware 2020</td>
+<td>Plante en jeu</td>
+<td>A05</td>
+<td>1 (pilote)</td>
+<td>Panne typique d'une 3060</td>
+</tr>
+<tr>
+<td>RTX 40</td>
+<td>Prise <span class='mot' role='button' tabindex='0' data-p='prise_16_broches' title='Voir : prise 16 broches'>12VHPWR</span> fondue (4090)</td>
+<td>FAIT, Wikipédia RTX 40</td>
+<td>Prise brunie, odeur</td>
+<td>A10</td>
+<td>5 (G5-06)</td>
+<td>Panne typique d'une 4060 / 4070</td>
+</tr>
+<tr>
+<td>RTX 50</td>
+<td>ROP manquants (défaut d'usine)</td>
+<td>FAIT, Wikipédia RTX 50</td>
+<td>Performances basses</td>
+<td>A12</td>
+<td>Rien à réparer</td>
+<td>Panne typique d'une 5060 / 5070</td>
+</tr>
+</tbody>
+</table>
+<p>Seuil (AVIS, proposé, pas mesuré) : les quatre lignes avec une vraie source, et au moins deux « je ne sais pas » honnêtes. Une case remplie avec « tout le monde sait que... » compte faux.</p>
+<h3>EXERCICE 2 - TRIER 12 ANNONCES « VENDUE EN PANNE » (35 MIN)</h3>
+<p><strong>ANNONCES INVENTÉES PAR L'ÉQUIPE</strong> (aucune n'est réelle). Pour chacune, écris : <strong>PANNE PROBABLE</strong> (une vraie panne de la carte, peut-être réparable), <strong>FAUSSE PANNE POSSIBLE</strong> (à vérifier au banc avant de croire à une panne), ou <strong>HORS DE PORTÉE</strong> (pour toi, en 2027). Puis l'arbre de départ, et la question que tu poses au vendeur.</p>
+<ol>
+<li>« RTX 4090, la prise d'alimentation a fondu, odeur de brûlé, photo jointe. »</li>
+<li>« RTX 5080, écran noir depuis que j'ai installé le nouveau pilote. Au démarrage du PC j'ai l'image. »</li>
+<li>« RTX 3080, plante en jeu au bout de 10 minutes. Mon alimentation fait 550 W et je branche les deux prises avec un seul câble en Y. »</li>
+<li>« RTX 5070 Ti, GPU-Z affiche moins de ROP que la fiche officielle. Sinon elle marche. »</li>
+<li>« RTX 3090, je l'ai passée au four 8 minutes comme dans une vidéo, elle a marché deux jours puis plus rien. »</li>
+<li>« RTX 2070 Super, quand je la mets, le PC s'éteint tout de suite. »</li>
+<li>« RTX 4070, pas d'image. Je ne l'ai testée que sur mon PC. Je n'ai pas d'autre écran. »</li>
+<li>« RTX 5090 Founders Edition, j'avais mis un waterblock, plus d'image depuis. Le <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> d'origine est fourni. »</li>
+<li>« RTX 3090, j'ai changé les pads moi-même, depuis plus rien. J'ai peut-être mélangé les vis. »</li>
+<li>« RTX 3060, les <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span> ne tournent pas quand je suis sur le bureau Windows. »</li>
+<li>« RTX 2080 Ti, artefacts en jeu, damier coloré, même après réinstallation du pilote. »</li>
+<li>« RTX 3090, j'ai essayé de flasher un BIOS d'une autre marque, l'écran est resté noir. »</li>
+</ol>
+<p>Corrigé (AVIS de l'équipe, d'après les sections citées) :</p>
+<ol>
+<li><strong>PANNE PROBABLE</strong>, A10. Vraie panne (prise fondue), souvent réparable au niveau 5 (G5-06, cas C04). Question : « La carte a-t-elle été rebranchée depuis ? Quel câble, quel adaptateur ? » Elle ne se branche jamais à l'arrivée (section 9).</li>
+<li><strong>FAUSSE PANNE POSSIBLE</strong>, A11. Écrans noirs après pilote, corrigés par pilote en 2025 (section 6). Question : « Quelle version du pilote ? »</li>
+<li><strong>FAUSSE PANNE POSSIBLE</strong>, A05. Alimentation et câble en Y (P14, P17). Au banc, avec un câble par prise, elle peut marcher. Question : « Testée sur un autre PC ? »</li>
+<li><strong>HORS DE PORTÉE</strong> (rien à réparer), A12. Défaut d'usine (section 6). À acheter seulement au prix d'une carte qu'on revend en le disant (AVIS).</li>
+<li><strong>HORS DE PORTÉE</strong>. Carte cuite : au mieux une carte pour pièces (section 8).</li>
+<li><strong>PANNE PROBABLE</strong>, A13. Court franc sur le 12 V possible (cas C11). Ne jamais la brancher sur le banc avant la mesure à froid (M05).</li>
+<li><strong>FAUSSE PANNE POSSIBLE</strong>, A01. Un seul PC, un seul écran : rien n'est prouvé (P16, A01). Question : « Quelle sortie, quel câble, quelle entrée de l'écran ? » Si la carte reste muette au banc, c'est une panne à chercher.</li>
+<li><strong>HORS DE PORTÉE</strong> à ton niveau (FE 50 : G2-06 pas écrit) ; peut-être irréparable (cas C06). Question : « Le radiateur d'origine a-t-il été remonté et essayé ? »</li>
+<li><strong>PANNE PROBABLE</strong>, A13 puis A01. Vis au mauvais trou (P20) : pistes et étage d'alimentation peuvent être touchés (section 4, extrait de recherche). Niveau 5.</li>
+<li><strong>FAUSSE PANNE POSSIBLE</strong>, A02. Mode 0 dB normal au repos (P15). Question : « Et en jeu ? »</li>
+<li><strong>PANNE PROBABLE</strong>, A04. Le pilote réinstallé n'a rien changé : la piste mémoire monte (M08). Pièce peut-être bon marché (cas C14), ou pas : on ne le sait qu'après diagnostic.</li>
+<li><strong>PANNE PROBABLE</strong>, A09. BIOS à réécrire au programmateur (cas C16, niveau 4, G4-06). Question : « Le BIOS d'origine a-t-il été sauvegardé ? »</li>
+</ol>
+<p>Seuil (AVIS) : 10 sur 12. Les pièges sont 2, 3, 7 et 10 (fausses pannes) et 4 (défaut d'usine qu'on prend pour une panne).</p>
+<h3>EXERCICE 3 - RELIER LE SYMPTÔME ET L'ARBRE (15 MIN)</h3>
+<p>Pour chaque symptôme, donne l'arbre du PARCOURS (A01 à A14, vérifiés dans un document de travail de l’atelier le 18/12/2026).</p>
+<p>a. La carte ne donne pas d'image.
+b. Le banc s'éteint dès qu'on branche la carte.
+c. Prise 16 broches brunie, odeur de brûlé.
+d. Damier coloré, test mémoire en erreur.
+e. Image au démarrage, puis noir quand Windows se charge.
+f. Code 43 dans le gestionnaire de périphériques.
+g. Carte non détectée par le système.
+h. Performances basses, la carte paraît « bridée ».
+i. Marche à froid, plante quand elle a chauffé.
+j. Plante ou écran noir en charge.</p>
+<p>Corrigé (FAIT, PARCOURS, tableau des arbres) : a. A01 ; b. A13 ; c. A10 ; d. A04 ; e. A11 ; f. A08 ; g. A09 ; h. A12 ; i. A14 ; j. A05.</p>
+<h3>EXERCICE 4 - DEUX CAS À DIAGNOSTIQUER AVANT DE LIRE LA CAUSE (40 MIN)</h3>
+<p>Le PROGRAMME demande deux cas du dossier, diagnostiqués avant de lire la cause. Ici, tu <strong>refais de mémoire</strong> deux examens déjà faits, <strong>sans relire</strong> les cas :</p>
+<ul>
+<li>l’examen du cas C01 (fait en S4, M04) ;</li>
+<li>l’examen du cas C04 (prise fondue ; si tu ne l'as pas encore fait, fais-le sans lire le cas C04).</li>
+</ul>
+<p>Avant chaque examen, écris sur une feuille : génération de la carte, symptôme, arbre, ce que tu mesures en premier, et ce que tu attends comme cause. Ensuite seulement, fais l'examen.</p>
+<p>Corrigé : l'examen se corrige tout seul. Compare ton score à celui de la première fois (page MON SUIVI). AVIS : si ton score baisse, la notion a été apprise par cœur sans être comprise : relis le « CE QU'IL FAUT RETENIR » du cas. Repère attendu (AVIS) : C01 = A09 puis A13 (<span class='mot' role='button' tabindex='0' data-p='fusible' title='Voir : fusible'>fusible</span> ouvert, court derrière) ; C04 = A10 (on ne rebranche pas, contrôle broche par broche).</p>
+<h2>11. CAS CLINIQUE DE LA SEMAINE : C06</h2>
+<p>Le PROGRAMME demandait un cas « RTX 40 ou 50 » et un échec. <strong>C06</strong> est les deux : une RTX 5090 Founders Edition <strong>déclarée irréparable</strong>.</p>
+<p>Fais d'abord l'examen l’examen du cas C06, SANS avoir lu le cas. Ensuite seulement, lis le récit du cas C06 (document de travail de l’atelier). <strong>Pourquoi :</strong> dans l'autre sens, l'examen mesure ta mémoire, pas ton raisonnement.</p>
+<p>Ce que ce cas t'apprend pour M14 (AVIS, sauf mention) :</p>
+<ul>
+<li><strong>La génération ne prévient pas de tout.</strong> La panne de la FE ne figure dans aucune « panne classique RTX 50 » : c'est une <strong>casse au montage</strong> d'un waterblock, sur un connecteur interne (FAIT, cas C06, sources 1 et 2). L'histoire de la carte comptait plus que son nom (section 1).</li>
+<li><strong>« Rails bons, pas d'image »</strong> n'est pas un court : on est dans A01, pas dans A13 (cas C06 ; M05).</li>
+<li><strong>Irréparable ne veut pas dire « panne grave »</strong> : la pièce était introuvable (FAIT, cas C06, source 2). Avant d'acheter un modèle en panne, demande-toi si ses pièces existent dans le commerce.</li>
+<li><strong>Une carte modifiée se paie moins cher.</strong> La carte ASUS du même client a revécu avec son refroidisseur d'origine (FAIT, cas C06, source 1) : avant de chercher une panne électronique, regarde ce que la modification a touché.</li>
+<li><strong>Pour toi en mai</strong> : une Founders Edition 50 ne s'ouvre pas tant que G2-06 n'est pas écrit (PARCOURS). Cette carte, à ton niveau, s'achète comme donneuse ou pas du tout (G3-09).</li>
+</ul>
+<h2>12. MOTS DU MODULE (POUR TON CARNET)</h2>
+<p>panne classique - génération (Turing, Ampere, Ada, Blackwell) - Founders Edition - carte de partenaire - test escape - POSCAP - <span class='mot' role='button' tabindex='0' data-p='condensateur_ceramique' title='Voir : condensateur céramique'>MLCC</span> - fréquence de boost - GDDR6X - <span class='mot' role='button' tabindex='0' data-p='prise_16_broches' title='Voir : prise 16 broches'>12VHPWR</span> - 12V-2x6 - cycle de branchement - adaptateur coudé - ROP - défaut d'usine - fausse panne - PhysX 32 bits - pièce propriétaire - carte donneuse - reflow - rebillage - fiche d'entrée - NON DOCUMENTÉ.</p>
+<h2>13. À SAVOIR FAIRE À LA FIN (À VOIX HAUTE, SANS NOTES)</h2>
+<ul>
+<li>[ ] Pour chaque génération RTX 20, 30, 40, 50 : dire <strong>une panne documentée et sa source</strong>, avec son étiquette.</li>
+<li>[ ] Dire quelles « pannes » d'une génération sont des problèmes de <strong>pilote</strong> (RTX 30 au lancement, RTX 50 début 2025) ou <strong>d'usine</strong> (ROP manquants), pas des réparations.</li>
+<li>[ ] Relier chaque symptôme à son arbre du PARCOURS (A01, A04, A05, A10, A11, A12, A13...).</li>
+<li>[ ] Dire, pour au moins deux modèles, <strong>« je ne sais pas, pas de source »</strong> sans rougir.</li>
+<li>[ ] Réciter les gestes de tri à l'arrivée : fiche d'entrée (G0-05), A01 c01 à la loupe, A10 si brûlé, jamais de branchement « pour voir ».</li>
+<li>[ ] Dire pourquoi on ne cuit <strong>jamais</strong> une carte au four.</li>
+</ul>
+<p>Contrôle : la page de questions M14 (questions dans le fichier de questions de l’école). PROGRAMME, section 2 : acquis à 4 bonnes réponses sur 5 et l'exercice juste (AVIS : seuil proposé, pas mesuré).</p>
+<h2>14. CE QUI ATTEND MAI (À L'ÉTABLI)</h2>
+<ol>
+<li><strong>Rédiger G0-05</strong> (fiche d'entrée) au format d’un document de travail de l’atelier, avec les rubriques de la section 9, avant la première carte achetée.</li>
+<li>Sur <strong>chaque</strong> carte : fiche d'entrée, <strong>A01 c01</strong> à la loupe, puis l'arbre du symptôme.</li>
+<li><strong>G1-09</strong> (fausse carte, BIOS de minage) avant tout diagnostic ; noter le nombre de ROP lu dans GPU-Z sur toute RTX 50.</li>
+<li><strong>G1-07</strong> (test complet au banc) : c'est lui qui sépare la fausse panne de la vraie.</li>
+<li><strong>G3-09</strong> (réparer, vendre en l'état ou donneuse) à chaque carte, par écrit.</li>
+<li>Tenir <strong>ta propre fiche par génération</strong> : chaque carte réparée ou perdue ajoute une ligne. Dans un an, tes lignes vaudront plus que les nôtres (AVIS).</li>
+</ol>
+<p>GUIDES ET ARBRES DU PARCOURS PRÉPARÉS : A01 à A14 (révision), G0-05, G1-07, G1-09, G3-09 ; problèmes P14 à P20, P39, P47. Prépare M15 (pannes AMD, puce morte, hors de portée).</p>
+<h2>15. SOURCES</h2>
+<ul>
+<li>Wikipédia EN, « GeForce RTX 20 series », https://en.wikipedia.org/wiki/GeForce_RTX_20_series , EN ANGLAIS, lu le 18/12/2026 (Micron puis Samsung à partir de novembre 2018 ; l'article cite le titre « Some users are complaining of GeForce RTX 2080 Ti cards dying », PC Gamer, 30/10/2018, pour une autre phrase).</li>
+<li>Wikipédia EN, « GeForce RTX 30 series », https://en.wikipedia.org/wiki/GeForce_RTX_30_series , EN ANGLAIS, lu le 18/12/2026 (aucune panne matérielle décrite).</li>
+<li>Wikipédia EN, « GeForce RTX 40 series », https://en.wikipedia.org/wiki/GeForce_RTX_40_series , EN ANGLAIS, lu le 18/12/2026, 100 000 premiers caractères seulement (prises <span class='mot' role='button' tabindex='0' data-p='prise_16_broches' title='Voir : prise 16 broches'>12VHPWR</span> fondues, prise pas complètement enfoncée, erreur de l'utilisateur selon NVIDIA, échange accéléré, 12V-2x6, rappel CableMod 272 signalements sur environ 25 300 unités, 30 à 40 branchements).</li>
+<li>Wikipédia EN, « GeForce RTX 50 series », https://en.wikipedia.org/wiki/GeForce_RTX_50_series , EN ANGLAIS, lu le 18/12/2026, 100 000 premiers caractères seulement (ROP manquants, moins de 0,5 % ; écrans noirs, pilote 572.60 ; pilotes 572.xx et 576.xx ; PhysX 32 bits, pilote 591.44 ; prises 12V-2x6 fondues).</li>
+<li>ComputerBase, Jan-Frederik Timm, « Nvidia: Berichte über Ausfälle der GeForce RTX 2080 Ti », 30/10/2018 (mises à jour du 09/11 et du 15/11/2018), https://www.computerbase.de/2018-10/nvidia-berichte-ausfaellen-geforce-rtx-2080-ti/ , EN ALLEMAND, lu le 18/12/2026.</li>
+<li>PC Games Hardware, Raffael Vötter et Thilo Bayer, « <span class='mot' role='button' tabindex='0' data-p='condensateur_ceramique' title='Voir : condensateur céramique'>MLCC</span>- versus Polymer-Kondensatoren bei RTX 3080/3090: Stellungnahmen der Hersteller », 30/09/2020, https://www.pcgameshardware.de/Geforce-RTX-3080-Grafikkarte-276730/News/MLCC-POSCAPS-Treiber-Uebersicht-1358958/ , EN ALLEMAND, lu le 18/12/2026.</li>
+<li>PC Games Hardware, Maurice Riebling, « New World: Ursache für defekte RTX-3090-Grafikkarten laut EVGA gefunden », 02/09/2021, https://www.pcgameshardware.de/Geforce-RTX-3090-Grafikkarte-276729/News/Ursache-fuer-defekte-Geforce-RTX-3090-Grafikkarten-in-New-World-laut-EVGA-gefunden-1378884/ , EN ALLEMAND, lu le 18/12/2026.</li>
+<li>Northridge Fix, fiche « 12VHPWR Connector Socket replacement for 40 series graphics cards 4080 4090 », https://northridgefix.com/product/12vhpwr-connector-for-4000-series-graphics-cards-ex-4080-4090/ , EN ANGLAIS, lue le 18/12/2026 (15,95 USD, prix demandé). Fiche ASUS (26,95 USD, prise inversée) : lue le 18/12/2026 (voir M12).</li>
+<li>Cowcotland, « Une RTX 3090 ASUS ROG Strix va au paradis des CG à cause d'une simple vis », https://www.cowcotland.com/news/100649/ : <strong>refusé (403) le 18/12/2026</strong>, non relancé ; EXTRAIT DE RECHERCHE seulement (avec overclocking.com).</li>
+<li>Tom's Hardware, « Botched GPU baking job is fixed by a maestro chef — Northwest Repairs resuscitates a dead graphics card by reballing its core and memory » : EXTRAIT DE RECHERCHE (site refusé à l'équipe), page non lue.</li>
+<li>Igor's Lab (RTX 2080 Ti « Space Invaders ») : EXTRAIT DE RECHERCHE (site refusé à l'équipe), non retenu comme fait.</li>
+<li>Fichiers du dépôt : un document de travail de l’atelier (2.1), la carte des pannes de l’atelier (tableau des pannes, état au 06/12/2026), un document de travail de l’atelier (S14), modules M01, M04 à M10 (À RETENIR), cas C01, C03, C04, C06, C07, C11, C12, C14, C15, C16, C17.</li>
+<li>un document de travail de l’atelier (A01 à A14, G0-05, G1-06, G1-07, G1-09, G2-05, G2-06, G3-08, G3-09, G4-06, G5-02, G5-06, P14 à P20, P39, P44, P45, P47), un document de travail de l’atelier (S06, S14), l’arbre A01 (c00, c01, variante 12 ou 16 broches), lus le 18/12/2026.</li>
+</ul><div id='fenetre-piece' class='voile' hidden><div class='fen' role='dialog' aria-modal='true' aria-labelledby='fp-titre'><div id='fp-corps'></div><button id='fp-fermer' class='fermer'>FERMER</button></div></div><script>var PIECES={"puce_graphique": {"mot": "puce graphique", "anglais": "GPU / die", "definition": "Le cerveau de la carte : le gros carré au centre, qui fait tous les calculs de l'image.", "image": "PIECES/PIECE_puce_graphique.png", "ressemble": "Un carré de silicium posé au milieu d'un carré plus grand (son substrat), entouré d'une couronne de petits condensateurs (M02 section 6). Sur la carte d'école, la puce AD107 fait 159 mm² (M09 section 1), soit environ 1,3 cm de côté : à peu près un timbre-poste (AVIS).", "reconnaitre": "Au centre de la carte, entourée des puces mémoire. C'est elle qui reçoit la pâte thermique, radiateur démonté (M02 section 6, M09 section 3).", "sert": "Elle calcule l'image. Image de M08 : la puce est un cuisinier, la mémoire est son plan de travail. Elle vit sur le rail du cœur, environ 1 V (M04).", "meurt": "Elle meurt par un court-circuit dans le silicium. Cause citée : un MOSFET haut en court qui lui a envoyé 12 V au lieu d'environ 1 V ; la puce est alors « probablement morte » (source unique). À froid : 0 ohm entre le 12 V et la self du cœur. Hors de portée : la carte devient donneuse probable (M15 section 6).", "module": "M02 section 6, M09 sections 1 et 9, M15 section 6", "etroit": "ETROIT/PIECE_puce_graphique.png"}, "substrat": {"mot": "substrat", "anglais": "substrate / package", "definition": "La petite plaque sur laquelle la puce graphique est collée, et qui la relie au circuit par ses billes.", "image": "PIECES/PIECE_puce_graphique.png", "ressemble": "Un carré plus grand que la puce, tout autour d'elle (vert sur le modèle 3D). Sur le modèle 3D : environ 3 cm de côté, un peu plus grand qu'une pièce de 2 euros (AVIS), avec de petits composants posés dessus.", "reconnaitre": "Le cadre autour de la puce graphique. M15 le dessine dans la coupe sous le nom « support de la puce », entre le silicium et les billes.", "sert": "Il fait le lien entre la puce, minuscule, et le circuit imprimé : il porte la puce en haut et les billes de soudure en dessous (M15 section 7).", "meurt": "Les modules citent un « dégât visible sur la puce ou sur son support » parmi les signes d'une puce morte (M15 section 6). Il craint aussi l'air chaud soufflé en passant (M11, exercice 2, point g).", "module": "M15 sections 6 et 7, M11 section 15 (exercice 2)", "etroit": "ETROIT/PIECE_puce_graphique.png"}, "billes": {"mot": "billes de soudure", "anglais": "solder balls / BGA", "definition": "Une grille de petites boules de soudure sous la puce : ce sont ses pattes. On ne les voit pas.", "image": "SCHEMA_M15_puce_sur_billes.svg", "ressemble": "Une grille de petites boules d'étain, toutes pareilles, cachées sous la puce graphique et sous chaque puce mémoire. Invisible à la loupe, la puce posée (M15 section 7).", "reconnaitre": "Tu ne les vois jamais sur une carte montée : seulement sur le schéma en coupe de M15 ou sur une puce retirée. Leur contrôle se fait aux rayons X (M15 section 7).", "sert": "Elles relient électriquement chaque contact de la puce au circuit imprimé, à la place des pattes (boîtier BGA, M15 section 7).", "meurt": "Une bille fêlée touche à froid et lâche à chaud : artefacts ou écran noir qui apparaissent à chaud et changent quand on appuie sur la carte. Refusion temporaire, rebillage : hors programme en 2027 (M15 section 7).", "module": "M15 section 7, M08 section 10"}, "puces_memoire": {"mot": "puce mémoire", "anglais": "VRAM / GDDR6 memory chip", "definition": "Les puces carrées autour de la puce graphique : la mémoire de travail de la carte (la VRAM).", "image": "PIECES/PIECE_puces_memoire.png", "ressemble": "Des rectangles plats et sombres, tous identiques, avec un marquage gravé (H56G42AS6DX014 sur la carte d'école, M08). Sur le modèle 3D : environ 14 x 11 mm, à peu près un ongle de pouce (AVIS). Carte d'école : 4 puces GDDR6 de 2 Go (M02 section 7).", "reconnaitre": "Collées tout autour de la puce graphique, en couronne, avec des pistes courtes (M08 section 1). Zone violette de R1. Sur une grosse carte (RTX 3090), il y en a aussi au dos (M02 section 7).", "sert": "Ranger ce que la puce calcule : textures, image en cours. Chaque puce porte un morceau du bus : 4 puces de 32 bits = bus de 128 bits sur la carte d'école (M08 section 3).", "meurt": "Erreurs mémoire, artefacts dispersés (petits carrés, points). Souvent trop chaude (pads secs). Attention : « erreur sur F0 » ne veut pas dire « F0 est morte » (cas C14). La changer = niveau 5 (M08 sections 3, 4, 9 et 10).", "module": "M02 section 7, M08 sections 1, 3, 4, 9 et 10", "etroit": "ETROIT/PIECE_puces_memoire.png"}, "mosfet": {"mot": "MOSFET", "anglais": "MOSFET / power stage / DrMOS", "definition": "Un interrupteur électronique sans pièce qui bouge. Il hache le 12 V très vite pour en faire environ 1 V.", "image": "PIECES/PIECE_mosfet.png", "ressemble": "Un petit boîtier noir et plat. Ses contacts sont au ras du boîtier, sur le bord, et un grand pad est soudé dessous, invisible (M11 section 8). Sur le modèle 3D : 4 petits contacts visibles d'un seul côté ; environ 5 x 6 mm, la moitié d'un ongle (AVIS).", "reconnaitre": "Juste à côté des selfs, dans l'étage d'alimentation : deux par phase (un haut, un bas), ou un seul boîtier par phase si c'est un DrMOS (M04 sections 4 et 5). Point 3 de R2.", "sert": "Le MOSFET haut envoie le 12 V vers la self, le MOSFET bas laisse la self pousser son courant depuis la masse. Image de M04 : un robinet qu'on ouvre et ferme très vite.", "meurt": "En court : il reste un fil. Court franc sur le 12 V (cas C01, C11). Un MOSFET haut en court met le 12 V sur la puce : 0 ohm entre 12 V et self du cœur. Le changer = niveau 5 (M04 section 8, M11 section 8).", "module": "M02 section 5, M04 sections 4, 5 et 8, M11 section 8", "etroit": "ETROIT/PIECE_mosfet.png"}, "self": {"mot": "self", "anglais": "inductor / choke", "definition": "Le petit cube (gris ou noir selon la carte) de l'étage d'alimentation. Il lisse le courant haché par les MOSFET.", "image": "PIECES/PIECE_self.png", "ressemble": "Un petit cube (M02 section 5 le dit gris ; sur le modèle 3D, il est presque noir), avec un capot métallique (M06 section 6) et deux pattes soudées visibles sur les côtés (M04 section 6). Sur le modèle 3D : environ 8 x 10 mm, un ongle de petit doigt (AVIS).", "reconnaitre": "Les plus gros cubes de l'étage d'alimentation, serrés autour de la puce. Une self = une phase, en général : 5 selfs de phase sur la carte d'école, 4 pour le cœur et 1 pour la mémoire (M04 section 7). La photo d'Igor's Lab en montre 2 autres hors des phases (repères L911 près de la prise et « 1R0 » en bas à gauche) : un élève qui compte trouve 7 cubes. Points 3 et 4 de R1.", "sert": "Elle stocke l'énergie quand le MOSFET haut est fermé et la rend quand il est ouvert (M04 section 2). Image de M04 : le tuyau lourd qui garde son élan. C'est aussi le point de mesure le plus facile d'un rail (M04 section 6).", "meurt": "Comment une self meurt : NON DOCUMENTÉ dans les modules. Un sifflement aigu en charge (sifflement de bobine) vient des selfs ; quand il est anormal : critère pas encore écrit (M09 section 10).", "module": "M02 section 5, M04 sections 2, 6 et 7, M09 section 10", "etroit": "ETROIT/PIECE_self.png"}, "condensateur_polymere": {"mot": "condensateur polymère", "anglais": "polymer capacitor", "definition": "Un petit réservoir d'énergie de l'étage d'alimentation : en entrée, il garde du 12 V ; en sortie, de la basse tension.", "image": "PIECES/PIECE_condensateur_polymere.png", "ressemble": "Un petit cylindre métallique debout, avec un marquage sur le dessus. Carte d'école : « 270 16V » à l'entrée, « 820 3V » à la sortie (M02 section 5) ; le modèle 3D n'écrit pas ce marquage. Sur le modèle 3D : environ 5 mm de diamètre et 8 mm de haut (AVIS). Le mot « polymère » vient du modèle 3D, pas des modules.", "reconnaitre": "Près des selfs et des MOSFET. Lis le marquage : 16 V = côté entrée (12 V), 3 V = côté sortie, près de la puce (M02 section 12, réponse a ; M04 section 6).", "sert": "Image de M04 : le seau sous le robinet. Le condensateur de sortie lisse la tension ; celui d'entrée tient une réserve de 12 V tout près des MOSFET (M04 sections 2 et 6).", "meurt": "Panne propre à ce type : NON DOCUMENTÉ dans les modules. Un condensateur d'entrée en court fait un court sur le 12 V : sur la carte en court, c'est « MOSFET ou condensateur » jusqu'à l'injection (M15 section 8).", "module": "M02 sections 5 et 12, M04 sections 2 et 6, M15 section 8", "etroit": "ETROIT/PIECE_condensateur_polymere.png"}, "condensateur_ceramique": {"mot": "condensateur céramique", "anglais": "ceramic capacitor / MLCC", "definition": "Un composant minuscule à deux bouts, par dizaines autour et derrière la puce. Une toute petite réserve d'énergie.", "image": "PIECES/PIECE_condensateur_ceramique.png", "ressemble": "Un petit pavé à deux bouts métalliques, en général sans aucun marquage (M11 section 7). Un 0402 mesure 1,0 x 0,5 mm (M11 section 1) : un grain de sable (AVIS). Il faut un microscope.", "reconnaitre": "La couronne de petits composants autour de la puce graphique (M02 section 6), et des champs entiers au dos de la puce (M11 section 1).", "sert": "Garder un peu d'énergie tout près de la puce pour que sa tension ne tremble pas : c'est la couronne de condensateurs autour d'elle (M04 section 11, exercice 2, corrigé).", "meurt": "Il se fissure (carte tordue, cycles de chaleur) et se met en court : le rail lit presque 0 ohm (cas C18, M11 section 7). Il s'arrache si on frotte autour de la puce (M09 section 6). Le changer : G4-03.", "module": "M11 sections 1 et 7, M09 section 6, M02 section 6, M04 section 11", "etroit": "ETROIT/PIECE_condensateur_ceramique.png"}, "controleur": {"mot": "contrôleur", "anglais": "PWM controller / multiphase controller", "definition": "La petite puce chef d'orchestre de l'étage d'alimentation : elle dit aux MOSFET quand s'ouvrir et se fermer.", "image": "PIECES/PIECE_controleur.png", "ressemble": "Une petite puce carrée noire, sans pattes visibles (M11 section 1). Sur le modèle 3D : environ 5 x 5 mm, plus petite qu'un ongle de petit doigt (AVIS). Carte d'école : un Richtek RT8845A (M02 section 5).", "reconnaitre": "Près de l'étage du cœur, mais à part, sans gros composants autour. Sur la photo d'Igor's Lab, zone « NVVDD PWM » en haut au centre, à gauche des puces mémoire (M04 section 7 le place « en haut à gauche » sur R2 : écart signalé, à revoir).", "sert": "Il décide du rapport cyclique de chaque phase, décale les phases entre elles, mesure la tension de sortie et corrige. Il commande, il ne transporte pas l'énergie (M04 section 7).", "meurt": "Un contrôleur mort donne un rail absent, pas un court (M04 section 7). Mais un rail absent n'est pas forcément le contrôleur : dans le cas C12, changer le contrôleur n'a rien donné (M04 section 9). Le changer : G5-04, microscope.", "module": "M02 section 5, M04 sections 7 et 9, M11 section 8", "etroit": "ETROIT/PIECE_controleur.png"}, "phase": {"mot": "phase", "anglais": "phase (power phase)", "definition": "Un ensemble MOSFET + self qui travaille à tour de rôle avec les autres pour nourrir un rail.", "image": "PIECES/PIECE_phase_complete.png", "ressemble": "Pas une pièce, un groupe : une self, ses MOSFET (deux, ou un DrMOS), et des condensateurs autour (M04 section 7).", "reconnaitre": "Compte les selfs posées d'un même rail : une self = une phase, en général. Carte d'école : 4 phases pour le cœur (deux à gauche, deux en bas à droite), 1 pour la mémoire (M02 section 5, M04 section 7). Une empreinte vide n'est pas une phase.", "sert": "Partager le courant : plusieurs phases conduisent à tour de rôle vers la même sortie, chacune porte moins de courant et la tension tremble moins (M04 section 7).", "meurt": "Elle meurt par ses pièces, surtout un MOSFET en court (M04 section 8). Il n'y a pas de « phase » à changer en entier : on change la pièce fautive.", "module": "M02 section 5, M04 sections 7 et 8", "etroit": "ETROIT/PIECE_phase_complete.png"}, "bios_soic8": {"mot": "puce du BIOS", "anglais": "VBIOS chip / SPI flash (SOIC-8)", "definition": "Une petite puce à 8 pattes qui garde le programme de démarrage de la carte (le BIOS de la carte, ou VBIOS).", "image": "SCHEMA_M13_puce_soic8.svg", "ressemble": "Un petit rectangle noir avec 4 pattes de chaque côté, un point creux ou un côté biseauté qui marque la patte 1, et un marquage du type « 25Q16JW... » (M13 section 3).", "reconnaitre": "Cherche une puce à 8 pattes. Sa place change selon la carte : M02 section 8 dit « souvent près du bord », M13 section 1 dit « souvent près de la puce graphique » ; les deux modules ne disent pas la même chose, donc tu la cherches sur ta carte. Sur la carte d'école, elle n'est pas repérée (M02 section 8).", "sert": "La notice de montage que la carte relit à chaque démarrage : comment réveiller la puce, quelle mémoire, quelles limites (M13 section 1).", "meurt": "Pas d'usure : c'est une écriture ratée qui la tue (coupure pendant un flash, cas C16), ou une tension trop forte (3,3 V sur une puce 1,8 V). La carte paraît morte alors que tout le reste est sain (M13 sections 1 et 4).", "module": "M02 section 8, M13 sections 1, 3, 4 et 5"}, "fusible": {"mot": "fusible", "anglais": "fuse", "definition": "Un petit composant juste après l'entrée d'énergie, qui fond et coupe le courant en cas de surcharge.", "image": "", "ressemble": "Un petit composant monté en surface (CMS) (M02 section 4, M11 section 1). Forme et couleur exactes : NON DOCUMENTÉ dans les modules.", "reconnaitre": "Juste après une prise d'alimentation ou le peigne. Toutes les cartes n'en ont pas sur chaque entrée. Sur la carte d'école, il n'est pas repéré (M02 section 4).", "sert": "Protéger : il fond avant que le courant ne brûle autre chose (M02 section 4).", "meurt": "Fondu, il lit une valeur haute ou OL au lieu de presque 0 ohm. C'est un indice, pas la panne : un court est derrière lui (cas C01 : 9 kohms, MOSFET en court). Jamais changé avant d'avoir trouvé le court (M02 section 4).", "module": "M02 section 4, M04 section 12"}, "shunt": {"mot": "shunt", "anglais": "shunt resistor", "definition": "Une résistance minuscule sur l'entrée, qui sert à la carte à mesurer le courant qu'elle tire.", "image": "", "ressemble": "Une petite résistance montée en surface, de quelques milliohms (M02 section 4). Forme exacte : NON DOCUMENTÉ dans les modules.", "reconnaitre": "En série sur une entrée d'énergie, près des prises. Sur la carte d'école, non repéré (M02 section 4).", "sert": "La carte lit la petite tension à ses bornes pour connaître son courant (M02 section 4). Certaines cartes s'en servent pour surveiller chaque broche de la prise 16 broches (M12 section 7).", "meurt": "Comment il meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 4, M12 section 7"}, "prise_8_broches": {"mot": "prise 8 broches", "anglais": "8-pin PCIe power connector", "definition": "La prise sur la tranche de la carte où l'on branche le câble 12 V de l'alimentation. 150 W au plus.", "image": "PIECES/PIECE_prise_8_broches.png", "ressemble": "Un boîtier en plastique noir (M12 section 9) avec 8 trous en 2 rangées de 4 et une broche métallique dans chaque trou (M12 section 2 ; le modèle 3D ne dessine pas les broches).", "reconnaitre": "Sur la tranche de la carte (M12 section 1) ; sur la carte d'école, le bord haut, à l'opposé du peigne (modèle 3D). Carte d'école : une seule (M02 section 3). Au dos, 8 grosses soudures traversantes sur de grands plans de cuivre (M10 section 10, AVIS).", "sert": "Amener le gros du 12 V : 3 broches 12 V, 3 masses, 2 de détection (M12 section 2).", "meurt": "Brunie (auréole brune autour d'un trou) ou fondue (plastique déformé, brillant). Elle ne se rebranche jamais « pour voir » : arbre A10. La refaire = niveau 4, G4-05 (M12 sections 9 et 10).", "module": "M02 section 3, M10 section 10, M12 sections 2, 9 et 10", "etroit": "ETROIT/PIECE_prise_8_broches.png"}, "prise_16_broches": {"mot": "prise 16 broches", "anglais": "12VHPWR / 12V-2x6 connector", "definition": "La prise d'alimentation des grosses cartes récentes : 12 broches de puissance et 4 petites. Jusqu'à 600 W.", "image": "SCHEMA_M12_prise_16_broches.svg", "ressemble": "Un boîtier plastique avec 2 rangées de 6 trous, 4 petites broches de détection dessous, et un loquet (M12 section 3). Elle est retournée sur les RTX 40 d'ASUS.", "reconnaitre": "Sur la tranche des RTX 40 et 50 surtout. Marquage « H+ » pour la 12VHPWR, « H++ » pour la 12V-2x6 (M12 section 3).", "sert": "Amener tout le 12 V d'une grosse carte par un seul câble : six broches 12 V, six masses (M12 section 3).", "meurt": "Elle fond : prise pas enfoncée à fond, broche qui touche mal, et la carte ne voit rien. Elle a très peu de marge. Ne se rebranche jamais : A10. La refaire = niveau 5, G5-06 (M12 sections 3, 7 et 9).", "module": "M12 sections 3, 7, 9 et 10"}, "peigne_pcie": {"mot": "peigne PCIe", "anglais": "PCIe edge connector / gold fingers", "definition": "La rangée de contacts dorés qui s'enfiche dans la carte mère. Il apporte du 12 V, du 3,3 V et les données.", "image": "PIECES/PIECE_peigne_pcie.png", "ressemble": "Une rangée de petites bandes dorées au bas de la carte, en deux parties séparées par une encoche (le détrompeur) (M02 section 2).", "reconnaitre": "Tout le bord bas de la carte, côté carte mère. Carte d'école : peigne x8, physiquement court, la carte n'a que 8 lignes (etiquettes.json du modèle). [!] M02 section 2 écrit « format x16 » : écart signalé, à revoir.", "sert": "Relier la carte au PC : énergie (75 W au plus, M12 section 1) et données.", "meurt": "Contacts ternes : on les nettoie. Contact arraché ou rayé jusqu'au cuivre : piège P34, réparation de niveau 5 (M05 section 2, étape c02 de l'arbre A01).", "module": "M02 section 2, M05 section 2, M12 section 1", "etroit": "ETROIT/PIECE_peigne_pcie.png"}, "sorties_video": {"mot": "sorties vidéo", "anglais": "display outputs (DisplayPort, HDMI)", "definition": "Les prises où l'on branche l'écran : DisplayPort et HDMI.", "image": "PIECES/PIECE_sorties_video.png", "ressemble": "Des prises dans un boîtier métallique (le blindage), alignées sur l'équerre. Carte d'école : 3 DisplayPort et 1 HDMI (M02 section 9).", "reconnaitre": "Sur le petit côté de la carte, celui qui se visse au boîtier du PC (l'équerre). Point 1 de R1 : leur blindage est relié à la masse (M02 section 9, M05 section 2 étape c06).", "sert": "Envoyer l'image à l'écran. Pour toi, leur blindage sert aussi de masse pour la pointe noire du multimètre, carte débranchée, à froid (M02 section 9 ; M05, étape c06).", "meurt": "Pannes typiques : NON DOCUMENTÉ dans les modules. Le geste de réparation existe (G4-04 : pattes traversantes, flux, tresse ; M10 section 10). Un défaut d'image peut venir du câble ou de l'écran, pas de la carte (M08, À RETENIR).", "module": "M02 section 9, M05 section 2, M10 section 10", "etroit": "ETROIT/PIECE_sorties_video.png"}, "equerre": {"mot": "équerre", "anglais": "I/O bracket", "definition": "La plaque de métal au bout de la carte, qui porte les sorties vidéo et se visse au boîtier du PC.", "image": "PIECES/PIECE_sorties_video.png", "ressemble": "Une plaque de métal fine et longue, percée de trous pour les prises (M02 section 9).", "reconnaitre": "Le petit bout de la carte, côté sorties vidéo. On la dévisse avec la plaque arrière au démontage (M09 section 6, étape b05).", "sert": "Tenir la carte dans le boîtier et porter les sorties vidéo. Ses vis servent de masse pour la mesure (M05 section 2, étape c06).", "meurt": "Comment elle meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 9, M05 section 2, M09 section 6", "etroit": "ETROIT/PIECE_sorties_video.png"}, "connecteur_ventilateur": {"mot": "connecteur de ventilateur", "anglais": "fan header", "definition": "La petite prise soudée sur la carte où se branche le câble d'un ventilateur.", "image": "PIECES/PIECE_connecteur_ventilateur.png", "ressemble": "Un petit boîtier en plastique, blanc ou noir, avec quelques broches fines. Sur le modèle 3D : environ 9 x 5 mm, un blanc et un noir (AVIS sur la taille).", "reconnaitre": "Sur le bord de la carte ; sur la carte d'école (modèle 3D), près du bord bas, à droite du peigne. Le câble des ventilateurs y arrive depuis le radiateur (M09 section 6, étape b08).", "sert": "Donner le courant aux ventilateurs (M09 section 10).", "meurt": "Arraché quand on tire sur les fils au démontage : il part avec ses pastilles (P23). Un ventilateur immobile en charge, les autres tournent. Le refaire : G4-01, premier vrai geste au fer (M09 sections 6 et 10, M10 section 10).", "module": "M09 sections 6 et 10, M10 section 10", "etroit": "ETROIT/PIECE_connecteur_ventilateur.png"}, "empreinte_vide": {"mot": "empreinte vide", "anglais": "unpopulated footprint", "definition": "Une place prévue pour un composant, avec ses pastilles, mais laissée vide par le fabricant.", "image": "PIECES/PIECE_empreinte_vide.png", "ressemble": "Des pastilles de cuivre nu ou étamé, entourées d'un cadre blanc imprimé, sans rien dessus (M11 exercice 2 ; modèle 3D).", "reconnaitre": "Dans l'étage d'alimentation, à côté des MOSFET : la carte d'école en a plusieurs (modèle 3D). Les pastilles sont plates, cuivrées ou argentées (étamées), pas mates couleur de fibre (M11 section 10).", "sert": "À rien sur ta carte : le même circuit sert à plusieurs modèles, plus ou moins équipés (AVIS). Une empreinte vide n'est pas une phase (M04 section 7).", "meurt": "Elle ne meurt pas : c'est normal, ce n'est pas une panne (M04 section 7). Ne la confonds pas avec une pastille arrachée, qui est mate, couleur de la fibre (M11 section 10).", "module": "M04 section 7, M11 sections 10 et 15 (exercice 2)", "etroit": "ETROIT/PIECE_empreinte_vide.png"}, "pastille": {"mot": "pastille", "anglais": "pad / solder pad", "definition": "Le petit rond ou rectangle de cuivre collé sur la carte, où se soude une patte de composant.", "image": "PIECES/PIECE_empreinte_vide.png", "ressemble": "Une petite surface plate, cuivrée ou argentée (étamée), à la taille de la patte qu'elle reçoit (M10 section 6, M11 section 10).", "reconnaitre": "Sous chaque composant. On ne la voit que quand la pièce est retirée, ou sur une empreinte vide.", "sert": "Tenir le composant et le relier à sa piste (M10 section 6).", "meurt": "Arrachée : trop chauffée ou tirée (plus de 10 secondes, tresse ou pince qui force). À sa place, une surface mate couleur de fibre. Réparation = niveau 5, G5-07 (M10 section 6, M11 section 10).", "module": "M10 section 6, M11 section 10, M12 section 10", "etroit": "ETROIT/PIECE_empreinte_vide.png"}, "circuit_imprime": {"mot": "circuit imprimé", "anglais": "PCB (printed circuit board)", "definition": "La plaque sur laquelle tout est soudé : des couches de cuivre empilées, séparées par un isolant.", "image": "PIECES/VUE_ENSEMBLE_circuit_nu.png", "ressemble": "Une plaque rigide, souvent noire ou verte (M02 section 1). Carte d'école : environ 15 x 10 cm (modèle 3D), le radiateur la dépasse largement.", "reconnaitre": "C'est la carte elle-même, une fois le radiateur retiré (image « circuit nu »).", "sert": "Porter les pièces et les relier par des pistes, en surface et dans les couches internes. Ses grands plans de cuivre portent le 12 V et la masse (M02 section 1, M10 section 7).", "meurt": "Tordu (cas C03), percé par une vis remise au mauvais trou, fissuré, pistes internes coupées sans trace visible. Circuit fissuré = hors de portée (M02 section 1, M09 section 6, M15 section 8).", "module": "M02 section 1, M09 section 6, M10 section 7, M15 section 8", "etroit": "ETROIT/VUE_ENSEMBLE_circuit_nu.png"}, "pate": {"mot": "pâte thermique", "anglais": "thermal paste", "definition": "Une couche très fine entre la puce graphique et le radiateur, qui chasse l'air pour que la chaleur passe.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une pâte étalée en couche fine sur la puce ; sa couleur dépend du produit (NON DOCUMENTÉ dans les modules). Si elle est brillante comme du mercure, c'est du métal liquide : tu t'arrêtes (M09 section 3).", "reconnaitre": "Sur la puce graphique seule, jamais sur les autres pièces (M09 section 3).", "sert": "Remplir les creux microscopiques entre la puce et la base du radiateur : l'air conduit très mal la chaleur (M09 section 2).", "meurt": "Elle sèche : le point chaud monte, à plus de 20 °C au-dessus de la puce (repère d'atelier, pas une norme). Trop peu : un coin chauffe. Trop : elle déborde sur les petits composants (M09 sections 3 et 9).", "module": "M02 section 9, M09 sections 2, 3, 5 et 9", "etroit": "ETROIT/PIECE_refroidissement.png"}, "pads": {"mot": "pad thermique", "anglais": "thermal pad", "definition": "Un coussinet mou entre une pièce (mémoire, MOSFET, self) et le radiateur, pour combler l'écart et passer la chaleur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Un coussinet mou, souvent rose, gris ou bleu (M09 section 4). Sur la carte d'école : roses (M08, image de la semaine). Neuf, il a un film sur ses deux faces.", "reconnaitre": "Sur les puces mémoire et sur l'étage d'alimentation, pas sur la puce graphique (M02 section 9). Il garde la marque de ce qu'il touchait (M09 section 4).", "sert": "Combler un vrai jour entre la base et des pièces plus basses que la puce, et porter leur chaleur vers le radiateur (M09 section 2).", "meurt": "Sec, déchiré, durci, oublié. Trop épais, il soulève le radiateur et la puce chauffe ; trop fin, la mémoire chauffe. Deux pads empilés : erreur (cas C03) (M08 section 9, M09 section 4).", "module": "M02 section 9, M08 section 9, M09 sections 4 et 5", "etroit": "ETROIT/PIECE_refroidissement.png"}, "caloducs": {"mot": "caloduc", "anglais": "heat pipe", "definition": "Un tube de cuivre fermé qui emmène la chaleur de la puce vers les ailettes du radiateur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Un tube couleur cuivre qui part de la base et traverse les ailettes. Carte d'école : 2 caloducs de 6 mm (M09 section 2).", "reconnaitre": "Dans le radiateur : ils partent de la base (au-dessus de la puce) et courent dans les ailettes (M09 section 2).", "sert": "Un peu de liquide s'évapore au bout chaud et se condense au bout froid : bien plus efficace qu'une barre de cuivre pleine (M09 section 2, AVIS).", "meurt": "Plié, écrasé ou percé, il ne transporte plus rien (M09 section 2, AVIS).", "module": "M02 section 9, M09 section 2", "etroit": "ETROIT/PIECE_refroidissement.png"}, "chambre_a_vapeur": {"mot": "chambre à vapeur", "anglais": "vapor chamber", "definition": "Une base de radiateur creuse qui marche comme un caloduc plat.", "image": "", "ressemble": "Vue de dehors, une base de radiateur plate. Ce qui la distingue est dedans (M09 section 2). La carte d'école n'en a pas : elle a des caloducs.", "reconnaitre": "À la place d'une base pleine, sur certaines cartes, dont les RX 7900 de référence d'AMD (M09 section 2, M15 section 3).", "sert": "Étaler et emporter la chaleur de la puce, comme un caloduc (M09 section 2).", "meurt": "Défaut connu des RX 7900 XT et XTX de référence : pas assez d'eau dedans, point chaud très haut même avec une pâte neuve. Elle ne se répare pas : on change le radiateur (M09 section 2, M15 section 3).", "module": "M09 section 2, M15 section 3"}, "radiateur": {"mot": "radiateur", "anglais": "heatsink / cooler", "definition": "Le gros bloc de métal à lames fines qui emporte la chaleur de la carte vers l'air.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Des lames fines d'aluminium (les ailettes) sur une base de métal qui touche la puce (M09 section 2). Carte d'école : base en aluminium ; le radiateur dépasse le circuit d'environ 10 cm (modèle 3D). Ailettes coupantes (M09 section 6).", "reconnaitre": "Toute la partie haute de la carte, sous les ventilateurs. On ne le retourne jamais : on soulève le circuit, le radiateur reste posé (M09 section 6).", "sert": "Offrir une grande surface à l'air, que les ventilateurs poussent à travers les ailettes (M09 section 2).", "meurt": "Ailettes bouchées par la poussière : ça chauffe (M09 section 2). Sans lui, jamais de courant dans la carte, même quelques secondes (M09 section 1).", "module": "M02 section 9, M09 sections 1, 2 et 6", "etroit": "ETROIT/PIECE_refroidissement.png"}, "plaque_arriere": {"mot": "plaque arrière", "anglais": "backplate", "definition": "La plaque vissée au dos de la carte, qui la rigidifie et la protège.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une plaque qui couvre le dos du circuit. Sur la carte d'école : en plastique (ABS). Sur d'autres cartes, en métal, avec des pads au dos (M09 section 2).", "reconnaitre": "Le dos de la carte. Au démontage, on la dévisse en premier, carte ventilateurs contre le tapis (M09 section 6, étape b05).", "sert": "Rigidifier la carte. En métal, elle aide aussi à refroidir la mémoire posée au dos (RTX 3090) (M09 section 2).", "meurt": "Comment elle meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 9, M09 sections 2 et 6", "etroit": "ETROIT/PIECE_refroidissement.png"}, "ventilateur": {"mot": "ventilateur", "anglais": "fan", "definition": "L'hélice qui pousse l'air à travers les ailettes du radiateur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une hélice à pales dans un cadre, posée sur le radiateur. Carte d'école : 2 ventilateurs de 95 mm (M09 section 2).", "reconnaitre": "Sur le dessus du radiateur. Son câble va au connecteur de ventilateur du circuit (M09 section 6).", "sert": "Pousser l'air frais à travers les ailettes (M09 section 2).", "meurt": "Roulement usé (grattement), pale qui frotte ou cassée (tic-tic), connecteur arraché ou câble coupé (immobile en charge). Immobile au repos : souvent le mode 0 dB, normal (M09 section 10).", "module": "M02 section 9, M09 sections 2 et 10", "etroit": "ETROIT/PIECE_refroidissement.png"}};var PHOTOS={"circuit_imprime": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Circuit imprimé nu d'une GTX 780 (2013), radiateur retiré : puce au centre, mémoire autour, étage d'alimentation à droite, sorties vidéo à gauche, peigne PCIe en bas.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "self": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les selfs sont les blocs gris carrés : une colonne de 6 blocs marqués R22 à droite de la puce, et 2 plus petits marqués R33 à leur droite.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "mosfet": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les MOSFET sont, d'après leur place, les petits boîtiers noirs carrés alignés juste à droite des selfs grises (marquage non lu : identification par la place seulement).", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "prise_8_broches": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les deux prises d'alimentation noires en haut à droite (une 6 broches et une 8 broches), soudées par leurs pattes au circuit.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "peigne_pcie": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : le peigne PCIe est la rangée de contacts dorés en bas, qui entre dans la fente de la carte mère. Les contacts dorés en haut à gauche sont un autre connecteur (SLI), pas le peigne.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "puce_graphique": [{"fichier": "PHOTOS/puce_graphique_1.jpg", "legende": "Puce graphique GA102 d'une RTX 3090 en gros plan : le carré de silicium gris argent posé sur son support vert-bleu, entouré d'un cadre blanc et des puces mémoire noires.", "auteur": "Fritzchens Fritz from Berlin", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg", "date_photo": "2020-12-20", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "substrat": [{"fichier": "PHOTOS/puce_graphique_1.jpg", "legende": "Même photo (RTX 3090) : le substrat est la plaque vert-bleu sous le silicium, couverte de petits composants beiges, posée sur le circuit imprimé noir.", "auteur": "Fritzchens Fritz from Berlin", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg", "date_photo": "2020-12-20", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "puces_memoire": [{"fichier": "PHOTOS/puces_memoire_1.jpg", "legende": "Trois puces mémoire GDDR6 (rectangles noirs repérés M1, M3, M4) juste sous la puce graphique d'une RTX 3060 12 Go.", "auteur": "Inobump", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:RTX_3060_12GB_GDDR6_with_GA104.png", "date_photo": "2023-09-19", "consulte_le": "2026-12-20", "modification": "taille d'origine (820 px de large), convertie de PNG en JPEG"}], "sorties_video": [{"fichier": "PHOTOS/sorties_video_1.jpg", "legende": "Sorties vidéo d'une carte graphique : DisplayPort (DP) et HDMI en bas à gauche, deux prises DVI à droite.", "auteur": "Nick Stathas", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg", "date_photo": "2015-11-29", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "equerre": [{"fichier": "PHOTOS/sorties_video_1.jpg", "legende": "Même photo : l'équerre est la plaque de métal percée de fentes d'aération qui porte les sorties vidéo et se visse au boîtier du PC.", "auteur": "Nick Stathas", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg", "date_photo": "2015-11-29", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}]};var BASE="../VISUELS/";
+(function(){
+var voile=document.getElementById('fenetre-piece'),corps=document.getElementById('fp-corps'),btn=document.getElementById('fp-fermer'),retour=null;
+function el(t,c,txt){var x=document.createElement(t);if(c)x.className=c;if(txt!=null)x.textContent=txt;return x;}
+function lien(href,txt){var a=el('a',null,txt);a.href=href;a.target='_blank';a.rel='noopener';return a;}
+function figure(src,alt,legende,photo,etroit){var f=el('figure');var a=lien(src,'');var i=el('img');i.src=src;i.alt=alt;i.loading='lazy';
+ var m=el('p','manque','Image pas encore prête pour cette pièce : lis la description ci-dessous.');m.style.display='none';
+ i.onerror=function(){if(photo){f.style.display='none';return;}a.style.display='none';m.style.display='block';var c=f.querySelector('figcaption');if(c)c.style.display='none';};if(etroit){var pc=el('picture'),so=el('source');so.media='(max-width:700px)';so.srcset=etroit;pc.appendChild(so);pc.appendChild(i);a.appendChild(pc);}else a.appendChild(i);f.appendChild(a);f.appendChild(m);
+ if(legende){var c=el('figcaption',null,legende);f.appendChild(c);}return f;}
+function ouvrir(id){var p=PIECES[id];if(!p)return;retour=document.activeElement;corps.innerHTML='';
+ var h=el('h2',null,p.mot.toUpperCase()+' ');h.id='fp-titre';if(p.anglais){h.appendChild(el('span','en','(anglais : '+p.anglais+')'));}corps.appendChild(h);
+ if(p.definition)corps.appendChild(el('p','def',p.definition));
+ if(p.image){var f=figure(BASE+p.image,p.mot,'Touche l\u2019image pour l\u2019ouvrir en grand.',false,p.etroit?BASE+p.etroit:'');corps.appendChild(f);}
+ else corps.appendChild(el('p','manque','Pas encore d\u2019image pour cette pièce : lis la description ci-dessous.'));
+ var dl=el('dl');[['ressemble','À QUOI ÇA RESSEMBLE'],['reconnaitre','COMMENT LA RECONNAÎTRE'],['sert','À QUOI ELLE SERT'],['meurt','COMMENT ELLE MEURT']].forEach(function(k){
+  if(p[k[0]]){dl.appendChild(el('dt',null,k[1]));dl.appendChild(el('dd',null,p[k[0]]));}});
+ if(p.module){dl.appendChild(el('dt',null,'À REVOIR DANS LE COURS'));dl.appendChild(el('dd',null,p.module));}corps.appendChild(dl);
+ (PHOTOS[id]||[]).forEach(function(ph){var f=figure(BASE+ph.fichier,ph.legende||p.mot,null,true);var c=el('figcaption');
+  if(ph.legende){c.appendChild(document.createTextNode(ph.legende));c.appendChild(el('br'));}
+  c.appendChild(document.createTextNode('Photo : '+(ph.auteur||'auteur non indiqué')+', licence '));
+  if(ph.licence_url)c.appendChild(lien(ph.licence_url,ph.licence||'voir la licence'));else c.appendChild(document.createTextNode(ph.licence||'non indiquée'));
+  if(ph.page){c.appendChild(document.createTextNode(' - '));c.appendChild(lien(ph.page,'page source'));}
+  if(ph.modification){c.appendChild(document.createTextNode(' - modification : '+ph.modification));}
+  if(ph.date_photo){c.appendChild(document.createTextNode(' - photo du '+ph.date_photo));}
+  if(ph.consulte_le){c.appendChild(document.createTextNode(' - consulté le '+ph.consulte_le));}
+  f.appendChild(c);corps.appendChild(f);});
+ voile.hidden=false;document.body.style.overflow='hidden';voile.scrollTop=0;btn.focus({preventScroll:true});}
+function fermer(){if(voile.hidden)return;voile.hidden=true;document.body.style.overflow='';
+ if(/^#voir=/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}}
+ if(retour&&retour.focus)try{retour.focus({preventScroll:true});}catch(x){}}
+document.addEventListener('click',function(ev){var t=ev.target.closest?ev.target.closest('[data-p]'):null;
+ if(t&&!voile.contains(t)){ev.preventDefault();ouvrir(t.getAttribute('data-p'));}});
+voile.addEventListener('click',function(ev){if(ev.target===voile)fermer();});
+btn.addEventListener('click',fermer);
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.key==='Esc'){fermer();return;}
+ var t=ev.target;if((ev.key==='Enter'||ev.key===' ')&&t&&t.classList&&t.classList.contains('mot')){ev.preventDefault();ouvrir(t.getAttribute('data-p'));}});
+function parHash(){var m=location.hash.match(/^#voir=([A-Za-z0-9_\-]+)/);if(m)ouvrir(m[1]);}
+window.addEventListener('hashchange',parHash);parHash();
+})();
+</script><p class='pied'>École de réparation, construit le 22/12/2026. Fichier autonome : aucune connexion nécessaire.</p></main><script src='../appli.js'></script></body></html>

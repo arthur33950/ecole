@@ -1,0 +1,432 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>EXERCICE 3D - CARTE D'ÉCOLE</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;color:#e6e8ec;background:#111316}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;margin:.3em 0 .2em}
+h2{font-size:1.1em;margin:1.2em 0 .4em;letter-spacing:.02em}
+.meta{font-size:.85em;color:#9aa1ad}
+.carte{background:#1c1f25;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.donne{border-left:5px solid #5b8def}
+.q{font-weight:600;margin:.6em 0 .3em}
+.rep{display:none;background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;margin:6px 0;border-radius:6px}
+.rep.vu{display:block}
+button{font:inherit;font-size:.95em;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5b8def;background:#1c1f25;color:#8fb2f5;cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+button.suite{background:#3d6fd6;color:#fff}
+.cache{display:none}
+.danger{background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+.note{background:#2e2712;border-left:5px solid #e0a800;padding:8px 10px;border-radius:6px;margin:10px 0}
+ul{padding-left:1.2em}
+a{color:#8fb2f5;word-break:break-all}
+.pied{font-size:.8em;color:#8a909b;margin-top:24px}
+.prog{font-size:.85em;color:#9aa1ad}
+.choix button{display:block;width:100%;text-align:left;margin:6px 0}
+.choix button.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.choix button.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+textarea.saisie{width:100%;min-height:64px;font:inherit;font-size:.95em;padding:8px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.verdict{display:none;padding:8px 10px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.juste{display:block;background:#16291f;border-left:5px solid #2e8b57;color:#bfe8cf}
+.verdict.faux{display:block;background:#33191a;border-left:5px solid #c0392b;color:#f3c1bb}
+.verdict .fin{font-weight:400;font-size:.9em}
+.corriger{font-size:.8em;padding:5px 9px;border-color:#5a606b;color:#9aa1ad}
+.barre{position:sticky;top:0;z-index:5;background:#0b0c0e;border-bottom:1px solid #2a2e35;padding:8px 14px;font-size:.92em}
+.barre b{color:#fff}
+.barre button{font-size:.85em;padding:5px 10px}
+.alerte{display:none;background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+
+main.large{max-width:1400px}
+.grille{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:1000px){.grille{grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr)}#vue3d{height:72vh!important}}
+#vue3d{position:relative;width:100%;height:58vh;border-radius:10px;overflow:hidden;background:#15181d;border:1px solid #2a2e35}
+#vue3d canvas{display:block;width:100%;height:100%}
+#survol{position:absolute;left:10px;bottom:8px;font-size:.85em;color:#cfd6e2;pointer-events:none;text-shadow:0 1px 2px #000}
+.onglets button.actif{background:#3d6fd6;color:#fff}
+.pastille{min-width:38px;padding:5px 8px;margin:3px}
+.pastille.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.pastille.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+.pastille.cour{outline:2px solid #e0a800}
+.outils button{font-size:.85em;padding:6px 10px}
+</style><link rel='manifest' href='../manifest.webmanifest'><meta name='theme-color' content='#0b0c0e'><link rel='icon' href='../icons/icon-192.png'><link rel='apple-touch-icon' href='../icons/icon-192.png'><meta name='mobile-web-app-capable' content='yes'></head><body>
+<div class='barre'><span id='barre-score'>Score : -</span> <a href='../CONTROLES/mon_suivi.html'>MON SUIVI</a> <button onclick='ecRecommencer()'>Recommencer cette page</button></div>
+<main class='large'><div id='alerte' class='alerte'>[!] Ce navigateur refuse de garder les scores (stockage local bloqué ou plein). Les exercices marchent, mais le score sera perdu à la fermeture. Ouvre la page dans Edge, sans navigation InPrivate.</div>
+<p class='meta'><a href='../CONTROLES/index.html'>Retour aux contrôles</a> - <a href='../CONTROLES/mon_suivi.html'>MON SUIVI</a></p>
+<h1>EXERCICE 3D : LA CARTE D'ÉCOLE</h1>
+<div class='note'>Le circuit nu de la carte d'école (d'après la Palit RTX 4060 Dual, radiateur retiré), en boîtes et cylindres. Positions relevées sur la photo
+annotée d'Igor's Lab (VISUELS/CHAINE.md), les mêmes que les images R1 et R2 de M02. <b>Glisser</b> : tourner. <b>Molette</b> (ou deux doigts) : zoomer.
+<b>Clic</b> : choisir une pièce. Emplacements représentatifs : sur une vraie carte, on relève les points sur la carte elle-même.
+[!] La puce du BIOS est posée à un emplacement INVENTÉ (la source ne la repère pas) ; fusibles et shunts ne sont pas modélisés.</div>
+<div class='grille'>
+ <div><div id='vue3d'><div id='survol'></div></div>
+  <p class='outils'>Vue : <button onclick="vue3d('dessus')">De dessus</button><button onclick="vue3d('incline')">Inclinée</button>
+  <button onclick="vue3d('cote')">De côté</button><button onclick="vue3d('dessous')">Dessous</button>
+  <button id='btn-couleurs' onclick='couleurs3d(this)'>Couleurs des zones : NON</button></p></div>
+ <div>
+  <p class='onglets'><button id='onglet-explorer' class='actif' onclick="mode3d('explorer')">EXPLORER</button>
+  <button id='onglet-exercice' onclick="mode3d('exercice')">EXERCICE NOTÉ (13 questions)</button></p>
+  <div id='panneau-explorer' class='carte'><p class='q'>MODE EXPLORER</p><p>Clique une pièce : sa fiche s'affiche ici (rôle, ce qu'on y mesure, source).
+  Le bouton « Couleurs des zones » teinte les familles comme sur R1 : étage du cœur en bleu, étage de la mémoire en rouge, mémoire en violet,
+  puce en vert, prise en orange, peigne en brun, contrôleurs en bleu clair, condensateurs d'entrée en jaune.</p><div id='fiche'></div></div>
+  <div id='panneau-exercice' class='carte' style='display:none'><div id='liste-q'></div><div id='question'></div>
+   <div id='verdict3d' class='verdict'></div>
+   <p><button id='passer' onclick='passer3d()'>Je ne sais pas (compté faux)</button>
+   <button id='suivante' class='suite' style='display:none' onclick='suivante3d()'>Question suivante</button></p>
+   <div id='fiche3d-ex' class='meta'></div></div>
+ </div>
+</div>
+<p class='pied'>École de réparation, exercice construit le 22/12/2026. Fichier autonome : three.js r187 copié en local (lib/three_ecole.js, licence MIT dans lib/LICENCE_three_MIT.txt), aucune connexion nécessaire.
+Les scores sont gardés dans ce navigateur (MON SUIVI).</p></main>
+<script src='lib/three_ecole.js'></script>
+<script>var SET={"id": "X3D", "titre": "EXERCICE 3D - la carte d'école (zones et points de mesure)", "type": "3d", "total": 13, "lien": "../EXERCICE_3D/carte_3d.html"};var EXOS={"z1": {"type": "zone"}, "z2": {"type": "zone"}, "z3": {"type": "zone"}, "z4": {"type": "zone"}, "z5": {"type": "zone"}, "z6": {"type": "zone"}, "z7": {"type": "zone"}, "z8": {"type": "zone"}, "z9": {"type": "zone"}, "z10": {"type": "zone"}, "z11": {"type": "zone"}, "z12": {"type": "zone"}, "z13": {"type": "zone"}};var DONNEES={"id": "X3D", "titre": "EXERCICE 3D - la carte d'école (zones et points de mesure)", "zones": {"prise8": {"titre": "PRISE 8 BROCHES (ENTRÉE DU 12 V)", "texte": "Elle amène le gros du 12 V depuis l'alimentation du PC. Ses pastilles soudées, au dos du boîtier noir, sont le point 2 de R1 : carte DÉBRANCHÉE, pointe rouge sur une broche 12 V, pointe noire sur la masse, tu lis la résistance à la masse du 12 V. Quelles broches sont le 12 V : voir la fiche du modèle (aucune source locale du brochage).", "source": "M02 section 3 ; R1 point 2 ; VISUELS/CHAINE.md"}, "peigne": {"titre": "PEIGNE PCIe (CÔTÉ CARTE MÈRE)", "texte": "Il apporte du 12 V, du 3,3 V et les données. Format x16, mais 8 lignes câblées (x8) sur la carte d'école. 12 V sur A2, A3, B1 à B3 et 3,3 V sur A9, A10 : source unique, À VÉRIFIER (points 5 et 6 de R1).", "source": "M02 section 2 ; etiquettes.json ; SOURCES S29 (B-)"}, "puce": {"titre": "PUCE GRAPHIQUE (AD107)", "texte": "Le cerveau de la carte, sur son substrat vert. Elle reçoit la pâte thermique. Son rail, le cœur (NVVDD), est très bas à froid sur une carte saine (REPÈRE 0,2 à 3 ohms). Une puce morte ne se répare pas à l'atelier.", "source": "M02 section 6 ; M03 section 7 ; R1"}, "memoire": {"titre": "MÉMOIRE VIDÉO (4 PUCES GDDR6 DE 2 GO)", "texte": "Deux au-dessus de la puce, deux à sa droite : 8 Go en tout. Elles reçoivent des pads thermiques. Leur rail (FBVDDQ) vient de la phase mémoire en haut à droite.", "source": "M02 section 7 ; Igor's Lab via un document de travail de l’atelier"}, "self_coeur": {"titre": "SELF D'UNE PHASE DU CŒUR (NVVDD)", "texte": "4 phases pour le cœur : deux à gauche, deux en bas à droite. La self lisse le courant haché par les MOSFET. Son côté sortie EST le rail du cœur : c'est le point 3 de R1, assez gros pour y poser la pointe sans glisser.", "source": "M02 section 5 ; M03 section 7 ; Igor's Lab via un document de travail de l’atelier"}, "self_mem": {"titre": "SELF DE LA PHASE MÉMOIRE (FBVDDQ)", "texte": "Une seule phase pour la mémoire, en haut à droite, sous la prise 8 broches. C'est le point 4 de R1 pour mesurer le rail mémoire à froid (REPÈRE 20 à 120 ohms).", "source": "M02 section 5 ; R1 point 4 ; un document de travail de l’atelier"}, "self_autre": {"titre": "AUTRE SELF (PETIT RAIL)", "texte": "Petite self d'un rail secondaire (près de la prise, ou en bas à gauche). Son rail n'est pas identifié dans nos sources : ne la confonds pas avec les phases du cœur.", "source": "relevé sur la photo d'Igor's Lab (un document de travail de l’atelier) ; rôle exact NON DOCUMENTÉ"}, "mos_coeur": {"titre": "MOSFET D'UNE PHASE DU CŒUR", "texte": "Les interrupteurs qui hachent le 12 V très vite, un haut (relié au 12 V) et un bas (relié à la masse) par phase. Un MOSFET haut en court peut mettre le 12 V directement sur le cœur. Sur la carte d'école, on ne sait pas si ce sont des MOSFET séparés ou des étages intégrés (DrMOS).", "source": "M02 section 5 ; M04 ; un document de travail de l’atelier"}, "mos_mem": {"titre": "MOSFET DE LA PHASE MÉMOIRE", "texte": "Les interrupteurs de la phase mémoire, près de sa self, en haut à droite.", "source": "relevé sur la photo d'Igor's Lab (un document de travail de l’atelier)"}, "ctrl": {"titre": "CONTRÔLEUR DE L'ÉTAGE DU CŒUR (RT8845A)", "texte": "Le chef d'orchestre : il commande les MOSFET des 4 phases du cœur. Il ne transporte pas l'énergie. En haut, à gauche des mémoires.", "source": "M02 section 5 ; Igor's Lab via un document de travail de l’atelier"}, "ctrl_mem": {"titre": "PETITE PUCE PRÈS DE LA PHASE MÉMOIRE (U15)", "texte": "Petite puce relevée sur la photo près de la phase mémoire. Son rôle (contrôleur de la phase mémoire) est une HYPOTHÈSE du modèle 3D, non confirmée par une source.", "source": "un script de l’école (relevé sur photo) ; rôle : HYPOTHÈSE"}, "cond_entree": {"titre": "CONDENSATEUR D'ENTRÉE (16 V, 270 µF)", "texte": "Réserve de 12 V tout près des MOSFET. Il voit le 12 V, donc il est marqué 16 V : lire le marquage te dit de quel côté de la phase tu es. Un condensateur d'entrée en court met le 12 V en court.", "source": "M02 section 5 et 12 ; marquages lus sur les photos d'Igor's Lab (un document de travail de l’atelier)"}, "cond_sortie": {"titre": "CONDENSATEUR DE SORTIE DU CŒUR (3 V, 820 µF)", "texte": "Réserve de basse tension près de la puce. Il ne voit qu'environ 1 V : 3 V lui suffisent.", "source": "M02 section 5 ; un document de travail de l’atelier"}, "cond_sortie_mem": {"titre": "CONDENSATEUR DE SORTIE DE LA PHASE MÉMOIRE", "texte": "Réserve de basse tension de la phase mémoire, en haut à droite. Son marquage n'est pas relevé dans nos notes.", "source": "un script de l’école ; marquage NON DOCUMENTÉ"}, "cond_autre": {"titre": "AUTRE CONDENSATEUR (6,3 V, 560 µF)", "texte": "Condensateur d'un rail secondaire. Rail exact non identifié dans nos sources.", "source": "un script de l’école (marquage relevé sur photo)"}, "sorties": {"titre": "SORTIES VIDÉO (3 DISPLAYPORT, 1 HDMI)", "texte": "Leur blindage métallique est relié à la masse : c'est le point 1 de R1, où va la pointe NOIRE pour toutes les mesures à froid.", "source": "M02 section 9 ; M03 section 4 ; R1 point 1"}, "bios": {"titre": "PUCE DU BIOS (EMPLACEMENT INVENTÉ POUR L'EXERCICE)", "texte": "[!] HYPOTHÈSE. Sur la carte d'école, la puce du BIOS n'est PAS repérée : Igor's Lab la photographie à part (U503) sans dire où elle est. Elle est posée ici pour que tu saches à quoi ressemble une puce à 8 pattes. Sur ta vraie carte, en mai, tu la cherches toi-même.", "source": "M02 section 8 ; un document de travail de l’atelier (BIOS non repéré)"}, "conn_vent": {"titre": "CONNECTEURS DES VENTILATEURS", "texte": "Les ventilateurs du radiateur (retiré ici) se branchent là. Une carte dont les ventilateurs tournent n'est pas forcément une carte qui marche.", "source": "relevé sur la photo (un script de l’école)"}, "pcb": {"titre": "CIRCUIT IMPRIMÉ (PCB)", "texte": "La plaque : des couches de cuivre séparées par un isolant. Les pistes internes ne se voient pas. Tu as cliqué sur une zone sans composant.", "source": "M02 section 1"}}, "questions": [{"q": "Carte DÉBRANCHÉE, tu mesures la résistance à la masse du 12 V qui arrive par la prise. Clique là où tu poses la pointe ROUGE.", "bonnes": ["prise8"], "explication": "Sur les pastilles des broches 12 V de la prise 8 broches (point 2 de R1). La prise est l'entrée du gros du 12 V. Quelles broches : la fiche du modèle (M02 section 3)."}, {"q": "Pour la même mesure, clique là où tu poses la pointe NOIRE.", "bonnes": ["sorties"], "explication": "Sur la masse : le blindage métallique d'une sortie vidéo (point 1 de R1). Pourquoi là : il est relié à la masse et assez gros pour que la pointe ne glisse pas (M03 section 4)."}, {"q": "Clique là où arrive le 12 V qui vient de la carte mère (pas de l'alimentation).", "bonnes": ["peigne"], "explication": "Par le peigne PCIe : 12 V et 3,3 V, plus les données. Brochage À VÉRIFIER (S29, B-) : points 5 et 6 de R1."}, {"q": "Tu veux lire à froid la résistance du rail du CŒUR. Clique sur la pièce où tu poses la pointe rouge.", "bonnes": ["self_coeur"], "explication": "Sur une self d'une phase du cœur (point 3 de R1) : son côté sortie est le rail lui-même. Il y en a 4 : deux à gauche, deux en bas à droite."}, {"q": "Et pour le rail de la MÉMOIRE ?", "bonnes": ["self_mem"], "explication": "Sur la self de l'unique phase mémoire (FBVDDQ), en haut à droite sous la prise (point 4 de R1)."}, {"q": "Clique sur la petite puce qui commande les 4 phases du cœur.", "bonnes": ["ctrl"], "explication": "Le contrôleur RT8845A, en haut à gauche des mémoires. Il commande, il ne transporte pas l'énergie : sur R2, il est nommé à part."}, {"q": "Clique sur un condensateur qui voit le 12 V (condensateur d'entrée).", "bonnes": ["cond_entree"], "explication": "Les condensateurs d'entrée sont marqués 16 V (270 µF) : ils doivent supporter plus que le 12 V qu'ils voient (M02 section 12, réponse a)."}, {"q": "Clique sur un condensateur de SORTIE d'une phase du cœur.", "bonnes": ["cond_sortie"], "explication": "Marqués 3 V (820 µF) : ils ne voient qu'environ 1 V. Ils sont du côté puce de la phase, près des selfs du cœur."}, {"q": "Clique sur un des interrupteurs qui hachent le 12 V dans une phase du cœur.", "bonnes": ["mos_coeur"], "explication": "Un MOSFET (ou étage intégré) d'une phase du cœur, juste à côté de sa self. Un MOSFET haut en court met le 12 V sur le cœur (M04)."}, {"q": "Clique sur une puce de mémoire vidéo.", "bonnes": ["memoire"], "explication": "4 puces GDDR6 de 2 Go : deux au-dessus de la puce graphique, deux à sa droite. Elles reçoivent des pads thermiques (M02 section 9)."}, {"q": "Au remontage, où vas-tu mettre la pâte thermique ?", "bonnes": ["puce"], "explication": "Sur la puce graphique (AD107). Les pads vont sur la mémoire et l'étage d'alimentation, la pâte sur la puce (M02 section 9)."}, {"q": "Un MOSFET haut du cœur meurt en court : le 12 V passe directement sur le rail du cœur. Clique sur la pièce que ce 12 V risque de tuer.", "bonnes": ["puce"], "explication": "La puce graphique : son rail est prévu pour environ 1 V (REPÈRE). C'est pour ça qu'une carte avec un court mesuré ne va jamais sur le banc (M04, M05)."}, {"q": "Raisonnement seulement (geste interdit avant le guide G3-05) : le rail MÉMOIRE est en court et on y injecte une petite tension. Sur quelle pièce va la pince rouge ?", "bonnes": ["self_mem"], "explication": "Sur la self du rail en court, ici la self de la phase mémoire : c'est le point le plus facile du rail (PROGRAMME S6, visuel prévu de M06)."}]};
+var ECOLE_CLE='ecole_reparation_v1';
+function ecLire(){try{var t=localStorage.getItem(ECOLE_CLE);var d=t?JSON.parse(t):null;if(!d||typeof d!=='object')d={};if(!d.sets||typeof d.sets!=='object')d.sets={};return d;}catch(x){return {sets:{}};}}
+function ecEcrire(d){try{localStorage.setItem(ECOLE_CLE,JSON.stringify(d));return true;}catch(x){var a=document.getElementById('alerte');if(a)a.style.display='block';return false;}}
+function ecTesterStockage(){try{localStorage.setItem('ecole_test','1');localStorage.removeItem('ecole_test');return true;}catch(x){var a=document.getElementById('alerte');if(a)a.style.display='block';return false;}}
+function ecNorm(t){t=String(t==null?'':t).toLowerCase().replace(/\u03c9/g,' ohm ').replace(/\u0153/g,'oe').replace(/\u00e6/g,'ae');
+ t=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');t=t.replace(/(\d),(\d)/g,'$1.$2');t=t.replace(/[^a-z0-9.]/g,' ');
+ t=t.replace(/(^|[^0-9])\./g,'$1 ').replace(/\.(?![0-9])/g,' ');t=t.replace(/(\d)([a-z])/g,'$1 $2');t=t.replace(/([a-z])(\d)/g,'$1 $2');
+ return ' '+t.replace(/\s+/g,' ').trim()+' ';}
+function ecTrouve(n,x){if(!x)return false;var d=/[0-9]$/.test(x),num=d&&x.slice(x.lastIndexOf(' ')+1).indexOf('.')<0,c=' '+x,i=n.indexOf(c);while(i>=0){var s=n.charAt(i+c.length),t=n.charAt(i+c.length+1);if(!d)return true;if(num){if(!/[0-9]/.test(s)&&(s!=='.'||/[0-4]/.test(t)))return true;}else if(!/[0-9]/.test(s)||/[0-4]/.test(s))return true;i=n.indexOf(c,i+1);}return false;}
+function ecGroupes(rep,mc){var n=ecNorm(rep),ok=[],manque=[];mc.forEach(function(g){var t=g.some(function(a){return ecTrouve(n,ecNorm(a).trim());});(t?ok:manque).push(g[0]);});return {ok:ok,manque:manque};}
+function ecDate(iso){if(!iso)return '-';var d=new Date(iso);function z(n){return (n<10?'0':'')+n;}return z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+' '+z(d.getHours())+'h'+z(d.getMinutes());}
+function ecScoreSet(s){var sc=0,n=0,m=0;if(s&&s.rep){for(var k in s.rep){n++;if(s.rep[k].ok)sc++;if(!s.rep[k].auto)m++;}}return {score:sc,repondues:n,main:m};}
+function ecPreparer(){var d=ecLire();var s=d.sets[SET.id];if(!s){s=d.sets[SET.id]={rep:{},hist:[]};}s.titre=SET.titre;s.type=SET.type;s.total=SET.total;s.lien=SET.lien;
+ for(var k in s.rep){if(!EXOS[k])delete s.rep[k];}ecEcrire(d);return s;}
+function ecNoter(qid,ok,auto,val){var d=ecLire();var s=d.sets[SET.id]||(d.sets[SET.id]={rep:{},hist:[]});var now=new Date().toISOString();
+ s.rep[qid]={ok:!!ok,auto:!!auto,date:now,val:(typeof val==='string'?val.slice(0,400):val)};s.derniere=now;s.total=SET.total;
+ var r=ecScoreSet(s);if(r.repondues>=SET.total){if(!s.complet){s.complet=true;s.hist=s.hist||[];s.hist.push({date:now,score:r.score,total:SET.total});}else if(s.hist&&s.hist.length){var h=s.hist[s.hist.length-1];h.score=r.score;}}
+ ecEcrire(d);ecBarre();}
+function ecBarre(){var b=document.getElementById('barre-score');if(!b)return;var s=ecLire().sets[SET.id];var r=ecScoreSet(s);
+ var h=(s&&s.hist&&s.hist.length)?(' - tentatives complètes : '+s.hist.length+', meilleure : '+Math.max.apply(null,s.hist.map(function(x){return x.score;}))+' / '+SET.total):'';
+ b.innerHTML='Score : <b>'+r.score+' juste sur '+SET.total+'</b> ('+r.repondues+' répondue'+(r.repondues>1?'s':'')+(r.main?', dont '+r.main+' corrigée'+(r.main>1?'s':'')+' à la main':'')+') - dernière réponse : '+ecDate(s&&s.derniere)+h;}
+function ecRecommencer(){if(!confirm('Effacer tes réponses de cette page et recommencer ? (L\'historique des tentatives complètes est gardé.)'))return;var d=ecLire();var s=d.sets[SET.id];if(s){s.rep={};s.complet=false;}ecEcrire(d);location.reload();}
+function ecVerdict(sec,ok,txt){var v=sec.querySelector('.verdict');v.className='verdict '+(ok?'juste':'faux');v.innerHTML=(ok?'JUSTE. ':'FAUX. ')+'<span class="fin">'+txt+'</span>';
+ var r=sec.querySelector('.rep');if(r)r.classList.add('vu');}
+function ecAfficher(sec,qid,rep){var e=EXOS[qid];
+ if(e.type==='choix'){var bs=sec.querySelectorAll('.choix button');bs.forEach(function(b,i){b.disabled=true;if(i===e.bonne)b.classList.add('bon');else if(i===rep.val)b.classList.add('mauvais');});
+  ecVerdict(sec,rep.ok,rep.ok?'Bonne réponse.':'La bonne réponse est en vert. Lis le corrigé.');}
+ else{var ta=sec.querySelector('textarea');ta.value=(typeof rep.val==='string')?rep.val:'';ta.disabled=true;var bv=sec.querySelector('.valider');if(bv)bv.disabled=true;
+  var g=ecGroupes(ta.value,e.mc);var txt=(rep.auto?'Correction automatique : ':'Corrigé à la main par toi. Mots-clés : ')+g.ok.length+' idée'+(g.ok.length>1?'s':'')+' trouvée'+(g.ok.length>1?'s':'')+' sur '+e.mc.length+' (il en fallait '+e.min+').';
+  if(g.manque.length&&!rep.ok)txt+=' Idée'+(g.manque.length>1?'s':'')+' absente'+(g.manque.length>1?'s':'')+' : « '+g.manque.join(' », « ')+' ».';
+  ecVerdict(sec,rep.ok,txt);var c=sec.querySelector('.corriger');if(c){c.style.display='inline-block';c.textContent=rep.ok?'Le correcteur se trompe : compter FAUX':'Le correcteur se trompe : compter JUSTE';}}}
+function ecChoix(b){var sec=b.closest('.exo');var qid=sec.dataset.q;var e=EXOS[qid];var i=parseInt(b.dataset.i,10);var ok=(i===e.bonne);ecNoter(qid,ok,true,i);ecAfficher(sec,qid,{ok:ok,auto:true,val:i});ecApres(sec);}
+function ecValider(b){var sec=b.closest('.exo');var qid=sec.dataset.q;var e=EXOS[qid];var ta=sec.querySelector('textarea');var t=ta.value.trim();
+ if(t.length<2){ta.focus();ta.placeholder='Écris ta réponse avant de valider (quelques mots suffisent).';return;}
+ var g=ecGroupes(t,e.mc);var ok=g.ok.length>=e.min;ecNoter(qid,ok,true,t);ecAfficher(sec,qid,{ok:ok,auto:true,val:t});ecApres(sec);}
+function ecCorriger(b){var sec=b.closest('.exo');var qid=sec.dataset.q;var s=ecLire().sets[SET.id];var r=s&&s.rep[qid];if(!r)return;
+ if(!confirm(r.ok?'Compter cette réponse FAUSSE ?':'Ta réponse dit vraiment la même chose que le corrigé ? Compter JUSTE ?'))return;
+ ecNoter(qid,!r.ok,false,r.val);ecAfficher(sec,qid,{ok:!r.ok,auto:false,val:r.val});}
+function ecApres(sec){if(typeof apresReponse==='function')apresReponse(sec);}
+function ecRestaurer(){var s=ecPreparer();document.querySelectorAll('.exo').forEach(function(sec){var r=s.rep[sec.dataset.q];if(r)ecAfficher(sec,sec.dataset.q,r);});ecBarre();if(typeof apresRestauration==='function')apresRestauration(s);}
+function toutvoir(){document.querySelectorAll('.cache').forEach(function(e){e.classList.remove('cache')});document.querySelectorAll('.rep').forEach(function(e){e.classList.add('vu')});document.querySelectorAll('button.suite').forEach(function(b){b.style.display='none'});}
+</script>
+<script>// EXERCICE 3D DE L'ÉCOLE DE RÉPARATION (17/12/2026)
+// Carte d'école : circuit nu d'après la Palit RTX 4060 Dual. Positions RELEVÉES sur la photo annotée d'Igor's Lab,
+// reprises d’un script de l’école (listes VRAM, CHOKES, MOSFETS, CAPS, PORTS, prise, peigne).
+// La scène « avec radiateur » (rtx4060\palit) n'est PAS utilisée : son étage d'alimentation est mal placé.
+// Unités : 1 = 1 cm. Repère de la carte : x le long de la carte (équerre à gauche), y vers le haut (peigne en bas), z épaisseur.
+// Repère three.js : X = x - 7,4 ; Y = z ; Z = 4,8 - y (la carte est à plat, vue de dessus = vue de la photo).
+// Dépend de : THREE (lib/three_ecole.js), DONNEES (questions_3d.json), JS_SCORE (moteur commun des pages notées).
+(function () {
+  "use strict";
+  var T = window.THREE;
+  var zoneEl = document.getElementById("vue3d");
+  if (!T) { zoneEl.innerHTML = "<p class='danger'>[!] La bibliothèque 3D (lib/three_ecole.js) n'a pas été chargée. Garde le dossier lib à côté de cette page.</p>"; return; }
+
+  var PT = 0.16;
+  function P(x, y, z) { return new T.Vector3(x - 7.4, z, 4.8 - y); }
+
+  // ------------------------------------------------------------ scène
+  var renderer;
+  try { renderer = new T.WebGLRenderer({ antialias: true }); }
+  catch (x) { zoneEl.innerHTML = "<p class='danger'>[!] Ce navigateur ne peut pas afficher la 3D (WebGL indisponible). Ouvre la page dans Edge, sur le PC.</p>"; return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = T.SRGBColorSpace;
+  zoneEl.appendChild(renderer.domElement);
+  var scene = new T.Scene();
+  scene.background = new T.Color(0x15181d);
+  var camera = new T.PerspectiveCamera(40, 1, 0.5, 400);
+  scene.add(new T.HemisphereLight(0xffffff, 0x334455, 1.6));
+  var sol = new T.DirectionalLight(0xffffff, 2.2); sol.position.set(-8, 20, 14); scene.add(sol);
+  var contre = new T.DirectionalLight(0xbcd0ff, 0.8); contre.position.set(10, 8, -12); scene.add(contre);
+
+  // ------------------------------------------------------------ matériaux : un par zone (pour la surbrillance)
+  var COULEUR_ZONE = {   // teinte « zones colorées », mêmes familles que R1
+    prise8: 0xe08a2e, peigne: 0x9a6b3c, puce: 0x2fa35a, memoire: 0x8c5bd6, self_coeur: 0x3d7de0, mos_coeur: 0x3d7de0,
+    cond_sortie: 0x3d7de0, self_mem: 0xd64545, mos_mem: 0xd64545, cond_sortie_mem: 0xd64545, ctrl: 0x7fc4ef, ctrl_mem: 0x7fc4ef,
+    cond_entree: 0xe0c341, sorties: 0x9aa1ad, bios: 0xe85fb0
+  };
+  var BASE = {
+    pcb: [0x1b1e21, 0, 0.6], prise8: [0x1d1d1f, 0, 0.6], peigne: [0xd6a64a, 0.7, 0.35], puce: [0x9aa3ad, 0.7, 0.25],
+    memoire: [0x141414, 0, 0.6], self_coeur: [0x3a3b40, 0, 0.35], self_mem: [0x3a3b40, 0, 0.35], self_autre: [0x34353a, 0, 0.35],
+    mos_coeur: [0x202124, 0, 0.45], mos_mem: [0x202124, 0, 0.45], ctrl: [0x202124, 0, 0.45], ctrl_mem: [0x202124, 0, 0.45],
+    cond_entree: [0xc9ccd2, 0.85, 0.3], cond_sortie: [0xc9ccd2, 0.85, 0.3], cond_sortie_mem: [0xc9ccd2, 0.85, 0.3],
+    cond_autre: [0xc9ccd2, 0.85, 0.3], sorties: [0xb8bcc2, 0.9, 0.3], bios: [0x18181a, 0, 0.5], conn_vent: [0xe8e6df, 0, 0.6]
+  };
+  var MAT = {}, MESHES = {};
+  Object.keys(BASE).forEach(function (k) {
+    var b = BASE[k];
+    MAT[k] = new T.MeshStandardMaterial({ color: b[0], metalness: b[1], roughness: b[2] });
+    MESHES[k] = [];
+  });
+  var matSub = new T.MeshStandardMaterial({ color: 0x1f5a4c, roughness: 0.4 });
+  var matCuivre = new T.MeshStandardMaterial({ color: 0xd98c5f, metalness: 0.8, roughness: 0.35 });
+  var matSoudure = new T.MeshStandardMaterial({ color: 0xcfd0d4, metalness: 1, roughness: 0.3 });
+  var matTrou = new T.MeshStandardMaterial({ color: 0x050505, roughness: 1 });
+  var matCapHaut = new T.MeshStandardMaterial({ color: 0x7f8287, metalness: 0.7, roughness: 0.35 });
+  var matBande = new T.MeshStandardMaterial({ color: 0x1f2022, roughness: 0.4 });
+  var lignes = new T.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.45 });
+  var CLIQUABLES = [];
+
+  function boite(zone, x0, x1, y0, y1, z0, z1, mat) {
+    var g = new T.BoxGeometry(x1 - x0, z1 - z0, y1 - y0);
+    var m = new T.Mesh(g, mat || MAT[zone]);
+    m.position.copy(P((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2));
+    if (zone) { m.userData.zone = zone; MESHES[zone].push(m); CLIQUABLES.push(m); }
+    if (x1 - x0 > 0.3 || y1 - y0 > 0.3) m.add(new T.LineSegments(new T.EdgesGeometry(g), lignes));
+    scene.add(m); return m;
+  }
+  function cylindre(zone, cx, cy, z0, z1, r, mat, seg) {
+    var g = new T.CylinderGeometry(r, r, z1 - z0, seg || 32);
+    var m = new T.Mesh(g, mat || MAT[zone]);
+    m.position.copy(P(cx, cy, (z0 + z1) / 2));
+    if (zone) { m.userData.zone = zone; MESHES[zone].push(m); CLIQUABLES.push(m); }
+    scene.add(m); return m;
+  }
+
+  // ------------------------------------------------------------ la carte (relevé d’un script de l’école)
+  boite("pcb", 0, 14.8, 0, 9.6, 0, PT);
+  // peigne PCIe x8 : segment court, détrompeur, segment long
+  var TX0 = 4.3, SHORT = 1.165, NOTCH = 0.19, LONG = 3.94;
+  boite("peigne", TX0, TX0 + SHORT, -0.82, 0.01, 0, PT);
+  boite("peigne", TX0 + SHORT + NOTCH, TX0 + SHORT + NOTCH + LONG, -0.82, 0.01, 0, PT);
+  // trous de fixation du radiateur (anneaux de cuivre)
+  [[5.41, 7.44], [10.21, 7.44], [5.41, 3.0], [10.21, 3.0], [0.35, 9.3], [10.63, 9.3], [14.45, 9.2], [14.45, 5.28], [14.45, 1.38], [0.42, 0.25]].forEach(function (h) {
+    cylindre(null, h[0], h[1], PT, PT + 0.01, 0.33, matCuivre, 28); cylindre(null, h[0], h[1], PT, PT + 0.02, 0.16, matTrou, 20);
+  });
+  // puce AD107 sur son substrat
+  var GX = 7.8, GY = 5.2;
+  var sub = boite(null, GX - 1.55, GX + 1.55, GY - 1.45, GY + 1.45, PT, PT + 0.12, matSub);
+  sub.userData.zone = "puce"; MESHES.puce.push(sub); CLIQUABLES.push(sub);
+  boite("puce", GX - 0.62, GX + 0.62, GY - 0.56, GY + 0.56, PT + 0.12, PT + 0.19);
+  // 4 GDDR6
+  [[6.53, 7.30, 0], [8.70, 7.30, 0], [10.05, 5.82, 1], [10.05, 4.06, 1]].forEach(function (v) {
+    var w = v[2] ? 0.53 : 0.69, h = v[2] ? 0.69 : 0.53;
+    boite("memoire", v[0] - w, v[0] + w, v[1] - h, v[1] + h, PT, PT + 0.12);
+  });
+  // selfs : x, y, demi-largeur, demi-hauteur, rôle
+  [[2.57, 7.29, 0.42, 0.50, "self_coeur"], [2.80, 5.63, 0.42, 0.50, "self_coeur"], [13.29, 3.79, 0.40, 0.48, "self_coeur"],
+   [13.29, 2.56, 0.40, 0.48, "self_coeur"], [13.38, 6.95, 0.42, 0.50, "self_mem"], [11.54, 9.07, 0.27, 0.36, "self_autre"],
+   [2.63, 1.18, 0.34, 0.34, "self_autre"]].forEach(function (c) {
+    var hz = c[4] === "self_autre" ? 0.4 : 0.5;
+    boite(c[4], c[0] - c[2], c[0] + c[2], c[1] - c[3], c[1] + c[3], PT, PT + hz);
+    [-1, 1].forEach(function (s) { boite(null, c[0] - c[2] * 0.7, c[0] + c[2] * 0.7, c[1] + s * c[3] - 0.08, c[1] + s * c[3] + 0.08, PT, PT + 0.015, matCuivre); });
+  });
+  // MOSFET (5 x 6 mm)
+  [[2.69, 8.24, "mos_coeur"], [3.63, 8.06, "mos_coeur"], [2.92, 4.63, "mos_coeur"], [4.23, 4.55, "mos_coeur"],
+   [12.49, 4.72, "mos_coeur"], [12.31, 3.95, "mos_coeur"], [11.93, 2.55, "mos_coeur"], [11.04, 1.53, "mos_coeur"],
+   [12.55, 6.33, "mos_mem"], [13.33, 5.83, "mos_mem"]].forEach(function (m) {
+    boite(m[2], m[0] - 0.25, m[0] + 0.25, m[1] - 0.22, m[1] + 0.22, PT, PT + 0.09);
+    boite(null, m[0] - 0.22, m[0] + 0.22, m[1] + 0.22, m[1] + 0.29, PT, PT + 0.02, matSoudure);
+  });
+  // empreintes vides (cuivre nu)
+  [[3.63, 7.48], [3.63, 4.52], [11.69, 3.98], [11.33, 2.42], [12.63, 6.91]].forEach(function (v) {
+    boite(null, v[0] - 0.22, v[0] + 0.22, v[1] - 0.25, v[1] + 0.25, PT, PT + 0.008, matCuivre);
+  });
+  // contrôleurs
+  boite("ctrl", 5.43, 5.93, 8.35, 8.85, PT, PT + 0.07);
+  boite("ctrl_mem", 12.32, 12.58, 5.58, 5.84, PT, PT + 0.06);
+  // condensateurs polymères
+  var ROLE_CAP = { entree: "cond_entree", sortie: "cond_sortie", sortie_mem: "cond_sortie_mem", autre: "cond_autre" };
+  [[14.14, 7.70, "sortie_mem"], [14.14, 6.96, "sortie_mem"], [14.14, 6.05, "entree"], [13.87, 4.63, "entree"], [13.96, 3.72, "sortie"],
+   [13.99, 2.87, "sortie"], [11.78, 1.79, "entree"], [3.63, 6.45, "sortie"], [3.66, 5.74, "sortie"], [2.33, 3.89, "entree"],
+   [1.12, 8.95, "autre"], [2.05, 9.02, "entree"], [1.43, 2.04, "autre"]].forEach(function (c) {
+    var z = ROLE_CAP[c[2]];
+    cylindre(z, c[0], c[1], PT, PT + 0.8, 0.27, null, 32);
+    var t = cylindre(null, c[0], c[1], PT + 0.8, PT + 0.805, 0.225, matCapHaut, 32); t.userData.zone = z; MESHES[z].push(t); CLIQUABLES.push(t);
+    var b = boite(null, c[0] - 0.05, c[0] + 0.05, c[1] - 0.2, c[1] + 0.2, PT + 0.805, PT + 0.81, matBande); b.userData.zone = z; CLIQUABLES.push(b);
+  });
+  // prise 8 broches (bord haut) et ses 8 pastilles
+  var CX8 = 13.1, PY1 = 9.6;
+  boite("prise8", CX8 - 1.05, CX8 + 1.05, PY1 - 0.75, PY1 + 0.3, PT, PT + 0.95);
+  for (var i = 0; i < 4; i++) {
+    [8.39, 8.04].forEach(function (y) {
+      var x = CX8 - 0.63 + i * 0.42;
+      var p = cylindre("prise8", x, y, PT, PT + 0.03, 0.15, matCuivre, 20); p.material = matCuivre;
+      var s = cylindre(null, x, y, PT, PT + 0.07, 0.08, matSoudure, 12); s.userData.zone = "prise8"; CLIQUABLES.push(s);
+    });
+  }
+  // sorties vidéo (haut -> bas : DP, HDMI, DP, DP)
+  [[7.45, 0.83], [5.53, 0.72], [3.36, 0.83], [1.36, 0.8]].forEach(function (p) {
+    boite("sorties", -0.35, 1.08, p[0] - p[1], p[0] + p[1], PT, PT + 0.68);
+    boite(null, -0.36, -0.30, p[0] - p[1] + 0.12, p[0] + p[1] - 0.12, PT + 0.12, PT + 0.56, matTrou);
+  });
+  // connecteurs de ventilateur
+  boite("conn_vent", 11.8, 12.7, 0.25, 0.75, PT, PT + 0.55);
+  boite("conn_vent", 13.0, 13.9, 0.25, 0.75, PT, PT + 0.55, new T.MeshStandardMaterial({ color: 0x1d1d1f, roughness: 0.6 }));
+  // BIOS : EMPLACEMENT INVENTÉ POUR L'EXERCICE (la source ne le repère pas) - boîtier à 8 pattes
+  boite("bios", 9.35, 9.85, 2.05, 2.45, PT, PT + 0.12);
+  for (var k = 0; k < 4; k++) {
+    [-1, 1].forEach(function (s) {
+      var px = 9.42 + k * 0.12;
+      var pt = boite(null, px - 0.025, px + 0.025, 2.25 + s * 0.2 - 0.06, 2.25 + s * 0.2 + 0.06, PT, PT + 0.04, matSoudure);
+      pt.userData.zone = "bios"; CLIQUABLES.push(pt);
+    });
+  }
+
+  // ------------------------------------------------------------ caméra orbitale (souris, doigt, molette)
+  var cible = new T.Vector3(0, 0, 0.2), rayon = 22, theta = 0, phi = 0.55;
+  function placer() {
+    camera.position.set(cible.x + rayon * Math.sin(phi) * Math.sin(theta), cible.y + rayon * Math.cos(phi), cible.z + rayon * Math.sin(phi) * Math.cos(theta));
+    camera.lookAt(cible);
+  }
+  var VUES = { dessus: [0, 0.02, 20], incline: [0, 0.55, 22], cote: [0.9, 1.25, 20], dessous: [0, Math.PI - 0.02, 20] };
+  window.vue3d = function (n) { var v = VUES[n]; theta = v[0]; phi = v[1]; rayon = v[2]; placer(); rendu(); };
+  var pointeurs = {}, depart = null, distPince = 0;
+  var cv = renderer.domElement;
+  cv.style.touchAction = "none";
+  cv.addEventListener("pointerdown", function (ev) {
+    cv.setPointerCapture(ev.pointerId); pointeurs[ev.pointerId] = [ev.clientX, ev.clientY];
+    depart = { x: ev.clientX, y: ev.clientY, bouge: 0 };
+    var ids = Object.keys(pointeurs); if (ids.length === 2) { var a = pointeurs[ids[0]], b = pointeurs[ids[1]]; distPince = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+  });
+  cv.addEventListener("pointermove", function (ev) {
+    if (!pointeurs[ev.pointerId]) { survol(ev); return; }
+    var av = pointeurs[ev.pointerId]; var dx = ev.clientX - av[0], dy = ev.clientY - av[1];
+    pointeurs[ev.pointerId] = [ev.clientX, ev.clientY];
+    if (depart) depart.bouge += Math.abs(dx) + Math.abs(dy);
+    var ids = Object.keys(pointeurs);
+    if (ids.length === 2) {
+      var a = pointeurs[ids[0]], b = pointeurs[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (distPince > 0) { rayon = Math.min(60, Math.max(6, rayon * distPince / d)); } distPince = d;
+    } else {
+      theta -= dx * 0.008; phi = Math.min(Math.PI - 0.02, Math.max(0.02, phi - dy * 0.008));
+    }
+    placer(); rendu();
+  });
+  function fin(ev) {
+    var clic = depart && depart.bouge < 6 && Object.keys(pointeurs).length === 1;
+    delete pointeurs[ev.pointerId];
+    if (clic && ev.type === "pointerup") cliquer(ev);
+    if (!Object.keys(pointeurs).length) depart = null;
+  }
+  cv.addEventListener("pointerup", fin); cv.addEventListener("pointercancel", fin);
+  cv.addEventListener("wheel", function (ev) { ev.preventDefault(); rayon = Math.min(60, Math.max(6, rayon * (ev.deltaY > 0 ? 1.1 : 0.9))); placer(); rendu(); }, { passive: false });
+
+  // ------------------------------------------------------------ surbrillance et clic
+  var ray = new T.Raycaster(), souris = new T.Vector2(), zoneSurvol = null, couleurs = false, marques = {};
+  function zoneSous(ev) {
+    var r = cv.getBoundingClientRect();
+    souris.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(souris, camera);
+    var hits = ray.intersectObjects(CLIQUABLES, false);
+    return hits.length ? hits[0].object.userData.zone : null;
+  }
+  function teinter() {
+    Object.keys(MAT).forEach(function (z) {
+      var e = 0x000000;
+      if (couleurs && COULEUR_ZONE[z]) e = COULEUR_ZONE[z];
+      if (marques[z] === "bon") e = 0x22aa55;
+      if (marques[z] === "faux") e = 0xc0392b;
+      if (z === zoneSurvol && z !== "pcb") e = 0x3d6fd6;
+      MAT[z].emissive.setHex(e);
+      MAT[z].emissiveIntensity = (z === zoneSurvol || marques[z]) ? 0.75 : 0.45;
+    });
+  }
+  function survol(ev) {
+    var z = zoneSous(ev);
+    if (z !== zoneSurvol) { zoneSurvol = z; teinter(); rendu(); }
+    var info = document.getElementById("survol");
+    if (info) info.textContent = z && z !== "pcb" ? DONNEES.zones[z].titre : "";
+    cv.style.cursor = z && z !== "pcb" ? "pointer" : "grab";
+  }
+  window.couleurs3d = function (b) { couleurs = !couleurs; b.textContent = couleurs ? "Couleurs des zones : OUI" : "Couleurs des zones : NON"; teinter(); rendu(); };
+
+  function fiche(z) {
+    var d = DONNEES.zones[z]; if (!d) return "";
+    return "<p class='q'>" + d.titre + "</p><p>" + d.texte + "</p><p class='meta'>Source : " + d.source + "</p>";
+  }
+  function cliquer(ev) {
+    var z = zoneSous(ev); if (!z) return;
+    if (mode === "explorer") { document.getElementById("fiche").innerHTML = fiche(z); return; }
+    repondre(z);
+  }
+
+  // ------------------------------------------------------------ exercice noté
+  var mode = "explorer", courante = 0, enAttente = false;
+  var Q = DONNEES.questions;
+  window.mode3d = function (m) {
+    mode = m; marques = {}; teinter(); rendu();
+    document.getElementById("onglet-explorer").classList.toggle("actif", m === "explorer");
+    document.getElementById("onglet-exercice").classList.toggle("actif", m === "exercice");
+    document.getElementById("panneau-explorer").style.display = m === "explorer" ? "block" : "none";
+    document.getElementById("panneau-exercice").style.display = m === "exercice" ? "block" : "none";
+    if (m === "exercice") { if (couleurs) window.couleurs3d(document.getElementById("btn-couleurs")); allerA(premiereLibre()); }
+  };
+  function etat() { var s = ecLire().sets[SET.id]; return (s && s.rep) || {}; }
+  function premiereLibre() { var r = etat(); for (var i = 0; i < Q.length; i++) if (!r["z" + (i + 1)]) return i; return Q.length; }
+  function liste() {
+    var r = etat(), h = "";
+    Q.forEach(function (q, i) {
+      var x = r["z" + (i + 1)], c = x ? (x.ok ? "bon" : "mauvais") : "";
+      h += "<button class='pastille " + c + (i === courante ? " cour" : "") + "' onclick='allerA3d(" + i + ")'>" + (i + 1) + "</button>";
+    });
+    document.getElementById("liste-q").innerHTML = h;
+  }
+  function allerA(i) {
+    courante = i; marques = {}; enAttente = false;
+    var box = document.getElementById("question"), v = document.getElementById("verdict3d");
+    v.className = "verdict"; v.innerHTML = "";
+    document.getElementById("suivante").style.display = "none";
+    if (i >= Q.length) {
+      var r = etat(), sc = 0; for (var k in r) if (r[k].ok) sc++;
+      box.innerHTML = "<p class='q'>EXERCICE TERMINÉ : " + sc + " juste sur " + Q.length + ".</p><p>Clique un numéro pour revoir une question, ou « Recommencer cette page » en haut pour une nouvelle tentative. Ton score est dans MON SUIVI.</p>";
+      document.getElementById("passer").style.display = "none";
+    } else {
+      var rep = etat()["z" + (i + 1)];
+      box.innerHTML = "<p class='prog'>QUESTION " + (i + 1) + " SUR " + Q.length + "</p><p class='q'>" + Q[i].q + "</p>" +
+        (rep ? "" : "<p class='meta'>Tourne la carte si besoin (glisser), zoome (molette), puis clique UNE fois sur la pièce. Le premier clic compte.</p>");
+      document.getElementById("passer").style.display = rep ? "none" : "inline-block";
+      if (rep) montrer(i, rep.val, rep.ok);
+    }
+    liste(); teinter(); rendu();
+  }
+  window.allerA3d = allerA;
+  function montrer(i, z, ok) {
+    var q = Q[i]; marques = {};
+    q.bonnes.forEach(function (b) { marques[b] = "bon"; });
+    if (!ok && z && z !== "pcb" && z !== "rien") marques[z] = "faux";
+    var nom = z === "rien" ? "« je ne sais pas »" : (DONNEES.zones[z] ? DONNEES.zones[z].titre.toLowerCase() : z);
+    ecVerdict(document.getElementById("panneau-exercice"), ok, (ok ? "" : "Tu as choisi : " + nom + ". La bonne zone est en VERT sur la carte. ") + q.explication);
+    document.getElementById("suivante").style.display = "inline-block";
+    document.getElementById("passer").style.display = "none";
+    enAttente = true; teinter(); rendu();
+  }
+  function repondre(z) {
+    if (courante >= Q.length) { document.getElementById("fiche").innerHTML = fiche(z); return; }
+    var qid = "z" + (courante + 1);
+    if (etat()[qid]) { document.getElementById("fiche3d-ex").innerHTML = fiche(z); return; }
+    var ok = Q[courante].bonnes.indexOf(z) >= 0;
+    ecNoter(qid, ok, true, z);
+    montrer(courante, z, ok); liste();
+    document.getElementById("fiche3d-ex").innerHTML = fiche(z);
+  }
+  window.passer3d = function () { if (courante < Q.length && !etat()["z" + (courante + 1)]) { ecNoter("z" + (courante + 1), false, true, "rien"); montrer(courante, "rien", false); liste(); } };
+  window.suivante3d = function () { allerA(Math.min(premiereLibreApres(courante), Q.length)); };
+  function premiereLibreApres(i) { var r = etat(); for (var j = i + 1; j < Q.length; j++) if (!r["z" + (j + 1)]) return j; return premiereLibre() < Q.length ? premiereLibre() : Q.length; }
+  window.apresRestauration = function () { liste(); };
+
+  // ------------------------------------------------------------ rendu à la demande
+  var attente = false;
+  function rendu() { if (attente) return; attente = true; requestAnimationFrame(function () { attente = false; renderer.render(scene, camera); }); }
+  function taille() {
+    var w = zoneEl.clientWidth, h = zoneEl.clientHeight;
+    renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); rendu();
+  }
+  window.addEventListener("resize", taille);
+  placer(); taille(); teinter();
+  window.ETAT3D = { pret: true, zoneSous: zoneSous, projeter: function (x, y, z) { var v = P(x, y, z).project(camera); var r = cv.getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; } };
+})();
+</script>
+<script>ecTesterStockage();ecRestaurer();</script>
+<script src='../appli.js'></script></body></html>

@@ -1,0 +1,756 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>M15 PANNES CLASSIQUES AMD ET PUCE MORTE</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;color:#e6e8ec;background:#111316}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;margin:.3em 0 .2em}
+h2{font-size:1.1em;margin:1.2em 0 .4em;letter-spacing:.02em}
+.meta{font-size:.85em;color:#9aa1ad}
+.carte{background:#1c1f25;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.donne{border-left:5px solid #5b8def}
+.q{font-weight:600;margin:.6em 0 .3em}
+.rep{display:none;background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;margin:6px 0;border-radius:6px}
+.rep.vu{display:block}
+button{font:inherit;font-size:.95em;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5b8def;background:#1c1f25;color:#8fb2f5;cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+button.suite{background:#3d6fd6;color:#fff}
+.cache{display:none}
+.danger{background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+.note{background:#2e2712;border-left:5px solid #e0a800;padding:8px 10px;border-radius:6px;margin:10px 0}
+ul{padding-left:1.2em}
+a{color:#8fb2f5;word-break:break-all}
+.pied{font-size:.8em;color:#8a909b;margin-top:24px}
+.prog{font-size:.85em;color:#9aa1ad}
+.choix button{display:block;width:100%;text-align:left;margin:6px 0}
+.choix button.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.choix button.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+textarea.saisie{width:100%;min-height:64px;font:inherit;font-size:.95em;padding:8px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.verdict{display:none;padding:8px 10px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.juste{display:block;background:#16291f;border-left:5px solid #2e8b57;color:#bfe8cf}
+.verdict.faux{display:block;background:#33191a;border-left:5px solid #c0392b;color:#f3c1bb}
+.verdict .fin{font-weight:400;font-size:.9em}
+.corriger{font-size:.8em;padding:5px 9px;border-color:#5a606b;color:#9aa1ad}
+.barre{position:sticky;top:0;z-index:5;background:#0b0c0e;border-bottom:1px solid #2a2e35;padding:8px 14px;font-size:.92em}
+.barre b{color:#fff}
+.barre button{font-size:.85em;padding:5px 10px}
+.alerte{display:none;background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+
+table{border-collapse:collapse;width:100%;font-size:.9em;display:block;overflow-x:auto}
+th,td{border:1px solid #3a3f48;padding:5px 7px;vertical-align:top}
+th{background:#252a33}
+pre{background:#1c1f25;border:1px solid #3a3f48;padding:8px;overflow-x:auto;font-size:.8em;line-height:1.25}
+code{font-size:.9em}
+blockquote{margin:10px 0;padding:8px 10px;background:#33191a;border-left:5px solid #c0392b;border-radius:6px}
+img{max-width:100%;height:auto;border-radius:6px}
+.img-q{text-align:center;margin:6px 0}.img-q img{max-height:60vh;background:#0b0c0e}
+@media (max-width:700px){.img-q img{max-height:none}}
+.nav-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:12px 0}
+.nav-ctrl a{flex:1 1 140px;padding:12px;border:1px solid #3a3f48;border-radius:8px;background:#252a33;text-align:center;text-decoration:none}
+.nav-ctrl a.suiv{font-weight:bold;border-color:#8fb7ff}
+
+.mot{border-bottom:1px dotted #8fb2f5;cursor:pointer;border-radius:2px}
+.mot:hover,.mot:focus{background:#1f2b44;outline:none}
+.bande{background:#16202f;border-left:5px solid #5b8def;border-radius:8px;padding:8px 10px;margin:10px 0 14px}
+.bande div{margin-top:4px}
+.bande summary{cursor:pointer;padding:2px 0;list-style-position:outside}
+.bande details p.meta{margin:.3em 0 0}
+@media (max-width:700px){.fen figure img{max-height:none}}
+.bande button.piece{font-size:.85em;padding:6px 10px;margin:3px 4px 3px 0}
+.voile{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;
+ padding:10px;overflow-y:auto}
+.voile[hidden]{display:none}
+.fen{background:#1c1f25;border:1px solid #3a3f48;border-radius:12px;max-width:600px;width:100%;min-width:0;overflow-wrap:anywhere;margin:auto 0;padding:12px 14px;
+ box-shadow:0 4px 24px rgba(0,0,0,.7)}
+.fen h2{margin:.1em 0 .1em;font-size:1.2em}
+.fen .en{color:#9aa1ad;font-size:.85em;font-weight:400}
+.fen .def{font-size:1.02em;margin:.3em 0 .6em}
+.fen figure{margin:8px 0;text-align:center}
+.fen figure img{max-width:100%;max-height:52vh;background:#0b0c0e;border-radius:8px}
+.fen figcaption{font-size:.8em;color:#9aa1ad;text-align:left;margin-top:4px}
+.fen dl{margin:6px 0}.fen dt{font-weight:700;color:#8fb2f5;font-size:.88em;margin-top:6px}.fen dd{margin:0 0 2px}
+.fen .manque{font-size:.85em;color:#9aa1ad;font-style:italic}
+.fen .fermer{display:block;width:100%;text-align:center;margin-top:10px;font-weight:700;padding:11px;position:sticky;bottom:0;
+ background:#1c1f25;box-shadow:0 -6px 10px #1c1f25}
+@media (max-width:520px){.bande button.piece{font-size:.8em;padding:4px 8px;margin:2px 3px 2px 0}.voile{padding:6px}}
+</style><link rel='manifest' href='../manifest.webmanifest'><meta name='theme-color' content='#0b0c0e'><link rel='icon' href='../icons/icon-192.png'><link rel='apple-touch-icon' href='../icons/icon-192.png'><meta name='mobile-web-app-capable' content='yes'></head><body><main><p class='meta'><a href='../CONTROLES/index.html'>Retour</a></p><h1>M15 - PANNES CLASSIQUES AMD ET PUCE MORTE</h1><nav id='bande-pieces' class='bande'><details><summary><b>LES PIÈCES DE CE MODULE</b> <span class='meta'>(15 pièces : touche pour déplier ou replier)</span></summary><p class='meta'>Touche une pièce pour la voir ; dans le texte, les mots soulignés en pointillé s'ouvrent aussi.</p><div><button class='piece' data-p='billes'>billes de soudure</button><button class='piece' data-p='chambre_a_vapeur'>chambre à vapeur</button><button class='piece' data-p='prise_16_broches'>prise 16 broches</button><button class='piece' data-p='prise_8_broches'>prise 8 broches</button><button class='piece' data-p='self'>self</button><button class='piece' data-p='mosfet'>MOSFET</button><button class='piece' data-p='puce_graphique'>puce graphique</button><button class='piece' data-p='puces_memoire'>puce mémoire</button><button class='piece' data-p='pate'>pâte thermique</button><button class='piece' data-p='radiateur'>radiateur</button><button class='piece' data-p='fusible'>fusible</button><button class='piece' data-p='pastille'>pastille</button><button class='piece' data-p='ventilateur'>ventilateur</button><button class='piece' data-p='controleur'>contrôleur</button><button class='piece' data-p='circuit_imprime'>circuit imprimé</button></div></details></nav><script>(function(){var d=document.querySelector('#bande-pieces details');if(d&&window.matchMedia&&matchMedia('(min-width:701px)').matches)d.open=true;})();</script>
+<p>Semaine S15, du 12/04 au 18/04/2027. Environ 4 h 30 (ESTIMATION, PROGRAMME section 3). Rédigé le 18/12/2026 d'après un document de travail de l’atelier, le module M14 (modèle et fiches NVIDIA), M05 (section 7, 12 V contre cœur), M06 (injection), un document de travail de l’atelier (sections 2.1 et 5), la carte des pannes de l’atelier, un document de travail de l’atelier (2.5 et 3.1), le PARCOURS (G1-01, G2-02, G3-05, G3-09, A01 variantes AMD, A06, A13, A14), les notes de travail du copilote, le cas C05, et quatre pages lues le 18/12/2026 : Wikipédia EN (« Radeon RX 6000 series », « Radeon RX 7000 series », « Radeon RX 9000 series »), Wikipédia FR (« Ball grid array »), Guru3D (prise d'une RX 9070 XT).</p>
+<p>Étiquettes : <strong>FAIT</strong> (source donnée), <strong>ESTIMATION</strong> (calcul montré, ou chiffre annoncé par un atelier), <strong>AVIS</strong> (avis de l'équipe), <strong>HYPOTHÈSE</strong> (plausible, pas sourcé), <strong>À VÉRIFIER</strong>, <strong>EXTRAIT DE RECHERCHE</strong> (page non visitée, seulement le résumé du moteur de recherche), <strong>NON DOCUMENTÉ</strong>.</p>
+<p>Ce module a deux moitiés. La première fait pour AMD ce que M14 a fait pour NVIDIA : des <strong>fiches par génération</strong>, avec « je ne sais pas » quand il n'y a pas de source. La seconde t'apprend à <strong>reconnaître une carte que tu ne répareras pas</strong> : puce morte, <span class='mot' role='button' tabindex='0' data-p='billes' title='Voir : billes de soudure'>billes</span> sous la puce, circuit détruit. Savoir s'arrêter fait partie du métier. Chaque règle est suivie de son <strong>Pourquoi</strong>.</p>
+<h2>À RETENIR</h2>
+<ul>
+<li><strong>Les rails AMD ont d'autres noms</strong> : <strong>VDDC</strong> pour le cœur, <strong>MVDD</strong> pour la mémoire (FAIT, PARCOURS, A01 variante « Carte AMD »). On croise aussi <strong>SOC</strong> et <strong>VDDCI</strong> (section 1). Les étapes de mesure ne changent pas.</li>
+<li><strong>RX 6000</strong> : Wikipédia ne décrit <strong>aucune</strong> panne matérielle (FAIT : absence, page lue le 18/12/2026). Un lot de RX 6800 / 6900 arrivées en panne est étudié dans le cas <strong>C05</strong> : à découvrir par son examen.</li>
+<li><strong>RX 7000</strong> : les RX 7900 XT et XTX <strong>de référence</strong> (faites par AMD) montaient jusqu'à <strong>109 °C au point chaud</strong>, à cause d'une <span class='mot' role='button' tabindex='0' data-p='chambre_a_vapeur' title='Voir : chambre à vapeur'>chambre à vapeur</span> <strong>pas assez remplie d'eau</strong> ; AMD remplaçait les cartes sur demande ; les cartes des partenaires n'étaient pas touchées (FAIT, Wikipédia RX 7000). La <strong>forte consommation au repos</strong> a été corrigée <strong>par un pilote</strong> : fausse panne (FAIT, même page).</li>
+<li><strong>RX 9000</strong> : Wikipédia ne décrit aucune panne (FAIT : absence). Des prises <strong><span class='mot' role='button' tabindex='0' data-p='prise_16_broches' title='Voir : prise 16 broches'>12V-2x6</span></strong> ont brûlé sur des RX 9070 XT de partenaires, avec un <strong>adaptateur</strong> 3 x 8 broches (FAIT, Guru3D, 03/11/2025). La plupart des cartes gardent des <span class='mot' role='button' tabindex='0' data-p='prise_8_broches' title='Voir : prise 8 broches'>prises 8 broches</span> (EXTRAIT DE RECHERCHE).</li>
+<li><strong>Puce morte</strong> : <strong>0 ohm entre le 12 V et la <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span> du cœur</strong> = <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET haut</span> en court, puce <strong>probablement morte</strong> (FAIT, PNW Computers, source unique, M05 section 7). « 12 V qui a fuité dans le cœur, court-circuit interne au silicium » = <strong>irréparable rentablement</strong> (FAIT, G_tests 3.1).</li>
+<li><strong>Refusion</strong> (refaire fondre les <span class='mot' role='button' tabindex='0' data-p='billes' title='Voir : billes de soudure'>billes</span> sous la puce) = solution <strong>temporaire</strong>. <strong>Rebillage</strong> (retirer la puce, remettre des billes neuves) = plus durable, mais récidive fréquente si la puce est dégradée. Les deux : <strong>comprendre seulement, hors programme en 2027</strong>.</li>
+<li><strong>Une carte hors de portée devient une DONNEUSE</strong> : on garde ses pièces. Ce n'est pas un échec, c'est une décision (G3-09).</li>
+</ul>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - Cette semaine se fait sur papier. Aucune carte n'est touchée, aucun banc n'est allumé avant mai. <strong>Pourquoi :</strong> reconnaître une puce morte sur le papier ne donne pas le droit de la chercher sur une vraie carte. Les gestes viennent avec les guides du PARCOURS, dans l'ordre, à partir de mai (PROGRAMME section 7).</p>
+</blockquote>
+<h2>PLAN DE LA SEMAINE</h2>
+<table>
+<thead>
+<tr>
+<th>Séance</th>
+<th>Durée</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. COURS</td>
+<td>1 h 30</td>
+<td>Sections 1 à 5 (rails et fiches AMD), carnet ouvert. Recopie les trois fiches (sections 2 à 4) en une page chacune.</td>
+</tr>
+<tr>
+<td>B. PUCE MORTE ET EXERCICES</td>
+<td>1 h 30</td>
+<td>Sections 6 à 8 (puce morte, <span class='mot' role='button' tabindex='0' data-p='billes' title='Voir : billes de soudure'>billes</span>, donneuse), puis section 9 : fiche vide, tri des 6 cartes inventées, schéma à redessiner.</td>
+</tr>
+<tr>
+<td>C. CAS ET CONTRÔLE</td>
+<td>1 h 30</td>
+<td>L’examen du cas C05 AVANT de lire le cas C05 (section 10) ; puis la page de questions M15.</td>
+</tr>
+</tbody>
+</table>
+<h2>CETTE SEMAINE : SANS LES MAINS / EN MAI : À L'ÉTABLI</h2>
+<table>
+<thead>
+<tr>
+<th>SANS LES MAINS CET HIVER (S15)</th>
+<th>À L'ÉTABLI EN MAI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apprendre les noms des rails AMD et les placer sur le schéma de M04.</td>
+<td>Écrire VDDC, MVDD et les autres rails trouvés dans la <strong>fiche du modèle</strong> de chaque carte AMD.</td>
+</tr>
+<tr>
+<td>Lire et recopier les fiches RX 6000, 7000, 9000.</td>
+<td>Remplir la fiche d'entrée (G0-05) et faire A01 c01 à la loupe sur chaque carte.</td>
+</tr>
+<tr>
+<td>Trier 6 cartes inventées : réparable, à essayer avec limite de temps, pas encore, donneuse.</td>
+<td>Décider pour chaque carte réelle par écrit (G3-09), <strong>avant</strong> de commencer.</td>
+</tr>
+<tr>
+<td>Dessiner la coupe d'une puce sur ses <span class='mot' role='button' tabindex='0' data-p='billes' title='Voir : billes de soudure'>billes</span>.</td>
+<td>Aucune refusion, aucun rebillage, aucune chauffe de toute la carte.</td>
+</tr>
+<tr>
+<td>Faire l'examen C05, puis lire le cas.</td>
+<td>Mesurer 12 V contre <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span> du cœur, <strong>carte DÉBRANCHÉE</strong>, sur la carte saine du banc, pour avoir ta valeur normale (M05 section 7).</td>
+</tr>
+</tbody>
+</table>
+<p>Aucun achat cet hiver (CONSIGNES, section 1).</p>
+<hr />
+<h2>1. LES NOMS DES RAILS SUR UNE CARTE AMD</h2>
+<p>Tu connais les rails depuis M04 : le 12 V qui entre, le cœur, la mémoire, les petits rails (1,8 V, PEX...). Sur une carte AMD, <strong>les mêmes rails existent, sous d'autres noms</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Nom AMD</th>
+<th>Ce qu'il alimente</th>
+<th>Source et étiquette</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VDDC</strong></td>
+<td>Le <strong>cœur</strong> de la <span class='mot' role='button' tabindex='0' data-p='puce_graphique' title='Voir : puce graphique'>puce graphique</span> (chez NVIDIA : NVVDD)</td>
+<td>FAIT, PARCOURS, A01 variante « Carte AMD » : « Les rails s'appellent autrement (VDDC pour le cœur, MVDD pour la mémoire) » ; <code>format_exemple.toml</code> : « VDDC au lieu de NVVDD »</td>
+</tr>
+<tr>
+<td><strong>MVDD</strong></td>
+<td>La <strong>mémoire</strong> GDDR6</td>
+<td>FAIT, même source</td>
+</tr>
+<tr>
+<td><strong>SOC</strong> (VDD_SOC)</td>
+<td>Une <strong>autre partie</strong> de la puce graphique AMD, à côté du cœur</td>
+<td>EXTRAIT DE RECHERCHE : « supply for the system-on-chip » (test de carte, page non lue)</td>
+</tr>
+<tr>
+<td><strong>VDDCI</strong></td>
+<td>Les <strong>entrées-sorties</strong> de la puce, vers la mémoire</td>
+<td>EXTRAIT DE RECHERCHE (guide repair.wiki pour des cartes Polaris, RX 400 / 500 ; site refusé à l'équipe) : « I/O bus voltage », utilisé à l'intérieur de la puce. À VÉRIFIER sur RX 6000 et plus</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ordre d'allumage</strong> sur les cartes AMD Navi : « 5V/1.8V → 0.75V → VCore/SOC → VPP → Vmem/VDDCI » (EXTRAIT DE RECHERCHE, guide repair.wiki des RX 5000, page non lue). Même idée qu'en M04 : si un rail ne démarre pas, les suivants restent éteints. Valable pour RX 6000, 7000, 9000 : <strong>À VÉRIFIER</strong>.</p>
+<p><strong>Règle : sur une carte AMD, tu suis les mêmes étapes que sur une NVIDIA ; seuls les noms changent, et tu les écris dans la fiche du modèle.</strong>
+<strong>Pourquoi :</strong> le PARCOURS le dit pour A01 : « Mêmes étapes » (FAIT). Ce qui change, c'est l'étiquette des <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>selfs</span> et des rails. Une fiche du modèle avec « VDDC = selfs près de la puce, côté prise » t'évite de mesurer la mauvaise self (AVIS).</p>
+<p><strong>Valeurs à la masse.</strong> Les plages de départ (cœur environ 0,2 à 3 ohms, mémoire environ 20 à 120 ohms) sont <strong>génériques, pas par modèle</strong> (FAIT, SOURCES S20, PNW Computers, fiabilité B-). Pour AMD, l'équipe n'a <strong>aucune</strong> valeur publiée par modèle : NON DOCUMENTÉ. Un témoignage de forum compare une RX 5700 XT en panne à une saine (SOC environ 2 contre 2,4 ohms) : EXTRAIT DE RECHERCHE, anecdote. AVIS : ta référence, c'est la <strong>carte saine du même modèle</strong> (M05).</p>
+<h2>2. FICHE RX 6000 (RDNA 2, 2020-2022)</h2>
+<p>Repères : RX 6800 et 6800 XT sorties le 18/11/2020, RX 6900 XT le 08/12/2020 ; puce gravée en 7 nm (TSMC N7) ; mémoire GDDR6 ; cache « Infinity Cache » jusqu'à 128 Mo (FAIT, Wikipédia EN « Radeon RX 6000 series », lu le 18/12/2026). Une RX 6800 a environ 6 ans et demi en avril 2027 (ESTIMATION : de novembre 2020 à avril 2027).</p>
+<p><strong>Ce qui est documenté</strong></p>
+<table>
+<thead>
+<tr>
+<th>Panne</th>
+<th>Source et étiquette</th>
+<th>Comment tu la reconnais à l'arrivée</th>
+<th>Arbre</th>
+<th>Niveau du geste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un lot de RX 6800 / 6900 arrivées en panne est étudié dans le cas C05 : à découvrir par son examen</td>
+<td>Cas C05 (trois articles lus le 15/12/2026). <strong>Fais l'examen C05 avant d'en lire plus</strong> (section 10)</td>
+<td>Voir l'examen</td>
+<td>Voir l'examen</td>
+<td>Voir l'examen</td>
+</tr>
+<tr>
+<td>RX 6900 XT réparée en refaisant une liaison coupée entre la puce et une <span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puce mémoire</span>, par <strong>perçage</strong> du circuit et un fil</td>
+<td>EXTRAIT DE RECHERCHE (titres Tom's Hardware « Drilling a Hole Fixed a Defective Radeon RX 6900 XT » et autres ; page HotHardware <strong>refusée (403)</strong> le 18/12/2026). Atelier : KrisFix. VIDÉO NON VISIONNÉE PAR L'ÉQUIPE</td>
+<td>NON DOCUMENTÉ (page non lue)</td>
+<td>A04 ou A01 (AVIS)</td>
+<td>Bien au-delà du niveau 5 : geste d'expert (AVIS)</td>
+</tr>
+<tr>
+<td><strong>Écart point chaud - puce</strong> de 20 à 30 °C couramment rapporté</td>
+<td>FAIT d'après SOURCES S30 (forums AMD, Igor's Lab, extraits, <strong>niveau C</strong>)</td>
+<td>Écart mesuré au banc (M07) ; à comparer à une carte saine</td>
+<td>A06</td>
+<td>2 (G2-02)</td>
+</tr>
+<tr>
+<td>Certaines RX 6000 ont un <strong>pad à changement de phase</strong> sur la puce, pas de la <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span></td>
+<td>FAIT, PARCOURS, G2-02 variante « Cartes AMD RX 6000 »</td>
+<td>Au démontage : une feuille grise, pas une pâte</td>
+<td>A06</td>
+<td><strong>Tu t'arrêtes</strong> : procédure à part, pas d'alcool (FAIT, G2-02 étape b11 : « arrête, pas d'alcool, procédure à part » ; PARCOURS P24). Pas un geste de niveau 2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ce que Wikipédia ne dit pas</strong> : la page « Radeon RX 6000 series » ne décrit <strong>aucune</strong> panne matérielle ; elle parle de pénuries, de revendeurs à prix gonflés, d'une boutique AMD en panne, et de limites de conception des petites cartes (RX 6400 / 6500 XT), pas de casse (FAIT : absence, lu le 18/12/2026). PROGRAMME l'avait déjà relevé.</p>
+<p><strong>Je ne sais pas, pas de source</strong></p>
+<ul>
+<li>Panne typique d'une RX 6600, 6700 XT : NON DOCUMENTÉ.</li>
+<li>Les prises d'alimentation des cartes de référence : la page n'en nomme aucune (FAIT : absence). À lire sur la carte (M12).</li>
+<li>Si les RX 6000 de référence (faites par AMD) tombent plus en panne que celles des partenaires : NON DOCUMENTÉ.</li>
+</ul>
+<h2>3. FICHE RX 7000 (RDNA 3, 2022-2024)</h2>
+<p>Repères : RX 7900 XT et XTX sorties le 13/12/2022 ; la puce des 7900 est faite de <strong>plusieurs morceaux</strong> (une puce de calcul « GCD » en 5 nm et des puces de mémoire cache « MCD » en 6 nm : six sur la 7900 XTX, cinq sur la 7900 XT) sur un même support : première carte grand public à « chiplets » ; GDDR6, 20 Go (7900 XT) et 24 Go (7900 XTX) (FAIT, Wikipédia EN « Radeon RX 7000 series », lu le 18/12/2026 ; le partage six / cinq MCD vient du contre-examen de l'équipe d'après la même page, À VÉRIFIER : la lecture de la rédaction n'avait relevé que les six MCD de la puce Navi 31).</p>
+<p><strong>Ce qui est documenté</strong></p>
+<table>
+<thead>
+<tr>
+<th>Panne</th>
+<th>Source et étiquette</th>
+<th>Comment tu la reconnais à l'arrivée</th>
+<th>Arbre</th>
+<th>Niveau du geste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RX 7900 XT / XTX de référence : point chaud jusqu'à 109 °C</strong> ; cause : « un défaut de fabrication », <strong>pas assez d'eau dans la <span class='mot' role='button' tabindex='0' data-p='chambre_a_vapeur' title='Voir : chambre à vapeur'>chambre à vapeur</span></strong> ; aussi évoqué : mauvais contact entre le <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> et les puces ; <strong>les cartes des partenaires ne sont pas touchées</strong> ; AMD remplace les cartes concernées sur demande ; AMD parle d'un « petit écart de performance » quand la puce se bride à 110 °C</td>
+<td>FAIT, Wikipédia RX 7000, lu le 18/12/2026 (« insufficient amount of water in vapor chambers » ; « Affected cards would be replaced by AMD upon request »)</td>
+<td>Point chaud à 110 °C dès le lancement d'un jeu, bridage permanent (FAIT, CARTE_PANNES) ; carte <strong>de référence</strong> (modèle AMD, pas un partenaire)</td>
+<td>A06</td>
+<td>La chambre ne se répare pas : remplacement du <strong>radiateur entier</strong> (FAIT, CARTE_PANNES) ; radiateur d'occasion 30 à 100 € « s'il se trouve » (ESTIMATION, CARTE_PANNES) ; démontage niveau 2</td>
+</tr>
+<tr>
+<td><strong>FAUSSE PANNE</strong> : consommation anormalement forte <strong>au repos</strong> sur RX 7900 XT et XTX ; AMD l'a reconnue, puis un pilote l'a fortement réduite (au repos et en lecture vidéo)</td>
+<td>FAIT, Wikipédia RX 7000 (« Abnormally high power draw while at idle » ; le pilote « significantly reduced the GPU's power usage at idle »)</td>
+<td>« Chauffe au repos », « consomme beaucoup sur le bureau »</td>
+<td>A06 puis A12 (AVIS)</td>
+<td>1 : pilote à jour (G1-06)</td>
+</tr>
+<tr>
+<td>RX 7800 XT <strong>passée au four</strong> par son propriétaire, reprise par un atelier (Northwest Repair) en refaisant les <span class='mot' role='button' tabindex='0' data-p='billes' title='Voir : billes de soudure'>billes</span> de la puce ET de la mémoire ; B_metier 2.1 la résume comme « revivante après remplacement de la dernière <span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puce mémoire</span> suspecte »</td>
+<td>Très probablement <strong>un seul et même article</strong> Tom's Hardware, cité deux fois dans le dépôt (B_metier 2.1 et M14 section 8) : page <strong>non lue</strong> (site refusé à l'équipe), <strong>À VÉRIFIER</strong></td>
+<td>Annonce « déjà passée au four » ; artefacts ou pas d'image</td>
+<td>A04</td>
+<td>Hors de portée pour toi (section 7)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pour l'atelier</strong> (AVIS) : une RX 7900 XTX qui chauffe n'est <strong>pas</strong> forcément une carte de référence à chambre défectueuse. <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>Pâte</span> sèche et pads usés donnent aussi un point chaud haut (CARTE_PANNES). Ordre : vérifier le modèle exact (fiche d'entrée), puis la pâte et les pads (G2-02), et seulement si c'est une carte de référence qui reste à 110 °C avec une pâte neuve, le radiateur.</p>
+<p><strong>Je ne sais pas, pas de source</strong></p>
+<ul>
+<li>Si la puce « en morceaux » des 7900 se répare autrement qu'une puce d'un seul bloc : NON DOCUMENTÉ.</li>
+<li>Panne typique d'une RX 7600 ou 7700 XT : NON DOCUMENTÉ.</li>
+<li>Si AMD remplace encore les 7900 de référence en 2027 : NON DOCUMENTÉ (la page ne donne pas de date de fin).</li>
+<li>Prises d'alimentation des 7900 de référence : la page n'en dit rien (FAIT : absence).</li>
+</ul>
+<h2>4. FICHE RX 9000 (RDNA 4, 2025-)</h2>
+<p>Repères : RX 9070 XT sortie le 06/03/2025 ; architecture RDNA 4, gravure TSMC 4 nm (N4P) ; mémoire GDDR6 ; le tableau de Wikipédia liste des prises « 1x 8-pin » et « 2x 8-pin » selon les modèles ; une carte de référence AMD n'est <strong>pas confirmée</strong> (FAIT, Wikipédia EN « Radeon RX 9000 series », lu le 18/12/2026).</p>
+<p><strong>Ce qui est documenté</strong></p>
+<table>
+<thead>
+<tr>
+<th>Panne</th>
+<th>Source et étiquette</th>
+<th>Comment tu la reconnais à l'arrivée</th>
+<th>Arbre</th>
+<th>Niveau du geste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prise <span class='mot' role='button' tabindex='0' data-p='prise_16_broches' title='Voir : prise 16 broches'>12V-2x6</span> brûlée</strong> sur une Sapphire RX 9070 XT ; l'utilisateur avait un <strong>adaptateur 3 x 8 broches</strong>, pas un câble 12V-2x6 natif (son alimentation n'avait pas la prise ATX 3.1) ; le problème « semble venir » de l'adaptateur ; « pas un cas isolé », signalements depuis mi-2025</td>
+<td>FAIT, Guru3D, Hilbert Hagedoorn, 03/11/2025, lu le 18/12/2026</td>
+<td>Prise brunie ou fondue ; question au vendeur : « quel câble, quel adaptateur ? »</td>
+<td>A10</td>
+<td>5 (G5-06), contrôle 3 (G3-08)</td>
+</tr>
+<tr>
+<td>Premier cas chez AMD sur une ASRock Taichi, autres cas sur Sapphire Nitro+, une après « presque un an » d'usage ; plusieurs rapports disent que c'est la <strong>rangée du haut</strong> de la prise qui brûle</td>
+<td>EXTRAIT DE RECHERCHE (plusieurs sites, pages non lues ; Overclock3D <strong>refusé (403)</strong> le 18/12/2026)</td>
+<td>idem</td>
+<td>A10</td>
+<td>idem</td>
+</tr>
+<tr>
+<td>La plupart des RX 9070 XT ont des prises <strong>8 broches</strong> ; la 12V-2x6 seulement sur quelques modèles de partenaires</td>
+<td>EXTRAIT DE RECHERCHE</td>
+<td>Regarde la prise sur la photo de l'annonce</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ce que Wikipédia ne dit pas</strong> : aucune panne, aucune prise fondue, aucun rappel, aucun problème de pilote décrit (FAIT : absence, lu le 18/12/2026).</p>
+<p><strong>Je ne sais pas, pas de source</strong></p>
+<ul>
+<li>Toute autre panne des RX 9000 : NON DOCUMENTÉ. Les cartes ont moins de deux ans en 2027 ; les pannes « classiques » ne sont pas encore écrites (AVIS).</li>
+<li>Taux de prises brûlées sur RX 9070 XT : NON DOCUMENTÉ.</li>
+</ul>
+<p><strong>Ce que tu sais déjà et qui vaut ici</strong> (AVIS) : une prise 12V-2x6 est la même sur une AMD et une NVIDIA. Tout M12 s'applique : un câble par prise, prise enfoncée sans jour, jamais de rebranchement d'une prise brunie.</p>
+<h2>5. FAUSSES PANNES ET POINT CHAUD : CE QUI N'EST PAS DANS LA CARTE</h2>
+<p><strong>A. Les fausses pannes AMD documentées</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fausse panne</th>
+<th>Source</th>
+<th>Comment on la trie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forte consommation au repos (RX 7900)</td>
+<td>FAIT, Wikipédia RX 7000</td>
+<td>Pilote à jour (G1-06), mesure de la consommation au repos au banc</td>
+</tr>
+<tr>
+<td>Pilote d'une autre marque resté installé</td>
+<td>FAIT, PARCOURS G1-06 (« pilote NVIDIA ou AMD »)</td>
+<td>DDU, pilote propre</td>
+</tr>
+</tbody>
+</table>
+<p>Les fausses pannes de M14 (câble, entrée d'écran, alimentation du PC, mode 0 dB) valent pour AMD sans changement (FAIT, PARCOURS P14 à P19, P47 ; CARTE_PANNES).</p>
+<p><strong>B. L'écart point chaud - puce</strong></p>
+<p>Le <strong>point chaud</strong> (« hotspot ») est l'endroit le plus chaud mesuré <strong>dans</strong> la puce ; la <strong>température de la puce</strong> est une moyenne. L'écart entre les deux dit si le <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> touche bien la puce partout (AVIS, explication de l'équipe ; M07, M09).</p>
+<ul>
+<li>NVIDIA : repère d'atelier « point chaud à moins de 20 °C au-dessus de la puce » (FAIT, PARCOURS G1-01 et G2-02 ; c'est un repère interne S01, pas une donnée publiée, un document de travail de l’atelier).</li>
+<li>AMD RX 6000 : <strong>20 à 30 °C</strong> d'écart « couramment rapporté » (FAIT d'après SOURCES S30, niveau C, extraits de forums) ; limite du point chaud « vers 110 °C » (FAIT, CONTRE_EXAMEN du copilote, témoignages, « pas une norme »).</li>
+<li>CARTE_PANNES (toutes marques) : point chaud au-delà de 100 °C et écart de plus de 20 °C = <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span> sèche probable (ESTIMATION qualitative de son auteur).</li>
+</ul>
+<p><strong>Règle : sur une carte AMD, ne juge pas l'écart avec le chiffre NVIDIA. Compare à une carte saine du même modèle.</strong>
+<strong>Pourquoi :</strong> c'est ce que disent G1-01 et G2-02 (« Carte AMD : compare à une carte saine du même modèle », FAIT, PARCOURS). Un écart de 25 °C peut être normal sur une RX 6000 et anormal sur une RTX. Démonter une carte saine pour « réparer » un écart normal, c'est prendre un risque pour rien (AVIS).</p>
+<h2>6. LA PUCE MORTE</h2>
+<p><strong>Le mot.</strong> Une <span class='mot' role='button' tabindex='0' data-p='puce_graphique' title='Voir : puce graphique'>puce graphique</span> est <strong>morte</strong> quand le défaut est <strong>dans le silicium</strong> : un court-circuit à l'intérieur, une partie brûlée. Rien autour (<span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span>, condensateur, <span class='mot' role='button' tabindex='0' data-p='fusible' title='Voir : fusible'>fusible</span>) ne la ramène.</p>
+<p><strong>Ce que disent les sources</strong></p>
+<ul>
+<li>FAIT (G_tests 3.1, d'après PNW Computers) : le verdict a trois cases : réparable (condensateur, MOSFET, fusible), indécidable (BIOS, quartz), ou « <strong>irréparable rentablement</strong> (12 V qui a fuité dans le cœur, court-circuit interne au silicium) ».</li>
+<li>FAIT (PNW Computers, cité par PROGRAMME S5 et M05 section 7, <strong>source unique</strong>, page non relue : voir SOURCES) : <strong>0 ohm entre l'entrée 12 V et la <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span> du cœur</strong> = MOSFET haut mort en court ; la puce est alors <strong>probablement morte</strong>.</li>
+<li>FAIT (CARTE_PANNES, « Court-circuit dans la puce ») : « Carte morte, rail de la puce à 0 ohm. » À l'injection, « c'est la puce elle-même qui chauffe ». Seule issue : « greffer la puce d'une carte donneuse. Les fabricants ne vendent pas les puces. » Un atelier américain (Northwest Repair) cite « une chance de réparation de 0,1 % pour un noyau endommagé » (FAIT, CARTE_PANNES, chiffre d'atelier non vérifié).</li>
+<li>FAIT (B_metier 2.1, titre Tom's Hardware) : sur une RTX 4090, un MOSFET en court « a tué le GPU ». FAIT (G_tests 2.5) : un connecteur fondu cache parfois des dégâts internes, jusqu'au cœur.</li>
+</ul>
+<p><strong>Pourquoi un MOSFET mort peut tuer la puce</strong> (AVIS, d'après M04 et M05). Le MOSFET haut est l'interrupteur entre le 12 V et la self du cœur. Mort « fermé », il laisse passer le 12 V tout droit sur VDDC, prévu pour environ 1 V (REPÈRE : 0,6 à 1,1 V au repos, <code>rails_depart.toml</code>, cité par M05). Si la carte a été allumée dans cet état, la puce a reçu environ <strong>douze fois</strong> sa tension (ESTIMATION : 12 V / 1 V = 12).</p>
+<pre><code>   12 V ──[ MOSFET haut ]──┬──[ self ]── VDDC (environ 1 V) ──&gt; PUCE
+                           │
+                    [ MOSFET bas ]
+                           │
+                         masse
+
+   MOSFET haut sain   : il s'ouvre et se ferme très vite, la self lisse, la puce voit environ 1 V.
+   MOSFET haut en court : 12 V ──────────── self ──── PUCE  (12 V sur une puce faite pour 1 V)
+   Mesure à froid     : 12 V contre self du cœur = 0 ohm  -&gt;  signe grave (M05 section 7)
+</code></pre>
+<p><strong>Règle : 0 ohm entre le 12 V et la self du cœur = la carte ne va pas au banc, et part en « donneuse probable » jusqu'à preuve du contraire.</strong>
+<strong>Pourquoi :</strong> la brancher remettrait 12 V dans le cœur (M05 section 7). Et la source dit que la puce est probablement déjà morte : changer le MOSFET coûte une soirée pour, souvent, une puce qui ne revivra pas (AVIS).</p>
+<p><strong>Ce que « presque sûrement » veut dire.</strong> La source dit « probablement », pas « toujours ». Une puce peut avoir survécu si la carte n'a pas été rallumée (HYPOTHÈSE, NON DOCUMENTÉ). Le seul moyen de le savoir est l'injection (M06), qui t'est <strong>interdite</strong> avant le guide G3-05. Donc, pour toi en 2027 : donneuse probable (AVIS).</p>
+<blockquote>
+<p><strong>[!] DANGER</strong> - L'INJECTION ET TOUTE MESURE SUR CARTE ALIMENTÉE NE SONT PAS DES GESTES DE DÉBUTANT. Les mesures de ce module se font <strong>carte débranchée</strong>, au multimètre, en ohms. L'injection n'est permise qu'après le guide <strong>G3-05</strong> (« Trouver un composant en court », rédigé le 21/12/2026, statut pilote, jamais suivi : aucun geste avant sa relecture), d'abord sur une carte morte (M06). <strong>Pourquoi :</strong> injecter sur un 12 V en court peut envoyer la tension sur le cœur ; c'est le plafond de courant, pas ta prudence, qui protège la puce (M06, section 3).</p>
+</blockquote>
+<p><strong>Autres signes d'une puce morte ou abîmée</strong> (AVIS de l'équipe, d'après CARTE_PANNES et les cas) :</p>
+<ul>
+<li>des <strong>traces de brûlure</strong> ou un dégât visible sur la puce ou sur son support, <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> démonté (à la loupe, carte débranchée) ;</li>
+<li>le rail du cœur (VDDC) à 0 ohm <strong>et</strong> aucun composant extérieur qui l'explique (cela, seule l'injection le dit : après G3-05).</li>
+</ul>
+<h2>7. SOUS LA PUCE : LES BILLES, LA REFUSION, LE REBILLAGE</h2>
+<p><strong>Le <span class='mot' role='button' tabindex='0' data-p='billes' title='Voir : billes de soudure'>boîtier BGA</span>.</strong> La puce n'a pas de pattes : elle est posée sur une grille de <strong>billes de soudure</strong> (« Ball Grid Array », BGA). Il est « très difficile de faire des retouches sur les soudures d'un boîtier BGA » ; leur contrôle se fait aux <strong>rayons X</strong> ou par contrôle optique ; le boîtier, rigide, est « sensible notamment aux différences de température » (FAIT, Wikipédia FR « Ball grid array », lu le 18/12/2026). Les billes sont <strong>sous</strong> la puce : tu ne les vois pas à la loupe (AVIS).</p>
+<pre><code>   COUPE D'UNE PUCE SUR SES BILLES (schéma de l'équipe, pas à l'échelle)
+
+            ┌──────────── silicium (la puce) ───────────┐
+            ├──────────── support de la puce ───────────┤
+              o   o   o   o   o   o   o   o   o   o        &lt;- billes de soudure
+   ═════════════════════ circuit imprimé de la carte ═════════════════
+
+   BILLE FÊLÉE :   o   o   o   ö   o   ...   (ö = bille fissurée : le contact se fait à froid,
+                                               se perd quand la carte chauffe et se dilate)
+
+   REFUSION :  on chauffe, les billes refondent SUR PLACE, la fêlure se referme.
+               Mêmes billes, même alliage vieilli  -&gt;  ça peut retenir... un temps.
+
+   REBILLAGE : on RETIRE la puce, on nettoie, on pose des billes NEUVES
+               (pochoir), on remet la puce  -&gt;  plus durable, MAIS si le silicium
+               est abîmé, la panne revient.
+</code></pre>
+<p><a href="../VISUELS/SCHEMA_M15_puce_sur_billes.svg" target="_blank"><img alt="SOUS LA PUCE : LES BILLES" src="../VISUELS/SCHEMA_M15_puce_sur_billes.svg" /></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>La même coupe en image (schéma de l'équipe, pas à l'échelle ; refusion et rebillage : hors de portée en 2027, comprendre seulement).</p>
+<p><strong>Billes fissurées : à quoi ça ressemble.</strong> « Artefacts ou écran noir qui apparaissent à chaud, et qui changent quand on appuie sur la carte » ; touche surtout les cartes anciennes (RX 400 / 500, GTX 900 / 1000) et de minage (FAIT, CARTE_PANNES, fréquence en ESTIMATION qualitative). C'est l'arbre <strong>A14</strong> du PARCOURS (« Carte qui marche à froid et plus à chaud : soudure fatiguée, mémoire... »). On ne conclut aux billes <strong>qu'après avoir écarté l'alimentation et la mémoire</strong> (FAIT, CARTE_PANNES, diagnostic).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>REFUSION (« reflow »)</th>
+<th>REBILLAGE (« reballing »)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le geste</td>
+<td>Refaire fondre les billes sans retirer la puce</td>
+<td>Retirer la puce, remettre des billes neuves, la ressouder</td>
+</tr>
+<tr>
+<td>Durée de vie</td>
+<td><strong>Temporaire</strong> : l'intervalle entre les pannes raccourcit (FAIT, B_metier 2.1, source blog) ; « tient 6 à 24 mois » selon un atelier australien (ESTIMATION d'atelier, page refusée, chiffres de l'extrait de recherche, B_metier 2.1)</td>
+<td>Plus durable (FAIT, B_metier 2.1) ; « récidive fréquente quand la puce elle-même est dégradée » (FAIT, CARTE_PANNES)</td>
+</tr>
+<tr>
+<td>Prix affichés en France</td>
+<td>« Le simple reflow au pistolet ne tient pas » (FAIT, CARTE_PANNES)</td>
+<td>80 à 100 € (Deadpixel), 90 à 250 € (DigiRepair), 150 à 300 € (Atelectro), relevés le 06/12/2026 (FAIT, CARTE_PANNES, prix DEMANDÉS)</td>
+</tr>
+<tr>
+<td>Matériel</td>
+<td>Air chaud ou infrarouge, préchauffage</td>
+<td>Station infrarouge, pochoirs, billes, flux (FAIT, CARTE_PANNES)</td>
+</tr>
+<tr>
+<td>Pour toi en 2027</td>
+<td><strong>Hors programme</strong> : comprendre seulement</td>
+<td><strong>Hors programme</strong> : comprendre seulement</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Règle : tu ne vends jamais une carte « réparée » par refusion.</strong>
+<strong>Pourquoi :</strong> la refusion est temporaire (B_metier 2.1). La carte reviendra en panne chez ton acheteur, peut-être après la fin de ta garantie de vente, peut-être avant. Tu vends alors une panne à retardement, et ta réputation avec (AVIS). Si un vendeur écrit « reflow fait, elle marche », tu l'achètes au prix d'une carte en panne (AVIS).</p>
+<blockquote>
+<p><strong>[!] ATTENTION</strong> - REFUSION ET REBILLAGE : HORS PROGRAMME EN 2027. Ils demandent des températures bien plus hautes qu'un fer, et des fumées que nos sources ne chiffrent pas (« L'air chaud et l'infrarouge de reballage montent plus haut qu'un fer : non trouvé », B_metier 5). <strong>Jamais de four, jamais de pistolet à chaleur sur toute la carte, jamais de chauffe de toute la carte</strong>, même « pour voir » (M14 section 8). <strong>Pourquoi :</strong> une carte chauffée sans contrôle peut se tordre et casser des composants, la puce comprise (EXTRAIT DE RECHERCHE, M14 section 8) ; une carte abîmée par un amateur ne se rattrape plus au même prix.</p>
+<p><strong>[!] DANGER</strong> - FUMÉES. Aucune soudure ni chauffe sans <strong>aspiration des fumées à la source</strong>, même pour un ou deux points, sans exception. Ni fenêtre, ni ventilateur, ni masque à la place. <strong>Pourquoi :</strong> les fumées de flux à la colophane sont parmi les principales causes d'asthme professionnel (FAIT, HSE, cité par B_metier 5) ; HSE recommande l'aspiration à la source, et B_metier 5 ajoute : « Ne pas compter sur un masque à la place de l'extraction » (FAIT, même section).</p>
+</blockquote>
+<p><strong>Règle : le test au sèche-cheveux que cite le PARCOURS pour A14 (FAIT, PARCOURS, une ligne) est INTERDIT en 2027.</strong> À trancher par l’atelier quand A14 sera écrit.
+<strong>Pourquoi :</strong> c'est une chauffe de toute la carte, et le geste n'est ni écrit ni relu (l'arbre A14 n'est pas rédigé). Une chauffe de toute la carte est hors programme en 2027, comme la refusion (encadré ci-dessus).</p>
+<h2>8. HORS DE PORTÉE : RECONNAÎTRE, PUIS GARDER POUR PIÈCES</h2>
+<p><strong>Les signes d'une carte hors de portée</strong> (pour toi, en 2027)</p>
+<table>
+<thead>
+<tr>
+<th>Signe</th>
+<th>Source et étiquette</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0 ohm entre le 12 V et la <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span> du cœur</strong></td>
+<td>FAIT, PNW Computers (source unique), M05 section 7</td>
+</tr>
+<tr>
+<td><strong>Puce morte</strong> : court interne, 12 V passé dans le cœur</td>
+<td>FAIT, G_tests 3.1 ; B_metier 2.1 (« GPU lui-même mort : NON »)</td>
+</tr>
+<tr>
+<td><strong>Pistes enterrées</strong> dans le circuit détruites</td>
+<td>FAIT, B_metier 2.1 (RTX 4090 irréparable, Tom's Hardware)</td>
+</tr>
+<tr>
+<td><strong>Plusieurs puces mortes</strong></td>
+<td>FAIT, B_metier 2.1</td>
+</tr>
+<tr>
+<td><strong>Circuit fissuré, <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastilles</span> arrachées</strong></td>
+<td>FAIT, CARTE_PANNES (« pannes qui perdent ») ; B_metier 2.1 : réparable « parfois, à très haut niveau de compétence »</td>
+</tr>
+<tr>
+<td><strong><span class='mot' role='button' tabindex='0' data-p='billes' title='Voir : billes de soudure'>Billes</span> sous la puce</strong> (panne à chaud)</td>
+<td>FAIT, CARTE_PANNES : rebillage seulement ; hors programme (section 7)</td>
+</tr>
+<tr>
+<td><strong>Pièce introuvable</strong></td>
+<td>FAIT, cas C06 (M14 section 11)</td>
+</tr>
+<tr>
+<td>Carte <strong>déjà passée au four</strong> ou chauffée en entier</td>
+<td>AVIS, M14 section 8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Règle : avant de commencer une carte, tu écris combien de temps tu lui donnes. Quand le temps est passé, tu t'arrêtes et elle devient donneuse.</strong>
+<strong>Pourquoi :</strong> sans limite écrite, une carte perdue mange des soirées entières ; c'est la notion « limite de temps » de M16 (PROGRAMME S16). Combien d'heures : à fixer avec ton taux horaire visé en M16 (NON DOCUMENTÉ ici). Même les confirmés ont perdu des cartes en apprenant : un réparateur confirmé dit avoir ruiné « moins de 20 cartes » en BGA à ses débuts (FAIT, B_metier 5 : avis personnel sur un forum, cartes de portable).</p>
+<p><strong>La donneuse.</strong> Une carte hors de portée <strong>garde une valeur</strong> : <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span>, <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span>, <span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puces mémoire</span>, <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span>, <span class='mot' role='button' tabindex='0' data-p='controleur' title='Voir : contrôleur'>contrôleur</span>, prises (AVIS de l'équipe ; CARTE_PANNES). CARTE_PANNES (FAIT) note qu'un contrôleur d'alimentation (1 à 6 €) ou une puce mémoire (10 à 30 €) est « souvent pris sur une donneuse ». Une RX 7900 de référence à chambre défectueuse a besoin d'un radiateur : une donneuse du même modèle <strong>en a un</strong> (AVIS).</p>
+<p><strong>L'ARBRE « RÉPARABLE / À ESSAYER / PAS ENCORE / DONNEUSE » À PARTIR DES MESURES À FROID</strong> (schéma de l'équipe, AVIS, à suivre carte débranchée ; les seuils viennent de M05 et des sources citées)</p>
+<pre><code>   Carte qui arrive
+     │
+     ├─ Loupe (A01 c01) : prise brunie ou fondue ? ──── oui ──&gt; A10, on ne branche JAMAIS avant.
+     │                                                           Mesures à froid normales derrière ?
+     │                                                           oui -&gt; PAS ENCORE pour toi : prise = G5-06,
+     │                                                           niveau 5. Vendre en l'état (prise décrite)
+     │                                                           ou confier à un professionnel
+     │
+     ├─ Déjà au four, chauffée en entier, circuit fissuré, puce brûlée ? ── oui ──&gt; DONNEUSE
+     │
+     ├─ 12 V contre self du cœur (VDDC) = 0 ohm ? ─────── oui ──&gt; DONNEUSE PROBABLE
+     │
+     ├─ 12 V à la masse presque 0, mais 12 V contre cœur normal (haut) ?
+     │        oui ──&gt; court sur l'entrée (MOSFET, condensateur) : PAS ENCORE.
+     │                Trouver la pièce demande l'injection (G3-05 rédigé le 21/12/2026, statut pilote, jamais suivi : aucun geste avant sa relecture, puis d'abord sur une carte morte) ; la changer = niveau 4 ou 5.
+     │                Jamais au banc (A13). Vendre en l'état ou donneuse : décision par le calcul de M16.
+     │
+     ├─ Le rail du cœur (VDDC) à 0 ohm ? ──── oui ──&gt; PAS ENCORE
+     │        (condensateur possible, ou la puce : seule l'injection le dira, après G3-05)
+     │
+     └─ Rien d'anormal à froid ──&gt; banc (G1-07) : fausse panne ? pilote ? BIOS ? température ?
+                                   -&gt; le plus souvent RÉPARABLE, ou rien à réparer
+                                   -&gt; le banc montre une panne qui demande une pièce à trouver
+                                      (exemple : chambre à vapeur, section 3) :
+                                      À ESSAYER AVEC LIMITE DE TEMPS (écrite avant de commencer)
+</code></pre>
+<p><a href="../VISUELS/SCHEMA_M15_arbre_reparable_donneuse.svg" target="_blank"><img alt="RÉPARABLE, À ESSAYER, PAS ENCORE OU DONNEUSE ?" src="../VISUELS/SCHEMA_M15_arbre_reparable_donneuse.svg" /></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>Le même arbre en image (schéma de l'équipe, AVIS ; seuils de M05). Les questions se posent dans l'ordre ; « non » mène à la suivante.</p>
+<h2>9. EXERCICES (SANS OUTIL)</h2>
+<h3>EXERCICE 1 - LA FICHE VIDE AMD (25 MIN)</h3>
+<p>Sur une feuille, <strong>sans regarder</strong> les sections 2 à 4, remplis ce tableau pour RX 6000, 7000, 9000 : <strong>une panne ou un fait documenté</strong>, <strong>sa source et son étiquette</strong>, <strong>le symptôme</strong>, <strong>l'arbre</strong>, <strong>le niveau du geste</strong>, <strong>un « je ne sais pas »</strong>. Ajoute une ligne « rails » : le nom AMD du cœur et de la mémoire.</p>
+<table>
+<thead>
+<tr>
+<th>Génération</th>
+<th>Panne documentée</th>
+<th>Source (étiquette)</th>
+<th>Symptôme</th>
+<th>Arbre</th>
+<th>Niveau</th>
+<th>Je ne sais pas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RX 6000</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RX 7000</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RX 9000</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rails</td>
+<td>Cœur : ... / Mémoire : ...</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Corrigé (une réponse possible par ligne) :</p>
+<table>
+<thead>
+<tr>
+<th>Génération</th>
+<th>Panne documentée</th>
+<th>Source (étiquette)</th>
+<th>Symptôme</th>
+<th>Arbre</th>
+<th>Niveau</th>
+<th>Je ne sais pas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RX 6000</td>
+<td>Aucune panne dans Wikipédia ; écart point chaud 20 à 30 °C courant</td>
+<td>FAIT : absence (Wikipédia) ; SOURCES S30 (niveau C)</td>
+<td>Point chaud haut</td>
+<td>A06</td>
+<td>2 (G2-02)</td>
+<td>Panne typique d'une 6600 / 6700 XT</td>
+</tr>
+<tr>
+<td>RX 7000</td>
+<td>7900 de référence : point chaud jusqu'à 109 °C, <span class='mot' role='button' tabindex='0' data-p='chambre_a_vapeur' title='Voir : chambre à vapeur'>chambre à vapeur</span> pas assez remplie d'eau</td>
+<td>FAIT, Wikipédia RX 7000</td>
+<td>Point chaud à 110 °C dès le jeu</td>
+<td>A06</td>
+<td><span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>Radiateur</span> entier, démontage 2</td>
+<td>Si la puce en morceaux se répare autrement</td>
+</tr>
+<tr>
+<td>RX 9000</td>
+<td>Prise <span class='mot' role='button' tabindex='0' data-p='prise_16_broches' title='Voir : prise 16 broches'>12V-2x6</span> brûlée sur une 9070 XT avec adaptateur</td>
+<td>FAIT, Guru3D 03/11/2025</td>
+<td>Prise brunie</td>
+<td>A10</td>
+<td>5 (G5-06)</td>
+<td>Toute autre panne</td>
+</tr>
+<tr>
+<td>Rails</td>
+<td>Cœur : VDDC / Mémoire : MVDD</td>
+<td>FAIT, PARCOURS A01</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>VDDCI sur RX 6000 et plus : À VÉRIFIER</td>
+</tr>
+</tbody>
+</table>
+<p>Seuil (AVIS, proposé, pas mesuré) : les trois lignes avec une vraie source, les deux noms de rails, et au moins deux « je ne sais pas » honnêtes. Une généralisation à toute une génération (« toutes les RX ... meurent de ... ») compte faux : un cas n'est pas une génération.</p>
+<h3>EXERCICE 2 - TRIER 6 CARTES SUR PAPIER (40 MIN)</h3>
+<p><strong>CARTES INVENTÉES PAR L'ÉQUIPE</strong> (aucune n'est réelle, aucune mesure n'est tirée d'une source). Toutes les mesures sont faites <strong>carte débranchée</strong>, au multimètre, en ohms. « Haut » veut dire : comme sur la carte saine du même modèle. Pour chaque carte, écris : <strong>RÉPARABLE</strong> (par toi, en 2027), <strong>À ESSAYER AVEC LIMITE DE TEMPS</strong>, <strong>PAS ENCORE</strong> (réparable par un niveau 4 ou 5, pas par toi en 2027 : pour toi, vendre en l'état ou confier) ou <strong>DONNEUSE</strong>, puis <strong>la mesure ou le signe qui décide</strong>.</p>
+<ol>
+<li><strong>RX 7900 XT (modèle d'un partenaire).</strong> Annonce : « Elle chauffe et consomme beaucoup quand je ne fais rien, sur le bureau. En jeu, aucun souci. » Pilote jamais mis à jour depuis l'achat. À froid : tout est normal.</li>
+<li><strong>RX 6800 (partenaire).</strong> Annonce : « Odeur de brûlé en jeu, puis écran noir. Je l'ai rallumée deux fois pour voir, plus rien. » À froid : 12 V contre <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span> du cœur (VDDC) : <strong>0,0 ohm</strong>. Prise d'alimentation propre à la loupe.</li>
+<li><strong>RX 7900 XTX de référence AMD.</strong> Annonce : « Point chaud à 110 °C dès que je lance un jeu, la puce à 70 °C, ça bride. <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>Pâte</span> changée il y a un mois, rien n'a changé. » À froid : tout est normal.</li>
+<li><strong>RX 6600 XT (partenaire).</strong> Annonce : « Le PC s'éteint dès que je la branche. » À froid : 12 V de la prise à la masse : <strong>0,4 ohm</strong>. 12 V contre self du cœur : haut. VDDC et MVDD à la masse : normaux.</li>
+<li><strong>RX 9070 XT (partenaire, prise 12V-2x6).</strong> Annonce : « La prise a bruni, j'utilisais l'adaptateur 3 x 8 broches. » À la loupe : deux broches brunies, plastique un peu déformé. À froid : 12 V à la masse haut, 12 V contre cœur haut, VDDC et MVDD normaux.</li>
+<li><strong>RX 6900 XT (partenaire).</strong> Annonce : « Artefacts. J'ai chauffé toute la carte au pistolet à chaleur comme dans un tuto, elle a remarché trois semaines, puis plus d'image. » À la loupe : une zone du circuit jaunie autour de la puce, un petit composant manquant près de la puce.</li>
+</ol>
+<p>Corrigé (AVIS de l'équipe, d'après les sections citées) :</p>
+<ol>
+<li><strong>RÉPARABLE, et en fait rien à réparer.</strong> Signe qui décide : consommation au repos + pilote jamais mis à jour + mesures à froid normales. C'est la fausse panne documentée des RX 7900 (section 3, Wikipédia), corrigée par pilote (G1-06). À vérifier au banc. Prix : celui d'une carte qui marche peut-être (AVIS).</li>
+<li><strong>DONNEUSE.</strong> Mesure qui décide : <strong>0 ohm entre 12 V et self du cœur</strong> (section 6). Et elle a été rallumée deux fois : le 12 V est peut-être passé dans la puce. Elle ne va pas au banc. Pièces à garder : radiateur, <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span>, mémoire.</li>
+<li><strong>À ESSAYER AVEC LIMITE DE TEMPS.</strong> Signe qui décide : carte de <strong>référence</strong>, 110 °C au point chaud <strong>avec une pâte neuve</strong> : chambre à vapeur probable (section 3). La chambre ne se répare pas : il faut un <strong>radiateur</strong> de 7900 de référence (CARTE_PANNES). La limite, ici, c'est de trouver la pièce ; sans radiateur, elle reste en attente ou part en donneuse. Question au vendeur : « AMD a-t-il été contacté ? »</li>
+<li><strong>PAS ENCORE.</strong> Mesure qui décide : <strong>12 V à la masse presque 0, mais 12 V contre cœur haut</strong> : le court est sur l'entrée (<span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> ou condensateur), pas dans la puce (sections 6 et 8, arbre A13). C'est souvent réparable (CARTE_PANNES), mais trouver la pièce demande l'injection (G3-05 rédigé le 21/12/2026, statut pilote, jamais suivi : aucun geste avant sa relecture, puis d'abord sur une carte morte), et la changer est un geste de niveau 4 ou 5. Elle ne va jamais au banc. Pour toi : vendre en l'état ou donneuse, selon le calcul de M16.</li>
+<li><strong>PAS ENCORE.</strong> Signe qui décide : prise brunie <strong>et</strong> mesures à froid toutes normales derrière (section 4, M12). Réparable par un niveau 5 (G5-06, changer la prise), pas par toi en 2027 : pour toi, vendre en l'état avec la prise décrite, ou confier. Jamais rebranchée avant (A10). Question au vendeur : « Quelle alimentation, quel câble ? » La cause peut être dans l'adaptateur (Guru3D).</li>
+<li><strong>DONNEUSE.</strong> Signe qui décide : <strong>chauffée en entier</strong> par un amateur, circuit jauni, composant arraché près de la puce (sections 7 et 8). La refusion a tenu trois semaines : c'est exactement le « temporaire » de B_metier 2.1. Tu ne cherches pas plus loin.</li>
+</ol>
+<p>Seuil (AVIS) : 5 sur 6, avec la bonne mesure citée. Les pièges : la 1 (fausse panne prise pour une panne), la 4 (court franc qu'on croit dans la puce alors que 12 V contre cœur est haut ; mais pas pour toi en 2027), la 5 (« réparable » par un niveau 5 ne veut pas dire réparable par toi), la 6 (« elle a remarché » ne veut pas dire « réparable »).</p>
+<h3>EXERCICE 3 - REDESSINER LA COUPE (15 MIN)</h3>
+<p>Sans regarder la section 7, dessine : la puce, son support, ses <span class='mot' role='button' tabindex='0' data-p='billes' title='Voir : billes de soudure'>billes</span>, le <span class='mot' role='button' tabindex='0' data-p='circuit_imprime' title='Voir : circuit imprimé'>circuit imprimé</span>. Marque une bille fêlée. Puis écris deux lignes sous le dessin : ce que fait la refusion, ce que fait le rebillage, et pourquoi aucun des deux n'est pour toi en 2027.</p>
+<p>Corrigé : section 7. Les mots attendus : « billes refondues sur place, mêmes billes, temporaire » ; « puce retirée, billes neuves, récidive si la puce est abîmée » ; « hors programme : chaleur bien plus haute qu'un fer, fumées non chiffrées, matériel absent ».</p>
+<h3>EXERCICE 4 - TROIS QUESTIONS COURTES (10 MIN)</h3>
+<p>a. Une carte AMD : quelle self mesures-tu pour le cœur, et comment s'appelle ce rail ?
+b. Un vendeur écrit « reflow fait, elle marche ». À quel prix l'achètes-tu ?
+c. Une RX 6000 a 26 °C d'écart entre point chaud et puce. Panne ?</p>
+<p>Corrigé : a. Une self du groupe le plus bas à la masse, près de la puce ; le rail VDDC (section 1, M05). b. Au prix d'une carte en panne : la refusion est temporaire (section 7). c. Pas forcément : 20 à 30 °C est couramment rapporté sur RX 6000 (S30, niveau C) ; compare à une carte saine du même modèle (section 5).</p>
+<h2>10. CAS CLINIQUE DE LA SEMAINE : C05</h2>
+<p>Le PROGRAMME demandait un cas d'échec au thème « carte déclarée irréparable : 12 V dans le cœur ». <strong>Aucun cas étudiable de l'école ne couvre ce thème.</strong> Le cas <strong>C05</strong> sert de remplaçant : un lot de RX 6800 / 6900 arrivées en panne dans un atelier. Son issue, tu la découvriras par l'examen.</p>
+<p>Fais d'abord l'examen l’examen du cas C05, SANS avoir lu le cas. Ensuite seulement, lis le fichier C05 du dossier <code>CAS_CLINIQUES</code>. <strong>Pourquoi :</strong> dans l'autre sens, l'examen mesure ta mémoire, pas ton raisonnement.</p>
+<p><strong>Après</strong> l'examen et la lecture du cas, écris dans ton carnet (AVIS : questions de l'équipe) :</p>
+<ul>
+<li>Quelles mesures ont orienté l'atelier, et vers quelle pièce ?</li>
+<li>Quel a été le premier suspect, et comment a-t-il été vérifié ?</li>
+<li>Dans quelle case de l'exercice 2 (section 9) rangerais-tu ces cartes, et avec quel signe qui décide ?</li>
+<li>Qu'aurais-tu demandé au vendeur avant d'acheter un tel lot (G_tests 2.1) ?</li>
+</ul>
+<h2>11. MOTS DU MODULE (POUR TON CARNET)</h2>
+<p>VDDC - MVDD - SOC - VDDCI - NVVDD - RDNA 2, RDNA 3, RDNA 4 - carte de référence - carte de partenaire - <span class='mot' role='button' tabindex='0' data-p='chambre_a_vapeur' title='Voir : chambre à vapeur'>chambre à vapeur</span> - point chaud (hotspot) - écart point chaud - puce - pad à changement de phase - chiplet (GCD, MCD) - consommation au repos - <span class='mot' role='button' tabindex='0' data-p='prise_16_broches' title='Voir : prise 16 broches'>12V-2x6</span> - adaptateur 3 x 8 broches - puce morte - court interne - <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET haut</span> - 12 V contre cœur - <span class='mot' role='button' tabindex='0' data-p='billes' title='Voir : billes de soudure'>BGA</span> - bille de soudure - bille fêlée - refusion (reflow) - rebillage (reballing) - pochoir - station infrarouge - pistes enterrées - hors de portée - donneuse - limite de temps.</p>
+<h2>12. À SAVOIR FAIRE À LA FIN (À VOIX HAUTE, SANS NOTES)</h2>
+<ul>
+<li>[ ] Nommer les rails AMD du cœur (VDDC) et de la mémoire (MVDD), et dire ce qu'on sait de SOC et VDDCI (avec l'étiquette).</li>
+<li>[ ] Citer la panne documentée des <strong>RX 7900 de référence</strong> (point chaud jusqu'à 109 °C, <span class='mot' role='button' tabindex='0' data-p='chambre_a_vapeur' title='Voir : chambre à vapeur'>chambre à vapeur</span> pas assez remplie d'eau) et sa source (Wikipédia RX 7000).</li>
+<li>[ ] Dire une fausse panne AMD (consommation au repos, pilote) et une panne de prise sur RX 9000 (adaptateur).</li>
+<li>[ ] Dire, pour chaque génération RX, <strong>« je ne sais pas, pas de source »</strong> au moins une fois.</li>
+<li>[ ] Dire <strong>trois signes</strong> d'une carte hors de portée (0 ohm 12 V contre cœur, puce morte, pistes enterrées ou plusieurs puces mortes, carte chauffée en entier).</li>
+<li>[ ] Expliquer pourquoi la <strong>refusion</strong> n'est pas une réparation qu'on vend (temporaire).</li>
+<li>[ ] Expliquer la différence entre refusion et rebillage, et pourquoi les deux sont hors programme en 2027.</li>
+<li>[ ] Trier une carte en réparable / à essayer avec limite de temps / pas encore / donneuse, avec la mesure qui décide.</li>
+</ul>
+<p>Contrôle : la page de questions M15 (questions dans le fichier de questions de l’école). PROGRAMME, section 2 : acquis à 4 bonnes réponses sur 5 et l'exercice juste (AVIS : seuil proposé, pas mesuré).</p>
+<h2>13. CE QUI ATTEND MAI (À L'ÉTABLI)</h2>
+<ol>
+<li><strong>Trier les cartes du premier lot avec G3-09</strong> (réparer, vendre en l'état ou donneuse), par écrit, avec une <strong>limite de temps</strong> pour chaque carte « à essayer ».</li>
+<li>Sur chaque carte AMD : fiche d'entrée (G0-05), A01 c01 à la loupe, puis l'arbre du symptôme, avec les noms VDDC / MVDD dans la fiche du modèle.</li>
+<li>Mesurer <strong>12 V contre <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>self</span> du cœur</strong>, <strong>carte DÉBRANCHÉE</strong>, sur la carte saine du banc, et l'écrire dans sa fiche (M05 section 7).</li>
+<li>Sur la première carte AMD saine : noter l'écart point chaud - puce au banc (G1-07). Ce sera ta référence pour ce modèle.</li>
+<li><strong>Aucune refusion, aucun rebillage, aucune chauffe de toute la carte.</strong> Une carte à <span class='mot' role='button' tabindex='0' data-p='billes' title='Voir : billes de soudure'>billes</span> fatiguées part en donneuse ou chez un professionnel.</li>
+<li>Aucune injection avant <strong>G3-05</strong>. Aucune soudure ni chauffe sans <strong>aspiration des fumées</strong>. Carte sur le <strong>tapis antistatique relié à la terre</strong>, tu touches le tapis avant la carte, fer et station sur une prise <strong>avec terre</strong> (M01) ; un bracelet antistatique est une précaution conseillée en plus.</li>
+<li>Tenir <strong>ta propre fiche AMD</strong> : chaque carte réparée ou perdue ajoute une ligne (AVIS).</li>
+</ol>
+<p>GUIDES ET ARBRES DU PARCOURS PRÉPARÉS : G3-09 ; A06, A13, A14 ; compétences <code>reflow</code>, <code>reballing</code> (comprendre seulement). Prépare M16 (décider, examen blanc).</p>
+<h2>14. SOURCES</h2>
+<ul>
+<li>Wikipédia EN, « Radeon RX 6000 series », https://en.wikipedia.org/wiki/Radeon_RX_6000_series , EN ANGLAIS, lu le 18/12/2026 (aucune panne matérielle décrite ; dates de sortie, TSMC N7, GDDR6, Infinity Cache jusqu'à 128 Mo ; aucune prise d'alimentation nommée).</li>
+<li>Wikipédia EN, « Radeon RX 7000 series », https://en.wikipedia.org/wiki/Radeon_RX_7000_series , EN ANGLAIS, lu le 18/12/2026 (point chaud jusqu'à 109 °C sur les 7900 de référence, eau insuffisante dans la <span class='mot' role='button' tabindex='0' data-p='chambre_a_vapeur' title='Voir : chambre à vapeur'>chambre à vapeur</span>, partenaires non touchés, remplacement par AMD sur demande, bridage à 110 °C ; consommation au repos réduite par pilote ; GCD 5 nm et MCD 6 nm ; sortie le 13/12/2022).</li>
+<li>Wikipédia EN, « Radeon RX 9000 series », https://en.wikipedia.org/wiki/Radeon_RX_9000_series , EN ANGLAIS, lu le 18/12/2026 (aucune panne décrite ; 06/03/2025 ; RDNA 4 ; TSMC N4P ; GDDR6 ; prises 1x et 2x 8 broches dans le tableau ; carte de référence non confirmée).</li>
+<li>Wikipédia FR, « Ball grid array », https://fr.wikipedia.org/wiki/Ball_grid_array , lu le 18/12/2026 (retouches « très difficiles », contrôle aux rayons X, sensibilité aux différences de température, rebillage après dessoudage ; le mot « refusion » n'y figure pas).</li>
+<li>Guru3D, Hilbert Hagedoorn, « Another 12V-2×6 Meltdown Reported, This Time on Sapphire RX 9070 XT », 03/11/2025, https://www.guru3d.com/story/another-meltdown-reported-this-time-on-sapphire-rx-9070-xt/ , EN ANGLAIS, lu le 18/12/2026.</li>
+<li>Overclock3D, « First RX 9070 XT 12V-2×6 failure reported – Melted connector » : <strong>refusé (403) le 18/12/2026</strong>, non relancé ; EXTRAIT DE RECHERCHE seulement.</li>
+<li>HotHardware, « Watch A Repair Tech Precision Drill Into An MSI Radeon RX 6900 XT To Fix It » : <strong>refusé (403) le 18/12/2026</strong>, non relancé ; EXTRAIT DE RECHERCHE seulement (avec le titre Tom's Hardware « Drilling a Hole Fixed a Defective Radeon RX 6900 XT »). Vidéo KrisFix : VIDÉO NON VISIONNÉE PAR L'ÉQUIPE.</li>
+<li>PNW Computers, IT-Manual, « GPU card diagnostics », https://pnw-computers.github.io/IT-Manual/diagnostics/gpu_card_diagnostics/ , EN ANGLAIS : <strong>non relue le 18/12/2026</strong> (l'adresse redirige vers une page qui demande une connexion GitHub ; arrêt, aucun contournement). Ses chiffres viennent ici de SOURCES S20, G_tests 3.1, PROGRAMME S5 et S15, M05 section 7, lus par l'équipe avant.</li>
+<li>Extraits de recherche du 18/12/2026 (pages non lues) : guides repair.wiki « VDDCI Rail on Polaris GPUs Explained » et « AMD Navi (RX 5000 series) GPU Diagnosing Guide » (site refusé à l'équipe) ; test Tom's Hardware de la RX Vega 64 (VDDC et MVDD) ; résumés sur les prises de RX 9070 XT (PC Gamer, Notebookcheck, TweakTown, TechPowerUp : non visités).</li>
+<li>Fichiers du dépôt : un document de travail de l’atelier (2.1 et 5), la carte des pannes de l’atelier (état au 06/12/2026 : court dans la puce, <span class='mot' role='button' tabindex='0' data-p='billes' title='Voir : billes de soudure'>billes</span> fissurées, <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span> sèche, chambre à vapeur, prix de rebillage relevés le 06/12/2026), un document de travail de l’atelier, modules M04, M05 (section 7), M06, M12, M14, M16 (programme), cas C05 et C06.</li>
+<li>un document de travail de l’atelier (G1-06, G1-07, G3-05, G3-08, G3-09, G5-06, A01, A06, A10, A13, A14), l’arbre A01 (variante « Carte AMD »), le guide G1-01 et le guide G2-02 (variantes AMD), <code>format_exemple.toml</code> (VDDC au lieu de NVVDD), un document de travail de l’atelier, lus le 18/12/2026.</li>
+</ul><div id='fenetre-piece' class='voile' hidden><div class='fen' role='dialog' aria-modal='true' aria-labelledby='fp-titre'><div id='fp-corps'></div><button id='fp-fermer' class='fermer'>FERMER</button></div></div><script>var PIECES={"puce_graphique": {"mot": "puce graphique", "anglais": "GPU / die", "definition": "Le cerveau de la carte : le gros carré au centre, qui fait tous les calculs de l'image.", "image": "PIECES/PIECE_puce_graphique.png", "ressemble": "Un carré de silicium posé au milieu d'un carré plus grand (son substrat), entouré d'une couronne de petits condensateurs (M02 section 6). Sur la carte d'école, la puce AD107 fait 159 mm² (M09 section 1), soit environ 1,3 cm de côté : à peu près un timbre-poste (AVIS).", "reconnaitre": "Au centre de la carte, entourée des puces mémoire. C'est elle qui reçoit la pâte thermique, radiateur démonté (M02 section 6, M09 section 3).", "sert": "Elle calcule l'image. Image de M08 : la puce est un cuisinier, la mémoire est son plan de travail. Elle vit sur le rail du cœur, environ 1 V (M04).", "meurt": "Elle meurt par un court-circuit dans le silicium. Cause citée : un MOSFET haut en court qui lui a envoyé 12 V au lieu d'environ 1 V ; la puce est alors « probablement morte » (source unique). À froid : 0 ohm entre le 12 V et la self du cœur. Hors de portée : la carte devient donneuse probable (M15 section 6).", "module": "M02 section 6, M09 sections 1 et 9, M15 section 6", "etroit": "ETROIT/PIECE_puce_graphique.png"}, "substrat": {"mot": "substrat", "anglais": "substrate / package", "definition": "La petite plaque sur laquelle la puce graphique est collée, et qui la relie au circuit par ses billes.", "image": "PIECES/PIECE_puce_graphique.png", "ressemble": "Un carré plus grand que la puce, tout autour d'elle (vert sur le modèle 3D). Sur le modèle 3D : environ 3 cm de côté, un peu plus grand qu'une pièce de 2 euros (AVIS), avec de petits composants posés dessus.", "reconnaitre": "Le cadre autour de la puce graphique. M15 le dessine dans la coupe sous le nom « support de la puce », entre le silicium et les billes.", "sert": "Il fait le lien entre la puce, minuscule, et le circuit imprimé : il porte la puce en haut et les billes de soudure en dessous (M15 section 7).", "meurt": "Les modules citent un « dégât visible sur la puce ou sur son support » parmi les signes d'une puce morte (M15 section 6). Il craint aussi l'air chaud soufflé en passant (M11, exercice 2, point g).", "module": "M15 sections 6 et 7, M11 section 15 (exercice 2)", "etroit": "ETROIT/PIECE_puce_graphique.png"}, "billes": {"mot": "billes de soudure", "anglais": "solder balls / BGA", "definition": "Une grille de petites boules de soudure sous la puce : ce sont ses pattes. On ne les voit pas.", "image": "SCHEMA_M15_puce_sur_billes.svg", "ressemble": "Une grille de petites boules d'étain, toutes pareilles, cachées sous la puce graphique et sous chaque puce mémoire. Invisible à la loupe, la puce posée (M15 section 7).", "reconnaitre": "Tu ne les vois jamais sur une carte montée : seulement sur le schéma en coupe de M15 ou sur une puce retirée. Leur contrôle se fait aux rayons X (M15 section 7).", "sert": "Elles relient électriquement chaque contact de la puce au circuit imprimé, à la place des pattes (boîtier BGA, M15 section 7).", "meurt": "Une bille fêlée touche à froid et lâche à chaud : artefacts ou écran noir qui apparaissent à chaud et changent quand on appuie sur la carte. Refusion temporaire, rebillage : hors programme en 2027 (M15 section 7).", "module": "M15 section 7, M08 section 10"}, "puces_memoire": {"mot": "puce mémoire", "anglais": "VRAM / GDDR6 memory chip", "definition": "Les puces carrées autour de la puce graphique : la mémoire de travail de la carte (la VRAM).", "image": "PIECES/PIECE_puces_memoire.png", "ressemble": "Des rectangles plats et sombres, tous identiques, avec un marquage gravé (H56G42AS6DX014 sur la carte d'école, M08). Sur le modèle 3D : environ 14 x 11 mm, à peu près un ongle de pouce (AVIS). Carte d'école : 4 puces GDDR6 de 2 Go (M02 section 7).", "reconnaitre": "Collées tout autour de la puce graphique, en couronne, avec des pistes courtes (M08 section 1). Zone violette de R1. Sur une grosse carte (RTX 3090), il y en a aussi au dos (M02 section 7).", "sert": "Ranger ce que la puce calcule : textures, image en cours. Chaque puce porte un morceau du bus : 4 puces de 32 bits = bus de 128 bits sur la carte d'école (M08 section 3).", "meurt": "Erreurs mémoire, artefacts dispersés (petits carrés, points). Souvent trop chaude (pads secs). Attention : « erreur sur F0 » ne veut pas dire « F0 est morte » (cas C14). La changer = niveau 5 (M08 sections 3, 4, 9 et 10).", "module": "M02 section 7, M08 sections 1, 3, 4, 9 et 10", "etroit": "ETROIT/PIECE_puces_memoire.png"}, "mosfet": {"mot": "MOSFET", "anglais": "MOSFET / power stage / DrMOS", "definition": "Un interrupteur électronique sans pièce qui bouge. Il hache le 12 V très vite pour en faire environ 1 V.", "image": "PIECES/PIECE_mosfet.png", "ressemble": "Un petit boîtier noir et plat. Ses contacts sont au ras du boîtier, sur le bord, et un grand pad est soudé dessous, invisible (M11 section 8). Sur le modèle 3D : 4 petits contacts visibles d'un seul côté ; environ 5 x 6 mm, la moitié d'un ongle (AVIS).", "reconnaitre": "Juste à côté des selfs, dans l'étage d'alimentation : deux par phase (un haut, un bas), ou un seul boîtier par phase si c'est un DrMOS (M04 sections 4 et 5). Point 3 de R2.", "sert": "Le MOSFET haut envoie le 12 V vers la self, le MOSFET bas laisse la self pousser son courant depuis la masse. Image de M04 : un robinet qu'on ouvre et ferme très vite.", "meurt": "En court : il reste un fil. Court franc sur le 12 V (cas C01, C11). Un MOSFET haut en court met le 12 V sur la puce : 0 ohm entre 12 V et self du cœur. Le changer = niveau 5 (M04 section 8, M11 section 8).", "module": "M02 section 5, M04 sections 4, 5 et 8, M11 section 8", "etroit": "ETROIT/PIECE_mosfet.png"}, "self": {"mot": "self", "anglais": "inductor / choke", "definition": "Le petit cube (gris ou noir selon la carte) de l'étage d'alimentation. Il lisse le courant haché par les MOSFET.", "image": "PIECES/PIECE_self.png", "ressemble": "Un petit cube (M02 section 5 le dit gris ; sur le modèle 3D, il est presque noir), avec un capot métallique (M06 section 6) et deux pattes soudées visibles sur les côtés (M04 section 6). Sur le modèle 3D : environ 8 x 10 mm, un ongle de petit doigt (AVIS).", "reconnaitre": "Les plus gros cubes de l'étage d'alimentation, serrés autour de la puce. Une self = une phase, en général : 5 selfs de phase sur la carte d'école, 4 pour le cœur et 1 pour la mémoire (M04 section 7). La photo d'Igor's Lab en montre 2 autres hors des phases (repères L911 près de la prise et « 1R0 » en bas à gauche) : un élève qui compte trouve 7 cubes. Points 3 et 4 de R1.", "sert": "Elle stocke l'énergie quand le MOSFET haut est fermé et la rend quand il est ouvert (M04 section 2). Image de M04 : le tuyau lourd qui garde son élan. C'est aussi le point de mesure le plus facile d'un rail (M04 section 6).", "meurt": "Comment une self meurt : NON DOCUMENTÉ dans les modules. Un sifflement aigu en charge (sifflement de bobine) vient des selfs ; quand il est anormal : critère pas encore écrit (M09 section 10).", "module": "M02 section 5, M04 sections 2, 6 et 7, M09 section 10", "etroit": "ETROIT/PIECE_self.png"}, "condensateur_polymere": {"mot": "condensateur polymère", "anglais": "polymer capacitor", "definition": "Un petit réservoir d'énergie de l'étage d'alimentation : en entrée, il garde du 12 V ; en sortie, de la basse tension.", "image": "PIECES/PIECE_condensateur_polymere.png", "ressemble": "Un petit cylindre métallique debout, avec un marquage sur le dessus. Carte d'école : « 270 16V » à l'entrée, « 820 3V » à la sortie (M02 section 5) ; le modèle 3D n'écrit pas ce marquage. Sur le modèle 3D : environ 5 mm de diamètre et 8 mm de haut (AVIS). Le mot « polymère » vient du modèle 3D, pas des modules.", "reconnaitre": "Près des selfs et des MOSFET. Lis le marquage : 16 V = côté entrée (12 V), 3 V = côté sortie, près de la puce (M02 section 12, réponse a ; M04 section 6).", "sert": "Image de M04 : le seau sous le robinet. Le condensateur de sortie lisse la tension ; celui d'entrée tient une réserve de 12 V tout près des MOSFET (M04 sections 2 et 6).", "meurt": "Panne propre à ce type : NON DOCUMENTÉ dans les modules. Un condensateur d'entrée en court fait un court sur le 12 V : sur la carte en court, c'est « MOSFET ou condensateur » jusqu'à l'injection (M15 section 8).", "module": "M02 sections 5 et 12, M04 sections 2 et 6, M15 section 8", "etroit": "ETROIT/PIECE_condensateur_polymere.png"}, "condensateur_ceramique": {"mot": "condensateur céramique", "anglais": "ceramic capacitor / MLCC", "definition": "Un composant minuscule à deux bouts, par dizaines autour et derrière la puce. Une toute petite réserve d'énergie.", "image": "PIECES/PIECE_condensateur_ceramique.png", "ressemble": "Un petit pavé à deux bouts métalliques, en général sans aucun marquage (M11 section 7). Un 0402 mesure 1,0 x 0,5 mm (M11 section 1) : un grain de sable (AVIS). Il faut un microscope.", "reconnaitre": "La couronne de petits composants autour de la puce graphique (M02 section 6), et des champs entiers au dos de la puce (M11 section 1).", "sert": "Garder un peu d'énergie tout près de la puce pour que sa tension ne tremble pas : c'est la couronne de condensateurs autour d'elle (M04 section 11, exercice 2, corrigé).", "meurt": "Il se fissure (carte tordue, cycles de chaleur) et se met en court : le rail lit presque 0 ohm (cas C18, M11 section 7). Il s'arrache si on frotte autour de la puce (M09 section 6). Le changer : G4-03.", "module": "M11 sections 1 et 7, M09 section 6, M02 section 6, M04 section 11", "etroit": "ETROIT/PIECE_condensateur_ceramique.png"}, "controleur": {"mot": "contrôleur", "anglais": "PWM controller / multiphase controller", "definition": "La petite puce chef d'orchestre de l'étage d'alimentation : elle dit aux MOSFET quand s'ouvrir et se fermer.", "image": "PIECES/PIECE_controleur.png", "ressemble": "Une petite puce carrée noire, sans pattes visibles (M11 section 1). Sur le modèle 3D : environ 5 x 5 mm, plus petite qu'un ongle de petit doigt (AVIS). Carte d'école : un Richtek RT8845A (M02 section 5).", "reconnaitre": "Près de l'étage du cœur, mais à part, sans gros composants autour. Sur la photo d'Igor's Lab, zone « NVVDD PWM » en haut au centre, à gauche des puces mémoire (M04 section 7 le place « en haut à gauche » sur R2 : écart signalé, à revoir).", "sert": "Il décide du rapport cyclique de chaque phase, décale les phases entre elles, mesure la tension de sortie et corrige. Il commande, il ne transporte pas l'énergie (M04 section 7).", "meurt": "Un contrôleur mort donne un rail absent, pas un court (M04 section 7). Mais un rail absent n'est pas forcément le contrôleur : dans le cas C12, changer le contrôleur n'a rien donné (M04 section 9). Le changer : G5-04, microscope.", "module": "M02 section 5, M04 sections 7 et 9, M11 section 8", "etroit": "ETROIT/PIECE_controleur.png"}, "phase": {"mot": "phase", "anglais": "phase (power phase)", "definition": "Un ensemble MOSFET + self qui travaille à tour de rôle avec les autres pour nourrir un rail.", "image": "PIECES/PIECE_phase_complete.png", "ressemble": "Pas une pièce, un groupe : une self, ses MOSFET (deux, ou un DrMOS), et des condensateurs autour (M04 section 7).", "reconnaitre": "Compte les selfs posées d'un même rail : une self = une phase, en général. Carte d'école : 4 phases pour le cœur (deux à gauche, deux en bas à droite), 1 pour la mémoire (M02 section 5, M04 section 7). Une empreinte vide n'est pas une phase.", "sert": "Partager le courant : plusieurs phases conduisent à tour de rôle vers la même sortie, chacune porte moins de courant et la tension tremble moins (M04 section 7).", "meurt": "Elle meurt par ses pièces, surtout un MOSFET en court (M04 section 8). Il n'y a pas de « phase » à changer en entier : on change la pièce fautive.", "module": "M02 section 5, M04 sections 7 et 8", "etroit": "ETROIT/PIECE_phase_complete.png"}, "bios_soic8": {"mot": "puce du BIOS", "anglais": "VBIOS chip / SPI flash (SOIC-8)", "definition": "Une petite puce à 8 pattes qui garde le programme de démarrage de la carte (le BIOS de la carte, ou VBIOS).", "image": "SCHEMA_M13_puce_soic8.svg", "ressemble": "Un petit rectangle noir avec 4 pattes de chaque côté, un point creux ou un côté biseauté qui marque la patte 1, et un marquage du type « 25Q16JW... » (M13 section 3).", "reconnaitre": "Cherche une puce à 8 pattes. Sa place change selon la carte : M02 section 8 dit « souvent près du bord », M13 section 1 dit « souvent près de la puce graphique » ; les deux modules ne disent pas la même chose, donc tu la cherches sur ta carte. Sur la carte d'école, elle n'est pas repérée (M02 section 8).", "sert": "La notice de montage que la carte relit à chaque démarrage : comment réveiller la puce, quelle mémoire, quelles limites (M13 section 1).", "meurt": "Pas d'usure : c'est une écriture ratée qui la tue (coupure pendant un flash, cas C16), ou une tension trop forte (3,3 V sur une puce 1,8 V). La carte paraît morte alors que tout le reste est sain (M13 sections 1 et 4).", "module": "M02 section 8, M13 sections 1, 3, 4 et 5"}, "fusible": {"mot": "fusible", "anglais": "fuse", "definition": "Un petit composant juste après l'entrée d'énergie, qui fond et coupe le courant en cas de surcharge.", "image": "", "ressemble": "Un petit composant monté en surface (CMS) (M02 section 4, M11 section 1). Forme et couleur exactes : NON DOCUMENTÉ dans les modules.", "reconnaitre": "Juste après une prise d'alimentation ou le peigne. Toutes les cartes n'en ont pas sur chaque entrée. Sur la carte d'école, il n'est pas repéré (M02 section 4).", "sert": "Protéger : il fond avant que le courant ne brûle autre chose (M02 section 4).", "meurt": "Fondu, il lit une valeur haute ou OL au lieu de presque 0 ohm. C'est un indice, pas la panne : un court est derrière lui (cas C01 : 9 kohms, MOSFET en court). Jamais changé avant d'avoir trouvé le court (M02 section 4).", "module": "M02 section 4, M04 section 12"}, "shunt": {"mot": "shunt", "anglais": "shunt resistor", "definition": "Une résistance minuscule sur l'entrée, qui sert à la carte à mesurer le courant qu'elle tire.", "image": "", "ressemble": "Une petite résistance montée en surface, de quelques milliohms (M02 section 4). Forme exacte : NON DOCUMENTÉ dans les modules.", "reconnaitre": "En série sur une entrée d'énergie, près des prises. Sur la carte d'école, non repéré (M02 section 4).", "sert": "La carte lit la petite tension à ses bornes pour connaître son courant (M02 section 4). Certaines cartes s'en servent pour surveiller chaque broche de la prise 16 broches (M12 section 7).", "meurt": "Comment il meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 4, M12 section 7"}, "prise_8_broches": {"mot": "prise 8 broches", "anglais": "8-pin PCIe power connector", "definition": "La prise sur la tranche de la carte où l'on branche le câble 12 V de l'alimentation. 150 W au plus.", "image": "PIECES/PIECE_prise_8_broches.png", "ressemble": "Un boîtier en plastique noir (M12 section 9) avec 8 trous en 2 rangées de 4 et une broche métallique dans chaque trou (M12 section 2 ; le modèle 3D ne dessine pas les broches).", "reconnaitre": "Sur la tranche de la carte (M12 section 1) ; sur la carte d'école, le bord haut, à l'opposé du peigne (modèle 3D). Carte d'école : une seule (M02 section 3). Au dos, 8 grosses soudures traversantes sur de grands plans de cuivre (M10 section 10, AVIS).", "sert": "Amener le gros du 12 V : 3 broches 12 V, 3 masses, 2 de détection (M12 section 2).", "meurt": "Brunie (auréole brune autour d'un trou) ou fondue (plastique déformé, brillant). Elle ne se rebranche jamais « pour voir » : arbre A10. La refaire = niveau 4, G4-05 (M12 sections 9 et 10).", "module": "M02 section 3, M10 section 10, M12 sections 2, 9 et 10", "etroit": "ETROIT/PIECE_prise_8_broches.png"}, "prise_16_broches": {"mot": "prise 16 broches", "anglais": "12VHPWR / 12V-2x6 connector", "definition": "La prise d'alimentation des grosses cartes récentes : 12 broches de puissance et 4 petites. Jusqu'à 600 W.", "image": "SCHEMA_M12_prise_16_broches.svg", "ressemble": "Un boîtier plastique avec 2 rangées de 6 trous, 4 petites broches de détection dessous, et un loquet (M12 section 3). Elle est retournée sur les RTX 40 d'ASUS.", "reconnaitre": "Sur la tranche des RTX 40 et 50 surtout. Marquage « H+ » pour la 12VHPWR, « H++ » pour la 12V-2x6 (M12 section 3).", "sert": "Amener tout le 12 V d'une grosse carte par un seul câble : six broches 12 V, six masses (M12 section 3).", "meurt": "Elle fond : prise pas enfoncée à fond, broche qui touche mal, et la carte ne voit rien. Elle a très peu de marge. Ne se rebranche jamais : A10. La refaire = niveau 5, G5-06 (M12 sections 3, 7 et 9).", "module": "M12 sections 3, 7, 9 et 10"}, "peigne_pcie": {"mot": "peigne PCIe", "anglais": "PCIe edge connector / gold fingers", "definition": "La rangée de contacts dorés qui s'enfiche dans la carte mère. Il apporte du 12 V, du 3,3 V et les données.", "image": "PIECES/PIECE_peigne_pcie.png", "ressemble": "Une rangée de petites bandes dorées au bas de la carte, en deux parties séparées par une encoche (le détrompeur) (M02 section 2).", "reconnaitre": "Tout le bord bas de la carte, côté carte mère. Carte d'école : peigne x8, physiquement court, la carte n'a que 8 lignes (etiquettes.json du modèle). [!] M02 section 2 écrit « format x16 » : écart signalé, à revoir.", "sert": "Relier la carte au PC : énergie (75 W au plus, M12 section 1) et données.", "meurt": "Contacts ternes : on les nettoie. Contact arraché ou rayé jusqu'au cuivre : piège P34, réparation de niveau 5 (M05 section 2, étape c02 de l'arbre A01).", "module": "M02 section 2, M05 section 2, M12 section 1", "etroit": "ETROIT/PIECE_peigne_pcie.png"}, "sorties_video": {"mot": "sorties vidéo", "anglais": "display outputs (DisplayPort, HDMI)", "definition": "Les prises où l'on branche l'écran : DisplayPort et HDMI.", "image": "PIECES/PIECE_sorties_video.png", "ressemble": "Des prises dans un boîtier métallique (le blindage), alignées sur l'équerre. Carte d'école : 3 DisplayPort et 1 HDMI (M02 section 9).", "reconnaitre": "Sur le petit côté de la carte, celui qui se visse au boîtier du PC (l'équerre). Point 1 de R1 : leur blindage est relié à la masse (M02 section 9, M05 section 2 étape c06).", "sert": "Envoyer l'image à l'écran. Pour toi, leur blindage sert aussi de masse pour la pointe noire du multimètre, carte débranchée, à froid (M02 section 9 ; M05, étape c06).", "meurt": "Pannes typiques : NON DOCUMENTÉ dans les modules. Le geste de réparation existe (G4-04 : pattes traversantes, flux, tresse ; M10 section 10). Un défaut d'image peut venir du câble ou de l'écran, pas de la carte (M08, À RETENIR).", "module": "M02 section 9, M05 section 2, M10 section 10", "etroit": "ETROIT/PIECE_sorties_video.png"}, "equerre": {"mot": "équerre", "anglais": "I/O bracket", "definition": "La plaque de métal au bout de la carte, qui porte les sorties vidéo et se visse au boîtier du PC.", "image": "PIECES/PIECE_sorties_video.png", "ressemble": "Une plaque de métal fine et longue, percée de trous pour les prises (M02 section 9).", "reconnaitre": "Le petit bout de la carte, côté sorties vidéo. On la dévisse avec la plaque arrière au démontage (M09 section 6, étape b05).", "sert": "Tenir la carte dans le boîtier et porter les sorties vidéo. Ses vis servent de masse pour la mesure (M05 section 2, étape c06).", "meurt": "Comment elle meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 9, M05 section 2, M09 section 6", "etroit": "ETROIT/PIECE_sorties_video.png"}, "connecteur_ventilateur": {"mot": "connecteur de ventilateur", "anglais": "fan header", "definition": "La petite prise soudée sur la carte où se branche le câble d'un ventilateur.", "image": "PIECES/PIECE_connecteur_ventilateur.png", "ressemble": "Un petit boîtier en plastique, blanc ou noir, avec quelques broches fines. Sur le modèle 3D : environ 9 x 5 mm, un blanc et un noir (AVIS sur la taille).", "reconnaitre": "Sur le bord de la carte ; sur la carte d'école (modèle 3D), près du bord bas, à droite du peigne. Le câble des ventilateurs y arrive depuis le radiateur (M09 section 6, étape b08).", "sert": "Donner le courant aux ventilateurs (M09 section 10).", "meurt": "Arraché quand on tire sur les fils au démontage : il part avec ses pastilles (P23). Un ventilateur immobile en charge, les autres tournent. Le refaire : G4-01, premier vrai geste au fer (M09 sections 6 et 10, M10 section 10).", "module": "M09 sections 6 et 10, M10 section 10", "etroit": "ETROIT/PIECE_connecteur_ventilateur.png"}, "empreinte_vide": {"mot": "empreinte vide", "anglais": "unpopulated footprint", "definition": "Une place prévue pour un composant, avec ses pastilles, mais laissée vide par le fabricant.", "image": "PIECES/PIECE_empreinte_vide.png", "ressemble": "Des pastilles de cuivre nu ou étamé, entourées d'un cadre blanc imprimé, sans rien dessus (M11 exercice 2 ; modèle 3D).", "reconnaitre": "Dans l'étage d'alimentation, à côté des MOSFET : la carte d'école en a plusieurs (modèle 3D). Les pastilles sont plates, cuivrées ou argentées (étamées), pas mates couleur de fibre (M11 section 10).", "sert": "À rien sur ta carte : le même circuit sert à plusieurs modèles, plus ou moins équipés (AVIS). Une empreinte vide n'est pas une phase (M04 section 7).", "meurt": "Elle ne meurt pas : c'est normal, ce n'est pas une panne (M04 section 7). Ne la confonds pas avec une pastille arrachée, qui est mate, couleur de la fibre (M11 section 10).", "module": "M04 section 7, M11 sections 10 et 15 (exercice 2)", "etroit": "ETROIT/PIECE_empreinte_vide.png"}, "pastille": {"mot": "pastille", "anglais": "pad / solder pad", "definition": "Le petit rond ou rectangle de cuivre collé sur la carte, où se soude une patte de composant.", "image": "PIECES/PIECE_empreinte_vide.png", "ressemble": "Une petite surface plate, cuivrée ou argentée (étamée), à la taille de la patte qu'elle reçoit (M10 section 6, M11 section 10).", "reconnaitre": "Sous chaque composant. On ne la voit que quand la pièce est retirée, ou sur une empreinte vide.", "sert": "Tenir le composant et le relier à sa piste (M10 section 6).", "meurt": "Arrachée : trop chauffée ou tirée (plus de 10 secondes, tresse ou pince qui force). À sa place, une surface mate couleur de fibre. Réparation = niveau 5, G5-07 (M10 section 6, M11 section 10).", "module": "M10 section 6, M11 section 10, M12 section 10", "etroit": "ETROIT/PIECE_empreinte_vide.png"}, "circuit_imprime": {"mot": "circuit imprimé", "anglais": "PCB (printed circuit board)", "definition": "La plaque sur laquelle tout est soudé : des couches de cuivre empilées, séparées par un isolant.", "image": "PIECES/VUE_ENSEMBLE_circuit_nu.png", "ressemble": "Une plaque rigide, souvent noire ou verte (M02 section 1). Carte d'école : environ 15 x 10 cm (modèle 3D), le radiateur la dépasse largement.", "reconnaitre": "C'est la carte elle-même, une fois le radiateur retiré (image « circuit nu »).", "sert": "Porter les pièces et les relier par des pistes, en surface et dans les couches internes. Ses grands plans de cuivre portent le 12 V et la masse (M02 section 1, M10 section 7).", "meurt": "Tordu (cas C03), percé par une vis remise au mauvais trou, fissuré, pistes internes coupées sans trace visible. Circuit fissuré = hors de portée (M02 section 1, M09 section 6, M15 section 8).", "module": "M02 section 1, M09 section 6, M10 section 7, M15 section 8", "etroit": "ETROIT/VUE_ENSEMBLE_circuit_nu.png"}, "pate": {"mot": "pâte thermique", "anglais": "thermal paste", "definition": "Une couche très fine entre la puce graphique et le radiateur, qui chasse l'air pour que la chaleur passe.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une pâte étalée en couche fine sur la puce ; sa couleur dépend du produit (NON DOCUMENTÉ dans les modules). Si elle est brillante comme du mercure, c'est du métal liquide : tu t'arrêtes (M09 section 3).", "reconnaitre": "Sur la puce graphique seule, jamais sur les autres pièces (M09 section 3).", "sert": "Remplir les creux microscopiques entre la puce et la base du radiateur : l'air conduit très mal la chaleur (M09 section 2).", "meurt": "Elle sèche : le point chaud monte, à plus de 20 °C au-dessus de la puce (repère d'atelier, pas une norme). Trop peu : un coin chauffe. Trop : elle déborde sur les petits composants (M09 sections 3 et 9).", "module": "M02 section 9, M09 sections 2, 3, 5 et 9", "etroit": "ETROIT/PIECE_refroidissement.png"}, "pads": {"mot": "pad thermique", "anglais": "thermal pad", "definition": "Un coussinet mou entre une pièce (mémoire, MOSFET, self) et le radiateur, pour combler l'écart et passer la chaleur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Un coussinet mou, souvent rose, gris ou bleu (M09 section 4). Sur la carte d'école : roses (M08, image de la semaine). Neuf, il a un film sur ses deux faces.", "reconnaitre": "Sur les puces mémoire et sur l'étage d'alimentation, pas sur la puce graphique (M02 section 9). Il garde la marque de ce qu'il touchait (M09 section 4).", "sert": "Combler un vrai jour entre la base et des pièces plus basses que la puce, et porter leur chaleur vers le radiateur (M09 section 2).", "meurt": "Sec, déchiré, durci, oublié. Trop épais, il soulève le radiateur et la puce chauffe ; trop fin, la mémoire chauffe. Deux pads empilés : erreur (cas C03) (M08 section 9, M09 section 4).", "module": "M02 section 9, M08 section 9, M09 sections 4 et 5", "etroit": "ETROIT/PIECE_refroidissement.png"}, "caloducs": {"mot": "caloduc", "anglais": "heat pipe", "definition": "Un tube de cuivre fermé qui emmène la chaleur de la puce vers les ailettes du radiateur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Un tube couleur cuivre qui part de la base et traverse les ailettes. Carte d'école : 2 caloducs de 6 mm (M09 section 2).", "reconnaitre": "Dans le radiateur : ils partent de la base (au-dessus de la puce) et courent dans les ailettes (M09 section 2).", "sert": "Un peu de liquide s'évapore au bout chaud et se condense au bout froid : bien plus efficace qu'une barre de cuivre pleine (M09 section 2, AVIS).", "meurt": "Plié, écrasé ou percé, il ne transporte plus rien (M09 section 2, AVIS).", "module": "M02 section 9, M09 section 2", "etroit": "ETROIT/PIECE_refroidissement.png"}, "chambre_a_vapeur": {"mot": "chambre à vapeur", "anglais": "vapor chamber", "definition": "Une base de radiateur creuse qui marche comme un caloduc plat.", "image": "", "ressemble": "Vue de dehors, une base de radiateur plate. Ce qui la distingue est dedans (M09 section 2). La carte d'école n'en a pas : elle a des caloducs.", "reconnaitre": "À la place d'une base pleine, sur certaines cartes, dont les RX 7900 de référence d'AMD (M09 section 2, M15 section 3).", "sert": "Étaler et emporter la chaleur de la puce, comme un caloduc (M09 section 2).", "meurt": "Défaut connu des RX 7900 XT et XTX de référence : pas assez d'eau dedans, point chaud très haut même avec une pâte neuve. Elle ne se répare pas : on change le radiateur (M09 section 2, M15 section 3).", "module": "M09 section 2, M15 section 3"}, "radiateur": {"mot": "radiateur", "anglais": "heatsink / cooler", "definition": "Le gros bloc de métal à lames fines qui emporte la chaleur de la carte vers l'air.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Des lames fines d'aluminium (les ailettes) sur une base de métal qui touche la puce (M09 section 2). Carte d'école : base en aluminium ; le radiateur dépasse le circuit d'environ 10 cm (modèle 3D). Ailettes coupantes (M09 section 6).", "reconnaitre": "Toute la partie haute de la carte, sous les ventilateurs. On ne le retourne jamais : on soulève le circuit, le radiateur reste posé (M09 section 6).", "sert": "Offrir une grande surface à l'air, que les ventilateurs poussent à travers les ailettes (M09 section 2).", "meurt": "Ailettes bouchées par la poussière : ça chauffe (M09 section 2). Sans lui, jamais de courant dans la carte, même quelques secondes (M09 section 1).", "module": "M02 section 9, M09 sections 1, 2 et 6", "etroit": "ETROIT/PIECE_refroidissement.png"}, "plaque_arriere": {"mot": "plaque arrière", "anglais": "backplate", "definition": "La plaque vissée au dos de la carte, qui la rigidifie et la protège.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une plaque qui couvre le dos du circuit. Sur la carte d'école : en plastique (ABS). Sur d'autres cartes, en métal, avec des pads au dos (M09 section 2).", "reconnaitre": "Le dos de la carte. Au démontage, on la dévisse en premier, carte ventilateurs contre le tapis (M09 section 6, étape b05).", "sert": "Rigidifier la carte. En métal, elle aide aussi à refroidir la mémoire posée au dos (RTX 3090) (M09 section 2).", "meurt": "Comment elle meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 9, M09 sections 2 et 6", "etroit": "ETROIT/PIECE_refroidissement.png"}, "ventilateur": {"mot": "ventilateur", "anglais": "fan", "definition": "L'hélice qui pousse l'air à travers les ailettes du radiateur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une hélice à pales dans un cadre, posée sur le radiateur. Carte d'école : 2 ventilateurs de 95 mm (M09 section 2).", "reconnaitre": "Sur le dessus du radiateur. Son câble va au connecteur de ventilateur du circuit (M09 section 6).", "sert": "Pousser l'air frais à travers les ailettes (M09 section 2).", "meurt": "Roulement usé (grattement), pale qui frotte ou cassée (tic-tic), connecteur arraché ou câble coupé (immobile en charge). Immobile au repos : souvent le mode 0 dB, normal (M09 section 10).", "module": "M02 section 9, M09 sections 2 et 10", "etroit": "ETROIT/PIECE_refroidissement.png"}};var PHOTOS={"circuit_imprime": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Circuit imprimé nu d'une GTX 780 (2013), radiateur retiré : puce au centre, mémoire autour, étage d'alimentation à droite, sorties vidéo à gauche, peigne PCIe en bas.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "self": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les selfs sont les blocs gris carrés : une colonne de 6 blocs marqués R22 à droite de la puce, et 2 plus petits marqués R33 à leur droite.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "mosfet": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les MOSFET sont, d'après leur place, les petits boîtiers noirs carrés alignés juste à droite des selfs grises (marquage non lu : identification par la place seulement).", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "prise_8_broches": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les deux prises d'alimentation noires en haut à droite (une 6 broches et une 8 broches), soudées par leurs pattes au circuit.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "peigne_pcie": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : le peigne PCIe est la rangée de contacts dorés en bas, qui entre dans la fente de la carte mère. Les contacts dorés en haut à gauche sont un autre connecteur (SLI), pas le peigne.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "puce_graphique": [{"fichier": "PHOTOS/puce_graphique_1.jpg", "legende": "Puce graphique GA102 d'une RTX 3090 en gros plan : le carré de silicium gris argent posé sur son support vert-bleu, entouré d'un cadre blanc et des puces mémoire noires.", "auteur": "Fritzchens Fritz from Berlin", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg", "date_photo": "2020-12-20", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "substrat": [{"fichier": "PHOTOS/puce_graphique_1.jpg", "legende": "Même photo (RTX 3090) : le substrat est la plaque vert-bleu sous le silicium, couverte de petits composants beiges, posée sur le circuit imprimé noir.", "auteur": "Fritzchens Fritz from Berlin", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg", "date_photo": "2020-12-20", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "puces_memoire": [{"fichier": "PHOTOS/puces_memoire_1.jpg", "legende": "Trois puces mémoire GDDR6 (rectangles noirs repérés M1, M3, M4) juste sous la puce graphique d'une RTX 3060 12 Go.", "auteur": "Inobump", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:RTX_3060_12GB_GDDR6_with_GA104.png", "date_photo": "2023-09-19", "consulte_le": "2026-12-20", "modification": "taille d'origine (820 px de large), convertie de PNG en JPEG"}], "sorties_video": [{"fichier": "PHOTOS/sorties_video_1.jpg", "legende": "Sorties vidéo d'une carte graphique : DisplayPort (DP) et HDMI en bas à gauche, deux prises DVI à droite.", "auteur": "Nick Stathas", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg", "date_photo": "2015-11-29", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "equerre": [{"fichier": "PHOTOS/sorties_video_1.jpg", "legende": "Même photo : l'équerre est la plaque de métal percée de fentes d'aération qui porte les sorties vidéo et se visse au boîtier du PC.", "auteur": "Nick Stathas", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg", "date_photo": "2015-11-29", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}]};var BASE="../VISUELS/";
+(function(){
+var voile=document.getElementById('fenetre-piece'),corps=document.getElementById('fp-corps'),btn=document.getElementById('fp-fermer'),retour=null;
+function el(t,c,txt){var x=document.createElement(t);if(c)x.className=c;if(txt!=null)x.textContent=txt;return x;}
+function lien(href,txt){var a=el('a',null,txt);a.href=href;a.target='_blank';a.rel='noopener';return a;}
+function figure(src,alt,legende,photo,etroit){var f=el('figure');var a=lien(src,'');var i=el('img');i.src=src;i.alt=alt;i.loading='lazy';
+ var m=el('p','manque','Image pas encore prête pour cette pièce : lis la description ci-dessous.');m.style.display='none';
+ i.onerror=function(){if(photo){f.style.display='none';return;}a.style.display='none';m.style.display='block';var c=f.querySelector('figcaption');if(c)c.style.display='none';};if(etroit){var pc=el('picture'),so=el('source');so.media='(max-width:700px)';so.srcset=etroit;pc.appendChild(so);pc.appendChild(i);a.appendChild(pc);}else a.appendChild(i);f.appendChild(a);f.appendChild(m);
+ if(legende){var c=el('figcaption',null,legende);f.appendChild(c);}return f;}
+function ouvrir(id){var p=PIECES[id];if(!p)return;retour=document.activeElement;corps.innerHTML='';
+ var h=el('h2',null,p.mot.toUpperCase()+' ');h.id='fp-titre';if(p.anglais){h.appendChild(el('span','en','(anglais : '+p.anglais+')'));}corps.appendChild(h);
+ if(p.definition)corps.appendChild(el('p','def',p.definition));
+ if(p.image){var f=figure(BASE+p.image,p.mot,'Touche l\u2019image pour l\u2019ouvrir en grand.',false,p.etroit?BASE+p.etroit:'');corps.appendChild(f);}
+ else corps.appendChild(el('p','manque','Pas encore d\u2019image pour cette pièce : lis la description ci-dessous.'));
+ var dl=el('dl');[['ressemble','À QUOI ÇA RESSEMBLE'],['reconnaitre','COMMENT LA RECONNAÎTRE'],['sert','À QUOI ELLE SERT'],['meurt','COMMENT ELLE MEURT']].forEach(function(k){
+  if(p[k[0]]){dl.appendChild(el('dt',null,k[1]));dl.appendChild(el('dd',null,p[k[0]]));}});
+ if(p.module){dl.appendChild(el('dt',null,'À REVOIR DANS LE COURS'));dl.appendChild(el('dd',null,p.module));}corps.appendChild(dl);
+ (PHOTOS[id]||[]).forEach(function(ph){var f=figure(BASE+ph.fichier,ph.legende||p.mot,null,true);var c=el('figcaption');
+  if(ph.legende){c.appendChild(document.createTextNode(ph.legende));c.appendChild(el('br'));}
+  c.appendChild(document.createTextNode('Photo : '+(ph.auteur||'auteur non indiqué')+', licence '));
+  if(ph.licence_url)c.appendChild(lien(ph.licence_url,ph.licence||'voir la licence'));else c.appendChild(document.createTextNode(ph.licence||'non indiquée'));
+  if(ph.page){c.appendChild(document.createTextNode(' - '));c.appendChild(lien(ph.page,'page source'));}
+  if(ph.modification){c.appendChild(document.createTextNode(' - modification : '+ph.modification));}
+  if(ph.date_photo){c.appendChild(document.createTextNode(' - photo du '+ph.date_photo));}
+  if(ph.consulte_le){c.appendChild(document.createTextNode(' - consulté le '+ph.consulte_le));}
+  f.appendChild(c);corps.appendChild(f);});
+ voile.hidden=false;document.body.style.overflow='hidden';voile.scrollTop=0;btn.focus({preventScroll:true});}
+function fermer(){if(voile.hidden)return;voile.hidden=true;document.body.style.overflow='';
+ if(/^#voir=/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}}
+ if(retour&&retour.focus)try{retour.focus({preventScroll:true});}catch(x){}}
+document.addEventListener('click',function(ev){var t=ev.target.closest?ev.target.closest('[data-p]'):null;
+ if(t&&!voile.contains(t)){ev.preventDefault();ouvrir(t.getAttribute('data-p'));}});
+voile.addEventListener('click',function(ev){if(ev.target===voile)fermer();});
+btn.addEventListener('click',fermer);
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.key==='Esc'){fermer();return;}
+ var t=ev.target;if((ev.key==='Enter'||ev.key===' ')&&t&&t.classList&&t.classList.contains('mot')){ev.preventDefault();ouvrir(t.getAttribute('data-p'));}});
+function parHash(){var m=location.hash.match(/^#voir=([A-Za-z0-9_\-]+)/);if(m)ouvrir(m[1]);}
+window.addEventListener('hashchange',parHash);parHash();
+})();
+</script><p class='pied'>École de réparation, construit le 22/12/2026. Fichier autonome : aucune connexion nécessaire.</p></main><script src='../appli.js'></script></body></html>

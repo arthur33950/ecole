@@ -1,0 +1,963 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>M09 THERMIQUE ET MECANIQUE</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;color:#e6e8ec;background:#111316}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;margin:.3em 0 .2em}
+h2{font-size:1.1em;margin:1.2em 0 .4em;letter-spacing:.02em}
+.meta{font-size:.85em;color:#9aa1ad}
+.carte{background:#1c1f25;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.donne{border-left:5px solid #5b8def}
+.q{font-weight:600;margin:.6em 0 .3em}
+.rep{display:none;background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;margin:6px 0;border-radius:6px}
+.rep.vu{display:block}
+button{font:inherit;font-size:.95em;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5b8def;background:#1c1f25;color:#8fb2f5;cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+button.suite{background:#3d6fd6;color:#fff}
+.cache{display:none}
+.danger{background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+.note{background:#2e2712;border-left:5px solid #e0a800;padding:8px 10px;border-radius:6px;margin:10px 0}
+ul{padding-left:1.2em}
+a{color:#8fb2f5;word-break:break-all}
+.pied{font-size:.8em;color:#8a909b;margin-top:24px}
+.prog{font-size:.85em;color:#9aa1ad}
+.choix button{display:block;width:100%;text-align:left;margin:6px 0}
+.choix button.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.choix button.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+textarea.saisie{width:100%;min-height:64px;font:inherit;font-size:.95em;padding:8px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.verdict{display:none;padding:8px 10px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.juste{display:block;background:#16291f;border-left:5px solid #2e8b57;color:#bfe8cf}
+.verdict.faux{display:block;background:#33191a;border-left:5px solid #c0392b;color:#f3c1bb}
+.verdict .fin{font-weight:400;font-size:.9em}
+.corriger{font-size:.8em;padding:5px 9px;border-color:#5a606b;color:#9aa1ad}
+.barre{position:sticky;top:0;z-index:5;background:#0b0c0e;border-bottom:1px solid #2a2e35;padding:8px 14px;font-size:.92em}
+.barre b{color:#fff}
+.barre button{font-size:.85em;padding:5px 10px}
+.alerte{display:none;background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+
+table{border-collapse:collapse;width:100%;font-size:.9em;display:block;overflow-x:auto}
+th,td{border:1px solid #3a3f48;padding:5px 7px;vertical-align:top}
+th{background:#252a33}
+pre{background:#1c1f25;border:1px solid #3a3f48;padding:8px;overflow-x:auto;font-size:.8em;line-height:1.25}
+code{font-size:.9em}
+blockquote{margin:10px 0;padding:8px 10px;background:#33191a;border-left:5px solid #c0392b;border-radius:6px}
+img{max-width:100%;height:auto;border-radius:6px}
+.img-q{text-align:center;margin:6px 0}.img-q img{max-height:60vh;background:#0b0c0e}
+@media (max-width:700px){.img-q img{max-height:none}}
+.nav-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:12px 0}
+.nav-ctrl a{flex:1 1 140px;padding:12px;border:1px solid #3a3f48;border-radius:8px;background:#252a33;text-align:center;text-decoration:none}
+.nav-ctrl a.suiv{font-weight:bold;border-color:#8fb7ff}
+
+.mot{border-bottom:1px dotted #8fb2f5;cursor:pointer;border-radius:2px}
+.mot:hover,.mot:focus{background:#1f2b44;outline:none}
+.bande{background:#16202f;border-left:5px solid #5b8def;border-radius:8px;padding:8px 10px;margin:10px 0 14px}
+.bande div{margin-top:4px}
+.bande summary{cursor:pointer;padding:2px 0;list-style-position:outside}
+.bande details p.meta{margin:.3em 0 0}
+@media (max-width:700px){.fen figure img{max-height:none}}
+.bande button.piece{font-size:.85em;padding:6px 10px;margin:3px 4px 3px 0}
+.voile{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;
+ padding:10px;overflow-y:auto}
+.voile[hidden]{display:none}
+.fen{background:#1c1f25;border:1px solid #3a3f48;border-radius:12px;max-width:600px;width:100%;min-width:0;overflow-wrap:anywhere;margin:auto 0;padding:12px 14px;
+ box-shadow:0 4px 24px rgba(0,0,0,.7)}
+.fen h2{margin:.1em 0 .1em;font-size:1.2em}
+.fen .en{color:#9aa1ad;font-size:.85em;font-weight:400}
+.fen .def{font-size:1.02em;margin:.3em 0 .6em}
+.fen figure{margin:8px 0;text-align:center}
+.fen figure img{max-width:100%;max-height:52vh;background:#0b0c0e;border-radius:8px}
+.fen figcaption{font-size:.8em;color:#9aa1ad;text-align:left;margin-top:4px}
+.fen dl{margin:6px 0}.fen dt{font-weight:700;color:#8fb2f5;font-size:.88em;margin-top:6px}.fen dd{margin:0 0 2px}
+.fen .manque{font-size:.85em;color:#9aa1ad;font-style:italic}
+.fen .fermer{display:block;width:100%;text-align:center;margin-top:10px;font-weight:700;padding:11px;position:sticky;bottom:0;
+ background:#1c1f25;box-shadow:0 -6px 10px #1c1f25}
+@media (max-width:520px){.bande button.piece{font-size:.8em;padding:4px 8px;margin:2px 3px 2px 0}.voile{padding:6px}}
+</style><link rel='manifest' href='../manifest.webmanifest'><meta name='theme-color' content='#0b0c0e'><link rel='icon' href='../icons/icon-192.png'><link rel='apple-touch-icon' href='../icons/icon-192.png'><meta name='mobile-web-app-capable' content='yes'></head><body><main><p class='meta'><a href='../CONTROLES/index.html'>Retour</a></p><h1>M09 - THERMIQUE ET MÉCANIQUE</h1><nav id='bande-pieces' class='bande'><details><summary><b>LES PIÈCES DE CE MODULE</b> <span class='meta'>(16 pièces : touche pour déplier ou replier)</span></summary><p class='meta'>Touche une pièce pour la voir ; dans le texte, les mots soulignés en pointillé s'ouvrent aussi.</p><div><button class='piece' data-p='pate'>pâte thermique</button><button class='piece' data-p='radiateur'>radiateur</button><button class='piece' data-p='caloducs'>caloduc</button><button class='piece' data-p='ventilateur'>ventilateur</button><button class='piece' data-p='puce_graphique'>puce graphique</button><button class='piece' data-p='puces_memoire'>puce mémoire</button><button class='piece' data-p='pads'>pad thermique</button><button class='piece' data-p='self'>self</button><button class='piece' data-p='mosfet'>MOSFET</button><button class='piece' data-p='plaque_arriere'>plaque arrière</button><button class='piece' data-p='chambre_a_vapeur'>chambre à vapeur</button><button class='piece' data-p='equerre'>équerre</button><button class='piece' data-p='connecteur_ventilateur'>connecteur de ventilateur</button><button class='piece' data-p='pastille'>pastille</button><button class='piece' data-p='peigne_pcie'>peigne PCIe</button><button class='piece' data-p='billes'>billes de soudure</button></div></details></nav><script>(function(){var d=document.querySelector('#bande-pieces details');if(d&&window.matchMedia&&matchMedia('(min-width:701px)').matches)d.open=true;})();</script>
+<p>Semaine S9, du 01/03 au 07/03/2027. Environ 4 h prévues (PROGRAMME, section 3) ; ce module en demande plutôt 5 (ESTIMATION : 1 h 30 de cours + 2 h d'exercices + 1 h 30 de cas et de contrôle). Rédigé le 17/12/2026 d'après un document de travail de l’atelier, le guide G2-02 « Démonter une carte, refaire <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span> et pads » (<code>le guide G2-02</code>, 30 étapes, statut PILOTE), un document de travail de l’atelier, G0-04, G0-01, <code>BANC_TEST.html</code>, <code>CARTE_PANNES_GPU.html</code>, et six pages web lues le 17/12/2026 (liste en section 17).</p>
+<p>Étiquettes : <strong>FAIT</strong> (source donnée), <strong>ESTIMATION</strong> (calcul montré), <strong>AVIS</strong> (avis de l'équipe), <strong>HYPOTHÈSE</strong> (plausible, non sourcé), <strong>À VÉRIFIER</strong>, <strong>EXTRAIT DE RECHERCHE</strong> (lu dans un résultat de moteur de recherche, page non visitée), <strong>NON DOCUMENTÉ</strong>. <code>REPÈRE</code> = seuil d'atelier écrit par l'équipe (BANC_TEST, G2-02), <strong>pas une norme du fabricant</strong>. Abréviations : <code>bNN</code> = étape de G2-02 ; <code>rNN</code> = règle de G0-04 ; <code>Pnn</code>, <code>Ann</code>, <code>Gn-nn</code> = problèmes, arbres et guides du PARCOURS ; <code>Snn</code> = un document de travail de l’atelier du pilote.</p>
+<p>Règle d'écriture (demande de l’atelier du 17/12/2026) : chaque règle est suivie d'une ligne <strong>Pourquoi :</strong>. Une règle dont tu connais la raison, tu la tiens encore le jour où tu es pressé.</p>
+<blockquote>
+<p><strong>[!] ATTENTION - CET HIVER, TOUT CE MODULE SE FAIT SUR PAPIER.</strong>
+Tu n'ouvres aucune carte avant mai, et en mai la première ouverte est une carte MORTE (G2-01, puis G2-02 sur une carte morte : règle en tête de G2-02).
+<strong>Pourquoi :</strong> un démontage raté coûte une carte. Sur une carte morte achetée pour s'entraîner, la même erreur ne coûte qu'une leçon. Si tu as fait l'« achat A » du PROGRAMME (section 6 : une vieille carte morte, décision à toi), tu peux la démonter cet hiver, jamais branchée, jamais alimentée, sans pâte neuve.</p>
+</blockquote>
+<h2>À RETENIR</h2>
+<ul>
+<li>Presque toute l'électricité que boit une carte finit en <strong>chaleur</strong> (AVIS, principe physique). Elle doit sortir par un seul chemin : <strong>puce, <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span>, base du <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span>, <span class='mot' role='button' tabindex='0' data-p='caloducs' title='Voir : caloduc'>caloducs</span>, ailettes, air poussé par les <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span></strong>. La mémoire et l'étage d'alimentation passent par des <strong>pads</strong>.</li>
+<li><strong>Pâte</strong> : couche fine, <strong>sur la puce seule</strong>, non conductrice. Le <strong>métal liquide</strong> conduit l'électricité et attaque l'aluminium : jamais à l'atelier (FAIT, Thermal Grizzly, lu le 17/12/2026).</li>
+<li><strong>Pads</strong> : intacts, on les <strong>garde</strong> ; abîmés, même épaisseur ; <strong>jamais d'épaisseur devinée</strong> (pads empilés = cas C03). Le <strong>contrôle d'empreinte</strong> dit si l'épaisseur est bonne.</li>
+<li><strong>Démontage</strong> : plan des vis, vis cachées sous les autocollants, vis de la puce <strong>en croix, un demi-tour</strong>, on <strong>soulève le circuit d'1 cm</strong> (le radiateur reste posé), on <strong>débranche ventilateurs et LED</strong> avant de séparer. Un radiateur qui tient : on cherche la vis oubliée, puis <strong>sèche-cheveux</strong> et rotation légère, <strong>jamais de force</strong>.</li>
+<li><strong>Founders Edition</strong> : interdites tant que G2-05 n'est pas écrit. <strong>Point chaud</strong> : l'écart avec la puce est un <strong>repère d'atelier</strong> (environ 20 °C chez NVIDIA), pas une norme.</li>
+</ul>
+<h2>PLAN DE LA SEMAINE</h2>
+<table>
+<thead>
+<tr>
+<th>Séance</th>
+<th>Durée</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. COURS</td>
+<td>1 h 30</td>
+<td>Sections 1 à 10. Chaque mot nouveau dans ton carnet, une ligne.</td>
+</tr>
+<tr>
+<td>B. EXERCICES</td>
+<td>2 h</td>
+<td>Section 13 : ordre de démontage et plan des vis de la carte d'école, lecture de G2-02, grille vidéo, schéma de la <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span>, lecture d'empreintes.</td>
+</tr>
+<tr>
+<td>C. CAS ET CONTRÔLE</td>
+<td>1 h 30</td>
+<td>L’examen du cas C03 PUIS lecture du cas C03 (section 14), puis les questions de M09.</td>
+</tr>
+</tbody>
+</table>
+<h2>L'IMAGE DE LA SEMAINE</h2>
+<p><a href="../VISUELS/ECOLE_R1_circuit_zones_points_de_mesure.png" target="_blank"><picture><source media='(max-width:700px)' srcset='../VISUELS/ETROIT/ECOLE_R1_circuit_zones_points_de_mesure.png'><img alt="R1 : zones et points de mesure" src="../VISUELS/ECOLE_R1_circuit_zones_points_de_mesure.png" /></picture></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>Cette semaine, regarde R1 autrement : <strong>où va la chaleur</strong>. La <span class='mot' role='button' tabindex='0' data-p='puce_graphique' title='Voir : puce graphique'>puce graphique</span> (zone verte) reçoit la <strong><span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span></strong>. Les 4 <span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puces de mémoire</span> (violet) et l'étage d'alimentation (bleu et rouge) reçoivent des <strong>pads</strong> (FAIT, <code>etiquettes.json</code> de la carte d'école : « <span class='mot' role='button' tabindex='0' data-p='pads' title='Voir : pad thermique'>Pads thermiques</span>, roses, sur mémoires et alimentation » ; « Pâte thermique, entre la puce et la base »).</p>
+<p>La vue éclatée en 3D de la carte complète sert à <strong>nommer</strong> les pièces du refroidissement (<span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span>, <span class='mot' role='button' tabindex='0' data-p='caloducs' title='Voir : caloduc'>caloducs</span>, base, pads, <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span>) : c'est ce qu'en fait M00 section 6. Pourquoi elle ne sert pas ici à dire <strong>où</strong> vont les pads sur le circuit : sa scène garde une implantation fausse de l'étage d'alimentation (FAIT, un document de travail de l’atelier, section 3 : <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>selfs</span> du cœur en colonne à droite, mémoire à gauche, « l'inverse de la photo »). Les vues de démontage prévues (un document de travail de l’atelier, vues 11 à 13) attendent la correction de cette scène. Cette semaine, tu travailles donc sur R1, sur le texte et sur tes propres schémas.</p>
+<hr />
+<h2>1. POURQUOI UNE PUCE CHAUFFE</h2>
+<p>Une <span class='mot' role='button' tabindex='0' data-p='puce_graphique' title='Voir : puce graphique'>puce graphique</span> fait des milliards d'opérations par seconde. Chaque opération fait passer un peu de courant dans des transistors qui ne sont pas parfaits. Ce courant les <strong>chauffe</strong>, comme une résistance (M03 : P = R x I x I).</p>
+<p>AVIS (principe physique, conservation de l'énergie) : une carte graphique ne fabrique ni mouvement ni lumière utile (à part les LED et les <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span>, très peu). <strong>Presque toute la puissance électrique qu'elle reçoit ressort en chaleur.</strong></p>
+<p>ESTIMATION sur la carte d'école : puissance totale <strong>115 W</strong> (EXTRAIT DE RECHERCHE, fiche NVIDIA, repris de M04) ; surface de la puce AD107 : <strong>159 mm²</strong> (FAIT, <code>etiquettes.json</code>, d'après Igor's Lab). Si tout passait par la puce : 115 / 159 = environ <strong>0,7 W par mm²</strong>. C'est un majorant (une part va à la mémoire, aux ventilateurs, et aux pertes de l'étage d'alimentation). Retiens l'image (AVIS) : <strong>la puissance d'une ampoule à incandescence concentrée sur un timbre-poste</strong>. Sans <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span>, rien n'emporte cette chaleur.</p>
+<p>Trois sources de chaleur sur la carte :</p>
+<ul>
+<li><strong>La puce graphique</strong> : la plus grosse, la plus concentrée.</li>
+<li><strong>La mémoire</strong> : surtout la GDDR6X, très chaude : « vers 104 °C en jeu sur 3080 FE d'origine » (FAIT, G2-02, variante GDDR6X, source S14).</li>
+<li><strong>L'étage d'alimentation</strong> (M04) : il perd une petite part de ce qu'il transforme. ESTIMATION : avec un rendement de 95 % (le haut de la plage de Wikipédia, M04), les pertes de l'étage seraient de 5 % de 115 W, soit <strong>environ 6 W</strong>, concentrés sur les <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span> et les <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>selfs</span>.</li>
+</ul>
+<blockquote>
+<p><strong>[!] DANGER - JAMAIS DE COURANT DANS UNE CARTE SANS SON RADIATEUR VISSÉ ET SES VENTILATEURS BRANCHÉS, MÊME QUELQUES SECONDES (G0-04 r05, M01 section 3).</strong>
+<strong>Pourquoi :</strong> la puce monte en température en quelques secondes (G0-04 : « Une puce nue chauffe en quelques secondes ») et « aucune source sérieuse ne donne de durée sûre » (FAIT, G0-04 r05 et un document de travail de l’atelier, « ce qui n'a pas été trouvé »). Sans durée sûre, la seule règle tenable est « jamais ». « Juste pour voir si elle s'allume » n'est pas un test : c'est un risque de la tuer.</p>
+</blockquote>
+<h2>2. LE CHEMIN DE LA CHALEUR</h2>
+<p>Schéma simple en coupe (recopie-le dans ton carnet ; épaisseurs pas à l'échelle) :</p>
+<pre><code>                AIR CHAUD SORT  ^    ^    ^
+   VENTILATEURS   ==(  )====(  )==    &lt;- poussent l'air frais à travers les ailettes
+   AILETTES       |||||||||||||||||   &lt;- grande surface au contact de l'air
+   CALODUCS       ================    &lt;- tubes de cuivre qui emmènent la chaleur vers les ailettes
+   BASE           [##############]    &lt;- métal qui touche la puce et les mémoires
+                   pad  pâte   pad
+                  [M]  [PUCE]  [M]    &lt;- PUCE : pâte (très fine) ; M = mémoire : pad (plus épais)
+   CIRCUIT       ===================
+   PLAQUE ARR.   -------------------
+</code></pre>
+<p><a href="../VISUELS/SCHEMA_M09_chemin_chaleur.svg" target="_blank"><img alt="LE CHEMIN DE LA CHALEUR, EN COUPE" src="../VISUELS/SCHEMA_M09_chemin_chaleur.svg" /></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>La même coupe en image (schéma de l'équipe, pas à l'échelle). Recopie d'abord le schéma texte : c'est l'exercice.</p>
+<p>Chaque étage, avec son rôle :</p>
+<ol>
+<li><strong><span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>Pâte thermique</span></strong> : remplit les creux microscopiques entre la puce et la base. <strong>Pourquoi elle existe :</strong> deux surfaces métalliques qui paraissent lisses ne se touchent qu'en quelques points ; entre eux, il reste de l'air, et l'air conduit très mal la chaleur ; il faut combler ces creux et chasser l'air (EXTRAIT DE RECHERCHE, Corsair, « How much thermal paste should I use? » : « air is a really poor conductor of heat »).</li>
+<li><strong><span class='mot' role='button' tabindex='0' data-p='pads' title='Voir : pad thermique'>Pads thermiques</span></strong> : des coussinets mous, plus épais, pour combler un vrai <strong>jour</strong> (un écart de hauteur) entre la base et des pièces plus basses que la puce (mémoire, <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span>, <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>selfs</span>).</li>
+<li><strong>Base</strong> : le bloc de métal qui touche la puce. Carte d'école : <strong>base en aluminium, qui touche la puce et les 4 mémoires</strong> (FAIT, <code>etiquettes.json</code>).</li>
+<li><strong><span class='mot' role='button' tabindex='0' data-p='caloducs' title='Voir : caloduc'>Caloducs</span></strong> (en anglais <em>heat pipes</em>) : des tubes de cuivre fermés qui transportent la chaleur loin de la puce. Carte d'école : <strong>2 caloducs de 6 mm</strong> (FAIT, <code>etiquettes.json</code>). AVIS, principe : un peu de liquide s'évapore au bout chaud et se condense au bout froid ; c'est beaucoup plus efficace qu'une barre de cuivre pleine. Un caloduc plié, écrasé ou percé ne transporte plus rien (AVIS).</li>
+<li><strong><span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>Ailettes</span></strong> : des lames fines d'aluminium qui offrent une grande surface à l'air.</li>
+<li><strong><span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>Ventilateurs</span></strong> : ils poussent l'air à travers les ailettes. Carte d'école : 2 ventilateurs de 95 mm (FAIT, <code>etiquettes.json</code>).</li>
+<li><strong>Plaque de l'alimentation</strong> : sur la carte d'école, une plaque d'aluminium posée sur les selfs et les MOSFET, avec ses pads (FAIT, <code>etiquettes.json</code>). Comment elle est fixée (vissée au radiateur ou au circuit) : NON DOCUMENTÉ dans nos fichiers.</li>
+<li><strong><span class='mot' role='button' tabindex='0' data-p='plaque_arriere' title='Voir : plaque arrière'>Plaque arrière</span></strong> : sur la carte d'école, en plastique (ABS), elle « rigidifie seulement » (FAIT, <code>etiquettes.json</code>). Sur d'autres cartes, elle est en métal et reçoit des pads au dos (RTX 3090 : mémoire des deux côtés, G2-07).</li>
+</ol>
+<p>Variante : la <strong><span class='mot' role='button' tabindex='0' data-p='chambre_a_vapeur' title='Voir : chambre à vapeur'>chambre à vapeur</span></strong>, une base creuse qui marche comme un caloduc plat. FAIT (<code>CARTE_PANNES_GPU.html</code>) : défaut connu sur des RX 7900 XTX de référence AMD (2022-2023), point chaud à 110 °C dès le lancement d'un jeu ; « la chambre ne se répare pas », on change le radiateur entier.</p>
+<p>Ce que ça t'apprend pour le diagnostic (AVIS) : <strong>la chaleur suit une chaîne. Le maillon le plus faible fait chauffer toute la chaîne.</strong> Pâte sèche, pad trop épais, ventilateur mort, ailettes bouchées par la poussière : quatre causes, un seul symptôme, « ça chauffe ». L'arbre A06 (Surchauffe) les essaie une par une.</p>
+<h2>3. LA PÂTE THERMIQUE</h2>
+<p><strong>Où</strong> : sur la <span class='mot' role='button' tabindex='0' data-p='puce_graphique' title='Voir : puce graphique'>puce graphique</span> <strong>seule</strong> (FAIT, SOURCES S10 ; iFixit, guide 223081, lu le 17/12/2026 : seule la puce reçoit de la <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span>, les autres puces sont couvertes par des pads).
+<strong>Pourquoi :</strong> la pâte sert à combler les creux entre deux surfaces qui se touchent presque. Les autres pièces sont trop loin de la base : la pâte ne comblerait pas le jour, il faut un pad.</p>
+<p><strong>Combien</strong> : une <strong>couche fine et régulière qui couvre toute la puce</strong>, rien sur les composants autour (FAIT, G2-02 b18). Quantité en grammes ou en millimètres pour une puce graphique : <strong>NON DOCUMENTÉ</strong> dans nos sources (les conseils trouvés, « un grain de riz », « un petit pois », visent des processeurs : EXTRAITS DE RECHERCHE, PC Gamer et Corsair).</p>
+<p><strong>Étaler ou non ?</strong> Les sources ne disent pas la même chose, et c'est honnête de te le dire :</p>
+<ul>
+<li>G2-02 (b18) : déposer, puis <strong>étaler</strong> une couche fine. Le guide iFixit 223081 (lu) et le guide iFixit 167996 (lu, RTX 2070 Super) étalent aussi, avec une spatule fine, sans déborder.</li>
+<li>Noctua dit que sa pâte NT-H2 n'a pas besoin d'être étalée à la main sur un processeur ; PC Gamer écrit qu'étaler à la main peut laisser de petites bulles d'air (EXTRAITS DE RECHERCHE, pages non visitées ; noctua.at a refusé la lecture, erreur 429).</li>
+<li>AVIS de l'équipe : une puce graphique est <strong>nue</strong> (pas de couvercle métallique comme sur un processeur) et ses coins chauffent aussi. Le guide retient l'étalement fin. Ce qui tranche, ce n'est pas la méthode, c'est le <strong>contrôle d'empreinte</strong> (section 5) : la pâte écrasée doit couvrir toute la puce.</li>
+</ul>
+<p>Schéma simple : trop, trop peu, juste (vue de dessus de la puce et de ses petits condensateurs ; recopie-le)</p>
+<pre><code>   TROP                      TROP PEU                  JUSTE
+ . . . . . . . . .        . . . . . . . . .        . . . . . . . . .
+ .#############  .        . +-----------+ .        . +-----------+ .
+ .#############  .        . |    ###    | .        . |###########| .
+ .###PUCE######  .        . |   #PUCE#  | .        . |###PUCE####| .
+ .#############  .        . |    ###    | .        . |###########| .
+ .#############  .        . +-----------+ .        . +-----------+ .
+ . . . . . . . . .        . . . . . . . . .        . . . . . . . . .
+ # = pâte    . = petits composants autour de la puce
+ Déborde sur les          Coins à nu :              Toute la puce couverte,
+ composants : à           point chaud qui monte     fine, rien autour
+ nettoyer, risque de      (vu au contrôle
+ les arracher (P25)       d'empreinte, section 5)
+</code></pre>
+<p><a href="../VISUELS/SCHEMA_M09_pate_trop_peu_juste.svg" target="_blank"><img alt="LA PÂTE : TROP, TROP PEU, JUSTE" src="../VISUELS/SCHEMA_M09_pate_trop_peu_juste.svg" /></a><span style="display:block;font-size:.85em;opacity:.75;margin:.2em 0 .8em">Touche l’image pour l’ouvrir en grand.</span></p>
+<p>Les trois cas en image (schéma de l'équipe ; jaune = pâte).</p>
+<p>Pourquoi « trop » est un défaut : la pâte en excès est chassée sur les côtés au serrage et finit sur les petits composants autour de la puce. Les nettoyer ensuite, c'est frotter là où il ne faut pas : P25, « petit composant arraché = niveau 5 » (FAIT, PARCOURS). AVIS : une pâte non conductrice qui déborde ne fait pas de court-circuit, mais elle reste un défaut de propreté et de méthode.
+Pourquoi « trop peu » est un défaut : un coin de puce sans pâte reste en contact avec de l'air ; ce coin chauffe plus que le reste, et c'est exactement ce que mesure le <strong>point chaud</strong> (section 9) (FAIT, G2-02 b18 : « pas assez laisse un coin à nu et fait monter le point chaud »).</p>
+<h3>LES TYPES DE PÂTE</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Conduit l'électricité ?</th>
+<th>Usage à l'atelier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pâte classique non conductrice (exemple : Arctic MX-4)</td>
+<td>Non : la fiche d'Arctic la dit sans métal et non conductrice (EXTRAIT DE RECHERCHE, fiche technique Arctic MX-4 ; arctic.de lu le 17/12/2026 sans la réponse : page d'accueil seulement)</td>
+<td><strong>Oui</strong> : c'est la pâte du guide (G2-02 : « pâte thermique non conductrice de bonne qualité »)</td>
+</tr>
+<tr>
+<td>Pâte « à oxydes métalliques » ou chargée de métal</td>
+<td>Certaines, oui (EXTRAIT DE RECHERCHE, Arctic l'oppose à la MX-4)</td>
+<td>Non : on ne choisit que des pâtes données non conductrices par leur fabricant</td>
+</tr>
+<tr>
+<td>Métal liquide (exemple : Thermal Grizzly Conductonaut)</td>
+<td><strong>Oui</strong> : « Caution: Electrically conductive! » ; « can cause short circuits » (FAIT, thermal-grizzly.com, lu le 17/12/2026)</td>
+<td><strong>Jamais</strong> à l'atelier en 2027 (voir l'encadré)</td>
+</tr>
+<tr>
+<td>Pad à changement de phase (certaines cartes AMD RX 6000, d'usine)</td>
+<td>NON DOCUMENTÉ ici</td>
+<td>On s'arrête : procédure à part (G2-02 b11, P24)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>[!] ATTENTION - MÉTAL LIQUIDE : TU NE LE POSES JAMAIS, ET SI TU EN TROUVES, TU T'ARRÊTES.</strong>
+Thermal Grizzly écrit lui-même (FAIT, page Conductonaut lue le 17/12/2026) : « Conductonaut thermal paste must not be used with aluminium coolers! » ; il faut « A copper or nickel surface » ; « Protect surrounding components with insulation » et « use only a very small amount ».
+<strong>Pourquoi c'est exclu chez toi :</strong> (1) la base de la carte d'école est en <strong>aluminium</strong> (FAIT, <code>etiquettes.json</code>) : le métal liquide y est interdit par son propre fabricant ; (2) une goutte qui roule sur les petits condensateurs autour de la puce les relie entre eux : <strong>court-circuit</strong> à la première mise sous tension ; (3) on ne le retire pas à l'alcool (P24 : « pas d'alcool sur du métal liquide »). Si tu ouvres une carte et vois une couche <strong>brillante comme du mercure</strong> sur la puce (G2-02 b11) : tu t'arrêtes, tu photographies, tu notes sur la fiche. La procédure de retrait n'est pas écrite (P24).</p>
+</blockquote>
+<h3>NETTOYER L'ANCIENNE PÂTE</h3>
+<p>Avec un coton ou un chiffon non pelucheux imbibé d'<strong>alcool isopropylique à 99 %</strong>, sur la puce puis sur la base du <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span>, <strong>en essuyant vers l'extérieur</strong> (FAIT, G2-02 b16). Un reste de pâte entre les petits composants autour de la puce <strong>se laisse</strong> (même étape).
+<strong>Pourquoi :</strong> frotter autour de la puce arrache les minuscules condensateurs (P25) ; gratter avec du métal raye la puce (b16). Un reste de pâte non conductrice ne fait rien ; un condensateur arraché demande une soudure de niveau 5.</p>
+<blockquote>
+<p><strong>[!] DANGER - ALCOOL ISOPROPYLIQUE (renvoi M01, section 6 : relis-la avant ce module).</strong>
+Flacon doseur, <strong>refermé dès que tu ne t'en sers plus</strong>, pièce aérée (G0-04 r08). <strong>Jamais près d'une source de chaleur</strong> : ni sèche-cheveux allumé, ni fer, ni air chaud, ni banc qui tourne (G0-04 r08 ; G2-02 b16 : « loin du sèche-cheveux et du banc allumé »). <strong>Au moins 10 minutes de séchage avant de brancher</strong> (G0-04 r08, G2-02 b17, P40), plus sous un gros composant ou dans un connecteur (AVIS, M01).
+<strong>Pourquoi :</strong> ses vapeurs s'enflamment dès 12 °C (99 %), donc à toute température de pièce, et s'allument seules vers 399 °C (FAIT, FDS Chemos, cité en M01). De l'alcool resté sous un composant ou dans un connecteur ne doit jamais recevoir de courant (G2-02 b17). Les 10 minutes sont la règle du pilote, pas un chiffre du fabricant (M01).</p>
+</blockquote>
+<p>Dans G2-02, la puce est nettoyée <strong>en dernier</strong>, juste avant la pâte, et le décollage au sèche-cheveux (b09) vient <strong>avant</strong> tout alcool (b14, b16). <strong>Pourquoi</strong> (AVIS) : l'ordre du guide sépare dans le temps la chaleur et l'alcool. Le guide iFixit 223081 propose, pour un cadre collé, de chauffer <strong>ou</strong> de mettre un peu d'alcool dessous (FAIT, lu) : les deux, jamais ensemble.</p>
+<h2>4. LES PADS THERMIQUES</h2>
+<p><strong><span class='mot' role='button' tabindex='0' data-p='pads' title='Voir : pad thermique'>Pad thermique</span></strong> : un coussinet mou, souvent rose, gris ou bleu, qui comble le jour entre une pièce et la base. Il doit <strong>toucher des deux côtés en étant un peu écrasé</strong>.</p>
+<p>Ce qu'en dit un fabricant (FAIT, Arctic, page TP-3, lue le 17/12/2026) :</p>
+<ul>
+<li>Épaisseurs vendues : « 0.5 mm, 1.0 mm, and 1.5 mm ».</li>
+<li>Compression : « The TP-3 pad with a thickness of 0.5 mm can easily be compressed to 0.3 mm ». Un pad s'écrase : c'est voulu, c'est ce qui rattrape les petites différences de hauteur.</li>
+<li>« The thinner the pad, the lower the thermal resistance » : plus le pad est fin, mieux il conduit.</li>
+<li>Il est <strong>isolant électrique</strong> (« electrically insulating »).</li>
+</ul>
+<h3>L'ÉPAISSEUR : IL N'Y A PAS DE VALEUR UNIVERSELLE</h3>
+<p>FAIT (SOURCES S11, niveau C) : « Pas de valeur universelle ; mesurer les anciens pads, vérifier l'empreinte ».</p>
+<p>Exemple réel de ce désordre (FAIT, iFixit guide 167996, RTX 2070 Super de Gigabyte, guide communautaire, lu le 17/12/2026) : l'auteur pose 0,5 mm sur la mémoire, 1,0 et 2,0 mm sur le <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span>, 2,5 mm sur la <span class='mot' role='button' tabindex='0' data-p='plaque_arriere' title='Voir : plaque arrière'>plaque arrière</span>, <strong>sans dire comment il a choisi</strong>. Dans les commentaires, un lecteur dit avoir mesuré <strong>1 mm partout</strong> là où le guide dit 2 mm à un endroit, et d'autres contestent une largeur. AVIS : même un guide publié peut se tromper d'épaisseur ; seule la carte que tu as sous les yeux fait foi.</p>
+<p>Pourquoi l'épaisseur compte autant (AVIS, d'après S15 et G2-02 b22) :</p>
+<ul>
+<li><strong>Trop épais</strong> : le pad soulève la base. La base ne descend plus jusqu'à la puce : la <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span> est mal écrasée, le <strong>point chaud monte</strong>. Et si on serre quand même, le radiateur appuie trop sur la mémoire et <strong>tord le circuit</strong> (cas C03).</li>
+<li><strong>Trop fin</strong> : le pad ne touche pas la pièce, ou à peine. La <strong>mémoire chauffe</strong> (ou les <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span>), alors que la puce va bien.</li>
+</ul>
+<p>Mesurer un pad (G2-02 b13) : au pied à coulisse, <strong>sans l'écraser</strong>. Piège : « Un vieux pad est écrasé : il mesure moins que sa taille neuve. La vraie réponse vient de l'empreinte » (FAIT, b13). Avant la première carte d'un modèle, G2-02 prévoit « un assortiment de 0,5 à 3 mm ou deux séances » (FAIT, liste des pièces). P26 : « avoir une demi-épaisseur au-dessus et au-dessous ».</p>
+<h3>GARDER OU CHANGER</h3>
+<p>Règle (FAIT, G2-02 b12, P26) : <strong>tous les pads entiers, souples, non déchirés, avec la marque de ce qu'ils touchaient : on les garde, on ne refait que la pâte.</strong> On ne change que les pads abîmés (déchirés, durs, craquelés, manquants), sauf si la mémoire chauffait trop avant ouverture (mesure b01).
+<strong>Pourquoi :</strong> « Ce sont les pads changés qui causent le plus d'ennuis » (b12). Un pad d'usine a la bonne épaisseur pour cette carte ; un pad neuf a une épaisseur que tu as choisie, donc une chance de te tromper.</p>
+<p>Trois pièges de pose, avec leur pourquoi :</p>
+<ul>
+<li><strong>P27, film oublié</strong> : un pad neuf a un film transparent ou bleu <strong>sur ses deux faces</strong>. <strong>Pourquoi</strong> les retirer : le film isole la <span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puce de mémoire</span>, elle surchauffe (b15).</li>
+<li><strong>P28, pad mal placé ou oublié</strong> : on photographie chaque zone de pads <strong>avant</strong> de toucher à rien (b10), sur le circuit <strong>et</strong> sur le radiateur. <strong>Pourquoi :</strong> une fois les pads retirés, plus rien ne te dit lesquels allaient où, ni lesquels manquaient déjà à l'arrivée.</li>
+<li><strong>Reste de vieux pad</strong> sous le neuf (b14) : <strong>Pourquoi</strong> l'enlever : la surépaisseur soulève le radiateur de la puce.</li>
+</ul>
+<h3>LES PADS EMPILÉS</h3>
+<p>Règle (AVIS de l'équipe, M02 section 9, cas C03) : <strong>on n'empile pas deux pads pour fabriquer une épaisseur qu'on n'a pas mesurée.</strong></p>
+<p>Honnêteté : Arctic écrit que ses pads TP-3, très mous, « can be stacked particularly well » (FAIT, page TP-3). Un fabricant n'interdit donc pas d'empiler <strong>ses</strong> pads. Ce qui fait l'erreur, chez nous, c'est autre chose :</p>
+<ol>
+<li>L'épaisseur totale est <strong>devinée</strong>. Dans C03, quelqu'un a posé 1 mm + 1 mm = 2 mm sur la mémoire, l'étage d'alimentation et les <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>selfs</span> (FAIT, cas C03, source 1) : la carte est revenue <strong>visiblement vrillée</strong>.</li>
+<li>Deux pads font <strong>deux surfaces de contact</strong> au lieu d'une (AVIS : chaque contact ajoute un peu de résistance à la chaleur, et un peu d'air peut rester entre eux).</li>
+<li>Des pads empilés sur une carte achetée sont un <strong>signe d'intervention maladroite</strong> (AVIS, cas C03) : prudence sur le prix, et sur ce qui a pu être abîmé d'autre.
+<strong>Pourquoi</strong> la règle tient quand même : si tu as mesuré et contrôlé l'empreinte, tu achètes l'épaisseur juste ; si tu n'as pas mesuré, empiler ne fait que cacher le problème.</li>
+</ol>
+<h2>5. LE CONTRÔLE D'EMPREINTE</h2>
+<p><strong>Contrôle d'empreinte</strong> : remonter la carte <strong>à blanc</strong> (sans rien rebrancher), serrer, puis la rouvrir <strong>pour regarder les marques</strong> laissées dans la <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span> et les pads. C'est la seule preuve que la base touche bien tout ce qu'elle doit toucher (G2-02 b19 à b22).</p>
+<p>Comment (FAIT, G2-02) :</p>
+<ol>
+<li>b20 : <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span> contre le tapis, câbles des ventilateurs <strong>écartés et non branchés</strong> ; on descend le circuit bien droit, trous en face, <strong>sans le faire glisser</strong>.</li>
+<li>b21 : vis de la puce en croix, un demi-tour chacune, <strong>jusqu'en butée sans forcer</strong>.</li>
+<li>b22 : on dévisse en croix, on soulève d'1 cm, on débranche un câble éventuellement branché, on soulève droit et on regarde.</li>
+</ol>
+<p>Lecture de l'empreinte (FAIT, G2-02 b22) :</p>
+<pre><code>   EMPREINTE BONNE              PADS TROP ÉPAIS              PAD TROP FIN
+   +-----------+                +-----------+                [M] pad sans marque
+   |###########|  pâte écrasée  |#####      |  pâte écrasée    -&gt; ne touche pas
+   |###########|  partout,      |####       |  d'un côté          la mémoire
+   |###########|  mince         |###        |  seulement
+   +-----------+                +-----------+
+   chaque pad marqué            la base ne descend pas       -&gt; pad plus épais
+                                -&gt; pads plus fins
+</code></pre>
+<p>Règle : <strong>même si l'empreinte est bonne, on renettoie et on remet de la pâte neuve</strong> (b22, piège).
+<strong>Pourquoi :</strong> rouvrir a cassé la couche ; la refermer telle quelle laisserait des bulles d'air là où la pâte s'est décollée.</p>
+<p>Pourquoi tout ce travail (AVIS) : sans contrôle d'empreinte, tu ne le sauras qu'au banc, en charge, par un point chaud trop haut ; il faudra alors tout rouvrir. Avec, tu le sais carte froide, sans risque.</p>
+<h2>6. DÉMONTER ET REMONTER DANS L'ORDRE</h2>
+<p>La séquence de G2-02 (carte de partenaire, RTX 3080 ou 3070, pas une Founders Edition), résumée. Les étapes complètes sont dans le guide ; ici, le <strong>pourquoi</strong> de chacune.</p>
+<h3>AVANT DE TOUCHER UNE VIS</h3>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Geste</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>b00</td>
+<td>Vérifier que ce n'est pas une Founders Edition</td>
+<td>Elles ne s'ouvrent pas avec ce guide (section 8)</td>
+</tr>
+<tr>
+<td>b01</td>
+<td>Si la carte marche : 10 min de charge au banc, noter puce, point chaud, mémoire</td>
+<td>Sans mesure avant, impossible de prouver que la réparation a servi (P44)</td>
+</tr>
+<tr>
+<td>b02</td>
+<td>Bracelet, carte froide et débranchée sur le tapis ; photos des deux faces, de la tranche, de l'étiquette</td>
+<td>ESD (section 7) ; P41 (<span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> brûlant après une charge) ; les photos sont ta mémoire et ta preuve</td>
+</tr>
+<tr>
+<td>b03</td>
+<td>Contour de la carte sur une feuille : le <strong>plan des vis</strong></td>
+<td>P20 (ci-dessous)</td>
+</tr>
+<tr>
+<td>b04</td>
+<td>Trouver <strong>toutes</strong> les vis du dos ; appuyer du doigt sur chaque autocollant ; noter le total</td>
+<td>P21 : une vis cachée fait croire que le radiateur est collé</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le plan des vis (P20)</strong> : un dessin de la carte où chaque vis est piquée (ou scotchée) <strong>à la place exacte d'où elle sort</strong>. <strong>Pourquoi :</strong> sur une même carte, les vis n'ont pas toutes la même longueur ; « des vis de longueurs différentes remises au mauvais endroit percent le circuit ou ne serrent rien » (FAIT, b03). Une vis trop longue dans un trou peu profond peut toucher une piste interne du circuit (AVIS). À la fin, le plan doit être <strong>vide</strong> : une vis en trop, on ne la jette pas, on cherche son trou (b27).</p>
+<p><strong>Les vis cachées (P21)</strong> : sous un autocollant, sous une étiquette, sous un cache. <strong>Pourquoi</strong> on les cherche avant de tirer : « Une vis cachée sous un autocollant fait croire que le radiateur est collé : on force, on casse » (FAIT, b04). Un autocollant de garantie sur une vis se <strong>note sur la fiche avant</strong> d'être percé (b04). AVIS : c'est une information pour l'acheteur, et parfois pour savoir si la carte a déjà été ouverte.</p>
+<p><strong>L'embout (P22)</strong> : celui qui <strong>remplit bien la tête</strong>, on appuie fort et on tourne lentement (b05). <strong>Pourquoi :</strong> un embout trop petit arrondit la tête ; une vis foirée sous le radiateur bloque toute la carte. Les embouts exacts (cruciforme PH0, PH1, étoile de petite taille) : « taille À VÉRIFIER SUR LA CARTE » (FAIT, G2-02, outils).</p>
+<h3>OUVRIR</h3>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Geste</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>b05</td>
+<td>Dévisser <span class='mot' role='button' tabindex='0' data-p='plaque_arriere' title='Voir : plaque arrière'>plaque arrière</span> et <span class='mot' role='button' tabindex='0' data-p='equerre' title='Voir : équerre'>équerre</span>, carte <strong><span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span> contre le tapis</strong> ; chaque vis sur le plan</td>
+<td>Le circuit reste posé sur le radiateur pendant qu'on travaille au dos</td>
+</tr>
+<tr>
+<td>b06</td>
+<td>Vis de la puce : <strong>un demi-tour chacune, en croix</strong>, jusqu'à ce qu'elles soient libres</td>
+<td>Le radiateur se relâche à plat, sans pivoter sur un coin (P29)</td>
+</tr>
+<tr>
+<td>b06</td>
+<td><strong>Ne retourne pas la carte</strong></td>
+<td>« plus rien ne tient le radiateur, son poids tirerait sur les câbles des ventilateurs » (FAIT, danger de b06)</td>
+</tr>
+<tr>
+<td>b07</td>
+<td>Tenir le <strong>CIRCUIT</strong> par ses bords, le soulever d'<strong>1 cm seulement</strong>, côté équerre ; le radiateur reste posé</td>
+<td>Tu vois les câbles avant qu'ils ne tirent : « c'est la casse la plus courante » (P23)</td>
+</tr>
+<tr>
+<td>b08</td>
+<td>Débrancher chaque câble de ventilateur et de LED <strong>par le connecteur</strong>, aux brucelles ; nappe plate : <strong>loquet d'abord</strong></td>
+<td>« Tirer sur les fils arrache le connecteur soudé ; une nappe tirée sans ouvrir le loquet se déchire » (FAIT, b08)</td>
+</tr>
+<tr>
+<td>b09</td>
+<td>Le circuit ne vient pas : vérifier le plan (aucune vis oubliée), puis <strong>sèche-cheveux 2 à 3 minutes</strong> sur le radiateur et <strong>rotation très légère</strong>, sans lever</td>
+<td>Les pads collent ; la chaleur douce les ramollit ; tourner décolle sans arracher (P21)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>On soulève le circuit, le radiateur reste posé</strong> (FAIT, un document de travail de l’atelier, correction B5 du contre-examen : « On ne retourne plus la carte. On soulève le CIRCUIT, le radiateur reste posé »).
+<strong>Pourquoi :</strong> le radiateur est la partie lourde. Si tu retournes la carte vis retirées, il tombe et tire de tout son poids sur les câbles des ventilateurs, qui sont encore branchés sur le circuit. Si c'est le circuit (léger) que tu soulèves, ta main contrôle le mouvement et tu vois les câbles.</p>
+<p>Les « 2 à 3 minutes » de sèche-cheveux viennent de G2-02 (b09), sans autre source : À VÉRIFIER sur la première carte. La distance « à 10 cm » vient seulement de la description de la photo prévue pour b09.</p>
+<blockquote>
+<p><strong>[!] ATTENTION - CHALEUR POUR DÉCOLLER UN RADIATEUR : SÈCHE-CHEVEUX SEULEMENT, JAMAIS PRÈS DE L'ALCOOL.</strong>
+Sèche-cheveux (air chaud doux), pas de station à air chaud : « elle chauffe un point à plusieurs centaines de degrés » (FAIT, danger de b09). Flacon d'alcool <strong>fermé et éloigné</strong> avant d'allumer le sèche-cheveux (G0-04 r08). Le radiateur chauffé brûle : tiens le circuit par ses bords.
+<strong>Pourquoi :</strong> une station à air chaud peut dessouder ou souffler les petits composants voisins (M11) et allumer seule des vapeurs d'alcool (auto-inflammation vers 399 °C, M01). Le sèche-cheveux chauffe assez pour ramollir un pad, pas assez pour dessouder (AVIS ; sa température exacte : NON DOCUMENTÉ, elle dépend de l'appareil).</p>
+<p><strong>[!] ATTENTION - AILETTES COUPANTES.</strong>
+Tiens le radiateur par sa base ou son carénage, jamais à pleine main par les ailettes ; ne fais jamais glisser ta main le long des ailettes.
+<strong>Pourquoi :</strong> ce sont des lames d'aluminium très fines (AVIS ; le PROGRAMME, section 6, note aussi « arêtes du radiateur coupantes »). Une coupure saigne sur la carte et te fait lâcher la pièce.</p>
+</blockquote>
+<h3>LES TROIS ERREURS QUI ARRACHENT UN COMPOSANT</h3>
+<p>Retiens-les par cœur (AVIS de l'équipe, d'après P21, P23, P25 et G2-02) :</p>
+<ol>
+<li><strong>Forcer un radiateur qui tient</strong> (vis oubliée ou pads collés), ou glisser un levier métallique entre le circuit et le radiateur (danger de b07). <strong>Pourquoi :</strong> la force passe par les pièces qui touchent la base (mémoires, <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>selfs</span>, <span class='mot' role='button' tabindex='0' data-p='mosfet' title='Voir : MOSFET'>MOSFET</span>) et les arrache du circuit.</li>
+<li><strong>Séparer d'un coup, ou tirer sur les fils</strong> : le <span class='mot' role='button' tabindex='0' data-p='connecteur_ventilateur' title='Voir : connecteur de ventilateur'>connecteur du ventilateur</span>, soudé au circuit, part avec ses <span class='mot' role='button' tabindex='0' data-p='pastille' title='Voir : pastille'>pastilles</span> ; une nappe se déchire (P23). <strong>Pourquoi :</strong> le câble est plus solide que la soudure du connecteur.</li>
+<li><strong>Gratter ou frotter autour de la puce</strong> pour enlever la <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span> (P25). <strong>Pourquoi :</strong> les minuscules condensateurs collés à la puce tiennent par deux points de soudure ; un coton qui accroche suffit à en arracher un. Réparation : niveau 5.</li>
+</ol>
+<p>Une quatrième erreur ne casse rien à l'ouverture mais au remontage : <strong>une vis remise au mauvais trou</strong> (P20) qui perce une piste.</p>
+<h3>REFERMER</h3>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Geste</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>b10 à b18</td>
+<td>Photos des pads, pâte ou métal liquide ?, pads gardés ou changés, nettoyage, <strong>10 min de séchage</strong>, pâte fine sur la puce seule</td>
+<td>Sections 3 et 4</td>
+</tr>
+<tr>
+<td>b19 à b22</td>
+<td><strong>Contrôle d'empreinte</strong> si pas encore fait sur cette carte avec ces pads</td>
+<td>Section 5</td>
+</tr>
+<tr>
+<td>b23</td>
+<td>Rebrancher <strong>chaque</strong> câble de ventilateur et de LED, circuit tenu à 1 cm au-dessus du radiateur ; nappes : loquet refermé</td>
+<td>« Un câble oublié = ventilateur immobile en charge ; c'est maintenant ou jamais sur beaucoup de cartes » (P30)</td>
+</tr>
+<tr>
+<td>b24</td>
+<td>Descendre le circuit <strong>bien droit</strong>, en guidant les câbles</td>
+<td>« Un câble pincé se coupe au serrage » (P30)</td>
+</tr>
+<tr>
+<td>b25</td>
+<td>Vis de la puce <strong>en croix, un demi-tour chacune, jusqu'en butée sans forcer</strong></td>
+<td>« Une à fond d'un coup penche le radiateur » (P29)</td>
+</tr>
+<tr>
+<td>b26</td>
+<td>Faire tourner chaque ventilateur <strong>du doigt</strong></td>
+<td>Une pale qui frotte ou un câble pris dans les pales se voit maintenant, pas en charge (P42)</td>
+</tr>
+<tr>
+<td>b27</td>
+<td>Plaque arrière et équerre, chaque vis <strong>depuis le plan</strong> ; plan vide à la fin</td>
+<td>P20</td>
+</tr>
+<tr>
+<td>b28</td>
+<td>Banc : <strong>2 minutes au repos</strong>, puis 30 secondes de charge en regardant</td>
+<td>Un ventilateur immobile ou une température qui monte en flèche se rattrape en secondes (A06)</td>
+</tr>
+<tr>
+<td>b29</td>
+<td>15 à 30 min de charge, <strong>en restant dans la pièce</strong> (G0-04 r07), comparaison avec b01</td>
+<td>Preuve avant / après (P44)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le serrage en croix, un demi-tour à la fois (P29)</strong> :</p>
+<pre><code>     1 . . . . 3          ordre : 1, 2, 3, 4, puis on recommence 1, 2, 3, 4
+     .  PUCE   .          un demi-tour à chaque passage
+     4 . . . . 2          jusqu'en butée, sans forcer
+</code></pre>
+<p><strong>Pourquoi</strong> en croix : si tu serres une vis à fond d'un coup, ce coin descend seul, le radiateur penche ; l'autre côté de la puce ne touche plus (FAIT, b21, P29). En croix et par petits pas, la base descend <strong>à plat</strong>, comme un couvercle qu'on pose bien droit.
+Sur la carte d'école, les 4 vis de la puce sont <strong>à ressort</strong>, sans plaque en croix (« pas de plaque en X : serrage direct », FAIT, <code>etiquettes.json</code>). AVIS : le ressort limite la force d'appui une fois la vis en butée ; c'est pour ça que « en butée sans forcer » suffit.
+<strong>Couple de serrage</strong> (force exacte en N.m) : <strong>NON DOCUMENTÉ</strong> dans toutes nos sources, y compris les deux guides iFixit lus. Ne retiens aucun chiffre trouvé sur un forum : la règle est « en butée, sans forcer ».</p>
+<h2>7. L'ÉLECTRICITÉ STATIQUE (ESD) PENDANT LE DÉMONTAGE</h2>
+<p>Rappel de M01 (section 2) : une décharge que tu ne sens pas peut abîmer une puce, et l'abîmer <strong>sans qu'elle meure tout de suite</strong> (défaut latent).</p>
+<p>Ce qui change pendant un démontage (AVIS, d'après G0-01, G2-02 b02 et M01) :</p>
+<ul>
+<li><strong>Bracelet au poignet avant de toucher la carte, carte sur le tapis</strong> (b02 : « Bracelet au poignet, carte posée sur le tapis »). <strong>Pourquoi :</strong> une fois le <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> retiré, le circuit est nu ; tes doigts sont à quelques millimètres des puces.</li>
+<li><strong>Le circuit séparé se pose composants vers le haut, sur le tapis</strong> (b08). <strong>Pourquoi :</strong> posé à l'envers, il repose sur ses composants ; posé sur un tissu ou un plastique, il n'est plus relié à la terre (G0-01 g08).</li>
+<li><strong>Tiens le circuit par ses bords</strong>, pas par les puces ni les contacts du <span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>peigne</span>. <strong>Pourquoi :</strong> les bords n'ont pas de composants ; les doigts laissent aussi du gras et du sel sur les contacts (M01, section 7).</li>
+<li><strong>Outils en plastique</strong> pour les pads et les connecteurs (brucelles et spatule plastique : G2-02 ; un document de travail de l’atelier). <strong>Pourquoi :</strong> une pince métallique peut rayer, faire levier trop fort, ou toucher deux pattes à la fois.</li>
+<li><strong>Ni pull en laine, ni sachet plastique sur la table</strong> (G0-01 g02, P36). <strong>Pourquoi :</strong> ils se chargent en frottant.</li>
+</ul>
+<blockquote>
+<p><strong>[!] ATTENTION - ESD.</strong> Bracelet relié au tapis, tapis relié à la terre par sa fiche (G0-01 g04), avant d'ouvrir. Le bracelet protège <strong>la carte</strong>, pas toi (M01).
+<strong>Pourquoi :</strong> carte ouverte, les puces sont à nu ; une décharge peut les affaiblir sans signe visible, et la panne arrive plus tard, chez l'acheteur.</p>
+</blockquote>
+<h2>8. LES FOUNDERS EDITION : INTERDITES TANT QUE G2-05 N'EST PAS ÉCRIT</h2>
+<p><strong>Founders Edition</strong> (FE) : la carte vendue par NVIDIA elle-même, sans marque de partenaire (G2-02 b00).</p>
+<p>Règle (FAIT, G2-02 b00 et b98 ; PARCOURS G2-05) : <strong>une FE ne s'ouvre pas avec G2-02. Tant que G2-05 (RTX 30) et G2-06 (RTX 40 et 50) ne sont pas écrits, elle est mise de côté.</strong></p>
+<p><strong>Pourquoi</strong>, en quatre raisons :</p>
+<ol>
+<li><strong>Son démontage est différent</strong> et n'est décrit que par <strong>une seule source</strong> (S13, Custom PC, pour la 3080 FE) : caches magnétiques à enlever, pièce centrale clipsée, 4 vis du cœur à embout étoile, deux nappes à loquet noir, « nombreuses vis de tailles et têtes différentes » (FAIT, SOURCES S13). Un ordre de démontage qui ne vient que d'une source n'est pas assez sûr pour un débutant (AVIS).</li>
+<li><strong>Les tailles d'embouts et la liste des vis</strong> ne sont pas données : « À relever sur la première carte » (FAIT, un document de travail de l’atelier, « ce qui n'a pas été trouvé »).</li>
+<li><strong>Les épaisseurs de pads</strong> ne sont connues que par extrait et pour un autre modèle : pads de 1,5 mm à l'avant et 1,3 mm à l'arrière <strong>mesurés sur la 3080 Ti, pas sur la 3080</strong>, « À VÉRIFIER SUR LA CARTE » (FAIT, S12, niveau B-) ; pour la 3070 FE, « aucune source fiable » (un document de travail de l’atelier). Un forum soupçonne des pads de 1,5 mm trop épais sur une 3070 Ti FE (S25, niveau C).</li>
+<li><strong>Certaines FE récentes ont des pièces introuvables</strong> : sur une RTX 5090 FE, le <span class='mot' role='button' tabindex='0' data-p='peigne_pcie' title='Voir : peigne PCIe'>peigne PCIe</span> est sur une carte séparée, reliée par un connecteur souple ; des broches cassées au démontage ont rendu la carte <strong>irréparable</strong>, faute de pièce (FAIT, cas C06, sources 1 et 2).</li>
+</ol>
+<p>AVIS : une FE n'est pas « plus dure » par principe ; elle est <strong>non documentée chez nous</strong>. La règle tombera quand G2-05 sera écrit, sur une FE morte, avec photos.</p>
+<h2>9. POINT CHAUD ET TEMPÉRATURE DE LA PUCE</h2>
+<p>Un logiciel comme HWiNFO (M07) montre plusieurs températures pour une même puce :</p>
+<ul>
+<li><strong>Température de la puce</strong> (<em>GPU temperature</em>, <em>edge</em> chez AMD) : une valeur moyenne calculée par la carte à partir de ses capteurs (EXTRAIT DE RECHERCHE, Igor's Lab, page non visitée : « weighted average » chez AMD).</li>
+<li><strong>Point chaud</strong> (<em>hot spot</em> ; <em>junction</em> chez AMD) : <strong>la plus haute</strong> lecture des capteurs de la puce ; son emplacement change selon le travail (EXTRAIT DE RECHERCHE, PC Gamer, « hottest point on the die », page non visitée).</li>
+</ul>
+<p>Pourquoi le point chaud t'intéresse : une <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span> mal étalée ou un <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> qui penche laisse <strong>un coin</strong> de la puce mal refroidi. La moyenne bouge peu ; le point chaud, lui, monte. <strong>C'est l'écart entre les deux qui parle, pas le point chaud seul</strong> (AVIS, d'après G2-02 b29 et BANC_TEST).</p>
+<p>Les repères de nos fichiers, côte à côte :</p>
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Repère</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BANC_TEST.html</code></td>
+<td>« point chaud plus de 20 à 25 °C au-dessus de la puce → pâte » ; « mémoire GDDR6X au-delà de 100 à 105 °C → pads »</td>
+<td>Repère interne ; le même fichier écrit : « Les seuils de température sont des repères à ajuster modèle par modèle, avec une carte saine de référence »</td>
+</tr>
+<tr>
+<td>G2-02, b29</td>
+<td>NVIDIA : point chaud à <strong>moins de 20 °C</strong> au-dessus de la puce ; mémoire pas plus chaude qu'à b01</td>
+<td><code>statut = "repere"</code>, source S01 (= BANC_TEST)</td>
+</tr>
+<tr>
+<td>un document de travail de l’atelier</td>
+<td>« Le repère "20 °C entre point chaud et puce" est un repère d'atelier (S01), <strong>pas une donnée publiée</strong> »</td>
+<td>FAIT</td>
+</tr>
+<tr>
+<td>S16 (Igor's Lab, cité par le pilote)</td>
+<td>Sur <strong>un</strong> cas étudié : écart revenu de 30 à 14-15 °C après une bonne remise en pâte</td>
+<td>Un seul cas</td>
+</tr>
+<tr>
+<td><code>CARTE_PANNES_GPU.html</code></td>
+<td>Pâte sèche : « Point chaud au-delà de 100 °C, écart de plus de 20 °C avec la température de la puce »</td>
+<td>Fiche de panne, dépôt</td>
+</tr>
+<tr>
+<td>S30 (niveau C)</td>
+<td>AMD RX 6000 : écart de 20 à 30 °C « couramment rapporté »</td>
+<td>Forums ; G2-02 dit « AMD : comparer à une carte saine »</td>
+</tr>
+</tbody>
+</table>
+<p>[!] Écart entre nos propres fichiers, signalé : BANC_TEST dit « 20 à 25 °C », G2-02 dit « moins de 20 °C ». AVIS : ce n'est pas grave, c'est même la preuve qu'il s'agit de <strong>repères d'atelier</strong>, pas de normes. Règle : <strong>on ne condamne pas une carte sur un écart seul ; on compare à la même carte avant ouverture (b01) et, dès qu'on en a une, à une carte saine du même modèle.</strong>
+<strong>Pourquoi :</strong> l'écart normal dépend de la marque (AMD plus grand que NVIDIA, S30), du modèle, de la charge et de la pièce (M01 section 7 : plus chaud en été).</p>
+<p>Deux limites à connaître :</p>
+<ul>
+<li><strong>RTX 50</strong> : NVIDIA a bloqué la lecture du point chaud par les logiciels habituels au lancement de la série en 2025 ; des versions récentes de HWMonitor et une version d'essai de HWiNFO le liraient de nouveau (EXTRAITS DE RECHERCHE, Tom's Hardware, PC Gamer, Wccftech, juillet 2026 ; pages non visitées). À VÉRIFIER sur le banc en mai. Sans point chaud, le repère « écart » ne sert à rien : il reste la comparaison avant / après sur la température de la puce.</li>
+<li><strong>AMD</strong> : AMD a déclaré que 110 °C au point chaud était « dans les spécifications » pour ses RX 5700 (EXTRAIT DE RECHERCHE, Tom's Hardware et PC Gamer, 2019, pages non visitées). AVIS : un chiffre qui fait peur chez une marque peut être normal ; c'est encore la carte saine qui tranche.</li>
+</ul>
+<h2>10. LES VENTILATEURS</h2>
+<p>Quatre pannes, quatre signes (FAIT pour les trois premières : <code>CARTE_PANNES_GPU.html</code>, « <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>Ventilateur</span> bruyant, bloqué ou cassé », cartes concernées « Toutes, après 3 à 5 ans ou après du minage » ; diagnostic « Écoute, rotation à la main, test du connecteur ») :</p>
+<table>
+<thead>
+<tr>
+<th>Panne</th>
+<th>Ce que tu vois ou entends</th>
+<th>Ce qu'on fait (PARCOURS)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Roulement usé</strong></td>
+<td>Bruit de roulement, grattement, ronflement qui change avec la vitesse</td>
+<td>A07 ; changement du ventilateur (G2-04)</td>
+</tr>
+<tr>
+<td><strong>Pale qui frotte ou pale cassée</strong></td>
+<td>Tic-tic régulier ; ventilateur qui accroche à la main</td>
+<td>P42 : faire tourner à la main avant de refermer ; pale cassée : changement (G2-04)</td>
+</tr>
+<tr>
+<td><strong>Connecteur arraché ou câble coupé</strong></td>
+<td>Un ventilateur immobile en charge, les autres tournent</td>
+<td>P23 ; réparation du connecteur : G4-01 (soudure, M10)</td>
+</tr>
+<tr>
+<td><strong>Rien de cassé : mode 0 dB</strong></td>
+<td>Ventilateurs <strong>à l'arrêt au repos</strong></td>
+<td>P15 : <strong>normal</strong>, vérifier en charge avant de conclure</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le mode 0 dB</strong> (ventilateurs à l'arrêt au repos) : beaucoup de cartes arrêtent leurs ventilateurs quand la puce est froide, pour être silencieuses. Chez MSI (« Zero Frozr »), les ventilateurs s'arrêtent à faible charge et restent silencieux « below 60 degrees » (EXTRAIT DE RECHERCHE, pages de support MSI ; la page « VGA_Fan_No_Rotation » a refusé la lecture le 17/12/2026, erreur 403 : chiffre À VÉRIFIER sur la fiche du modèle). Le seuil varie selon la marque et le modèle (AVIS).
+Règle (P15, A02) : <strong>des ventilateurs immobiles au repos ne sont pas une panne tant que tu n'as pas lancé une charge.</strong>
+<strong>Pourquoi :</strong> sinon tu « répares » une carte saine, tu changes un ventilateur pour rien, et tu peux casser un connecteur en le démontant. A02 commence par cette question : « Mode 0 dB normal au repos ? Puis câble, connecteur, ventilateur, rail 12 V ».</p>
+<p>Mais l'inverse est un danger : <strong>puce qui chauffe en charge et ventilateur immobile = on arrête la charge tout de suite</strong> (G2-02 b28 : « Arrête la charge tout de suite : câble de ventilateur oublié ou <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> qui ne touche pas la puce »). <strong>Pourquoi :</strong> sans air, la chaleur reste dans les ailettes et la puce monte jusqu'à son seuil de protection (seuil par modèle : NON TROUVÉ, un document de travail de l’atelier point 2).</p>
+<p><strong>Le sifflement de <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>bobine</span></strong> (<em>coil whine</em>) : un sifflement aigu en charge, qui vient des <strong>selfs</strong> de l'étage d'alimentation (M04), pas des ventilateurs. A07 demande de distinguer « normal ou non » ; le critère n'est pas encore écrit (A07 : PAS ENCORE ÉCRIT).</p>
+<p><strong>Changer un ventilateur</strong> (G2-04, pas encore écrit : « Référence, connecteur, vis ou clips ») : on relève la <strong>référence</strong> imprimée sous l'autocollant du moteur, le <strong>connecteur</strong> (nombre de fils, forme) et la fixation. Prix demandés : « 8 à 25 € la paire (import) » (FAIT, <code>CARTE_PANNES_GPU.html</code>, prix relevés par l'équipe, non revérifiés ici). Selon le modèle, on change un ventilateur ou tout le bloc (même source).</p>
+<p><strong>Un cas sourcé de ventilateur t'attend en S10</strong> : C21 (ajouté le 19/12/2026), cas de la semaine de M10. Ne le lis pas maintenant : fais d'abord son examen en S10 (l’examen du cas C21). AVIS : en attendant, retiens qu'un ventilateur usé se change selon G2-04 (même référence, carte débranchée) et qu'un connecteur abîmé se refait selon G4-01 (M10).</p>
+<p><strong>Nettoyer</strong> (G2-03, rédigé le 21/12/2026, statut pilote, jamais suivi ; ligne du PARCOURS : « Soufflette, bloquer le ventilateur, alcool, rien d'humide sur le circuit ») : on <strong>bloque</strong> le ventilateur du doigt avant de souffler dessus. <strong>Pourquoi</strong> (AVIS) : l'air comprimé le fait tourner bien plus vite que prévu et peut abîmer le roulement. HYPOTHÈSE, non sourcée : un moteur entraîné par l'air produit aussi une petite tension qui revient vers la carte.</p>
+<hr />
+<h2>11. SANS LES MAINS CET HIVER, À L'ÉTABLI EN MAI</h2>
+<table>
+<thead>
+<tr>
+<th>Notion</th>
+<th>SANS LES MAINS (cet hiver)</th>
+<th>À L'ÉTABLI EN MAI (guide du PARCOURS)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordre de démontage, plan des vis</td>
+<td>Écrire l'ordre et dessiner le plan de la carte d'école (exercices 1 et 2)</td>
+<td>G2-01 « Démonter et remonter une carte (sans rien changer) » sur la carte morte (rédigé le 21/12/2026, statut pilote, jamais suivi : à relire avant, un document de travail de l’atelier « ordre proposé »)</td>
+</tr>
+<tr>
+<td><span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>Pâte</span>, pads, contrôle d'empreinte</td>
+<td>Lire G2-02 en entier (exercice 3) ; schémas trop / trop peu / juste et empreintes (exercices 5 et 6)</td>
+<td>G2-02 (RÉDIGÉ, PILOTE) sur une carte <strong>morte</strong>, puis sur une vraie</td>
+</tr>
+<tr>
+<td><span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>Ventilateurs</span></td>
+<td>Diagnostic sur papier (questions)</td>
+<td>G2-03 nettoyer (rédigé le 21/12/2026, statut pilote, jamais suivi), G2-04 changer un ventilateur (PAS ENCORE ÉCRIT) ; arbres A02, A07</td>
+</tr>
+<tr>
+<td>Surchauffe</td>
+<td>Lire des relevés (exercice 6)</td>
+<td>Arbre A06 ; mesure avant / après au banc (G2-02 b01, b29)</td>
+</tr>
+<tr>
+<td><span class='mot' role='button' tabindex='0' data-p='plaque_arriere' title='Voir : plaque arrière'>Plaque arrière</span>, pads du dos</td>
+<td>Comprendre (C03, RTX 3090)</td>
+<td>G2-07 (PAS ENCORE ÉCRIT)</td>
+</tr>
+<tr>
+<td>Remise en état de vente</td>
+<td>-</td>
+<td>G2-08 (PAS ENCORE ÉCRIT)</td>
+</tr>
+<tr>
+<td>Founders Edition</td>
+<td>Savoir dire pourquoi c'est interdit</td>
+<td>Rien avant G2-05 / G2-06</td>
+</tr>
+<tr>
+<td>Pièges</td>
+<td>Réciter P20 à P30 et P42 avec leur parade (section 12)</td>
+<td>Les vivre, et noter chaque erreur dans <code>dia_lecons</code> (P45)</td>
+</tr>
+</tbody>
+</table>
+<p>Ligne du carnet <code>dia_exercices</code> en mai : compétence <code>autre</code>, source « G2-01 » ou « G2-02 » (FAIT, la page « Sans les mains / à l’établi »).</p>
+<h2>12. MOTS DU MODULE (POUR TON CARNET)</h2>
+<p>puissance dissipée - <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte thermique</span> - <span class='mot' role='button' tabindex='0' data-p='pads' title='Voir : pad thermique'>pad thermique</span> - jour (écart) - compression - base - <span class='mot' role='button' tabindex='0' data-p='caloducs' title='Voir : caloduc'>caloduc</span> - <span class='mot' role='button' tabindex='0' data-p='chambre_a_vapeur' title='Voir : chambre à vapeur'>chambre à vapeur</span> - <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>ailettes</span> - plaque de l'alimentation - <span class='mot' role='button' tabindex='0' data-p='plaque_arriere' title='Voir : plaque arrière'>plaque arrière</span> - métal liquide - pad à changement de phase - non conducteur - plan des vis - vis à ressort - vis cachée - embout - serrage en croix - en butée - nappe - loquet - <span class='mot' role='button' tabindex='0' data-p='connecteur_ventilateur' title='Voir : connecteur de ventilateur'>connecteur de ventilateur</span> - contrôle d'empreinte - remontage à blanc - point chaud (hot spot, junction) - température de la puce (edge) - écart point chaud - puce - repère d'atelier - mode 0 dB - roulement - sifflement de <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>bobine</span> - Founders Edition.</p>
+<p>Pièges du PARCOURS à réciter avec leur parade : P15, P20, P21, P22, P23, P24, P25, P26, P27, P28, P29, P30, P40, P41, P42, P44.</p>
+<h2>13. EXERCICES (SANS OUTIL)</h2>
+<h3>EXERCICE 1 - L'ORDRE DE DÉMONTAGE ET DE REMONTAGE DE LA CARTE D'ÉCOLE (30 MIN)</h3>
+<p>Ce que tu sais de la carte d'école (FAIT, <code>etiquettes.json</code>, reconstitution d'après le démontage d'Igor's Lab) : 2 <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span> de 95 mm sur un carénage ; <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> à ailettes avec 2 <span class='mot' role='button' tabindex='0' data-p='caloducs' title='Voir : caloduc'>caloducs</span> et une base en aluminium qui touche la puce et les 4 mémoires ; une plaque d'aluminium sur l'étage d'alimentation ; pads roses sur mémoires et alimentation ; <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span> sur la puce ; <strong>4 vis à ressort</strong> autour de la puce, sans plaque en croix ; <span class='mot' role='button' tabindex='0' data-p='plaque_arriere' title='Voir : plaque arrière'>plaque arrière</span> en plastique ; <span class='mot' role='button' tabindex='0' data-p='equerre' title='Voir : équerre'>équerre</span> en inox. Ce que tu ne sais pas : le nombre et la place des autres vis, le nombre de câbles de ventilateur, la présence d'une LED (NON DOCUMENTÉ : on le verra sur la carte).</p>
+<p>Écris, une ligne par geste : a) l'ordre de démontage, de la carte froide sur le tapis jusqu'au circuit nu ; b) l'ordre de remontage. Pour chaque ligne, une raison.</p>
+<p>Corrigé (AVIS, d'après G2-02 ; une carte réelle peut demander des gestes en plus) :
+a) Démontage</p>
+<ol>
+<li>Carte froide, débranchée, sur le tapis, bracelet mis ; photos (b02). Raison : ESD, brûlure, mémoire de la carte.</li>
+<li>Contour sur la feuille, côté dos : le plan des vis (b03). Raison : P20.</li>
+<li>Chercher toutes les vis du dos, autocollants compris ; noter le total (b04). Raison : P21.</li>
+<li>Ventilateurs contre le tapis : vis de la plaque arrière (s'il y en a en plus des 4 vis à ressort : à voir) et de l'équerre, chacune sur le plan (b05).</li>
+<li>Les 4 vis à ressort, en croix, un demi-tour à la fois ; sur le plan (b06). Raison : P29. On ne retourne pas la carte.</li>
+<li>Soulever le circuit d'1 cm, côté équerre (b07). Raison : voir les câbles (P23).</li>
+<li>Débrancher le ou les câbles de ventilateur (et de LED s'il y en a), par le connecteur (b08).</li>
+<li>
+<p>Poser le circuit à côté, composants vers le haut ; photos des pads sur le circuit ET sur la base (b10). Raison : ESD ; P28.
+b) Remontage (après pâte et pads : b11 à b18)</p>
+</li>
+<li>
+<p>Contrôle d'empreinte à blanc si pas encore fait (b19 à b22), puis pâte neuve.</p>
+</li>
+<li>Circuit tenu à 1 cm : rebrancher chaque câble (b23). Raison : P30.</li>
+<li>Poser droit, câbles guidés (b24).</li>
+<li>4 vis à ressort en croix, un demi-tour, en butée sans forcer (b25).</li>
+<li>Ventilateurs tournés au doigt (b26). Raison : P42.</li>
+<li>Plaque arrière et équerre depuis le plan ; plan vide (b27).</li>
+<li>Banc : 2 min au repos, puis charge courte en regardant (b28).
+Si tu as mis « débrancher les câbles » APRÈS « séparer le circuit » : c'est l'erreur qui arrache un connecteur. Si tu as mis « retourner la carte » : relis la section 6.</li>
+</ol>
+<h3>EXERCICE 2 - LE PLAN DES VIS (20 MIN)</h3>
+<p>Sur une feuille A4, dessine le contour de la carte d'école côté dos (circuit de 14,8 cm, radiateur qui le dépasse d'environ 10 cm : FAIT, <code>etiquettes.json</code>, « le radiateur le dépasse de 10 cm »). Fais une case numérotée par vis attendue. Exemple de forme :</p>
+<pre><code>   +------------------------------------------------------------+
+   | ÉQUERRE |   (circuit, 14,8 cm)       |  (radiateur seul)     |
+   |  [E1]   |      [P1]      [P3]        |                       |
+   |  [E2]   |          PUCE              |                       |
+   |         |      [P4]      [P2]        |                       |
+   |         |  [A?] [A?]  plaque arrière |                       |
+   +------------------------------------------------------------+
+   P1 à P4 : vis à ressort de la puce (numérotées dans l'ordre en croix)
+   E : vis de l'équerre    A : autres vis (nombre inconnu : à compléter en mai)
+   Case &quot;TOTAL : ___ vis&quot;   Case &quot;autocollant de garantie : oui / non, sur quelle vis&quot;
+</code></pre>
+<p>Corrigé (AVIS) : ton plan est bon si (1) les 4 vis de la puce sont numérotées dans l'ordre de serrage en croix ; (2) il y a des cases « inconnues » pour ce que tu ne sais pas encore, au lieu de vis inventées ; (3) il y a une case « total » et une case « autocollant » ; (4) tu as prévu une case par vis, pas un pot commun. <strong>Pourquoi</strong> pas un pot commun : c'est exactement ce qui fait remettre une vis longue dans un trou court (P20).</p>
+<h3>EXERCICE 3 - LIRE G2-02 EN ENTIER (40 MIN)</h3>
+<p>Ouvre <code>G2-02_pate_et_pads.html (dans l’application Atelier, hors appli)</code> sur ton téléphone (lecture seule). Pour chacune des 30 étapes (b01 à b30), écris : « protège la carte ? oui / non ; de quoi ? ». Puis réponds : a) quelles étapes servent seulement à PROUVER ? b) quelle étape est la seule où le guide t'autorise à chauffer ? c) quelles étapes touchent l'alcool, et qu'est-ce qui les sépare de la chaleur ?</p>
+<p>Corrigé (extrait ; AVIS pour le classement) :</p>
+<table>
+<thead>
+<tr>
+<th>Étapes</th>
+<th>Protège de quoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>b00, b98</td>
+<td>D'un démontage non documenté (FE)</td>
+</tr>
+<tr>
+<td>b02</td>
+<td>De l'ESD (bracelet, tapis)</td>
+</tr>
+<tr>
+<td>b03, b04, b27</td>
+<td>De la vis au mauvais trou (P20) et du radiateur forcé (P21)</td>
+</tr>
+<tr>
+<td>b05</td>
+<td>De la tête de vis foirée (P22)</td>
+</tr>
+<tr>
+<td>b06, b21, b25</td>
+<td>Du radiateur qui penche (P29) ; b06 aussi du poids qui tire sur les câbles</td>
+</tr>
+<tr>
+<td>b07, b08, b20, b23, b24</td>
+<td>Du connecteur arraché, de la nappe déchirée, du câble pincé (P23, P30)</td>
+</tr>
+<tr>
+<td>b09</td>
+<td>Du circuit forcé (P21) ; danger : pas d'air chaud</td>
+</tr>
+<tr>
+<td>b11</td>
+<td>Du métal liquide nettoyé à l'alcool (P24)</td>
+</tr>
+<tr>
+<td>b12, b13, b22</td>
+<td>De la mauvaise épaisseur de pad (P26)</td>
+</tr>
+<tr>
+<td>b14, b15</td>
+<td>De la surépaisseur et du film oublié (P27)</td>
+</tr>
+<tr>
+<td>b16, b18</td>
+<td>Des petits composants arrachés et de la pâte qui déborde (P25)</td>
+</tr>
+<tr>
+<td>b17</td>
+<td>De l'alcool sous tension (P40)</td>
+</tr>
+<tr>
+<td>b26</td>
+<td>Du ventilateur qui frotte (P42)</td>
+</tr>
+<tr>
+<td>b28</td>
+<td>De la carte qui chauffe sans ventilateur (A06, G0-04 r05)</td>
+</tr>
+</tbody>
+</table>
+<p>a) Prouver : b01, b10, b29, b30 (mesures avant / après, photos, fiche) : P44.
+b) b09 seulement, au sèche-cheveux.
+c) b14 et b16 (alcool), b17 (séchage). Le sèche-cheveux (b09) vient avant ; le banc (b28) vient après au moins 10 minutes de séchage. Le guide sépare chaleur et alcool <strong>dans le temps</strong>.</p>
+<h3>EXERCICE 4 - OBSERVER UNE VIDÉO DE DÉMONTAGE AVEC UNE GRILLE (40 MIN)</h3>
+<p>Choisis une vidéo de démontage d'une carte <strong>de partenaire</strong> (pas une Founders Edition). Piste trouvée par recherche : « How to Replace GPU Thermal Pads and Thermal Paste (Zotac RTX 3080 AMP HOLO / Trinity) », https://www.youtube.com/watch?v=ZIcSyK6Br4k , EN ANGLAIS, VIDÉO NON VISIONNÉE PAR L'ÉQUIPE. Active les sous-titres traduits en français. Mets en pause à chaque vis.</p>
+<p>Recopie la grille et remplis-la :</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Ta réponse</th>
+<th>Pourquoi c'est important</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Combien de vis en tout ? Combien de tailles ou de têtes différentes ?</td>
+<td></td>
+<td>P20 : plan des vis</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lesquelles sont cachées (autocollant, cache, étiquette) ?</td>
+<td></td>
+<td>P21</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Les vis de la puce sont-elles dévissées en croix ? À ressort ?</td>
+<td></td>
+<td>P29</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Retourne-t-il la carte, ou soulève-t-il le circuit ?</td>
+<td></td>
+<td>un document de travail de l’atelier B5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Combien de câbles entre radiateur et circuit (ventilateurs, LED) ? Où sont les connecteurs ?</td>
+<td></td>
+<td>P23</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Les débranche-t-il avant de séparer ? En tirant sur le connecteur ou sur les fils ?</td>
+<td></td>
+<td>P23</td>
+</tr>
+<tr>
+<td>7</td>
+<td>De quel côté les pads restent-ils collés (circuit ou radiateur) ? Sont-ils photographiés avant ?</td>
+<td></td>
+<td>P28</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Mesure-t-il l'épaisseur des pads ? Comment ? Quelles valeurs ?</td>
+<td></td>
+<td>P26</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Comment nettoie-t-il la pâte ? Frotte-t-il autour de la puce ?</td>
+<td></td>
+<td>P25</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Pâte : quelle quantité, étalée ou non ?</td>
+<td></td>
+<td>Section 3</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Fait-il un contrôle d'empreinte ?</td>
+<td></td>
+<td>Section 5</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Montre-t-il les températures avant ET après ?</td>
+<td></td>
+<td>P44</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Un geste que TU ne referais pas, et pourquoi</td>
+<td></td>
+<td>Esprit critique</td>
+</tr>
+</tbody>
+</table>
+<p>Corrigé : il n'y a pas une seule bonne grille. Elle est bonne si chaque case a une réponse <strong>vue</strong> ou « NON MONTRÉ DANS LA VIDÉO », et si la case 13 est remplie (AVIS : les vidéos sautent souvent le plan des vis, le contrôle d'empreinte et la mesure avant ; c'est normal, elles ne sont pas faites pour un débutant). Une valeur devinée n'est pas une réponse.</p>
+<h3>EXERCICE 5 - TROP, TROP PEU, JUSTE (15 MIN)</h3>
+<p>Sans regarder la section 3, dessine les trois puces vues de dessus (trop, trop peu, juste) avec leurs petits composants autour. Sous chacune, écris la conséquence et la parade.</p>
+<p>Corrigé : section 3. Trop : déborde sur les composants, nettoyage risqué (P25) : on nettoie la puce seule et on recommence plus fin. Trop peu : coin à nu, point chaud qui monte : on recommence en couvrant toute la puce. Juste : toute la puce couverte, fine, rien autour, et l'empreinte le confirme.</p>
+<h3>EXERCICE 6 - LIRE DES EMPREINTES ET DES RELEVÉS (25 MIN)</h3>
+<p>Valeurs inventées pour l'exercice. Carte NVIDIA de partenaire.</p>
+<p>a) Contrôle d'empreinte : pâte bien écrasée à gauche de la puce, presque intacte (épaisse, non écrasée) à droite. Les pads de la mémoire de droite sont profondément marqués. Diagnostic ?
+b) Contrôle d'empreinte : pâte écrasée partout ; un pad de mémoire sans aucune marque. Diagnostic ?
+c) Avant ouverture (b01) : puce 74 °C, point chaud 101 °C, mémoire 88 °C. Après (b29) : puce 70 °C, point chaud 84 °C, mémoire 90 °C. Écarts avant et après ? Verdict ?
+d) Une carte au banc : ventilateurs immobiles, puce à 38 °C, aucune charge. Panne ?</p>
+<p>Corrigé (AVIS) :
+a) Les pads de droite sont <strong>trop épais</strong> : ils empêchent la base de descendre de ce côté (b22). On les remplace par une épaisseur plus fine, on refait le contrôle, puis pâte neuve.
+b) Ce pad est <strong>trop fin</strong> : il ne touche pas sa <span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puce de mémoire</span> (b22). Épaisseur au-dessus, et contrôle.
+c) Écart avant : 101 - 74 = <strong>27 °C</strong> (au-dessus des deux repères, 20 et 20-25 °C) ; après : 84 - 70 = <strong>14 °C</strong> (sous les repères). La pâte est meilleure. Mais la mémoire est passée de 88 à <strong>90 °C</strong> : G2-02 b29 demande « mémoire pas plus chaude qu'à b01 ». On regarde les pads de mémoire (A06). AVIS : 2 °C peuvent venir de la pièce plus chaude ; note la température de la pièce, refais la mesure avant de rouvrir.
+d) Pas forcément : <strong>mode 0 dB</strong> (P15). On lance une charge et on regarde : si la puce chauffe et que les ventilateurs ne démarrent pas, on arrête la charge tout de suite (b28) et on suit A02.</p>
+<h2>14. CAS CLINIQUE DE LA SEMAINE : C03</h2>
+<p>Thème (PROGRAMME S9) : <strong>surchauffe du point chaud réglée par la <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span> et les pads</strong>. AVIS : aucun cas de la banque ne raconte une simple remise en pâte réussie ; C03 montre l'autre face, <strong>ce que coûte une remise en pads mal faite</strong>.</p>
+<p>Fais d'abord l'examen l’examen du cas C03 (étapes une par une, réponses cachées), SANS avoir lu le cas. Ensuite seulement, lis le récit du cas C03 (document de travail de l’atelier).
+<strong>Pourquoi</strong> dans cet ordre : dans l'autre sens, l'examen mesure ta mémoire, pas ton raisonnement.</p>
+<p>Ce que ce cas t'apprend pour M09 (AVIS, sauf mention) :</p>
+<ul>
+<li><strong>Des pads empilés au hasard peuvent tuer une carte sans la brûler.</strong> Un tiers avait empilé des pads de 1 mm pour faire 2 mm sur la mémoire, l'étage d'alimentation et les <span class='mot' role='button' tabindex='0' data-p='self' title='Voir : self'>selfs</span> ; la carte est revenue vrillée, sans image (FAIT, cas C03, source 1). Explication de l'équipe (dans le cas) : le <span class='mot' role='button' tabindex='0' data-p='radiateur' title='Voir : radiateur'>radiateur</span> poussé trop loin, puis serré par ses vis, tord le circuit ; une carte tordue tire sur les <span class='mot' role='button' tabindex='0' data-p='billes' title='Voir : billes de soudure'>billes de soudure</span> des grosses puces, et les billes cassent.</li>
+<li><strong>« Pas de court à froid » ne veut pas dire « carte saine ».</strong> Les mesures du 12 V, du 3,3 V et des trois prises étaient bonnes (FAIT, source 1) ; la panne était des soudures cassées sous la mémoire et sous le cœur, invisibles à l'ohmmètre.</li>
+<li><strong>La réparation était hors de ta portée</strong> : rebillage de deux <span class='mot' role='button' tabindex='0' data-p='puces_memoire' title='Voir : puce mémoire'>puces de mémoire</span> et refusion du cœur, niveau 5 (FAIT, source 1). Ton travail à toi, en 2027, est de <strong>ne jamais fabriquer cette panne</strong> : mesurer, ne pas empiler au hasard, contrôler l'empreinte.</li>
+<li><strong>À l'achat</strong> : une carte déjà ouverte, avec des pads d'épaisseurs mélangées ou empilés, se paie moins cher, ou ne s'achète pas (AVIS, cas C03).</li>
+</ul>
+<p>[!] Le cas cite deux outils internes de NVIDIA hors licence : NON RECOMMANDÉS par le projet (un document de travail de l’atelier, section 3.5 ; rappel du cas).</p>
+<blockquote>
+<p><strong>[!] DANGER - Rebillage et refusion = air chaud, plomb, fumées de flux, niveau 5 (M01, M11).</strong> Cet hiver, tu lis ; tu ne fais pas. Et quand viendra la soudure : <strong>aucune soudure sans aspiration des fumées, même un ou deux points, aucune exception</strong> (décision de l’atelier du 17/12/2026, M01 section 5).
+<strong>Pourquoi :</strong> la fumée de colophane peut rendre asthmatique pour toujours (M01) ; une règle avec une exception se grignote.</p>
+</blockquote>
+<p>Pour aller plus loin : C06 (RTX 5090 FE et carte ASUS après un waterblock) illustre la section 8 et la remarque « avant de chercher une panne électronique, vérifie le montage mécanique » (AVIS du cas C06).</p>
+<h2>15. À SAVOIR FAIRE À LA FIN (À VOIX HAUTE, SANS NOTES)</h2>
+<ul>
+<li>[ ] Dessiner le chemin de la chaleur, de la puce à l'air, et dire le rôle de chaque étage.</li>
+<li>[ ] Écrire l'ordre de démontage de la carte d'école et son plan des vis (exercices 1 et 2).</li>
+<li>[ ] Dire les trois erreurs qui arrachent un composant pendant un démontage, et pourquoi.</li>
+<li>[ ] Dire quand garder un pad et quand le changer, et pourquoi on n'empile pas au hasard.</li>
+<li>[ ] Expliquer le contrôle d'empreinte et lire une empreinte (trop épais, trop fin).</li>
+<li>[ ] Dire pourquoi le métal liquide est exclu, et pourquoi une Founders Edition reste fermée.</li>
+<li>[ ] Dire ce que veut dire l'écart point chaud - puce, et pourquoi 20 °C est un repère, pas une norme.</li>
+<li>[ ] Dire pourquoi des <span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span> immobiles au repos ne sont pas une panne, et quand ils le deviennent.</li>
+</ul>
+<p>Contrôle : les questions de M09 (le fichier de questions de l’école). PROGRAMME, section 2 : acquis à 4 bonnes réponses sur 5 et l'exercice juste (AVIS : seuil proposé, pas mesuré).</p>
+<h2>16. CE QUI ATTEND MAI (À L'ÉTABLI)</h2>
+<ul>
+<li><strong>G2-01</strong> « Démonter et remonter une carte (sans rien changer) » sur la carte morte : plan des vis, câbles, nappes. G2-01 rédigé le 21/12/2026, statut pilote, jamais suivi : il doit être relu et suivi avant tout essai de G2-02 (un document de travail de l’atelier, « ordre proposé »). <strong>Pourquoi :</strong> un premier démontage sans <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span> ni pads n'apprend qu'une chose à la fois, la mécanique.</li>
+<li><strong>G2-02</strong> sur une carte morte, en entier, contrôle d'empreinte compris ; puis sur une vraie carte de partenaire.</li>
+<li><strong>Photo à prendre</strong> (VISUEL PRÉVU, PROGRAMME S9) : l'empreinte de pâte sur la puce après contrôle. C'est une des photos qui manquent à tous les guides (un document de travail de l’atelier, « les photos »).</li>
+<li>Relever sur la première carte : embouts exacts, nombre de vis, épaisseurs des pads mesurées puis confirmées par l'empreinte. Tout chiffre de ce module marqué À VÉRIFIER s'y vérifie.</li>
+<li>Plus tard : G2-03, G2-04 (<span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span>), G2-07 (pads du dos, 3090), G2-08 (remise en état de vente) ; arbres A02, A06, A07.</li>
+</ul>
+<p>GUIDES ET ARBRES DU PARCOURS PRÉPARÉS : G2-01, G2-02, G2-03, G2-04, G2-07, G2-08 ; A02, A06, A07 ; P20 à P30, P42 (et P15, P40, P41, P44).</p>
+<h2>17. SOURCES</h2>
+<p>Pages web lues le 17/12/2026 par l'agent du module (une requête par page) :</p>
+<ul>
+<li>iFixit, « Thermal Pad Replacement », guide communautaire 223081 (= SOURCES S10), https://www.ifixit.com/Guide/Thermal+Pad+Replacement/223081 , EN ANGLAIS, page lue (dernière mise à jour indiquée : 10/07/2026 ; modèle de carte non précisé). Retenu : se mettre à la terre ; 4 vis à ressort ; deux câbles à débrancher ; <span class='mot' role='button' tabindex='0' data-p='pate' title='Voir : pâte thermique'>pâte</span> sur la puce seule ; vis engagées puis serrées « in a star pattern » ; cadre collé : « do not force it off », chauffer ou un peu d'alcool. Aucune épaisseur, aucune quantité, aucun couple.</li>
+<li>iFixit, « Gigabyte GeForce RTX 2070 Super Thermal Pads and Paste Replacement », guide communautaire 167996, https://www.ifixit.com/Guide/Gigabyte+GeForce+RTX+2070+Super+Thermal+Pads+and+Paste+Replacement/167996 , EN ANGLAIS, page lue (mise à jour indiquée : 12/12/2023). Épaisseurs données sans méthode, contestées en commentaire.</li>
+<li>Thermal Grizzly, page « Conductonaut », https://www.thermal-grizzly.com/en/Conductonaut/S-TG-C , EN ANGLAIS, page lue (conducteur, aluminium interdit, cuivre ou nickel, isoler, très petite quantité).</li>
+<li>Arctic, page « TP-3 », https://arctic.de/TP-3 , EN ANGLAIS, page lue (épaisseurs 0,5 / 1,0 / 1,5 mm, compression 0,5 vers 0,3 mm, isolant, empilable).</li>
+<li>Arctic, page « thermal paste », https://arctic.de/en/products/cooling/thermal-interface/thermal-paste , lue : page d'accueil sans la réponse de la FAQ ; rien retenu.</li>
+<li>MSI, « [Graphics Card] How to Troubleshoot GPU Fan Not Spinning », https://www.msi.com/support/technical_details/VGA_Fan_No_Rotation : <strong>REFUS (403)</strong>, site arrêté. Seuil de 60 °C connu par EXTRAIT DE RECHERCHE seulement.</li>
+<li>Noctua, « How to apply thermal paste », https://noctua.at/en/how-to-apply-thermal-paste : <strong>REFUS (429)</strong>, site arrêté.</li>
+</ul>
+<p>Extraits de recherche (pages non visitées) : Corsair, « How much thermal paste should I use? » (air mauvais conducteur, trop / pas assez) ; PC Gamer, « How do I apply thermal paste? » (bulles en étalant à la main) et « Fretting over high GPU temps? AMD says 110C is "expected and within spec" on Navi » (point chaud = point le plus chaud de la puce) ; Tom's Hardware, « AMD Explains Why 110-Degree Operating Temps Are "in Spec" for RX 5700 » ; Igor's Lab, « Also the NVIDIA GeForce RTX 3000 series has a hotspot temperature » (moyenne pondérée) ; Tom's Hardware, PC Gamer, Wccftech (2025-2026) sur le point chaud masqué des RTX 50 ; fiche technique Arctic MX-4 (non conductrice) ; pages de support MSI sur Zero Frozr (60 °C) ; Noctua, notices NT-H2.</p>
+<p>Vidéo : « How to Replace GPU Thermal Pads and Thermal Paste (Zotac RTX 3080 AMP HOLO / Trinity) », https://www.youtube.com/watch?v=ZIcSyK6Br4k , EN ANGLAIS, VIDÉO NON VISIONNÉE PAR L'ÉQUIPE.</p>
+<p>Fichiers du dépôt et de l'Atelier (lecture seule, lus le 17/12/2026) :</p>
+<ul>
+<li><code>le guide G2-02</code> (30 étapes et 2 fins, statut PILOTE), <code>G0-04_securite.toml</code> (r05, r07, r08), <code>G0-01_poste_antistatique.toml</code> (g02, g04, g08).</li>
+<li>un document de travail de l’atelier (G2-01 à G2-08, A02, A06, A07, P15, P20 à P30, P40 à P44), un document de travail de l’atelier.</li>
+<li><code>BANC_TEST.html (étude de l’atelier, hors appli)</code> (repères point chaud et GDDR6X), la carte des pannes de l’atelier (<span class='mot' role='button' tabindex='0' data-p='ventilateur' title='Voir : ventilateur'>ventilateurs</span>, pâte sèche, <span class='mot' role='button' tabindex='0' data-p='chambre_a_vapeur' title='Voir : chambre à vapeur'>chambre à vapeur</span>), un document de travail de l’atelier.</li>
+<li><code>etiquettes.json (fichier de travail, hors appli)</code> (faits de la carte d'école : ventilateurs, <span class='mot' role='button' tabindex='0' data-p='caloducs' title='Voir : caloduc'>caloducs</span>, base, plaques, pads, vis à ressort ; reconstitution d'après Igor's Lab, juin 2023) ; un document de travail de l’atelier (implantation fausse de la scène complète).</li>
+<li>Modules M01 (sections 2, 3, 5, 6, 7), M02 (section 9), M04 ; cas cliniques C03 (cas de la semaine) et C06.</li>
+</ul><div id='fenetre-piece' class='voile' hidden><div class='fen' role='dialog' aria-modal='true' aria-labelledby='fp-titre'><div id='fp-corps'></div><button id='fp-fermer' class='fermer'>FERMER</button></div></div><script>var PIECES={"puce_graphique": {"mot": "puce graphique", "anglais": "GPU / die", "definition": "Le cerveau de la carte : le gros carré au centre, qui fait tous les calculs de l'image.", "image": "PIECES/PIECE_puce_graphique.png", "ressemble": "Un carré de silicium posé au milieu d'un carré plus grand (son substrat), entouré d'une couronne de petits condensateurs (M02 section 6). Sur la carte d'école, la puce AD107 fait 159 mm² (M09 section 1), soit environ 1,3 cm de côté : à peu près un timbre-poste (AVIS).", "reconnaitre": "Au centre de la carte, entourée des puces mémoire. C'est elle qui reçoit la pâte thermique, radiateur démonté (M02 section 6, M09 section 3).", "sert": "Elle calcule l'image. Image de M08 : la puce est un cuisinier, la mémoire est son plan de travail. Elle vit sur le rail du cœur, environ 1 V (M04).", "meurt": "Elle meurt par un court-circuit dans le silicium. Cause citée : un MOSFET haut en court qui lui a envoyé 12 V au lieu d'environ 1 V ; la puce est alors « probablement morte » (source unique). À froid : 0 ohm entre le 12 V et la self du cœur. Hors de portée : la carte devient donneuse probable (M15 section 6).", "module": "M02 section 6, M09 sections 1 et 9, M15 section 6", "etroit": "ETROIT/PIECE_puce_graphique.png"}, "substrat": {"mot": "substrat", "anglais": "substrate / package", "definition": "La petite plaque sur laquelle la puce graphique est collée, et qui la relie au circuit par ses billes.", "image": "PIECES/PIECE_puce_graphique.png", "ressemble": "Un carré plus grand que la puce, tout autour d'elle (vert sur le modèle 3D). Sur le modèle 3D : environ 3 cm de côté, un peu plus grand qu'une pièce de 2 euros (AVIS), avec de petits composants posés dessus.", "reconnaitre": "Le cadre autour de la puce graphique. M15 le dessine dans la coupe sous le nom « support de la puce », entre le silicium et les billes.", "sert": "Il fait le lien entre la puce, minuscule, et le circuit imprimé : il porte la puce en haut et les billes de soudure en dessous (M15 section 7).", "meurt": "Les modules citent un « dégât visible sur la puce ou sur son support » parmi les signes d'une puce morte (M15 section 6). Il craint aussi l'air chaud soufflé en passant (M11, exercice 2, point g).", "module": "M15 sections 6 et 7, M11 section 15 (exercice 2)", "etroit": "ETROIT/PIECE_puce_graphique.png"}, "billes": {"mot": "billes de soudure", "anglais": "solder balls / BGA", "definition": "Une grille de petites boules de soudure sous la puce : ce sont ses pattes. On ne les voit pas.", "image": "SCHEMA_M15_puce_sur_billes.svg", "ressemble": "Une grille de petites boules d'étain, toutes pareilles, cachées sous la puce graphique et sous chaque puce mémoire. Invisible à la loupe, la puce posée (M15 section 7).", "reconnaitre": "Tu ne les vois jamais sur une carte montée : seulement sur le schéma en coupe de M15 ou sur une puce retirée. Leur contrôle se fait aux rayons X (M15 section 7).", "sert": "Elles relient électriquement chaque contact de la puce au circuit imprimé, à la place des pattes (boîtier BGA, M15 section 7).", "meurt": "Une bille fêlée touche à froid et lâche à chaud : artefacts ou écran noir qui apparaissent à chaud et changent quand on appuie sur la carte. Refusion temporaire, rebillage : hors programme en 2027 (M15 section 7).", "module": "M15 section 7, M08 section 10"}, "puces_memoire": {"mot": "puce mémoire", "anglais": "VRAM / GDDR6 memory chip", "definition": "Les puces carrées autour de la puce graphique : la mémoire de travail de la carte (la VRAM).", "image": "PIECES/PIECE_puces_memoire.png", "ressemble": "Des rectangles plats et sombres, tous identiques, avec un marquage gravé (H56G42AS6DX014 sur la carte d'école, M08). Sur le modèle 3D : environ 14 x 11 mm, à peu près un ongle de pouce (AVIS). Carte d'école : 4 puces GDDR6 de 2 Go (M02 section 7).", "reconnaitre": "Collées tout autour de la puce graphique, en couronne, avec des pistes courtes (M08 section 1). Zone violette de R1. Sur une grosse carte (RTX 3090), il y en a aussi au dos (M02 section 7).", "sert": "Ranger ce que la puce calcule : textures, image en cours. Chaque puce porte un morceau du bus : 4 puces de 32 bits = bus de 128 bits sur la carte d'école (M08 section 3).", "meurt": "Erreurs mémoire, artefacts dispersés (petits carrés, points). Souvent trop chaude (pads secs). Attention : « erreur sur F0 » ne veut pas dire « F0 est morte » (cas C14). La changer = niveau 5 (M08 sections 3, 4, 9 et 10).", "module": "M02 section 7, M08 sections 1, 3, 4, 9 et 10", "etroit": "ETROIT/PIECE_puces_memoire.png"}, "mosfet": {"mot": "MOSFET", "anglais": "MOSFET / power stage / DrMOS", "definition": "Un interrupteur électronique sans pièce qui bouge. Il hache le 12 V très vite pour en faire environ 1 V.", "image": "PIECES/PIECE_mosfet.png", "ressemble": "Un petit boîtier noir et plat. Ses contacts sont au ras du boîtier, sur le bord, et un grand pad est soudé dessous, invisible (M11 section 8). Sur le modèle 3D : 4 petits contacts visibles d'un seul côté ; environ 5 x 6 mm, la moitié d'un ongle (AVIS).", "reconnaitre": "Juste à côté des selfs, dans l'étage d'alimentation : deux par phase (un haut, un bas), ou un seul boîtier par phase si c'est un DrMOS (M04 sections 4 et 5). Point 3 de R2.", "sert": "Le MOSFET haut envoie le 12 V vers la self, le MOSFET bas laisse la self pousser son courant depuis la masse. Image de M04 : un robinet qu'on ouvre et ferme très vite.", "meurt": "En court : il reste un fil. Court franc sur le 12 V (cas C01, C11). Un MOSFET haut en court met le 12 V sur la puce : 0 ohm entre 12 V et self du cœur. Le changer = niveau 5 (M04 section 8, M11 section 8).", "module": "M02 section 5, M04 sections 4, 5 et 8, M11 section 8", "etroit": "ETROIT/PIECE_mosfet.png"}, "self": {"mot": "self", "anglais": "inductor / choke", "definition": "Le petit cube (gris ou noir selon la carte) de l'étage d'alimentation. Il lisse le courant haché par les MOSFET.", "image": "PIECES/PIECE_self.png", "ressemble": "Un petit cube (M02 section 5 le dit gris ; sur le modèle 3D, il est presque noir), avec un capot métallique (M06 section 6) et deux pattes soudées visibles sur les côtés (M04 section 6). Sur le modèle 3D : environ 8 x 10 mm, un ongle de petit doigt (AVIS).", "reconnaitre": "Les plus gros cubes de l'étage d'alimentation, serrés autour de la puce. Une self = une phase, en général : 5 selfs de phase sur la carte d'école, 4 pour le cœur et 1 pour la mémoire (M04 section 7). La photo d'Igor's Lab en montre 2 autres hors des phases (repères L911 près de la prise et « 1R0 » en bas à gauche) : un élève qui compte trouve 7 cubes. Points 3 et 4 de R1.", "sert": "Elle stocke l'énergie quand le MOSFET haut est fermé et la rend quand il est ouvert (M04 section 2). Image de M04 : le tuyau lourd qui garde son élan. C'est aussi le point de mesure le plus facile d'un rail (M04 section 6).", "meurt": "Comment une self meurt : NON DOCUMENTÉ dans les modules. Un sifflement aigu en charge (sifflement de bobine) vient des selfs ; quand il est anormal : critère pas encore écrit (M09 section 10).", "module": "M02 section 5, M04 sections 2, 6 et 7, M09 section 10", "etroit": "ETROIT/PIECE_self.png"}, "condensateur_polymere": {"mot": "condensateur polymère", "anglais": "polymer capacitor", "definition": "Un petit réservoir d'énergie de l'étage d'alimentation : en entrée, il garde du 12 V ; en sortie, de la basse tension.", "image": "PIECES/PIECE_condensateur_polymere.png", "ressemble": "Un petit cylindre métallique debout, avec un marquage sur le dessus. Carte d'école : « 270 16V » à l'entrée, « 820 3V » à la sortie (M02 section 5) ; le modèle 3D n'écrit pas ce marquage. Sur le modèle 3D : environ 5 mm de diamètre et 8 mm de haut (AVIS). Le mot « polymère » vient du modèle 3D, pas des modules.", "reconnaitre": "Près des selfs et des MOSFET. Lis le marquage : 16 V = côté entrée (12 V), 3 V = côté sortie, près de la puce (M02 section 12, réponse a ; M04 section 6).", "sert": "Image de M04 : le seau sous le robinet. Le condensateur de sortie lisse la tension ; celui d'entrée tient une réserve de 12 V tout près des MOSFET (M04 sections 2 et 6).", "meurt": "Panne propre à ce type : NON DOCUMENTÉ dans les modules. Un condensateur d'entrée en court fait un court sur le 12 V : sur la carte en court, c'est « MOSFET ou condensateur » jusqu'à l'injection (M15 section 8).", "module": "M02 sections 5 et 12, M04 sections 2 et 6, M15 section 8", "etroit": "ETROIT/PIECE_condensateur_polymere.png"}, "condensateur_ceramique": {"mot": "condensateur céramique", "anglais": "ceramic capacitor / MLCC", "definition": "Un composant minuscule à deux bouts, par dizaines autour et derrière la puce. Une toute petite réserve d'énergie.", "image": "PIECES/PIECE_condensateur_ceramique.png", "ressemble": "Un petit pavé à deux bouts métalliques, en général sans aucun marquage (M11 section 7). Un 0402 mesure 1,0 x 0,5 mm (M11 section 1) : un grain de sable (AVIS). Il faut un microscope.", "reconnaitre": "La couronne de petits composants autour de la puce graphique (M02 section 6), et des champs entiers au dos de la puce (M11 section 1).", "sert": "Garder un peu d'énergie tout près de la puce pour que sa tension ne tremble pas : c'est la couronne de condensateurs autour d'elle (M04 section 11, exercice 2, corrigé).", "meurt": "Il se fissure (carte tordue, cycles de chaleur) et se met en court : le rail lit presque 0 ohm (cas C18, M11 section 7). Il s'arrache si on frotte autour de la puce (M09 section 6). Le changer : G4-03.", "module": "M11 sections 1 et 7, M09 section 6, M02 section 6, M04 section 11", "etroit": "ETROIT/PIECE_condensateur_ceramique.png"}, "controleur": {"mot": "contrôleur", "anglais": "PWM controller / multiphase controller", "definition": "La petite puce chef d'orchestre de l'étage d'alimentation : elle dit aux MOSFET quand s'ouvrir et se fermer.", "image": "PIECES/PIECE_controleur.png", "ressemble": "Une petite puce carrée noire, sans pattes visibles (M11 section 1). Sur le modèle 3D : environ 5 x 5 mm, plus petite qu'un ongle de petit doigt (AVIS). Carte d'école : un Richtek RT8845A (M02 section 5).", "reconnaitre": "Près de l'étage du cœur, mais à part, sans gros composants autour. Sur la photo d'Igor's Lab, zone « NVVDD PWM » en haut au centre, à gauche des puces mémoire (M04 section 7 le place « en haut à gauche » sur R2 : écart signalé, à revoir).", "sert": "Il décide du rapport cyclique de chaque phase, décale les phases entre elles, mesure la tension de sortie et corrige. Il commande, il ne transporte pas l'énergie (M04 section 7).", "meurt": "Un contrôleur mort donne un rail absent, pas un court (M04 section 7). Mais un rail absent n'est pas forcément le contrôleur : dans le cas C12, changer le contrôleur n'a rien donné (M04 section 9). Le changer : G5-04, microscope.", "module": "M02 section 5, M04 sections 7 et 9, M11 section 8", "etroit": "ETROIT/PIECE_controleur.png"}, "phase": {"mot": "phase", "anglais": "phase (power phase)", "definition": "Un ensemble MOSFET + self qui travaille à tour de rôle avec les autres pour nourrir un rail.", "image": "PIECES/PIECE_phase_complete.png", "ressemble": "Pas une pièce, un groupe : une self, ses MOSFET (deux, ou un DrMOS), et des condensateurs autour (M04 section 7).", "reconnaitre": "Compte les selfs posées d'un même rail : une self = une phase, en général. Carte d'école : 4 phases pour le cœur (deux à gauche, deux en bas à droite), 1 pour la mémoire (M02 section 5, M04 section 7). Une empreinte vide n'est pas une phase.", "sert": "Partager le courant : plusieurs phases conduisent à tour de rôle vers la même sortie, chacune porte moins de courant et la tension tremble moins (M04 section 7).", "meurt": "Elle meurt par ses pièces, surtout un MOSFET en court (M04 section 8). Il n'y a pas de « phase » à changer en entier : on change la pièce fautive.", "module": "M02 section 5, M04 sections 7 et 8", "etroit": "ETROIT/PIECE_phase_complete.png"}, "bios_soic8": {"mot": "puce du BIOS", "anglais": "VBIOS chip / SPI flash (SOIC-8)", "definition": "Une petite puce à 8 pattes qui garde le programme de démarrage de la carte (le BIOS de la carte, ou VBIOS).", "image": "SCHEMA_M13_puce_soic8.svg", "ressemble": "Un petit rectangle noir avec 4 pattes de chaque côté, un point creux ou un côté biseauté qui marque la patte 1, et un marquage du type « 25Q16JW... » (M13 section 3).", "reconnaitre": "Cherche une puce à 8 pattes. Sa place change selon la carte : M02 section 8 dit « souvent près du bord », M13 section 1 dit « souvent près de la puce graphique » ; les deux modules ne disent pas la même chose, donc tu la cherches sur ta carte. Sur la carte d'école, elle n'est pas repérée (M02 section 8).", "sert": "La notice de montage que la carte relit à chaque démarrage : comment réveiller la puce, quelle mémoire, quelles limites (M13 section 1).", "meurt": "Pas d'usure : c'est une écriture ratée qui la tue (coupure pendant un flash, cas C16), ou une tension trop forte (3,3 V sur une puce 1,8 V). La carte paraît morte alors que tout le reste est sain (M13 sections 1 et 4).", "module": "M02 section 8, M13 sections 1, 3, 4 et 5"}, "fusible": {"mot": "fusible", "anglais": "fuse", "definition": "Un petit composant juste après l'entrée d'énergie, qui fond et coupe le courant en cas de surcharge.", "image": "", "ressemble": "Un petit composant monté en surface (CMS) (M02 section 4, M11 section 1). Forme et couleur exactes : NON DOCUMENTÉ dans les modules.", "reconnaitre": "Juste après une prise d'alimentation ou le peigne. Toutes les cartes n'en ont pas sur chaque entrée. Sur la carte d'école, il n'est pas repéré (M02 section 4).", "sert": "Protéger : il fond avant que le courant ne brûle autre chose (M02 section 4).", "meurt": "Fondu, il lit une valeur haute ou OL au lieu de presque 0 ohm. C'est un indice, pas la panne : un court est derrière lui (cas C01 : 9 kohms, MOSFET en court). Jamais changé avant d'avoir trouvé le court (M02 section 4).", "module": "M02 section 4, M04 section 12"}, "shunt": {"mot": "shunt", "anglais": "shunt resistor", "definition": "Une résistance minuscule sur l'entrée, qui sert à la carte à mesurer le courant qu'elle tire.", "image": "", "ressemble": "Une petite résistance montée en surface, de quelques milliohms (M02 section 4). Forme exacte : NON DOCUMENTÉ dans les modules.", "reconnaitre": "En série sur une entrée d'énergie, près des prises. Sur la carte d'école, non repéré (M02 section 4).", "sert": "La carte lit la petite tension à ses bornes pour connaître son courant (M02 section 4). Certaines cartes s'en servent pour surveiller chaque broche de la prise 16 broches (M12 section 7).", "meurt": "Comment il meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 4, M12 section 7"}, "prise_8_broches": {"mot": "prise 8 broches", "anglais": "8-pin PCIe power connector", "definition": "La prise sur la tranche de la carte où l'on branche le câble 12 V de l'alimentation. 150 W au plus.", "image": "PIECES/PIECE_prise_8_broches.png", "ressemble": "Un boîtier en plastique noir (M12 section 9) avec 8 trous en 2 rangées de 4 et une broche métallique dans chaque trou (M12 section 2 ; le modèle 3D ne dessine pas les broches).", "reconnaitre": "Sur la tranche de la carte (M12 section 1) ; sur la carte d'école, le bord haut, à l'opposé du peigne (modèle 3D). Carte d'école : une seule (M02 section 3). Au dos, 8 grosses soudures traversantes sur de grands plans de cuivre (M10 section 10, AVIS).", "sert": "Amener le gros du 12 V : 3 broches 12 V, 3 masses, 2 de détection (M12 section 2).", "meurt": "Brunie (auréole brune autour d'un trou) ou fondue (plastique déformé, brillant). Elle ne se rebranche jamais « pour voir » : arbre A10. La refaire = niveau 4, G4-05 (M12 sections 9 et 10).", "module": "M02 section 3, M10 section 10, M12 sections 2, 9 et 10", "etroit": "ETROIT/PIECE_prise_8_broches.png"}, "prise_16_broches": {"mot": "prise 16 broches", "anglais": "12VHPWR / 12V-2x6 connector", "definition": "La prise d'alimentation des grosses cartes récentes : 12 broches de puissance et 4 petites. Jusqu'à 600 W.", "image": "SCHEMA_M12_prise_16_broches.svg", "ressemble": "Un boîtier plastique avec 2 rangées de 6 trous, 4 petites broches de détection dessous, et un loquet (M12 section 3). Elle est retournée sur les RTX 40 d'ASUS.", "reconnaitre": "Sur la tranche des RTX 40 et 50 surtout. Marquage « H+ » pour la 12VHPWR, « H++ » pour la 12V-2x6 (M12 section 3).", "sert": "Amener tout le 12 V d'une grosse carte par un seul câble : six broches 12 V, six masses (M12 section 3).", "meurt": "Elle fond : prise pas enfoncée à fond, broche qui touche mal, et la carte ne voit rien. Elle a très peu de marge. Ne se rebranche jamais : A10. La refaire = niveau 5, G5-06 (M12 sections 3, 7 et 9).", "module": "M12 sections 3, 7, 9 et 10"}, "peigne_pcie": {"mot": "peigne PCIe", "anglais": "PCIe edge connector / gold fingers", "definition": "La rangée de contacts dorés qui s'enfiche dans la carte mère. Il apporte du 12 V, du 3,3 V et les données.", "image": "PIECES/PIECE_peigne_pcie.png", "ressemble": "Une rangée de petites bandes dorées au bas de la carte, en deux parties séparées par une encoche (le détrompeur) (M02 section 2).", "reconnaitre": "Tout le bord bas de la carte, côté carte mère. Carte d'école : peigne x8, physiquement court, la carte n'a que 8 lignes (etiquettes.json du modèle). [!] M02 section 2 écrit « format x16 » : écart signalé, à revoir.", "sert": "Relier la carte au PC : énergie (75 W au plus, M12 section 1) et données.", "meurt": "Contacts ternes : on les nettoie. Contact arraché ou rayé jusqu'au cuivre : piège P34, réparation de niveau 5 (M05 section 2, étape c02 de l'arbre A01).", "module": "M02 section 2, M05 section 2, M12 section 1", "etroit": "ETROIT/PIECE_peigne_pcie.png"}, "sorties_video": {"mot": "sorties vidéo", "anglais": "display outputs (DisplayPort, HDMI)", "definition": "Les prises où l'on branche l'écran : DisplayPort et HDMI.", "image": "PIECES/PIECE_sorties_video.png", "ressemble": "Des prises dans un boîtier métallique (le blindage), alignées sur l'équerre. Carte d'école : 3 DisplayPort et 1 HDMI (M02 section 9).", "reconnaitre": "Sur le petit côté de la carte, celui qui se visse au boîtier du PC (l'équerre). Point 1 de R1 : leur blindage est relié à la masse (M02 section 9, M05 section 2 étape c06).", "sert": "Envoyer l'image à l'écran. Pour toi, leur blindage sert aussi de masse pour la pointe noire du multimètre, carte débranchée, à froid (M02 section 9 ; M05, étape c06).", "meurt": "Pannes typiques : NON DOCUMENTÉ dans les modules. Le geste de réparation existe (G4-04 : pattes traversantes, flux, tresse ; M10 section 10). Un défaut d'image peut venir du câble ou de l'écran, pas de la carte (M08, À RETENIR).", "module": "M02 section 9, M05 section 2, M10 section 10", "etroit": "ETROIT/PIECE_sorties_video.png"}, "equerre": {"mot": "équerre", "anglais": "I/O bracket", "definition": "La plaque de métal au bout de la carte, qui porte les sorties vidéo et se visse au boîtier du PC.", "image": "PIECES/PIECE_sorties_video.png", "ressemble": "Une plaque de métal fine et longue, percée de trous pour les prises (M02 section 9).", "reconnaitre": "Le petit bout de la carte, côté sorties vidéo. On la dévisse avec la plaque arrière au démontage (M09 section 6, étape b05).", "sert": "Tenir la carte dans le boîtier et porter les sorties vidéo. Ses vis servent de masse pour la mesure (M05 section 2, étape c06).", "meurt": "Comment elle meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 9, M05 section 2, M09 section 6", "etroit": "ETROIT/PIECE_sorties_video.png"}, "connecteur_ventilateur": {"mot": "connecteur de ventilateur", "anglais": "fan header", "definition": "La petite prise soudée sur la carte où se branche le câble d'un ventilateur.", "image": "PIECES/PIECE_connecteur_ventilateur.png", "ressemble": "Un petit boîtier en plastique, blanc ou noir, avec quelques broches fines. Sur le modèle 3D : environ 9 x 5 mm, un blanc et un noir (AVIS sur la taille).", "reconnaitre": "Sur le bord de la carte ; sur la carte d'école (modèle 3D), près du bord bas, à droite du peigne. Le câble des ventilateurs y arrive depuis le radiateur (M09 section 6, étape b08).", "sert": "Donner le courant aux ventilateurs (M09 section 10).", "meurt": "Arraché quand on tire sur les fils au démontage : il part avec ses pastilles (P23). Un ventilateur immobile en charge, les autres tournent. Le refaire : G4-01, premier vrai geste au fer (M09 sections 6 et 10, M10 section 10).", "module": "M09 sections 6 et 10, M10 section 10", "etroit": "ETROIT/PIECE_connecteur_ventilateur.png"}, "empreinte_vide": {"mot": "empreinte vide", "anglais": "unpopulated footprint", "definition": "Une place prévue pour un composant, avec ses pastilles, mais laissée vide par le fabricant.", "image": "PIECES/PIECE_empreinte_vide.png", "ressemble": "Des pastilles de cuivre nu ou étamé, entourées d'un cadre blanc imprimé, sans rien dessus (M11 exercice 2 ; modèle 3D).", "reconnaitre": "Dans l'étage d'alimentation, à côté des MOSFET : la carte d'école en a plusieurs (modèle 3D). Les pastilles sont plates, cuivrées ou argentées (étamées), pas mates couleur de fibre (M11 section 10).", "sert": "À rien sur ta carte : le même circuit sert à plusieurs modèles, plus ou moins équipés (AVIS). Une empreinte vide n'est pas une phase (M04 section 7).", "meurt": "Elle ne meurt pas : c'est normal, ce n'est pas une panne (M04 section 7). Ne la confonds pas avec une pastille arrachée, qui est mate, couleur de la fibre (M11 section 10).", "module": "M04 section 7, M11 sections 10 et 15 (exercice 2)", "etroit": "ETROIT/PIECE_empreinte_vide.png"}, "pastille": {"mot": "pastille", "anglais": "pad / solder pad", "definition": "Le petit rond ou rectangle de cuivre collé sur la carte, où se soude une patte de composant.", "image": "PIECES/PIECE_empreinte_vide.png", "ressemble": "Une petite surface plate, cuivrée ou argentée (étamée), à la taille de la patte qu'elle reçoit (M10 section 6, M11 section 10).", "reconnaitre": "Sous chaque composant. On ne la voit que quand la pièce est retirée, ou sur une empreinte vide.", "sert": "Tenir le composant et le relier à sa piste (M10 section 6).", "meurt": "Arrachée : trop chauffée ou tirée (plus de 10 secondes, tresse ou pince qui force). À sa place, une surface mate couleur de fibre. Réparation = niveau 5, G5-07 (M10 section 6, M11 section 10).", "module": "M10 section 6, M11 section 10, M12 section 10", "etroit": "ETROIT/PIECE_empreinte_vide.png"}, "circuit_imprime": {"mot": "circuit imprimé", "anglais": "PCB (printed circuit board)", "definition": "La plaque sur laquelle tout est soudé : des couches de cuivre empilées, séparées par un isolant.", "image": "PIECES/VUE_ENSEMBLE_circuit_nu.png", "ressemble": "Une plaque rigide, souvent noire ou verte (M02 section 1). Carte d'école : environ 15 x 10 cm (modèle 3D), le radiateur la dépasse largement.", "reconnaitre": "C'est la carte elle-même, une fois le radiateur retiré (image « circuit nu »).", "sert": "Porter les pièces et les relier par des pistes, en surface et dans les couches internes. Ses grands plans de cuivre portent le 12 V et la masse (M02 section 1, M10 section 7).", "meurt": "Tordu (cas C03), percé par une vis remise au mauvais trou, fissuré, pistes internes coupées sans trace visible. Circuit fissuré = hors de portée (M02 section 1, M09 section 6, M15 section 8).", "module": "M02 section 1, M09 section 6, M10 section 7, M15 section 8", "etroit": "ETROIT/VUE_ENSEMBLE_circuit_nu.png"}, "pate": {"mot": "pâte thermique", "anglais": "thermal paste", "definition": "Une couche très fine entre la puce graphique et le radiateur, qui chasse l'air pour que la chaleur passe.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une pâte étalée en couche fine sur la puce ; sa couleur dépend du produit (NON DOCUMENTÉ dans les modules). Si elle est brillante comme du mercure, c'est du métal liquide : tu t'arrêtes (M09 section 3).", "reconnaitre": "Sur la puce graphique seule, jamais sur les autres pièces (M09 section 3).", "sert": "Remplir les creux microscopiques entre la puce et la base du radiateur : l'air conduit très mal la chaleur (M09 section 2).", "meurt": "Elle sèche : le point chaud monte, à plus de 20 °C au-dessus de la puce (repère d'atelier, pas une norme). Trop peu : un coin chauffe. Trop : elle déborde sur les petits composants (M09 sections 3 et 9).", "module": "M02 section 9, M09 sections 2, 3, 5 et 9", "etroit": "ETROIT/PIECE_refroidissement.png"}, "pads": {"mot": "pad thermique", "anglais": "thermal pad", "definition": "Un coussinet mou entre une pièce (mémoire, MOSFET, self) et le radiateur, pour combler l'écart et passer la chaleur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Un coussinet mou, souvent rose, gris ou bleu (M09 section 4). Sur la carte d'école : roses (M08, image de la semaine). Neuf, il a un film sur ses deux faces.", "reconnaitre": "Sur les puces mémoire et sur l'étage d'alimentation, pas sur la puce graphique (M02 section 9). Il garde la marque de ce qu'il touchait (M09 section 4).", "sert": "Combler un vrai jour entre la base et des pièces plus basses que la puce, et porter leur chaleur vers le radiateur (M09 section 2).", "meurt": "Sec, déchiré, durci, oublié. Trop épais, il soulève le radiateur et la puce chauffe ; trop fin, la mémoire chauffe. Deux pads empilés : erreur (cas C03) (M08 section 9, M09 section 4).", "module": "M02 section 9, M08 section 9, M09 sections 4 et 5", "etroit": "ETROIT/PIECE_refroidissement.png"}, "caloducs": {"mot": "caloduc", "anglais": "heat pipe", "definition": "Un tube de cuivre fermé qui emmène la chaleur de la puce vers les ailettes du radiateur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Un tube couleur cuivre qui part de la base et traverse les ailettes. Carte d'école : 2 caloducs de 6 mm (M09 section 2).", "reconnaitre": "Dans le radiateur : ils partent de la base (au-dessus de la puce) et courent dans les ailettes (M09 section 2).", "sert": "Un peu de liquide s'évapore au bout chaud et se condense au bout froid : bien plus efficace qu'une barre de cuivre pleine (M09 section 2, AVIS).", "meurt": "Plié, écrasé ou percé, il ne transporte plus rien (M09 section 2, AVIS).", "module": "M02 section 9, M09 section 2", "etroit": "ETROIT/PIECE_refroidissement.png"}, "chambre_a_vapeur": {"mot": "chambre à vapeur", "anglais": "vapor chamber", "definition": "Une base de radiateur creuse qui marche comme un caloduc plat.", "image": "", "ressemble": "Vue de dehors, une base de radiateur plate. Ce qui la distingue est dedans (M09 section 2). La carte d'école n'en a pas : elle a des caloducs.", "reconnaitre": "À la place d'une base pleine, sur certaines cartes, dont les RX 7900 de référence d'AMD (M09 section 2, M15 section 3).", "sert": "Étaler et emporter la chaleur de la puce, comme un caloduc (M09 section 2).", "meurt": "Défaut connu des RX 7900 XT et XTX de référence : pas assez d'eau dedans, point chaud très haut même avec une pâte neuve. Elle ne se répare pas : on change le radiateur (M09 section 2, M15 section 3).", "module": "M09 section 2, M15 section 3"}, "radiateur": {"mot": "radiateur", "anglais": "heatsink / cooler", "definition": "Le gros bloc de métal à lames fines qui emporte la chaleur de la carte vers l'air.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Des lames fines d'aluminium (les ailettes) sur une base de métal qui touche la puce (M09 section 2). Carte d'école : base en aluminium ; le radiateur dépasse le circuit d'environ 10 cm (modèle 3D). Ailettes coupantes (M09 section 6).", "reconnaitre": "Toute la partie haute de la carte, sous les ventilateurs. On ne le retourne jamais : on soulève le circuit, le radiateur reste posé (M09 section 6).", "sert": "Offrir une grande surface à l'air, que les ventilateurs poussent à travers les ailettes (M09 section 2).", "meurt": "Ailettes bouchées par la poussière : ça chauffe (M09 section 2). Sans lui, jamais de courant dans la carte, même quelques secondes (M09 section 1).", "module": "M02 section 9, M09 sections 1, 2 et 6", "etroit": "ETROIT/PIECE_refroidissement.png"}, "plaque_arriere": {"mot": "plaque arrière", "anglais": "backplate", "definition": "La plaque vissée au dos de la carte, qui la rigidifie et la protège.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une plaque qui couvre le dos du circuit. Sur la carte d'école : en plastique (ABS). Sur d'autres cartes, en métal, avec des pads au dos (M09 section 2).", "reconnaitre": "Le dos de la carte. Au démontage, on la dévisse en premier, carte ventilateurs contre le tapis (M09 section 6, étape b05).", "sert": "Rigidifier la carte. En métal, elle aide aussi à refroidir la mémoire posée au dos (RTX 3090) (M09 section 2).", "meurt": "Comment elle meurt : NON DOCUMENTÉ dans les modules.", "module": "M02 section 9, M09 sections 2 et 6", "etroit": "ETROIT/PIECE_refroidissement.png"}, "ventilateur": {"mot": "ventilateur", "anglais": "fan", "definition": "L'hélice qui pousse l'air à travers les ailettes du radiateur.", "image": "PIECES/PIECE_refroidissement.png", "ressemble": "Une hélice à pales dans un cadre, posée sur le radiateur. Carte d'école : 2 ventilateurs de 95 mm (M09 section 2).", "reconnaitre": "Sur le dessus du radiateur. Son câble va au connecteur de ventilateur du circuit (M09 section 6).", "sert": "Pousser l'air frais à travers les ailettes (M09 section 2).", "meurt": "Roulement usé (grattement), pale qui frotte ou cassée (tic-tic), connecteur arraché ou câble coupé (immobile en charge). Immobile au repos : souvent le mode 0 dB, normal (M09 section 10).", "module": "M02 section 9, M09 sections 2 et 10", "etroit": "ETROIT/PIECE_refroidissement.png"}};var PHOTOS={"circuit_imprime": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Circuit imprimé nu d'une GTX 780 (2013), radiateur retiré : puce au centre, mémoire autour, étage d'alimentation à droite, sorties vidéo à gauche, peigne PCIe en bas.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "self": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les selfs sont les blocs gris carrés : une colonne de 6 blocs marqués R22 à droite de la puce, et 2 plus petits marqués R33 à leur droite.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "mosfet": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les MOSFET sont, d'après leur place, les petits boîtiers noirs carrés alignés juste à droite des selfs grises (marquage non lu : identification par la place seulement).", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "prise_8_broches": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : les deux prises d'alimentation noires en haut à droite (une 6 broches et une 8 broches), soudées par leurs pattes au circuit.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "peigne_pcie": [{"fichier": "PHOTOS/circuit_imprime_1.jpg", "legende": "Même carte (GTX 780) : le peigne PCIe est la rangée de contacts dorés en bas, qui entre dans la fente de la carte mère. Les contacts dorés en haut à gauche sont un autre connecteur (SLI), pas le peigne.", "auteur": "GBPublic_PR", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX_780_PCB-Front.jpg", "date_photo": "2013-05-23", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "puce_graphique": [{"fichier": "PHOTOS/puce_graphique_1.jpg", "legende": "Puce graphique GA102 d'une RTX 3090 en gros plan : le carré de silicium gris argent posé sur son support vert-bleu, entouré d'un cadre blanc et des puces mémoire noires.", "auteur": "Fritzchens Fritz from Berlin", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg", "date_photo": "2020-12-20", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "substrat": [{"fichier": "PHOTOS/puce_graphique_1.jpg", "legende": "Même photo (RTX 3090) : le substrat est la plaque vert-bleu sous le silicium, couverte de petits composants beiges, posée sur le circuit imprimé noir.", "auteur": "Fritzchens Fritz from Berlin", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg", "date_photo": "2020-12-20", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "puces_memoire": [{"fichier": "PHOTOS/puces_memoire_1.jpg", "legende": "Trois puces mémoire GDDR6 (rectangles noirs repérés M1, M3, M4) juste sous la puce graphique d'une RTX 3060 12 Go.", "auteur": "Inobump", "licence": "CC0 1.0", "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:RTX_3060_12GB_GDDR6_with_GA104.png", "date_photo": "2023-09-19", "consulte_le": "2026-12-20", "modification": "taille d'origine (820 px de large), convertie de PNG en JPEG"}], "sorties_video": [{"fichier": "PHOTOS/sorties_video_1.jpg", "legende": "Sorties vidéo d'une carte graphique : DisplayPort (DP) et HDMI en bas à gauche, deux prises DVI à droite.", "auteur": "Nick Stathas", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg", "date_photo": "2015-11-29", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}], "equerre": [{"fichier": "PHOTOS/sorties_video_1.jpg", "legende": "Même photo : l'équerre est la plaque de métal percée de fentes d'aération qui porte les sorties vidéo et se visse au boîtier du PC.", "auteur": "Nick Stathas", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:GPU_Interface.jpg", "date_photo": "2015-11-29", "consulte_le": "2026-12-20", "modification": "redimensionnée à 1280 px de large, logos de marque floutés"}]};var BASE="../VISUELS/";
+(function(){
+var voile=document.getElementById('fenetre-piece'),corps=document.getElementById('fp-corps'),btn=document.getElementById('fp-fermer'),retour=null;
+function el(t,c,txt){var x=document.createElement(t);if(c)x.className=c;if(txt!=null)x.textContent=txt;return x;}
+function lien(href,txt){var a=el('a',null,txt);a.href=href;a.target='_blank';a.rel='noopener';return a;}
+function figure(src,alt,legende,photo,etroit){var f=el('figure');var a=lien(src,'');var i=el('img');i.src=src;i.alt=alt;i.loading='lazy';
+ var m=el('p','manque','Image pas encore prête pour cette pièce : lis la description ci-dessous.');m.style.display='none';
+ i.onerror=function(){if(photo){f.style.display='none';return;}a.style.display='none';m.style.display='block';var c=f.querySelector('figcaption');if(c)c.style.display='none';};if(etroit){var pc=el('picture'),so=el('source');so.media='(max-width:700px)';so.srcset=etroit;pc.appendChild(so);pc.appendChild(i);a.appendChild(pc);}else a.appendChild(i);f.appendChild(a);f.appendChild(m);
+ if(legende){var c=el('figcaption',null,legende);f.appendChild(c);}return f;}
+function ouvrir(id){var p=PIECES[id];if(!p)return;retour=document.activeElement;corps.innerHTML='';
+ var h=el('h2',null,p.mot.toUpperCase()+' ');h.id='fp-titre';if(p.anglais){h.appendChild(el('span','en','(anglais : '+p.anglais+')'));}corps.appendChild(h);
+ if(p.definition)corps.appendChild(el('p','def',p.definition));
+ if(p.image){var f=figure(BASE+p.image,p.mot,'Touche l\u2019image pour l\u2019ouvrir en grand.',false,p.etroit?BASE+p.etroit:'');corps.appendChild(f);}
+ else corps.appendChild(el('p','manque','Pas encore d\u2019image pour cette pièce : lis la description ci-dessous.'));
+ var dl=el('dl');[['ressemble','À QUOI ÇA RESSEMBLE'],['reconnaitre','COMMENT LA RECONNAÎTRE'],['sert','À QUOI ELLE SERT'],['meurt','COMMENT ELLE MEURT']].forEach(function(k){
+  if(p[k[0]]){dl.appendChild(el('dt',null,k[1]));dl.appendChild(el('dd',null,p[k[0]]));}});
+ if(p.module){dl.appendChild(el('dt',null,'À REVOIR DANS LE COURS'));dl.appendChild(el('dd',null,p.module));}corps.appendChild(dl);
+ (PHOTOS[id]||[]).forEach(function(ph){var f=figure(BASE+ph.fichier,ph.legende||p.mot,null,true);var c=el('figcaption');
+  if(ph.legende){c.appendChild(document.createTextNode(ph.legende));c.appendChild(el('br'));}
+  c.appendChild(document.createTextNode('Photo : '+(ph.auteur||'auteur non indiqué')+', licence '));
+  if(ph.licence_url)c.appendChild(lien(ph.licence_url,ph.licence||'voir la licence'));else c.appendChild(document.createTextNode(ph.licence||'non indiquée'));
+  if(ph.page){c.appendChild(document.createTextNode(' - '));c.appendChild(lien(ph.page,'page source'));}
+  if(ph.modification){c.appendChild(document.createTextNode(' - modification : '+ph.modification));}
+  if(ph.date_photo){c.appendChild(document.createTextNode(' - photo du '+ph.date_photo));}
+  if(ph.consulte_le){c.appendChild(document.createTextNode(' - consulté le '+ph.consulte_le));}
+  f.appendChild(c);corps.appendChild(f);});
+ voile.hidden=false;document.body.style.overflow='hidden';voile.scrollTop=0;btn.focus({preventScroll:true});}
+function fermer(){if(voile.hidden)return;voile.hidden=true;document.body.style.overflow='';
+ if(/^#voir=/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}}
+ if(retour&&retour.focus)try{retour.focus({preventScroll:true});}catch(x){}}
+document.addEventListener('click',function(ev){var t=ev.target.closest?ev.target.closest('[data-p]'):null;
+ if(t&&!voile.contains(t)){ev.preventDefault();ouvrir(t.getAttribute('data-p'));}});
+voile.addEventListener('click',function(ev){if(ev.target===voile)fermer();});
+btn.addEventListener('click',fermer);
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.key==='Esc'){fermer();return;}
+ var t=ev.target;if((ev.key==='Enter'||ev.key===' ')&&t&&t.classList&&t.classList.contains('mot')){ev.preventDefault();ouvrir(t.getAttribute('data-p'));}});
+function parHash(){var m=location.hash.match(/^#voir=([A-Za-z0-9_\-]+)/);if(m)ouvrir(m[1]);}
+window.addEventListener('hashchange',parHash);parHash();
+})();
+</script><p class='pied'>École de réparation, construit le 22/12/2026. Fichier autonome : aucune connexion nécessaire.</p></main><script src='../appli.js'></script></body></html>

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 2626" width="100%" role="img" aria-labelledby="t d" font-family="system-ui, 'Segoe UI', sans-serif">
+<title id="t">L'arbre A01 : la carte ne donne pas d'image</title>
+<desc id="d">De la plainte aux fins de l'arbre A01 du PARCOURS : regarder, nettoyer, préparer la mesure, prises, peigne, selfs, puis banc, détection, pilote, sorties, mémoire. Chaque sortie dit si on arrête, si on change d'arbre ou si la carte est saine.</desc>
+<defs><marker id="ah8fb2f5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8fb2f5"/></marker><marker id="ahc9ced6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9ced6"/></marker><marker id="ahe05a4f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e05a4f"/></marker><marker id="ahe0a800" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0a800"/></marker></defs>
+<rect x="0" y="0" width="760" height="2626" rx="16" fill="#1c1f25"/>
+<text x="30" y="46" font-size="25" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="30" dy="0">A01 : LA CARTE NE DONNE PAS D'IMAGE</tspan></text>
+<text x="30" y="76" font-size="17" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">L'arbre du PARCOURS en une page, simplifié : de la plainte aux fins. À froid d'abord</tspan><tspan x="30" dy="22.1">(M05), le banc ensuite (M07).</tspan></text>
+<rect x="30" y="120.1" width="120" height="26" rx="5" fill="#3a2422" stroke="#e05a4f" stroke-width="2"/>
+<text x="90" y="139.1" font-size="15" fill="#e05a4f" text-anchor="middle" font-weight="700"><tspan x="90" dy="0">FIN [!]</tspan></text>
+<text x="160" y="139.1" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="160" dy="0">on arrête, on ne branche pas</tspan></text>
+<rect x="390" y="120.1" width="120" height="26" rx="5" fill="#1f2a3d" stroke="#8fb2f5" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="450" y="139.1" font-size="15" fill="#8fb2f5" text-anchor="middle" font-weight="700"><tspan x="450" dy="0">AUTRE ARBRE</tspan></text>
+<text x="520" y="139.1" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="520" dy="0">on change d'arbre</tspan></text>
+<rect x="30" y="154.1" width="120" height="26" rx="5" fill="#1f3329" stroke="#3fbf7f" stroke-width="2"/>
+<text x="90" y="173.1" font-size="15" fill="#3fbf7f" text-anchor="middle" font-weight="700"><tspan x="90" dy="0">FIN</tspan></text>
+<text x="160" y="173.1" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="160" dy="0">issue sans danger</tspan></text>
+<rect x="390" y="154.1" width="120" height="26" rx="5" fill="#262a32" stroke="#6b7280" stroke-width="2" stroke-dasharray="3 3"/>
+<text x="450" y="173.1" font-size="15" fill="#c9ced6" text-anchor="middle" font-weight="700"><tspan x="450" dy="0">NOTE</tspan></text>
+<text x="520" y="173.1" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="520" dy="0">on note et on continue</tspan></text>
+<rect x="30" y="206.1" width="380" height="46.0" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="220.0" y="235.1" font-size="18" fill="#e6e8ec" text-anchor="middle" font-weight="700"><tspan x="220.0" dy="0">LA PLAINTE : « PAS D'IMAGE »</tspan></text>
+<path d="M220.0,252.1 L220.0,278.1" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<rect x="30" y="282.1" width="380" height="69.4" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="42" y="311.1" font-size="18" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="42" dy="0">c00 - D'où vient la carte ?</tspan></text>
+<text x="42" y="334.5" font-size="18" fill="#e6e8ec" text-anchor="start"><tspan x="42" dy="0">Déjà sur le banc et vue par le système ?</tspan></text>
+<rect x="490" y="282.1" width="240" height="111.30000000000001" rx="8" fill="#262a32" stroke="#6b7280" stroke-width="2" stroke-dasharray="3 3"/>
+<text x="502" y="310.1" font-size="17" fill="#c9ced6" text-anchor="start" font-weight="700"><tspan x="502" dy="0">SAUT VERS c20</tspan></text>
+<text x="502" y="332.20000000000005" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="502" dy="0">Elle a déjà marché au</tspan><tspan x="502" dy="22.1">banc : on va droit au</tspan><tspan x="502" dy="22.1">pilote et aux sorties.</tspan></text>
+<path d="M410,316.8 L474,316.8 L474,312.1 L486,312.1" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="415" y="307.8" font-size="15" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="415" dy="0">OUI</tspan></text>
+<path d="M220.0,351.5 L220.0,393.5" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<text x="230.0" y="379.5" font-size="15" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="230.0" dy="0">NON, elle arrive</tspan></text>
+<rect x="30" y="397.5" width="380" height="92.79999999999998" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="42" y="426.5" font-size="18" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="42" dy="0">c01 - Loupe et odeur</tspan></text>
+<text x="42" y="449.9" font-size="18" fill="#e6e8ec" text-anchor="start"><tspan x="42" dy="0">Deux faces, prise broche par broche.</tspan><tspan x="42" dy="23.4">Brûlé, fondu, arraché, corrodé ?</tspan></text>
+<rect x="490" y="407.40000000000003" width="240" height="89.20000000000002" rx="8" fill="#1f2a3d" stroke="#8fb2f5" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="502" y="435.40000000000003" font-size="17" fill="#8fb2f5" text-anchor="start" font-weight="700"><tspan x="502" dy="0">AUTRE ARBRE : A10</tspan></text>
+<text x="502" y="457.50000000000006" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="502" dy="0">Brûlé ou fondu. On ne</tspan><tspan x="502" dy="22.1">branche pas.</tspan></text>
+<path d="M410,443.9 L474,443.9 L474,437.40000000000003 L486,437.40000000000003" fill="none" stroke="#8fb2f5" stroke-width="3" marker-end="url(#ah8fb2f5)" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<text x="415" y="434.9" font-size="15" fill="#8fb2f5" text-anchor="start" font-weight="700"><tspan x="415" dy="0">OUI</tspan></text>
+<path d="M220.0,490.29999999999995 L220.0,532.3" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<text x="230.0" y="518.3" font-size="15" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="230.0" dy="0">NON</tspan></text>
+<rect x="30" y="536.3" width="380" height="92.79999999999998" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="42" y="565.3" font-size="18" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="42" dy="0">c02 - Contacts du peigne</tspan></text>
+<text x="42" y="588.6999999999999" font-size="18" fill="#e6e8ec" text-anchor="start"><tspan x="42" dy="0">Coton à l'alcool isopropylique, 10</tspan><tspan x="42" dy="23.4">minutes de séchage.</tspan></text>
+<rect x="490" y="536.3" width="240" height="111.30000000000001" rx="8" fill="#262a32" stroke="#6b7280" stroke-width="2" stroke-dasharray="3 3"/>
+<text x="502" y="564.3" font-size="17" fill="#c9ced6" text-anchor="start" font-weight="700"><tspan x="502" dy="0">NOTE : P34</tspan></text>
+<text x="502" y="586.4" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="502" dy="0">Contact arraché ou rayé</tspan><tspan x="502" dy="22.1">jusqu'au cuivre : niveau 5.</tspan><tspan x="502" dy="22.1">Note et continue.</tspan></text>
+<path d="M410,582.6999999999999 L474,582.6999999999999 L474,566.3 L486,566.3" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="415" y="573.6999999999999" font-size="15" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="415" dy="0">abîmé</tspan></text>
+<path d="M220.0,637.5999999999999 L220.0,667.5999999999999" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<rect x="30" y="671.5999999999999" width="380" height="116.19999999999999" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="42" y="700.5999999999999" font-size="18" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="42" dy="0">c03 à c06 - Préparer la mesure</tspan></text>
+<text x="42" y="723.9999999999999" font-size="18" fill="#e6e8ec" text-anchor="start"><tspan x="42" dy="0">1 minute débranchée ; noir dans COM,</tspan><tspan x="42" dy="23.4">rouge dans V-ohm ; zéro des pointes ;</tspan><tspan x="42" dy="23.4">masse sous 1 ohm (REPÈRE).</tspan></text>
+<rect x="490" y="671.5999999999999" width="240" height="89.20000000000002" rx="8" fill="#262a32" stroke="#6b7280" stroke-width="2" stroke-dasharray="3 3"/>
+<text x="502" y="699.5999999999999" font-size="17" fill="#c9ced6" text-anchor="start" font-weight="700"><tspan x="502" dy="0">NOTE : MASSE</tspan></text>
+<text x="502" y="721.6999999999999" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="502" dy="0">Plus de 1 ohm : autre vis,</tspan><tspan x="502" dy="22.1">et recommence c06.</tspan></text>
+<path d="M410,729.6999999999999 L474,729.6999999999999 L474,701.5999999999999 L486,701.5999999999999" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="415" y="720.6999999999999" font-size="15" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="415" dy="0">masse ?</tspan></text>
+<path d="M220.0,787.8 L220.0,817.8" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<rect x="30" y="821.8" width="380" height="116.19999999999999" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="42" y="850.8" font-size="18" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="42" dy="0">c07, c08 - Chaque prise d'alimentation</tspan></text>
+<text x="42" y="874.1999999999999" font-size="18" fill="#e6e8ec" text-anchor="start"><tspan x="42" dy="0">Broche par broche : un groupe de</tspan><tspan x="42" dy="23.4">broches au-dessus de 100 ohms ?</tspan><tspan x="42" dy="23.4">(REPÈRE)</tspan></text>
+<rect x="490" y="821.8" width="240" height="111.30000000000001" rx="8" fill="#3a2422" stroke="#e05a4f" stroke-width="2"/>
+<text x="502" y="849.8" font-size="17" fill="#e05a4f" text-anchor="start" font-weight="700"><tspan x="502" dy="0">FIN c90 [!]</tspan></text>
+<text x="502" y="871.9" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="502" dy="0">Court sur l'entrée 12 V.</tspan><tspan x="502" dy="22.1">Ne jamais brancher. Carte</tspan><tspan x="502" dy="22.1">de côté (niveau 3).</tspan></text>
+<path d="M410,879.9 L474,879.9 L474,851.8 L486,851.8" fill="none" stroke="#e05a4f" stroke-width="3" marker-end="url(#ahe05a4f)" stroke-linejoin="round"/>
+<text x="415" y="870.9" font-size="15" fill="#e05a4f" text-anchor="start" font-weight="700"><tspan x="415" dy="0">NON</tspan></text>
+<path d="M220.0,938.0 L220.0,980.0" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<text x="230.0" y="966.0" font-size="15" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="230.0" dy="0">OUI</tspan></text>
+<rect x="30" y="984.0" width="380" height="92.79999999999998" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="42" y="1013.0" font-size="18" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="42" dy="0">c09, c10 - Le peigne</tspan></text>
+<text x="42" y="1036.4" font-size="18" fill="#e6e8ec" text-anchor="start"><tspan x="42" dy="0">12 V (A2, A3, B1 à B3) et 3,3 V (A9, A10)</tspan><tspan x="42" dy="23.4">nettement au-dessus de 0 ? (À VÉRIFIER)</tspan></text>
+<rect x="490" y="984.0" width="240" height="133.4" rx="8" fill="#3a2422" stroke="#e05a4f" stroke-width="2"/>
+<text x="502" y="1012.0" font-size="17" fill="#e05a4f" text-anchor="start" font-weight="700"><tspan x="502" dy="0">FIN c91 [!]</tspan></text>
+<text x="502" y="1034.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="502" dy="0">Court sur le peigne.</tspan><tspan x="502" dy="22.1">Jamais sur le banc : il</tspan><tspan x="502" dy="22.1">abîmerait la carte mère</tspan><tspan x="502" dy="22.1">du banc.</tspan></text>
+<path d="M410,1030.4 L474,1030.4 L474,1014.0 L486,1014.0" fill="none" stroke="#e05a4f" stroke-width="3" marker-end="url(#ahe05a4f)" stroke-linejoin="round"/>
+<text x="415" y="1021.4000000000001" font-size="15" fill="#e05a4f" text-anchor="start" font-weight="700"><tspan x="415" dy="0">NON</tspan></text>
+<path d="M220.0,1097.4 L220.0,1139.4" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<text x="230.0" y="1125.4" font-size="15" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="230.0" dy="0">OUI</tspan></text>
+<rect x="30" y="1143.4" width="380" height="116.19999999999999" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="42" y="1172.4" font-size="18" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="42" dy="0">c11 - Démonter pour mesurer les</tspan><tspan x="42" dy="23.4">selfs ?</tspan></text>
+<text x="42" y="1219.2" font-size="18" fill="#e6e8ec" text-anchor="start"><tspan x="42" dy="0">As-tu déjà fait G2-02 (démontage) sur</tspan><tspan x="42" dy="23.4">une carte morte ?</tspan></text>
+<rect x="490" y="1143.4" width="240" height="177.60000000000002" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="502" y="1171.4" font-size="17" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="502" dy="0">c12 à c14 - Selfs</tspan></text>
+<text x="502" y="1193.5" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="502" dy="0">Démonter (G2-02). Patte</tspan><tspan x="502" dy="22.1">soudée de chaque self :</tspan><tspan x="502" dy="22.1">cœur 0,2 à 3 ohms,</tspan><tspan x="502" dy="22.1">mémoire 20 à 120</tspan><tspan x="502" dy="22.1">(À VÉRIFIER). Remonter</tspan><tspan x="502" dy="22.1">entièrement.</tspan></text>
+<path d="M410,1201.5 L474,1201.5 L474,1173.4 L486,1173.4" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<text x="415" y="1192.5" font-size="15" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="415" dy="0">OUI</tspan></text>
+<rect x="490" y="1361.0" width="240" height="133.4" rx="8" fill="#3a2422" stroke="#e05a4f" stroke-width="2"/>
+<text x="502" y="1389.0" font-size="17" fill="#e05a4f" text-anchor="start" font-weight="700"><tspan x="502" dy="0">FIN c92 [!]</tspan></text>
+<text x="502" y="1411.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="502" dy="0">Une self au niveau des</tspan><tspan x="502" dy="22.1">pointes : court probable.</tspan><tspan x="502" dy="22.1">À confirmer sur une carte</tspan><tspan x="502" dy="22.1">saine du même modèle.</tspan></text>
+<path d="M610.0,1321.0 L610.0,1357.0" fill="none" stroke="#e05a4f" stroke-width="3" marker-end="url(#ahe05a4f)" stroke-linejoin="round"/>
+<text x="600.0" y="1346.0" font-size="15" fill="#e05a4f" text-anchor="end" font-weight="700"><tspan x="600.0" dy="0">au niveau des pointes</tspan></text>
+<path d="M490,1303.0 L428,1303.0 L428,1333.0 L226.0,1333.0" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<text x="436" y="1325.0" font-size="15" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="436" dy="0"></tspan></text>
+<text x="234.0" y="1355.0" font-size="15" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="234.0" dy="0">remontée, dans les plages</tspan></text>
+<text x="210.0" y="1285.6000000000001" font-size="15" fill="#e6e8ec" text-anchor="end" font-weight="700"><tspan x="210.0" dy="0">NON : main sur</tspan></text>
+<text x="210.0" y="1304.6000000000001" font-size="15" fill="#e6e8ec" text-anchor="end" font-weight="700"><tspan x="210.0" dy="0">l'interrupteur</tspan></text>
+<path d="M220.0,1259.6000000000001 L220.0,1580.4" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<line x1="30" y1="1510.4" x2="730" y2="1510.4" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 6"/>
+<rect x="234.0" y="1520.4" width="330" height="52" rx="8" fill="#1c1f25" stroke="#1c1f25" stroke-width="0"/>
+<text x="236.0" y="1540.4" font-size="16" fill="#c9ced6" text-anchor="start" font-weight="700"><tspan x="236.0" dy="0">FIN DE LA PARTIE À FROID (M05).</tspan></text>
+<text x="236.0" y="1562.4" font-size="16" fill="#aab0bb" text-anchor="start"><tspan x="236.0" dy="0">La suite, au banc, se fait en M07.</tspan></text>
+<rect x="30" y="1584.4" width="380" height="92.79999999999998" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="42" y="1613.4" font-size="18" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="42" dy="0">c15, c16 - Banc</tspan></text>
+<text x="42" y="1636.8000000000002" font-size="18" fill="#e6e8ec" text-anchor="start"><tspan x="42" dy="0">Carte installée, main sur l'interrupteur, 1</tspan><tspan x="42" dy="23.4">minute. Le banc démarre et reste stable ?</tspan></text>
+<rect x="490" y="1584.4" width="240" height="89.20000000000002" rx="8" fill="#1f2a3d" stroke="#8fb2f5" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="502" y="1612.4" font-size="17" fill="#8fb2f5" text-anchor="start" font-weight="700"><tspan x="502" dy="0">AUTRE ARBRE : A13</tspan></text>
+<text x="502" y="1634.5" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="502" dy="0">Le banc s'éteint quand on</tspan><tspan x="502" dy="22.1">branche la carte.</tspan></text>
+<path d="M410,1630.8000000000002 L474,1630.8000000000002 L474,1614.4 L486,1614.4" fill="none" stroke="#8fb2f5" stroke-width="3" marker-end="url(#ah8fb2f5)" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<text x="415" y="1621.8000000000002" font-size="15" fill="#8fb2f5" text-anchor="start" font-weight="700"><tspan x="415" dy="0">NON</tspan></text>
+<path d="M220.0,1677.2 L220.0,1719.2" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<text x="230.0" y="1705.2" font-size="15" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="230.0" dy="0">OUI</tspan></text>
+<rect x="30" y="1723.2" width="380" height="116.19999999999999" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="42" y="1752.2" font-size="18" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="42" dy="0">c17 à c19 - Carte vue ?</tspan></text>
+<text x="42" y="1775.6000000000001" font-size="18" fill="#e6e8ec" text-anchor="start"><tspan x="42" dy="0">GPU-Z ou lspci. Sinon : renfoncer, sans</tspan><tspan x="42" dy="23.4">protège-emplacement, autre position du</tspan><tspan x="42" dy="23.4">double BIOS.</tspan></text>
+<rect x="490" y="1723.2" width="240" height="155.50000000000003" rx="8" fill="#3a2422" stroke="#e05a4f" stroke-width="2"/>
+<text x="502" y="1751.2" font-size="17" fill="#e05a4f" text-anchor="start" font-weight="700"><tspan x="502" dy="0">FIN c98 [!]</tspan></text>
+<text x="502" y="1773.3" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="502" dy="0">Mesures sous tension :</tspan><tspan x="502" dy="22.1">niveau 3, guide G3-03 pas</tspan><tspan x="502" dy="22.1">écrit. Ne le fais pas seul.</tspan><tspan x="502" dy="22.1">Carte de côté, fiche</tspan><tspan x="502" dy="22.1">remplie.</tspan></text>
+<path d="M410,1781.3 L474,1781.3 L474,1753.2 L486,1753.2" fill="none" stroke="#e05a4f" stroke-width="3" marker-end="url(#ahe05a4f)" stroke-linejoin="round"/>
+<text x="415" y="1772.3" font-size="15" fill="#e05a4f" text-anchor="start" font-weight="700"><tspan x="415" dy="0">pas vue</tspan></text>
+<path d="M220.0,1839.4 L220.0,1881.4" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<text x="230.0" y="1867.4" font-size="15" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="230.0" dy="0">OUI</tspan></text>
+<text x="30" y="1877.4" font-size="15" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0"></tspan></text>
+<rect x="30" y="1885.4" width="380" height="92.79999999999998" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="42" y="1914.4" font-size="18" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="42" dy="0">c20 - Pilote</tspan></text>
+<text x="42" y="1937.8000000000002" font-size="18" fill="#e6e8ec" text-anchor="start"><tspan x="42" dy="0">« Ce périphérique fonctionne</tspan><tspan x="42" dy="23.4">correctement » ? (arrivée du saut de c00)</tspan></text>
+<rect x="490" y="1892.7" width="240" height="67.1" rx="8" fill="#1f2a3d" stroke="#8fb2f5" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="502" y="1920.7" font-size="17" fill="#8fb2f5" text-anchor="start" font-weight="700"><tspan x="502" dy="0">AUTRE ARBRE : A08</tspan></text>
+<text x="502" y="1942.8" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="502" dy="0">Code 43.</tspan></text>
+<path d="M410,1931.8000000000002 L474,1931.8000000000002 L474,1922.7 L486,1922.7" fill="none" stroke="#8fb2f5" stroke-width="3" marker-end="url(#ah8fb2f5)" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<text x="415" y="1922.8000000000002" font-size="15" fill="#8fb2f5" text-anchor="start" font-weight="700"><tspan x="415" dy="0">NON</tspan></text>
+<path d="M220.0,1978.2 L220.0,2020.2" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<text x="230.0" y="2006.2" font-size="15" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="230.0" dy="0">OUI</tspan></text>
+<rect x="30" y="2024.2" width="380" height="116.19999999999999" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="42" y="2053.2" font-size="18" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="42" dy="0">c21 - Chaque sortie</tspan></text>
+<text x="42" y="2076.6" font-size="18" fill="#e6e8ec" text-anchor="start"><tspan x="42" dy="0">Câble qui marche, entrée de l'écran</tspan><tspan x="42" dy="23.4">changée à la main, 30 secondes. Image</tspan><tspan x="42" dy="23.4">sur au moins une sortie ?</tspan></text>
+<rect x="490" y="2024.2" width="240" height="111.30000000000001" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="502" y="2052.2" font-size="17" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="502" dy="0">c23 - Mémoire</tspan></text>
+<text x="502" y="2074.2999999999997" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="502" dy="0">memtest_vulkan, 6</tspan><tspan x="502" dy="22.1">minutes. Erreurs : AUTRE</tspan><tspan x="502" dy="22.1">ARBRE A04 (mémoire).</tspan></text>
+<path d="M410,2082.3 L474,2082.3 L474,2054.2 L486,2054.2" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<text x="415" y="2073.3" font-size="15" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="415" dy="0">NON</tspan></text>
+<rect x="490" y="2175.5" width="240" height="155.50000000000003" rx="8" fill="#33301f" stroke="#e0a800" stroke-width="2"/>
+<text x="502" y="2203.5" font-size="17" fill="#e0a800" text-anchor="start" font-weight="700"><tspan x="502" dy="0">FIN c97</tspan></text>
+<text x="502" y="2225.6" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="502" dy="0">Vue, pilote correct,</tspan><tspan x="502" dy="22.1">aucune image. Hypothèse</tspan><tspan x="502" dy="22.1">non sourcée : BIOS ou</tspan><tspan x="502" dy="22.1">circuit d'affichage. Suite :</tspan><tspan x="502" dy="22.1">G4-06.</tspan></text>
+<path d="M610.0,2135.5 L610.0,2171.5" fill="none" stroke="#e0a800" stroke-width="3" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<text x="618.0" y="2160.5" font-size="15" fill="#e0a800" text-anchor="start" font-weight="700"><tspan x="618.0" dy="0">aucune erreur</tspan></text>
+<path d="M220.0,2140.4 L220.0,2182.4" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<text x="230.0" y="2168.4" font-size="15" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="230.0" dy="0">OUI</tspan></text>
+<rect x="30" y="2186.4" width="380" height="92.79999999999998" rx="8" fill="#262a32" stroke="#c9ced6" stroke-width="2"/>
+<text x="42" y="2215.4" font-size="18" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="42" dy="0">c22 - Toutes les sorties ?</tspan></text>
+<text x="42" y="2238.8" font-size="18" fill="#e6e8ec" text-anchor="start"><tspan x="42" dy="0">Note sur la fiche les sorties qui donnent</tspan><tspan x="42" dy="23.4">l'image.</tspan></text>
+<rect x="490" y="2345.0" width="240" height="133.4" rx="8" fill="#33301f" stroke="#e0a800" stroke-width="2"/>
+<text x="502" y="2373.0" font-size="17" fill="#e0a800" text-anchor="start" font-weight="700"><tspan x="502" dy="0">FIN c96</tspan></text>
+<text x="502" y="2395.1" font-size="17" fill="#e6e8ec" text-anchor="start"><tspan x="502" dy="0">Une ou plusieurs sorties</tspan><tspan x="502" dy="22.1">mortes. Vendre en le</tspan><tspan x="502" dy="22.1">disant, ou réparer plus</tspan><tspan x="502" dy="22.1">tard (niveau 4).</tspan></text>
+<path d="M410,2232.8 L474,2232.8 L474,2375.0 L486,2375.0" fill="none" stroke="#e0a800" stroke-width="3" marker-end="url(#ahe0a800)" stroke-linejoin="round"/>
+<text x="415" y="2223.8" font-size="15" fill="#e0a800" text-anchor="start" font-weight="700"><tspan x="415" dy="0">NON</tspan></text>
+<path d="M220.0,2279.2000000000003 L220.0,2321.2000000000003" fill="none" stroke="#c9ced6" stroke-width="3" marker-end="url(#ahc9ced6)" stroke-linejoin="round"/>
+<text x="230.0" y="2307.2000000000003" font-size="15" fill="#e6e8ec" text-anchor="start" font-weight="700"><tspan x="230.0" dy="0">OUI</tspan></text>
+<rect x="30" y="2325.2000000000003" width="380" height="116.19999999999999" rx="8" fill="#1f3329" stroke="#3fbf7f" stroke-width="2"/>
+<text x="42" y="2354.2000000000003" font-size="18" fill="#3fbf7f" text-anchor="start" font-weight="700"><tspan x="42" dy="0">FIN c95 : faux problème</tspan></text>
+<text x="42" y="2377.6000000000004" font-size="18" fill="#e6e8ec" text-anchor="start"><tspan x="42" dy="0">Image partout : l'écran, le câble, l'entrée,</tspan><tspan x="42" dy="23.4">le pilote ou le PC d'origine. Test complet</tspan><tspan x="42" dy="23.4">(G1-07).</tspan></text>
+<line x1="30" y1="2504.4" x2="730" y2="2504.4" stroke="#3a3f4a" stroke-width="1" stroke-linecap="round"/>
+<text x="30" y="2528.4" font-size="15" fill="#aab0bb" text-anchor="start"><tspan x="30" dy="0">Schéma de l'équipe, simplifié. Source : A01_pas_d_image.toml (PARCOURS du copilote, statut</tspan><tspan x="30" dy="19.5">PILOTE, lecture seule) et M05 section 2. Regroupés : c03 à c06, c07 et c08, c09 et c10, c12 à c14,</tspan><tspan x="30" dy="19.5">c15 et c16, c17 à c19. Pas dessinés : pièges P31 à P33, variantes (AMD, prise 16 broches), encadrés</tspan><tspan x="30" dy="19.5">de danger. Plages en ohms : REPÈRES d'une seule page générique (S20), pas des normes ; le</tspan><tspan x="30" dy="19.5">peigne est À VÉRIFIER (S29). Aucune mesure sous tension : A01 s'arrête à c98 (niveau 3).</tspan></text>
+</svg>
