@@ -210,7 +210,7 @@ function toutvoir(){document.querySelectorAll('.cache').forEach(function(e){e.cl
   sub.userData.zone = "puce"; MESHES.puce.push(sub); CLIQUABLES.push(sub);
   boite("puce", GX - 0.62, GX + 0.62, GY - 0.56, GY + 0.56, PT + 0.12, PT + 0.19);
   // 4 GDDR6
-  [[6.53, 7.30, 0], [8.70, 7.30, 0], [10.05, 5.82, 1], [10.05, 4.06, 1]].forEach(function (v) {
+  [[6.53, 7.30, 0], [8.70, 7.30, 0], [10.05, 6.06, 1], [10.05, 4.06, 1]].forEach(function (v) {
     var w = v[2] ? 0.53 : 0.69, h = v[2] ? 0.69 : 0.53;
     boite("memoire", v[0] - w, v[0] + w, v[1] - h, v[1] + h, PT, PT + 0.12);
   });
@@ -262,8 +262,8 @@ function toutvoir(){document.querySelectorAll('.cache').forEach(function(e){e.cl
     boite(null, -0.36, -0.30, p[0] - p[1] + 0.12, p[0] + p[1] - 0.12, PT + 0.12, PT + 0.56, matTrou);
   });
   // connecteurs de ventilateur
-  boite("conn_vent", 11.8, 12.7, 0.25, 0.75, PT, PT + 0.55);
-  boite("conn_vent", 13.0, 13.9, 0.25, 0.75, PT, PT + 0.55, new T.MeshStandardMaterial({ color: 0x1d1d1f, roughness: 0.6 }));
+  boite("conn_vent", 11.82, 12.72, 0.81, 1.31, PT, PT + 0.55);
+  boite("conn_vent", 13.02, 13.92, 0.81, 1.31, PT, PT + 0.55, new T.MeshStandardMaterial({ color: 0x1d1d1f, roughness: 0.6 }));
   // BIOS : EMPLACEMENT INVENTÉ POUR L'EXERCICE (la source ne le repère pas) - boîtier à 8 pattes
   boite("bios", 9.35, 9.85, 2.05, 2.45, PT, PT + 0.12);
   for (var k = 0; k < 4; k++) {

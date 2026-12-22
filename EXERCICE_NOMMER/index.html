@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>NOMMER LES PIÈCES</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;color:#e6e8ec;background:#111316}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;margin:.3em 0 .2em}
+h2{font-size:1.1em;margin:1.2em 0 .4em;letter-spacing:.02em}
+.meta{font-size:.85em;color:#9aa1ad}
+.carte{background:#1c1f25;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.donne{border-left:5px solid #5b8def}
+.q{font-weight:600;margin:.6em 0 .3em}
+.rep{display:none;background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;margin:6px 0;border-radius:6px}
+.rep.vu{display:block}
+button{font:inherit;font-size:.95em;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5b8def;background:#1c1f25;color:#8fb2f5;cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+button.suite{background:#3d6fd6;color:#fff}
+.cache{display:none}
+.danger{background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+.note{background:#2e2712;border-left:5px solid #e0a800;padding:8px 10px;border-radius:6px;margin:10px 0}
+ul{padding-left:1.2em}
+a{color:#8fb2f5;word-break:break-all}
+.pied{font-size:.8em;color:#8a909b;margin-top:24px}
+.prog{font-size:.85em;color:#9aa1ad}
+.choix button{display:block;width:100%;text-align:left;margin:6px 0}
+.choix button.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.choix button.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+textarea.saisie{width:100%;min-height:64px;font:inherit;font-size:.95em;padding:8px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.verdict{display:none;padding:8px 10px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.juste{display:block;background:#16291f;border-left:5px solid #2e8b57;color:#bfe8cf}
+.verdict.faux{display:block;background:#33191a;border-left:5px solid #c0392b;color:#f3c1bb}
+.verdict .fin{font-weight:400;font-size:.9em}
+.corriger{font-size:.8em;padding:5px 9px;border-color:#5a606b;color:#9aa1ad}
+.barre{position:sticky;top:0;z-index:5;background:#0b0c0e;border-bottom:1px solid #2a2e35;padding:8px 14px;font-size:.92em}
+.barre b{color:#fff}
+.barre button{font-size:.85em;padding:5px 10px}
+.alerte{display:none;background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+</style><link rel='manifest' href='../manifest.webmanifest'><meta name='theme-color' content='#0b0c0e'><link rel='icon' href='../icons/icon-192.png'><link rel='apple-touch-icon' href='../icons/icon-192.png'><meta name='mobile-web-app-capable' content='yes'></head><body><main>
+<p class='meta'><a href='../CONTROLES/index.html'>Retour aux contrôles</a> - <a href='../CONTROLES/mon_suivi.html'>MON SUIVI</a></p>
+<h1>NOMMER LES PIÈCES SUR DIFFÉRENTES CARTES</h1>
+<div class='carte'><p>Une pièce s'allume en orange sur une carte en 3D : tu ÉCRIS ce que c'est. Accents, majuscules, pluriels, espaces et tirets ne comptent pas ; les noms courants sont acceptés (self = inductance = bobine ; MOSFET = étage de puissance = DrMOS ; condensateur = capa...). Pour une self ou un MOSFET, une 2e question : elle alimente quoi ? Le mode EXPLORER donne le nom et la fiche de chaque pièce touchée.</p></div>
+<div class='carte'><h2>LES CARTES</h2><ul>
+<li><a href='nommer_4060.html'>RTX 4060, carte d&#x27;école (d&#x27;après la Palit RTX 4060 Dual)</a> : 19 points (14 pièces à nommer + 5 questions « elle alimente quoi ? »)</li>
+<li><a href='nommer_3080.html'>RTX 3080 Founders Edition (NVIDIA)</a> : 23 points (16 pièces à nommer + 7 questions « elle alimente quoi ? »)</li>
+<li><a href='nommer_4090.html'>RTX 4090 Founders Edition (NVIDIA)</a> : 19 points (14 pièces à nommer + 5 questions « elle alimente quoi ? »)</li>
+<li><a href='nommer_6800xt.html'>Radeon RX 6800 XT, modèle de référence AMD</a> : 24 points (17 pièces à nommer + 7 questions « elle alimente quoi ? »)</li>
+<li><a href='nommer_3090.html'>RTX 3090 Founders Edition (NVIDIA)</a> : 22 points (15 pièces à nommer + 7 questions « elle alimente quoi ? »)</li>
+</ul><p class='meta'>Chaque carte est relevée sur une photo de démontage du circuit nu (Igor's Lab). Une pièce que la photo ne permet pas de situer n'est pas placée. Les identifications déduites sont marquées REPÈRE dans les fiches.</p></div>
+<p class='pied'>École de réparation, exercice construit le 22/12/2026. Pages autonomes, aucune connexion nécessaire.</p></main><script src='../appli.js'></script></body></html>

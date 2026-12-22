@@ -3,12 +3,12 @@
 // est RECOPIÉ depuis l'ancien cache (en-tête x-empreinte) : seuls les fichiers changés sont téléchargés.
 // Installation tolérante : un fichier qui manque est signalé (pages + CRÉDITS) ; l'installation n'échoue que si une
 // page HTML manque.
-const VERSION = "20261222-23db19ab";
+const VERSION = "20261222-59a4757b";
 const CACHE = "ecole-" + VERSION;
 const ETAT_CACHE = "etat-ecole";
 const ETAT_CLE = new URL("etat-hors-connexion", self.registration.scope).href;
 const FICHIERS = [
-["./", "3445356ac0"],
+["./", "401a8deced"],
 ["appli.js", "a15efd307b"],
 ["CONTROLES/examen_blanc/EXAMEN_BLANC.html", "dad9dd8cb1"],
 ["CONTROLES/examens_cas/C01_examen.html", "828712e862"],
@@ -33,7 +33,7 @@ const FICHIERS = [
 ["CONTROLES/examens_cas/C21_examen.html", "dfabbcfee5"],
 ["CONTROLES/examens_cas/index.html", "d245dc3a34"],
 ["CONTROLES/GRILLE_NIVEAU.html", "7667fbe1cf"],
-["CONTROLES/index.html", "c369260f6d"],
+["CONTROLES/index.html", "2be9bd973d"],
 ["CONTROLES/M00_questions.html", "72911c4ba7"],
 ["CONTROLES/M01_questions.html", "ad3ec74d75"],
 ["CONTROLES/M02_questions.html", "1980adb1ef"],
@@ -51,18 +51,24 @@ const FICHIERS = [
 ["CONTROLES/M14_questions.html", "5af83addd2"],
 ["CONTROLES/M15_questions.html", "b6e796bce3"],
 ["CONTROLES/M16_questions.html", "486d0305a8"],
-["CONTROLES/mon_suivi.html", "8daa42c2cd"],
+["CONTROLES/mon_suivi.html", "66cee35885"],
 ["CONTROLES/S17_questions.html", "034b450f6b"],
 ["CONTROLES/SANS_LES_MAINS_ET_ETABLI.html", "f4314576b5"],
 ["COPILOTE_PROTOTYPE/copilote_prototype.html", "defdd78182"],
-["credits.html", "e4bfc55dae"],
-["EXERCICE_3D/carte_3d.html", "184854468b"],
+["credits.html", "c4f30acacd"],
+["EXERCICE_3D/carte_3d.html", "e4b7278d28"],
 ["EXERCICE_3D/lib/LICENCE_three_MIT.txt", "55157a1b21"],
 ["EXERCICE_3D/lib/three_ecole.js", "f30a0479b9"],
+["EXERCICE_NOMMER/index.html", "5668f5a4fb"],
+["EXERCICE_NOMMER/nommer_3080.html", "14a9105517"],
+["EXERCICE_NOMMER/nommer_3090.html", "9e1c3f1d79"],
+["EXERCICE_NOMMER/nommer_4060.html", "d3980fe5ec"],
+["EXERCICE_NOMMER/nommer_4090.html", "fd5380c363"],
+["EXERCICE_NOMMER/nommer_6800xt.html", "b6941bdbfd"],
 ["icons/icon-192.png", "aebee43b54"],
 ["icons/icon-512.png", "a4487c4910"],
 ["icons/maskable-512.png", "b2f3673baa"],
-["index.html", "3445356ac0"],
+["index.html", "401a8deced"],
 ["manifest.webmanifest", "5a9e10585b"],
 ["MODULES/M00_LA_CARTE_EN_IMAGES.html", "5a2167d1d2"],
 ["MODULES/M01_SECURITE_ET_POSTE.html", "97bbc08046"],

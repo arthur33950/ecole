@@ -1,0 +1,527 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>NOMMER LES PIÈCES - RTX 3090 Founders Edition</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;color:#e6e8ec;background:#111316}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;margin:.3em 0 .2em}
+h2{font-size:1.1em;margin:1.2em 0 .4em;letter-spacing:.02em}
+.meta{font-size:.85em;color:#9aa1ad}
+.carte{background:#1c1f25;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.donne{border-left:5px solid #5b8def}
+.q{font-weight:600;margin:.6em 0 .3em}
+.rep{display:none;background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;margin:6px 0;border-radius:6px}
+.rep.vu{display:block}
+button{font:inherit;font-size:.95em;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5b8def;background:#1c1f25;color:#8fb2f5;cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+button.suite{background:#3d6fd6;color:#fff}
+.cache{display:none}
+.danger{background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+.note{background:#2e2712;border-left:5px solid #e0a800;padding:8px 10px;border-radius:6px;margin:10px 0}
+ul{padding-left:1.2em}
+a{color:#8fb2f5;word-break:break-all}
+.pied{font-size:.8em;color:#8a909b;margin-top:24px}
+.prog{font-size:.85em;color:#9aa1ad}
+.choix button{display:block;width:100%;text-align:left;margin:6px 0}
+.choix button.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.choix button.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+textarea.saisie{width:100%;min-height:64px;font:inherit;font-size:.95em;padding:8px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.verdict{display:none;padding:8px 10px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.juste{display:block;background:#16291f;border-left:5px solid #2e8b57;color:#bfe8cf}
+.verdict.faux{display:block;background:#33191a;border-left:5px solid #c0392b;color:#f3c1bb}
+.verdict .fin{font-weight:400;font-size:.9em}
+.corriger{font-size:.8em;padding:5px 9px;border-color:#5a606b;color:#9aa1ad}
+.barre{position:sticky;top:0;z-index:5;background:#0b0c0e;border-bottom:1px solid #2a2e35;padding:8px 14px;font-size:.92em}
+.barre b{color:#fff}
+.barre button{font-size:.85em;padding:5px 10px}
+.alerte{display:none;background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+
+main.large{max-width:1400px}
+.grille{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:1000px){.grille{grid-template-columns:minmax(0,1.6fr) minmax(330px,1fr)}#vue3d{height:74vh!important}}
+#vue3d{position:relative;width:100%;height:50vh;border-radius:10px;overflow:hidden;background:#15181d;border:1px solid #2a2e35}
+#vue3d canvas{display:block;width:100%;height:100%}
+#survol{position:absolute;left:10px;bottom:8px;font-size:.85em;color:#cfd6e2;pointer-events:none;text-shadow:0 1px 2px #000}
+.onglets button.actif{background:#3d6fd6;color:#fff}
+#vue3d{scroll-margin-top:100px}
+@media(max-width:999px){#vue3d{height:40vh}.aide{display:none}.outils,.onglets{margin:4px 0}h1{font-size:1.1em}#panneau-nommer{margin:6px 0}}
+.outils button{font-size:.85em;padding:6px 10px}
+input.saisie{width:100%;font:inherit;font-size:1.05em;padding:10px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.choix button:disabled{opacity:1}
+</style><link rel='manifest' href='../manifest.webmanifest'><meta name='theme-color' content='#0b0c0e'><link rel='icon' href='../icons/icon-192.png'><link rel='apple-touch-icon' href='../icons/icon-192.png'><meta name='mobile-web-app-capable' content='yes'></head><body>
+<div class='barre'><span id='barre-score'>Score : -</span> <a href='../CONTROLES/mon_suivi.html'>MON SUIVI</a> <button onclick='ecRecommencer()'>Recommencer cette page</button></div>
+<main class='large'><div id='alerte' class='alerte'>[!] Ce navigateur refuse de garder les scores (stockage local bloqué ou plein). Les exercices marchent, mais le score sera perdu à la fermeture. Ouvre la page dans Edge, sans navigation InPrivate.</div>
+<p class='meta'><a href='index.html'>Les autres cartes</a> - <a href='../CONTROLES/mon_suivi.html'>MON SUIVI</a></p>
+<h1>NOMMER LES PIÈCES : RTX 3090 FOUNDERS EDITION (NVIDIA)</h1>
+<div class='note'>Circuit nu modélisé en boîtes et cylindres. Positions relevées à l'œil sur une photo de démontage (Igor&#x27;s Lab, test de la RTX 3090 Founders Edition (09/2020), page 2 (circuit et alimentation).) :
+précision d'environ 1 à 2 mm. <b>Glisser</b> : tourner. <b>Molette</b> ou <b>deux doigts</b> : zoomer.
+<details><summary>Pièces absentes de ce modèle</summary>Pièces NON placées (la photo de cette face ne permet pas de les situer) : 12 des 24 puces mémoire : au dos ; contrôleurs MP2888A (cœur) et MP2886 (MSVDD) : au dos ; 3e self d&#x27;entrée de 1 µH ; contacts NVLink (les contacts dorés du bord haut, pour relier deux cartes) : visibles sur la photo, non demandés ici ; puce du BIOS (non désignée sur la photo) ; fusibles ; connecteurs des ventilateurs.</details></div>
+<div class='grille'>
+ <div><div id='vue3d'><div id='survol'></div></div>
+  <p class='outils'>Vue : <button onclick="vueN('ensemble')">Toute la carte</button><button onclick="vueN('dessus')">De dessus</button>
+  <button onclick="vueN('cote')">De côté</button></p></div>
+ <div>
+  <p class='onglets'><button id='onglet-nommer' class='actif' onclick="modeN('nommer')">NOMMER (22 points)</button>
+  <button id='onglet-explorer' onclick="modeN('explorer')">EXPLORER</button></p>
+  <div id='panneau-nommer' class='carte'>
+   <div id='question'></div>
+   <div id='saisieN'><input id='reponseN' class='saisie' type='text' autocomplete='off' autocorrect='off' autocapitalize='off' spellcheck='false' enterkeyhint='done' placeholder='Ce que c est (ex. : self)'>
+    <p><button id='validerN' class='suite' onclick='validerN(false)'>Valider</button> <button onclick='validerN(true)'>Je ne sais pas (compté faux)</button></p></div>
+   <div class='verdict' id='verdictN'></div>
+   <div id='roleN'></div>
+   <div id='ficheN'></div>
+   <p><button id='suivanteN' class='suite' style='display:none' onclick='suivanteN()'>Pièce suivante</button></p>
+  </div>
+  <div id='panneau-explorer' class='carte' style='display:none'><p class='q'>MODE EXPLORER</p><p>Touche une pièce : son nom et sa fiche s'affichent ici.</p><div id='fiche'></div></div>
+  <details class='carte'><summary>Ce que cette carte contient (phases, sources)</summary><p>NVVDD (cœur) : 10 phases ; MSVDD : 6 phases ; FBVDDQ (mémoire) : 4 phases ; étages MP86957 (Igor&#x27;s Lab).</p><p class='meta'>Source : Igor&#x27;s Lab, test de la RTX 3090 Founders Edition (09/2020), page 2 (circuit et alimentation).</p>
+  <p class='meta'>Un point par type de pièce à nommer, un point par « elle alimente quoi ? » (selfs et MOSFET au rôle connu). À chaque tour, ordre mélangé et autre pièce du même type.</p></details>
+ </div>
+</div>
+<p class='pied'>École de réparation, exercice construit le 22/12/2026. three.js r187 est copié dans l'école (licence MIT), aucune connexion nécessaire.
+Les scores sont gardés dans ce navigateur (MON SUIVI).</p></main>
+<script src='../EXERCICE_3D/lib/three_ecole.js'></script>
+<script>var SET={"id": "N3D_3090", "titre": "NOMMER LES PIÈCES - RTX 3090 Founders Edition", "type": "3d", "total": 22, "lien": "../EXERCICE_NOMMER/nommer_3090.html"};var EXOS={"n_puce": {"type": "nom"}, "n_memoire": {"type": "nom"}, "n_self-coeur": {"type": "nom"}, "n_mos-coeur": {"type": "nom"}, "n_self-mem": {"type": "nom"}, "n_mos-mem": {"type": "nom"}, "n_self-msvdd": {"type": "nom"}, "n_mos-msvdd": {"type": "nom"}, "n_ctrl": {"type": "nom"}, "n_self-autre": {"type": "nom"}, "n_shunt": {"type": "nom"}, "n_cond": {"type": "nom"}, "n_prise": {"type": "nom"}, "n_sorties": {"type": "nom"}, "n_peigne": {"type": "nom"}, "r_self-coeur": {"type": "role"}, "r_mos-coeur": {"type": "role"}, "r_self-mem": {"type": "role"}, "r_mos-mem": {"type": "role"}, "r_self-msvdd": {"type": "role"}, "r_mos-msvdd": {"type": "role"}, "r_self-autre": {"type": "role"}};var CARTE={"id": "N3D_3090", "nom": "RTX 3090 Founders Edition", "titre_long": "RTX 3090 Founders Edition (NVIDIA)", "k": 1.0, "px_mm": 10.5, "trous": [], "peigne": {"x0": 709, "x1": 1592, "enc": [825, 848], "y0": 1378, "y1": 1437}, "roles": [["coeur", "le cœur de la puce (NVVDD)"], ["msvdd", "le 2e rail de la puce (MSVDD)"], ["mem", "la mémoire (FBVDDQ)"], ["autre", "autre chose (petit rail, filtre d'entrée...)"]], "phases": "NVVDD (cœur) : 10 phases ; MSVDD : 6 phases ; FBVDDQ (mémoire) : 4 phases ; étages MP86957 (Igor's Lab).", "non_reperees": ["12 des 24 puces mémoire : au dos", "contrôleurs MP2888A (cœur) et MP2886 (MSVDD) : au dos", "3e self d'entrée de 1 µH", "contacts NVLink (les contacts dorés du bord haut, pour relier deux cartes) : visibles sur la photo, non demandés ici", "puce du BIOS (non désignée sur la photo)", "fusibles", "connecteurs des ventilateurs"], "source_courte": "Igor's Lab, test de la RTX 3090 Founders Edition (09/2020), page 2 (circuit et alimentation).", "pieces": [{"t": "puce", "x": 1106, "y": 845, "w": 260, "h": 290, "sub": [400, 398], "cadre": [540, 537], "note": "GA102-300 dans son cadre métallique (Igor's Lab).", "statut": "FAIT"}, {"t": "memoire", "x": 977, "y": 458, "w": 130, "h": 150, "note": "GDDR6X Micron de 1 Go ; 24 puces = 24 Go : 12 sur cette face, 12 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "memoire", "x": 1111, "y": 458, "w": 130, "h": 150, "note": "GDDR6X Micron de 1 Go ; 24 puces = 24 Go : 12 sur cette face, 12 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "memoire", "x": 1245, "y": 458, "w": 130, "h": 150, "note": "GDDR6X Micron de 1 Go ; 24 puces = 24 Go : 12 sur cette face, 12 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "memoire", "x": 736, "y": 643, "w": 150, "h": 130, "note": "GDDR6X Micron de 1 Go ; 24 puces = 24 Go : 12 sur cette face, 12 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "memoire", "x": 736, "y": 777, "w": 150, "h": 130, "note": "GDDR6X Micron de 1 Go ; 24 puces = 24 Go : 12 sur cette face, 12 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "memoire", "x": 736, "y": 911, "w": 150, "h": 130, "note": "GDDR6X Micron de 1 Go ; 24 puces = 24 Go : 12 sur cette face, 12 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "memoire", "x": 736, "y": 1046, "w": 150, "h": 130, "note": "GDDR6X Micron de 1 Go ; 24 puces = 24 Go : 12 sur cette face, 12 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "memoire", "x": 1476, "y": 643, "w": 150, "h": 130, "note": "GDDR6X Micron de 1 Go ; 24 puces = 24 Go : 12 sur cette face, 12 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "memoire", "x": 1476, "y": 777, "w": 150, "h": 130, "note": "GDDR6X Micron de 1 Go ; 24 puces = 24 Go : 12 sur cette face, 12 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "memoire", "x": 1476, "y": 911, "w": 150, "h": 130, "note": "GDDR6X Micron de 1 Go ; 24 puces = 24 Go : 12 sur cette face, 12 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "memoire", "x": 1476, "y": 1046, "w": 150, "h": 130, "note": "GDDR6X Micron de 1 Go ; 24 puces = 24 Go : 12 sur cette face, 12 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "memoire", "x": 1217, "y": 1195, "w": 155, "h": 130, "note": "GDDR6X Micron de 1 Go ; 24 puces = 24 Go : 12 sur cette face, 12 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 560, "y": 475, "w": 122, "h": 85, "r": "coeur", "note": "Self marquée LR22 du cœur, bloc de gauche (4 phases). NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 455, "y": 475, "w": 62, "h": 62, "r": "coeur", "note": "Étage de puissance du cœur, bloc de gauche (4 phases), à côté de sa self. NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 560, "y": 565, "w": 122, "h": 85, "r": "coeur", "note": "Self marquée LR22 du cœur, bloc de gauche (4 phases). NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 455, "y": 565, "w": 62, "h": 62, "r": "coeur", "note": "Étage de puissance du cœur, bloc de gauche (4 phases), à côté de sa self. NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 560, "y": 655, "w": 122, "h": 85, "r": "coeur", "note": "Self marquée LR22 du cœur, bloc de gauche (4 phases). NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 455, "y": 655, "w": 62, "h": 62, "r": "coeur", "note": "Étage de puissance du cœur, bloc de gauche (4 phases), à côté de sa self. NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 560, "y": 747, "w": 122, "h": 85, "r": "coeur", "note": "Self marquée LR22 du cœur, bloc de gauche (4 phases). NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 455, "y": 747, "w": 62, "h": 62, "r": "coeur", "note": "Étage de puissance du cœur, bloc de gauche (4 phases), à côté de sa self. NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 1650, "y": 365, "w": 122, "h": 85, "r": "coeur", "note": "Self marquée LR22 du cœur, bloc de droite (6 phases). NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 1757, "y": 365, "w": 62, "h": 62, "r": "coeur", "note": "Étage de puissance du cœur, bloc de droite (6 phases), à côté de sa self. NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 1650, "y": 452, "w": 122, "h": 85, "r": "coeur", "note": "Self marquée LR22 du cœur, bloc de droite (6 phases). NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 1757, "y": 452, "w": 62, "h": 62, "r": "coeur", "note": "Étage de puissance du cœur, bloc de droite (6 phases), à côté de sa self. NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 1650, "y": 540, "w": 122, "h": 85, "r": "coeur", "note": "Self marquée LR22 du cœur, bloc de droite (6 phases). NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 1757, "y": 540, "w": 62, "h": 62, "r": "coeur", "note": "Étage de puissance du cœur, bloc de droite (6 phases), à côté de sa self. NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 1650, "y": 632, "w": 122, "h": 85, "r": "coeur", "note": "Self marquée LR22 du cœur, bloc de droite (6 phases). NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 1757, "y": 632, "w": 62, "h": 62, "r": "coeur", "note": "Étage de puissance du cœur, bloc de droite (6 phases), à côté de sa self. NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 1650, "y": 740, "w": 122, "h": 85, "r": "coeur", "note": "Self marquée LR22 du cœur, bloc de droite (6 phases). NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 1757, "y": 740, "w": 62, "h": 62, "r": "coeur", "note": "Étage de puissance du cœur, bloc de droite (6 phases), à côté de sa self. NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 1650, "y": 817, "w": 122, "h": 85, "r": "coeur", "note": "Self marquée LR22 du cœur, bloc de droite (6 phases). NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 1757, "y": 817, "w": 62, "h": 62, "r": "coeur", "note": "Étage de puissance du cœur, bloc de droite (6 phases), à côté de sa self. NVVDD (le cœur) : 10 phases, étages MP86957, contrôleur MP2888A au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 560, "y": 840, "w": 122, "h": 85, "r": "mem", "note": "Self marquée LR22 de la mémoire, bloc de gauche (2 phases). FBVDDQ (mémoire, 1,35 V) : 4 phases ; contrôleur MP2884B sur CETTE face (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 455, "y": 840, "w": 62, "h": 62, "r": "mem", "note": "Étage de puissance de la mémoire, bloc de gauche (2 phases), à côté de sa self. FBVDDQ (mémoire, 1,35 V) : 4 phases ; contrôleur MP2884B sur CETTE face (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 560, "y": 927, "w": 122, "h": 85, "r": "mem", "note": "Self marquée LR22 de la mémoire, bloc de gauche (2 phases). FBVDDQ (mémoire, 1,35 V) : 4 phases ; contrôleur MP2884B sur CETTE face (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 455, "y": 927, "w": 62, "h": 62, "r": "mem", "note": "Étage de puissance de la mémoire, bloc de gauche (2 phases), à côté de sa self. FBVDDQ (mémoire, 1,35 V) : 4 phases ; contrôleur MP2884B sur CETTE face (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 560, "y": 1016, "w": 122, "h": 85, "r": "msvdd", "note": "Self marquée LR22 MSVDD, bloc de gauche (3 phases). MSVDD : 6 phases pour un 2e rail de la puce (0,7 à 1,2 V), contrôleur MP2886 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 455, "y": 1016, "w": 62, "h": 62, "r": "msvdd", "note": "Étage de puissance MSVDD, bloc de gauche (3 phases), à côté de sa self. MSVDD : 6 phases pour un 2e rail de la puce (0,7 à 1,2 V), contrôleur MP2886 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 560, "y": 1107, "w": 122, "h": 85, "r": "msvdd", "note": "Self marquée LR22 MSVDD, bloc de gauche (3 phases). MSVDD : 6 phases pour un 2e rail de la puce (0,7 à 1,2 V), contrôleur MP2886 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 455, "y": 1107, "w": 62, "h": 62, "r": "msvdd", "note": "Étage de puissance MSVDD, bloc de gauche (3 phases), à côté de sa self. MSVDD : 6 phases pour un 2e rail de la puce (0,7 à 1,2 V), contrôleur MP2886 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 560, "y": 1200, "w": 122, "h": 85, "r": "msvdd", "note": "Self marquée LR22 MSVDD, bloc de gauche (3 phases). MSVDD : 6 phases pour un 2e rail de la puce (0,7 à 1,2 V), contrôleur MP2886 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 455, "y": 1200, "w": 62, "h": 62, "r": "msvdd", "note": "Étage de puissance MSVDD, bloc de gauche (3 phases), à côté de sa self. MSVDD : 6 phases pour un 2e rail de la puce (0,7 à 1,2 V), contrôleur MP2886 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 1650, "y": 906, "w": 122, "h": 85, "r": "msvdd", "note": "Self marquée LR22 MSVDD, bloc de droite (3 phases). MSVDD : 6 phases pour un 2e rail de la puce (0,7 à 1,2 V), contrôleur MP2886 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 1757, "y": 906, "w": 62, "h": 62, "r": "msvdd", "note": "Étage de puissance MSVDD, bloc de droite (3 phases), à côté de sa self. MSVDD : 6 phases pour un 2e rail de la puce (0,7 à 1,2 V), contrôleur MP2886 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 1650, "y": 995, "w": 122, "h": 85, "r": "msvdd", "note": "Self marquée LR22 MSVDD, bloc de droite (3 phases). MSVDD : 6 phases pour un 2e rail de la puce (0,7 à 1,2 V), contrôleur MP2886 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 1757, "y": 995, "w": 62, "h": 62, "r": "msvdd", "note": "Étage de puissance MSVDD, bloc de droite (3 phases), à côté de sa self. MSVDD : 6 phases pour un 2e rail de la puce (0,7 à 1,2 V), contrôleur MP2886 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 1650, "y": 1085, "w": 122, "h": 85, "r": "msvdd", "note": "Self marquée LR22 MSVDD, bloc de droite (3 phases). MSVDD : 6 phases pour un 2e rail de la puce (0,7 à 1,2 V), contrôleur MP2886 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 1757, "y": 1085, "w": 62, "h": 62, "r": "msvdd", "note": "Étage de puissance MSVDD, bloc de droite (3 phases), à côté de sa self. MSVDD : 6 phases pour un 2e rail de la puce (0,7 à 1,2 V), contrôleur MP2886 au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 1650, "y": 1175, "w": 122, "h": 85, "r": "mem", "note": "Self marquée LR22 de la mémoire, en bas à droite (1 phase). FBVDDQ (mémoire, 1,35 V) : 4 phases ; contrôleur MP2884B sur CETTE face (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 1757, "y": 1175, "w": 62, "h": 62, "r": "mem", "note": "Étage de puissance de la mémoire, en bas à droite (1 phase), à côté de sa self. FBVDDQ (mémoire, 1,35 V) : 4 phases ; contrôleur MP2884B sur CETTE face (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 1527, "y": 485, "w": 85, "h": 125, "r": "mem", "note": "Self marquée LR22 de la mémoire, en haut (1 phase). FBVDDQ (mémoire, 1,35 V) : 4 phases ; contrôleur MP2884B sur CETTE face (Igor's Lab).", "statut": "FAIT"}, {"t": "mos", "x": 1443, "y": 412, "w": 65, "h": 62, "r": "mem", "note": "Étage de puissance de la mémoire, en haut, à côté de sa self. FBVDDQ (mémoire, 1,35 V) : 4 phases ; contrôleur MP2884B sur CETTE face (Igor's Lab).", "statut": "FAIT"}, {"t": "ctrl", "x": 1888, "y": 1149, "w": 52, "h": 52, "r": "mem", "note": "MP2884B : le contrôleur des 4 phases de la mémoire, sur cette face (cadre « FBVDDQ PWM » d'Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 685, "y": 450, "w": 70, "h": 75, "r": "autre", "z": 0.35, "note": "Self du rail PEXVDD (0,95 V) ; son étage est au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 680, "y": 1195, "w": 70, "h": 80, "r": "autre", "z": 0.35, "note": "Self du rail 1,8 V ; son étage est au dos (Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 2113, "y": 1140, "w": 62, "h": 62, "r": "autre", "z": 0.35, "note": "Self du rail 5 V (cadre « 5 V » d'Igor's Lab).", "statut": "FAIT"}, {"t": "self", "x": 1937, "y": 262, "w": 92, "h": 92, "r": "autre", "note": "Self marquée 1R0 (1 µH) du filtre d'entrée du 12 V : Igor's Lab cite 3 selfs de 1 µH, chacune suivie d'un shunt. La 3e n'est pas repérée sur la photo.", "statut": "FAIT"}, {"t": "self", "x": 2048, "y": 262, "w": 92, "h": 92, "r": "autre", "note": "Self marquée 1R0 (1 µH) du filtre d'entrée du 12 V : Igor's Lab cite 3 selfs de 1 µH, chacune suivie d'un shunt. La 3e n'est pas repérée sur la photo.", "statut": "FAIT"}, {"t": "shunt", "x": 1843, "y": 268, "w": 72, "h": 36, "note": "Shunt : la carte mesure le courant d'entrée par la tension à ses bornes ; 3 shunts derrière les 3 selfs d'entrée (Igor's Lab).", "statut": "FAIT"}, {"t": "shunt", "x": 2113, "y": 235, "w": 36, "h": 72, "note": "Shunt : la carte mesure le courant d'entrée par la tension à ses bornes ; 3 shunts derrière les 3 selfs d'entrée (Igor's Lab).", "statut": "FAIT"}, {"t": "shunt", "x": 1853, "y": 720, "w": 76, "h": 36, "note": "Shunt : la carte mesure le courant d'entrée par la tension à ses bornes ; 3 shunts derrière les 3 selfs d'entrée (Igor's Lab).", "statut": "FAIT"}, {"t": "cond", "x": 1488, "y": 1172, "w": 44, "h": 84, "z": 0.3, "note": "Condensateur rectangulaire marqué 220 (220 µF) ; tension non lisible.", "statut": "REPÈRE"}, {"t": "cond", "x": 1541, "y": 1172, "w": 44, "h": 84, "z": 0.3, "note": "Condensateur rectangulaire marqué 220 (220 µF) ; tension non lisible.", "statut": "REPÈRE"}, {"t": "prise", "x": 2010, "y": 62, "w": 72, "h": 110, "z": 1.0, "rot": 42, "note": "Prise 12 broches de la Founders Edition, montée en biais au bord de la carte. Angle lu à l'œil.", "statut": "FAIT"}, {"t": "sorties", "x": 275, "y": 495, "w": 135, "h": 180, "z": 0.7, "note": "DisplayPort. Blindage relié à la masse : la pointe noire des mesures à froid.", "statut": "FAIT"}, {"t": "sorties", "x": 275, "y": 715, "w": 135, "h": 185, "z": 0.7, "note": "DisplayPort. Blindage relié à la masse : la pointe noire des mesures à froid.", "statut": "FAIT"}, {"t": "sorties", "x": 275, "y": 937, "w": 135, "h": 185, "z": 0.7, "note": "DisplayPort. Blindage relié à la masse : la pointe noire des mesures à froid.", "statut": "FAIT"}, {"t": "sorties", "x": 275, "y": 1177, "w": 135, "h": 160, "z": 0.7, "note": "HDMI. Blindage relié à la masse : la pointe noire des mesures à froid.", "statut": "FAIT"}, {"t": "peigne", "x": 1150.5, "y": 1407.5, "w": 883, "h": 59, "statut": "FAIT", "note": "Peigne x16, avec son détrompeur (la fente) près de l'équerre."}], "contour": [[360.0, 30, 540.0, 38], [1065.1, 30, 1209.5, 38], [1339.3, 30, 2385.0, 38], [330.0, 38, 540.0, 46], [1055.2, 38, 1228.5, 46], [1337.9, 38, 2385.0, 46], [320.5, 46, 540.0, 54], [567.0, 46, 755.0, 110], [778.0, 46, 1006.0, 110], [1045.3, 46, 1247.5, 54], [1336.5, 46, 2385.0, 54], [311.1, 54, 540.0, 62], [1035.5, 54, 1266.5, 62], [1335.1, 54, 2378.3, 62], [301.6, 62, 540.0, 70], [1033.0, 62, 1285.5, 70], [1333.7, 62, 2371.6, 70], [292.1, 70, 540.0, 78], [1033.0, 70, 2364.8, 78], [284.1, 78, 540.0, 86], [1033.0, 78, 2358.1, 86], [280.3, 86, 540.0, 94], [1033.0, 86, 2351.4, 94], [276.5, 94, 540.0, 102], [1033.0, 94, 2344.7, 102], [272.7, 102, 540.0, 110], [1033.0, 102, 2338.0, 110], [269.0, 110, 2331.2, 118], [265.2, 118, 2324.5, 126], [261.4, 126, 2328.6, 134], [257.7, 134, 2339.2, 142], [253.9, 142, 2349.7, 150], [252.0, 150, 2354.6, 158], [252.0, 158, 2353.9, 166], [252.0, 166, 2353.1, 174], [252.0, 174, 2352.4, 182], [252.0, 182, 2274.1, 190], [252.0, 190, 2266.4, 198], [252.0, 198, 2258.8, 206], [252.0, 206, 2251.2, 214], [252.0, 214, 2243.7, 222], [252.0, 222, 2240.4, 230], [252.0, 230, 2267.6, 238], [252.0, 238, 2287.7, 246], [252.0, 246, 2286.6, 254], [252.0, 254, 2285.5, 262], [252.0, 262, 2281.1, 270], [252.0, 270, 2273.3, 278], [252.0, 278, 2265.6, 286], [252.0, 286, 2257.8, 294], [252.0, 294, 2250.0, 302], [252.0, 302, 2149.1, 310], [252.0, 310, 2141.2, 318], [252.0, 318, 2133.4, 326], [252.0, 326, 2125.5, 334], [252.0, 334, 2117.7, 342], [252.0, 342, 2109.8, 350], [252.0, 350, 2102.0, 358], [252.0, 358, 2094.1, 366], [252.0, 366, 2086.2, 374], [243.0, 374, 2078.4, 382], [237.0, 382, 2070.5, 390], [237.0, 390, 2062.7, 398], [237.0, 398, 2054.8, 406], [237.0, 406, 2047.0, 414], [237.0, 414, 2047.3, 422], [237.0, 422, 2059.6, 430], [237.0, 430, 2097.5, 438], [237.0, 438, 2096.4, 446], [237.0, 446, 2091.1, 454], [237.0, 454, 2083.3, 462], [237.0, 462, 2075.5, 470], [237.0, 470, 2067.7, 478], [237.0, 478, 2060.0, 486], [237.0, 486, 2052.2, 494], [237.0, 494, 2044.4, 502], [237.0, 502, 2036.6, 510], [237.0, 510, 2028.8, 518], [237.0, 518, 2021.0, 526], [237.0, 526, 2013.2, 534], [237.0, 534, 2005.4, 542], [237.0, 542, 1997.6, 550], [237.0, 550, 1989.8, 558], [237.0, 558, 1982.0, 566], [237.0, 566, 1974.2, 574], [237.0, 574, 1966.4, 582], [237.0, 582, 1958.6, 590], [237.0, 590, 1950.8, 598], [237.0, 598, 1898.0, 710], [237.0, 710, 1948.9, 718], [237.0, 718, 1956.6, 726], [237.0, 726, 1964.4, 734], [237.0, 734, 1972.1, 742], [237.0, 742, 1979.9, 750], [237.0, 750, 1987.6, 758], [237.0, 758, 1995.4, 766], [237.0, 766, 2003.1, 774], [237.0, 774, 2010.8, 782], [237.0, 782, 2018.6, 790], [237.0, 790, 2026.3, 798], [237.0, 798, 2034.1, 806], [237.0, 806, 2041.8, 814], [237.0, 814, 2049.6, 822], [237.0, 822, 2057.3, 830], [237.0, 830, 2065.1, 838], [237.0, 838, 2072.8, 846], [237.0, 846, 2080.6, 854], [237.0, 854, 2088.3, 862], [237.0, 862, 2096.1, 870], [237.0, 870, 2096.9, 878], [237.0, 878, 2095.4, 886], [237.0, 886, 2049.8, 894], [237.0, 894, 2057.2, 902], [237.0, 902, 2064.5, 910], [237.0, 910, 2071.9, 918], [237.0, 918, 2079.2, 926], [237.0, 926, 2086.6, 934], [237.0, 934, 2093.9, 942], [237.0, 942, 2101.2, 950], [237.0, 950, 2108.6, 958], [237.0, 958, 2115.9, 966], [237.0, 966, 2123.3, 974], [237.0, 974, 2130.6, 982], [237.0, 982, 2138.0, 990], [237.0, 990, 2145.3, 998], [237.0, 998, 2152.7, 1006], [237.0, 1006, 2160.0, 1014], [237.0, 1014, 2245.7, 1022], [237.0, 1022, 2253.3, 1030], [237.0, 1030, 2261.0, 1038], [237.0, 1038, 2268.6, 1046], [237.0, 1046, 2276.2, 1054], [237.0, 1054, 2283.8, 1062], [237.0, 1062, 2291.4, 1070], [237.0, 1070, 2299.0, 1078], [237.0, 1078, 2300.3, 1086], [237.0, 1086, 2300.6, 1094], [237.0, 1094, 2301.0, 1102], [237.0, 1102, 2301.3, 1110], [237.0, 1110, 2301.6, 1118], [237.0, 1118, 2302.0, 1126], [237.0, 1126, 2352.0, 1150], [237.0, 1150, 2348.8, 1158], [237.0, 1158, 2342.4, 1166], [237.0, 1166, 2336.0, 1174], [237.0, 1174, 2329.6, 1182], [237.0, 1182, 2323.2, 1190], [237.0, 1190, 2323.6, 1198], [237.0, 1198, 2330.8, 1206], [237.0, 1206, 2338.1, 1214], [237.0, 1214, 2345.3, 1222], [237.0, 1222, 2352.5, 1230], [237.0, 1230, 2359.7, 1238], [237.0, 1238, 1695.0, 1278], [1889.6, 1238, 2366.9, 1246], [1896.0, 1246, 2374.2, 1254], [1902.4, 1254, 2381.4, 1262], [1908.8, 1262, 2384.6, 1270], [1915.2, 1270, 2383.7, 1278], [709.0, 1278, 1695.0, 1350], [709.0, 1350, 1592.0, 1374], [1622.0, 1350, 1695.0, 1358], [1622.0, 1358, 1753.0, 1382], [1622.0, 1382, 1752.4, 1390], [1622.0, 1390, 1747.4, 1398], [1622.0, 1398, 1742.5, 1406]]};var TYPES={"puce": {"nom": "puce graphique (GPU)", "ok": ["puce graphique", "gpu", "die", "processeur graphique", "processeur", "puce gpu", "puce principale", "chip graphique", "ad107", "ad102", "ga102", "navi 21", "navi", "coeur graphique"], "fiche": "Le cerveau de la carte, posé sur son substrat (sur les grosses puces, entouré d'un cadre métallique). Il reçoit la pâte thermique. Son rail, le cœur, se lit à froid sur une self du cœur. Une puce morte ne se répare pas à l'atelier (M15).", "montrer": "GPU, die, processeur graphique"}, "memoire": {"nom": "puce mémoire (VRAM)", "ok": ["memoire", "puce memoire", "memoire video", "vram", "gddr", "gddr6", "gddr6x", "ram", "module memoire", "puce ram", "puce vram", "puce gddr6", "puce gddr6x"], "fiche": "Puce de mémoire vidéo (GDDR6 ou GDDR6X), autour de la puce graphique. Elle reçoit un pad thermique. Son rail (FBVDDQ chez NVIDIA, « MEM » chez AMD) vient de l'étage de la mémoire.", "montrer": "mémoire, VRAM, GDDR6, GDDR6X"}, "self": {"nom": "self (inductance)", "ok": ["self", "inductance", "bobine", "choke", "inductor", "inducteur", "self de puissance", "spule"], "fiche": "La bobine d'une phase : elle lisse le courant haché par les MOSFET. Son côté sortie EST le rail qu'elle alimente : on y pose la pointe rouge pour lire la résistance du rail à froid (M02, M05).", "montrer": "inductance, bobine, choke"}, "mos": {"nom": "MOSFET / étage de puissance", "ok": ["mosfet", "mos", "etage de puissance", "power stage", "powerstage", "drmos", "dr mos", "sps", "smart power stage", "transistor", "transistor de puissance"], "fiche": "L'interrupteur qui hache le 12 V très vite (deux MOSFET par phase, ou un seul boîtier « DrMOS / power stage »). Toujours collé à sa self. En court, il peut mettre le 12 V sur le rail (M04).", "montrer": "MOSFET, étage de puissance, DrMOS, power stage"}, "cond": {"nom": "condensateur", "ok": ["condensateur", "capa", "capacite", "condo", "condensateur polymere", "capacitor", "cap", "condensateur electrolytique", "poscap", "sp cap", "tantale", "condensateur tantale"], "fiche": "Une réserve d'énergie. Son marquage dit la tension qu'il supporte : 16 V = il voit le 12 V (entrée) ; 2 à 6,3 V = rail basse tension (sortie). Un condensateur en court met son rail en court.", "montrer": "capa, condo"}, "ctrl": {"nom": "contrôleur (PWM)", "ok": ["controleur", "pwm", "controleur pwm", "controleur d alimentation", "controleur de phase", "puce pwm", "regulateur", "controller", "pwm controller"], "fiche": "Le chef d'orchestre de l'étage d'alimentation : il commande les étages de puissance. Il ne transporte pas l'énergie.", "montrer": "PWM, contrôleur d'alimentation, régulateur"}, "prise": {"nom": "prise d'alimentation", "ok": ["prise", "prise d alimentation", "connecteur d alimentation", "connecteur alimentation", "prise 8 broche", "8 broche", "8 pin", "prise pcie 8 broche", "connecteur pcie 8 broche", "pcie 8 pin", "12vhpwr", "12 v hpwr", "16 broche", "prise 16 broche", "12 broche", "prise 12 broche", "12 pin", "16 pin", "12v 2x6", "connecteur 12 v", "prise 12 v", "prise alim", "connecteur alim", "alim"], "fiche": "Elle amène le gros du 12 V depuis l'alimentation du PC. Carte DÉBRANCHÉE, pointe rouge sur une broche 12 V (fiche du modèle), pointe noire à la masse : résistance à la masse du 12 V (M02, M05).", "montrer": "connecteur d'alimentation, prise 8 broches, 16 broches, 12VHPWR"}, "peigne": {"nom": "peigne PCIe", "ok": ["peigne", "peigne pcie", "connecteur pcie", "pcie", "pci express", "port pcie", "connecteur pci express", "contacts dores", "connecteur carte mere", "slot pcie"], "fiche": "Il se branche dans la carte mère et apporte du 12 V, du 3,3 V et les données.", "montrer": "connecteur PCIe, PCI Express"}, "sorties": {"nom": "sortie vidéo (DisplayPort, HDMI)", "ok": ["sortie video", "sortie", "displayport", "display port", "dp", "hdmi", "port video", "connecteur video", "sortie ecran", "port hdmi", "port displayport", "usb c", "usbc", "prise ecran", "prise hdmi"], "fiche": "Les prises de l'écran. Leur blindage est relié à la masse : la pointe NOIRE des mesures à froid (M03).", "montrer": "DisplayPort, HDMI, port vidéo"}, "bios": {"nom": "puce du BIOS", "ok": ["bios", "puce bios", "eeprom", "flash", "flash spi", "memoire flash", "rom", "vbios", "puce flash", "spi"], "fiche": "Petite mémoire flash à 8 pattes qui garde le micrologiciel. Se relit et se reprogramme avec pince et programmateur (M13).", "montrer": "EEPROM, flash SPI"}, "shunt": {"nom": "shunt", "ok": ["shunt", "resistance de shunt", "resistance shunt", "resistance de mesure", "shunt de courant"], "fiche": "Résistance de quelques milliohms (R005 = 0,005 ohm) sur le chemin du 12 V : la carte mesure le courant d'entrée par la tension à ses bornes.", "montrer": "résistance de shunt, résistance de mesure"}, "fusible": {"nom": "fusible", "ok": ["fusible", "fuse"], "fiche": "Il coupe le 12 V d'entrée si le courant devient trop fort.", "montrer": "fuse"}, "empreinte": {"nom": "emplacement vide (empreinte sans composant)", "ok": ["empreinte vide", "emplacement vide", "vide", "empreinte", "non soude", "pas soude", "non equipe", "non peuple", "rien", "pas de composant", "aucun composant", "emplacement libre", "pad vide", "footprint"], "fiche": "Un emplacement prévu mais laissé sans composant à l'usine (même circuit pour plusieurs modèles). Ce n'est PAS une panne.", "montrer": "empreinte vide, vide, non soudé"}, "conn_vent": {"nom": "connecteur de ventilateur", "ok": ["connecteur ventilateur", "connecteur de ventilateur", "prise ventilateur", "ventilateur", "fan", "connecteur fan", "ventilo", "prise ventilo"], "fiche": "Les ventilateurs du radiateur (retiré ici) se branchent là.", "montrer": "prise ventilateur, fan"}};
+var ECOLE_CLE='ecole_reparation_v1';
+function ecLire(){try{var t=localStorage.getItem(ECOLE_CLE);var d=t?JSON.parse(t):null;if(!d||typeof d!=='object')d={};if(!d.sets||typeof d.sets!=='object')d.sets={};return d;}catch(x){return {sets:{}};}}
+function ecEcrire(d){try{localStorage.setItem(ECOLE_CLE,JSON.stringify(d));return true;}catch(x){var a=document.getElementById('alerte');if(a)a.style.display='block';return false;}}
+function ecTesterStockage(){try{localStorage.setItem('ecole_test','1');localStorage.removeItem('ecole_test');return true;}catch(x){var a=document.getElementById('alerte');if(a)a.style.display='block';return false;}}
+function ecNorm(t){t=String(t==null?'':t).toLowerCase().replace(/\u03c9/g,' ohm ').replace(/\u0153/g,'oe').replace(/\u00e6/g,'ae');
+ t=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');t=t.replace(/(\d),(\d)/g,'$1.$2');t=t.replace(/[^a-z0-9.]/g,' ');
+ t=t.replace(/(^|[^0-9])\./g,'$1 ').replace(/\.(?![0-9])/g,' ');t=t.replace(/(\d)([a-z])/g,'$1 $2');t=t.replace(/([a-z])(\d)/g,'$1 $2');
+ return ' '+t.replace(/\s+/g,' ').trim()+' ';}
+function ecTrouve(n,x){if(!x)return false;var d=/[0-9]$/.test(x),num=d&&x.slice(x.lastIndexOf(' ')+1).indexOf('.')<0,c=' '+x,i=n.indexOf(c);while(i>=0){var s=n.charAt(i+c.length),t=n.charAt(i+c.length+1);if(!d)return true;if(num){if(!/[0-9]/.test(s)&&(s!=='.'||/[0-4]/.test(t)))return true;}else if(!/[0-9]/.test(s)||/[0-4]/.test(s))return true;i=n.indexOf(c,i+1);}return false;}
+function ecGroupes(rep,mc){var n=ecNorm(rep),ok=[],manque=[];mc.forEach(function(g){var t=g.some(function(a){return ecTrouve(n,ecNorm(a).trim());});(t?ok:manque).push(g[0]);});return {ok:ok,manque:manque};}
+function ecDate(iso){if(!iso)return '-';var d=new Date(iso);function z(n){return (n<10?'0':'')+n;}return z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+' '+z(d.getHours())+'h'+z(d.getMinutes());}
+function ecScoreSet(s){var sc=0,n=0,m=0;if(s&&s.rep){for(var k in s.rep){n++;if(s.rep[k].ok)sc++;if(!s.rep[k].auto)m++;}}return {score:sc,repondues:n,main:m};}
+function ecPreparer(){var d=ecLire();var s=d.sets[SET.id];if(!s){s=d.sets[SET.id]={rep:{},hist:[]};}s.titre=SET.titre;s.type=SET.type;s.total=SET.total;s.lien=SET.lien;
+ for(var k in s.rep){if(!EXOS[k])delete s.rep[k];}ecEcrire(d);return s;}
+function ecNoter(qid,ok,auto,val){var d=ecLire();var s=d.sets[SET.id]||(d.sets[SET.id]={rep:{},hist:[]});var now=new Date().toISOString();
+ s.rep[qid]={ok:!!ok,auto:!!auto,date:now,val:(typeof val==='string'?val.slice(0,400):val)};s.derniere=now;s.total=SET.total;
+ var r=ecScoreSet(s);if(r.repondues>=SET.total){if(!s.complet){s.complet=true;s.hist=s.hist||[];s.hist.push({date:now,score:r.score,total:SET.total});}else if(s.hist&&s.hist.length){var h=s.hist[s.hist.length-1];h.score=r.score;}}
+ ecEcrire(d);ecBarre();}
+function ecBarre(){var b=document.getElementById('barre-score');if(!b)return;var s=ecLire().sets[SET.id];var r=ecScoreSet(s);
+ var h=(s&&s.hist&&s.hist.length)?(' - tentatives complètes : '+s.hist.length+', meilleure : '+Math.max.apply(null,s.hist.map(function(x){return x.score;}))+' / '+SET.total):'';
+ b.innerHTML='Score : <b>'+r.score+' juste sur '+SET.total+'</b> ('+r.repondues+' répondue'+(r.repondues>1?'s':'')+(r.main?', dont '+r.main+' corrigée'+(r.main>1?'s':'')+' à la main':'')+') - dernière réponse : '+ecDate(s&&s.derniere)+h;}
+function ecRecommencer(){if(!confirm('Effacer tes réponses de cette page et recommencer ? (L\'historique des tentatives complètes est gardé.)'))return;var d=ecLire();var s=d.sets[SET.id];if(s){s.rep={};s.complet=false;}ecEcrire(d);location.reload();}
+function ecVerdict(sec,ok,txt){var v=sec.querySelector('.verdict');v.className='verdict '+(ok?'juste':'faux');v.innerHTML=(ok?'JUSTE. ':'FAUX. ')+'<span class="fin">'+txt+'</span>';
+ var r=sec.querySelector('.rep');if(r)r.classList.add('vu');}
+function ecAfficher(sec,qid,rep){var e=EXOS[qid];
+ if(e.type==='choix'){var bs=sec.querySelectorAll('.choix button');bs.forEach(function(b,i){b.disabled=true;if(i===e.bonne)b.classList.add('bon');else if(i===rep.val)b.classList.add('mauvais');});
+  ecVerdict(sec,rep.ok,rep.ok?'Bonne réponse.':'La bonne réponse est en vert. Lis le corrigé.');}
+ else{var ta=sec.querySelector('textarea');ta.value=(typeof rep.val==='string')?rep.val:'';ta.disabled=true;var bv=sec.querySelector('.valider');if(bv)bv.disabled=true;
+  var g=ecGroupes(ta.value,e.mc);var txt=(rep.auto?'Correction automatique : ':'Corrigé à la main par toi. Mots-clés : ')+g.ok.length+' idée'+(g.ok.length>1?'s':'')+' trouvée'+(g.ok.length>1?'s':'')+' sur '+e.mc.length+' (il en fallait '+e.min+').';
+  if(g.manque.length&&!rep.ok)txt+=' Idée'+(g.manque.length>1?'s':'')+' absente'+(g.manque.length>1?'s':'')+' : « '+g.manque.join(' », « ')+' ».';
+  ecVerdict(sec,rep.ok,txt);var c=sec.querySelector('.corriger');if(c){c.style.display='inline-block';c.textContent=rep.ok?'Le correcteur se trompe : compter FAUX':'Le correcteur se trompe : compter JUSTE';}}}
+function ecChoix(b){var sec=b.closest('.exo');var qid=sec.dataset.q;var e=EXOS[qid];var i=parseInt(b.dataset.i,10);var ok=(i===e.bonne);ecNoter(qid,ok,true,i);ecAfficher(sec,qid,{ok:ok,auto:true,val:i});ecApres(sec);}
+function ecValider(b){var sec=b.closest('.exo');var qid=sec.dataset.q;var e=EXOS[qid];var ta=sec.querySelector('textarea');var t=ta.value.trim();
+ if(t.length<2){ta.focus();ta.placeholder='Écris ta réponse avant de valider (quelques mots suffisent).';return;}
+ var g=ecGroupes(t,e.mc);var ok=g.ok.length>=e.min;ecNoter(qid,ok,true,t);ecAfficher(sec,qid,{ok:ok,auto:true,val:t});ecApres(sec);}
+function ecCorriger(b){var sec=b.closest('.exo');var qid=sec.dataset.q;var s=ecLire().sets[SET.id];var r=s&&s.rep[qid];if(!r)return;
+ if(!confirm(r.ok?'Compter cette réponse FAUSSE ?':'Ta réponse dit vraiment la même chose que le corrigé ? Compter JUSTE ?'))return;
+ ecNoter(qid,!r.ok,false,r.val);ecAfficher(sec,qid,{ok:!r.ok,auto:false,val:r.val});}
+function ecApres(sec){if(typeof apresReponse==='function')apresReponse(sec);}
+function ecRestaurer(){var s=ecPreparer();document.querySelectorAll('.exo').forEach(function(sec){var r=s.rep[sec.dataset.q];if(r)ecAfficher(sec,sec.dataset.q,r);});ecBarre();if(typeof apresRestauration==='function')apresRestauration(s);}
+function toutvoir(){document.querySelectorAll('.cache').forEach(function(e){e.classList.remove('cache')});document.querySelectorAll('.rep').forEach(function(e){e.classList.add('vu')});document.querySelectorAll('button.suite').forEach(function(b){b.style.display='none'});}
+</script>
+<script>// EXERCICE « NOMMER LES PIÈCES » DE L'ÉCOLE DE RÉPARATION (21/12/2026)
+// Une carte construite par script (boîtes et cylindres) d'après les positions du logiciel de l’atelier (relevées sur photo, voir SOURCES_*.md).
+// Mode NOMMER : une pièce s'allume, on ÉCRIT ce que c'est ; correction tolérante (accents, pluriels, espaces, tirets).
+// Mode EXPLORER : toucher une pièce = son nom et sa fiche.
+// Dépend de : THREE (three.js r187 embarqué), CARTE et TYPES (injectés par un script de l’école), JS_SCORE (moteur commun).
+// Repère : 1 unité = 1 cm. X = x - largeur/2 (vers la droite de la photo), Z = y - hauteur/2 (vers le bas de la photo, donc vers soi), Y = épaisseur.
+(function () {
+  "use strict";
+  var T = window.THREE;
+  var zoneEl = document.getElementById("vue3d");
+  if (!T) { zoneEl.innerHTML = "<p class='danger'>[!] La bibliothèque 3D n'a pas été chargée.</p>"; return; }
+
+  // ------------------------------------------------------------ conversion pixels -> cm
+  var K = CARTE.k, PXMM = CARTE.px_mm;
+  function cm(v) { return v * K / PXMM / 10; }
+  var bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
+  CARTE.contour.forEach(function (r) { bx0 = Math.min(bx0, r[0]); by0 = Math.min(by0, r[1]); bx1 = Math.max(bx1, r[2]); by1 = Math.max(by1, r[3]); });
+  var CX = cm((bx0 + bx1) / 2), CY = cm((by0 + by1) / 2), LARG = cm(bx1 - bx0), HAUT = cm(by1 - by0);
+  function V(xpx, ypx, z) { return new T.Vector3(cm(xpx) - CX, z, cm(ypx) - CY); }
+  var PT = 0.16;
+
+  // ------------------------------------------------------------ scène
+  var renderer;
+  try { renderer = new T.WebGLRenderer({ antialias: true }); }
+  catch (x) { zoneEl.innerHTML = "<p class='danger'>[!] Ce navigateur ne peut pas afficher la 3D (WebGL indisponible).</p>"; return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = T.SRGBColorSpace;
+  zoneEl.insertBefore(renderer.domElement, zoneEl.firstChild);
+  var scene = new T.Scene();
+  scene.background = new T.Color(0x15181d);
+  var camera = new T.PerspectiveCamera(40, 1, 0.5, 600);
+  scene.add(new T.HemisphereLight(0xffffff, 0x334455, 1.6));
+  var sol = new T.DirectionalLight(0xffffff, 2.2); sol.position.set(-8, 20, 14); scene.add(sol);
+  var contre = new T.DirectionalLight(0xbcd0ff, 0.8); contre.position.set(10, 8, -12); scene.add(contre);
+
+  var BASE = {   // couleur, métal, rugosité
+    peigne: [0xd6a64a, 0.7, 0.35], puce: [0x9aa3ad, 0.7, 0.25], memoire: [0x141414, 0, 0.6], self: [0x7b7f88, 0, 0.45], mos: [0x2b2e36, 0, 0.45],
+    ctrl: [0x2b2e36, 0, 0.45], cond: [0xd5d8dd, 0.35, 0.4], cond_rect: [0x1a1a1c, 0, 0.5], prise: [0x1d1d1f, 0, 0.6],
+    sorties: [0xb8bcc2, 0.5, 0.35], bios: [0x18181a, 0, 0.5], shunt: [0x151517, 0.2, 0.4], empreinte: [0xd98c5f, 0.8, 0.35],
+    conn_vent: [0xe8e6df, 0, 0.6], fusible: [0x2a2a2a, 0, 0.5]
+  };
+  var HZ = { puce: 0.12, memoire: 0.12, self: 0.5, mos: 0.09, ctrl: 0.07, cond: 0.8, prise: 0.95, sorties: 0.7, bios: 0.12, shunt: 0.07, empreinte: 0.008, conn_vent: 0.55, fusible: 0.15 };
+  var matPcb = new T.MeshStandardMaterial({ color: 0x14231f, roughness: 0.6 });
+  var matOr = new T.MeshStandardMaterial({ color: 0xd6a64a, metalness: 0.7, roughness: 0.35 });
+  var matSub = new T.MeshStandardMaterial({ color: 0x1f5a4c, roughness: 0.4 });
+  var matCadre = new T.MeshStandardMaterial({ color: 0xb9bdc3, metalness: 0.8, roughness: 0.3 });
+  var matCuivre = new T.MeshStandardMaterial({ color: 0xd98c5f, metalness: 0.8, roughness: 0.35 });
+  var matTrou = new T.MeshStandardMaterial({ color: 0x050505, roughness: 1 });
+  var matCapHaut = new T.MeshStandardMaterial({ color: 0xb4b7bc, metalness: 0.3, roughness: 0.35 });
+  var matSoudure = new T.MeshStandardMaterial({ color: 0xcfd0d4, metalness: 1, roughness: 0.3 });
+  var lignes = new T.LineBasicMaterial({ color: 0xaab2c0, transparent: true, opacity: 0.38 });
+  var CLIQUABLES = [];
+
+  function boite(parent, cxp, cyp, wcm, hcm, z0, z1, mat, rot) {
+    var g = new T.BoxGeometry(wcm, z1 - z0, hcm);
+    var m = new T.Mesh(g, mat);
+    m.position.copy(V(cxp, cyp, (z0 + z1) / 2));
+    if (rot) m.rotation.y = -rot * Math.PI / 180;
+    if (wcm > 0.3 || hcm > 0.3) m.add(new T.LineSegments(new T.EdgesGeometry(g), lignes));
+    parent.add(m); return m;
+  }
+  function cylindre(parent, cxp, cyp, r, z0, z1, mat, seg) {
+    var m = new T.Mesh(new T.CylinderGeometry(r, r, z1 - z0, seg || 32), mat);
+    m.position.copy(V(cxp, cyp, (z0 + z1) / 2)); parent.add(m); return m;
+  }
+
+  // circuit et peigne (décor)
+  CARTE.contour.forEach(function (r) {
+    var g = new T.BoxGeometry(cm(r[2] - r[0]), PT, cm(r[3] - r[1]));
+    var m = new T.Mesh(g, matPcb); m.position.copy(V((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, PT / 2)); scene.add(m);
+  });
+  var pg = CARTE.peigne;
+  (CARTE.trous || []).forEach(function (h) { cylindre(scene, h[0], h[1], 0.33, PT, PT + 0.01, matCuivre, 28); cylindre(scene, h[0], h[1], 0.16, PT, PT + 0.02, matTrou, 20); });
+
+  // ------------------------------------------------------------ les pièces (un groupe et un matériau par pièce, pour la surbrillance)
+  var PIECES = CARTE.pieces;
+  PIECES.forEach(function (p, i) {
+    var grp = new T.Group(); scene.add(grp); p.grp = grp; p.i = i; p.mats = [];
+    function mat(clef, couleur) {
+      var b = BASE[clef]; var m = new T.MeshStandardMaterial({ color: couleur || b[0], metalness: b[1], roughness: b[2] });
+      p.mats.push(m); return m;
+    }
+    var w = cm(p.w), h = cm(p.h), z = p.z || HZ[p.t] || 0.1, meshes = [];
+    if (p.t === "puce") {
+      if (p.cadre) { var c = p.cadre; meshes.push(boite(grp, p.x + (c[2] || 0), p.y + (c[3] || 0), cm(c[0]), cm(c[1]), PT, PT + 0.1, matCadre)); }
+      meshes.push(boite(grp, p.x, p.y, cm(p.sub[0]), cm(p.sub[1]), PT, PT + 0.12, matSub));
+      meshes.push(boite(grp, p.x, p.y, w, h, PT + 0.12, PT + 0.19, mat("puce")));
+      meshes.forEach(function (m) { if (m.material !== p.mats[0]) { m.material = m.material.clone(); p.mats.push(m.material); } });
+    } else if (p.t === "cond" && p.forme === "cyl") {
+      var r = w / 2;
+      meshes.push(cylindre(grp, p.x, p.y, r, PT, PT + 0.8, mat("cond")));
+      var haut = matCapHaut.clone(); p.mats.push(haut);
+      meshes.push(cylindre(grp, p.x, p.y, r * 0.83, PT + 0.8, PT + 0.805, haut));
+    } else if (p.t === "cond") {
+      meshes.push(boite(grp, p.x, p.y, w, h, PT, PT + (p.z || 0.3), mat("cond_rect"), p.rot));
+    } else if (p.t === "peigne") {
+      z = 0; var or = mat("peigne");
+      [[pg.x0, pg.enc[0]], [pg.enc[1], pg.x1]].forEach(function (s) { meshes.push(boite(grp, (s[0] + s[1]) / 2, p.y, cm(s[1] - s[0]), h, 0, PT, or)); });
+    } else if (p.t === "conn_vent") {
+      meshes.push(boite(grp, p.x, p.y, w, h, PT, PT + z, mat("conn_vent", p.couleur === "noir" ? 0x1d1d1f : null)));
+    } else {
+      meshes.push(boite(grp, p.x, p.y, w, h, PT, PT + z, mat(p.t), p.rot));
+      if (p.t === "sorties") { var tr = matTrou.clone(); p.mats.push(tr); meshes.push(boite(grp, p.x - p.w / 2 + 2, p.y, 0.06, h * 0.8, PT + 0.12, PT + z * 0.85, tr)); }
+      var ra = (p.rot || 0) * Math.PI / 180, lng = p.w >= p.h;
+      function bout(s, f) { var u = s * (lng ? p.w : p.h) * f; return lng ? [p.x + u * Math.cos(ra), p.y + u * Math.sin(ra)] : [p.x - u * Math.sin(ra), p.y + u * Math.cos(ra)]; }
+      if (p.t === "self") [-1, 1].forEach(function (s) { var cu = matCuivre.clone(); p.mats.push(cu); var b = bout(s, 0.5); meshes.push(boite(grp, b[0], b[1], lng ? 0.12 : w * 0.6, lng ? h * 0.6 : 0.12, PT, PT + 0.015, cu, p.rot)); });
+      if (p.t === "mos") { var so = matSoudure.clone(); p.mats.push(so); meshes.push(boite(grp, p.x, p.y + p.h / 2 + 3, w * 0.85, 0.06, PT, PT + 0.02, so)); }
+      if (p.t === "shunt") [-1, 1].forEach(function (s) {
+        var so2 = matSoudure.clone(); p.mats.push(so2);
+        var b = bout(s, 0.42); meshes.push(boite(grp, b[0], b[1], lng ? w * 0.16 : w * 1.02, lng ? h * 1.02 : h * 0.16, PT, PT + z + 0.005, so2, p.rot));
+      });
+      if (p.broches) p.broches.forEach(function (b) { var cu2 = matCuivre.clone(); p.mats.push(cu2); meshes.push(cylindre(grp, b[0], b[1], 0.15, PT, PT + 0.04, cu2, 20)); });
+    }
+    meshes.forEach(function (m) { m.userData.piece = i; CLIQUABLES.push(m); });
+    p.haut = PT + z;
+  });
+
+  // marqueur (flèche jaune au-dessus de la pièce demandée)
+  var marqueur = new T.Group();
+  var matMarq = new T.MeshBasicMaterial({ color: 0xffd400 });
+  var cone = new T.Mesh(new T.CylinderGeometry(0.32, 0.0, 0.8, 24), matMarq); cone.position.y = 0.4; marqueur.add(cone);
+  var tige = new T.Mesh(new T.CylinderGeometry(0.07, 0.07, 1.6, 12), matMarq); tige.position.y = 1.6; marqueur.add(tige);
+  marqueur.visible = false; scene.add(marqueur);
+  var cadreSel = null;
+
+  // ------------------------------------------------------------ caméra orbitale (souris, doigt, molette, pincement)
+  // distance qui fait tenir toute la carte, quelle que soit la forme de l'écran (téléphone : écran étroit)
+  function plein() { return Math.max(1.55 * (LARG + 1) / (zoneEl.clientWidth / Math.max(1, zoneEl.clientHeight)), 1.6 * (HAUT + 1)); }
+  var cible = new T.Vector3(0, 0, 0.2), rayon = plein(), theta = 0, phi = 0.6;
+  var RMIN = 3, RMAX = plein() * 2.2;
+  function placer() {
+    camera.position.set(cible.x + rayon * Math.sin(phi) * Math.sin(theta), cible.y + rayon * Math.cos(phi), cible.z + rayon * Math.sin(phi) * Math.cos(theta));
+    camera.lookAt(cible);
+  }
+  var anim = null;
+  function allerVers(c, r, ph) {
+    var d = { c: cible.clone(), r: rayon, p: phi }, t0 = performance.now();
+    function pas(t) {
+      if (anim !== pas) return;   // une animation plus récente, ou le doigt, a pris la main
+      var a = Math.min(1, Math.max(0, (t - t0) / 450)), e = a * a * (3 - 2 * a);
+      cible.lerpVectors(d.c, c, e); rayon = d.r + (r - d.r) * e; if (ph != null) phi = d.p + (ph - d.p) * e;
+      placer(); renderer.render(scene, camera);
+      if (a < 1) requestAnimationFrame(pas); else anim = null;
+    }
+    anim = pas; requestAnimationFrame(pas);
+  }
+  var VUES = { ensemble: [0, 0.6, 1.05], dessus: [0, 0.02, 1], cote: [0.9, 1.2, 1] };
+  window.vueN = function (n) { var v = VUES[n]; theta = v[0]; allerVers(new T.Vector3(0, 0, 0.2), plein() * v[2], v[1]); };
+  var pointeurs = {}, depart = null, distPince = 0;
+  var cv = renderer.domElement; cv.style.touchAction = "none";
+  cv.addEventListener("pointerdown", function (ev) {
+    anim = null; cv.setPointerCapture(ev.pointerId); pointeurs[ev.pointerId] = [ev.clientX, ev.clientY];
+    depart = { bouge: 0 };
+    var ids = Object.keys(pointeurs); if (ids.length === 2) { var a = pointeurs[ids[0]], b = pointeurs[ids[1]]; distPince = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+  });
+  cv.addEventListener("pointermove", function (ev) {
+    if (!pointeurs[ev.pointerId]) { survol(ev); return; }
+    var av = pointeurs[ev.pointerId]; var dx = ev.clientX - av[0], dy = ev.clientY - av[1];
+    pointeurs[ev.pointerId] = [ev.clientX, ev.clientY];
+    if (depart) depart.bouge += Math.abs(dx) + Math.abs(dy);
+    var ids = Object.keys(pointeurs);
+    if (ids.length === 2) {
+      var a = pointeurs[ids[0]], b = pointeurs[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (distPince > 0 && d > 0) rayon = Math.min(RMAX, Math.max(RMIN, rayon * distPince / d)); distPince = d;
+    } else { theta -= dx * 0.008; phi = Math.min(Math.PI - 0.02, Math.max(0.02, phi - dy * 0.008)); }
+    placer(); rendu();
+  });
+  function fin(ev) {
+    var clic = depart && depart.bouge < 6 && Object.keys(pointeurs).length === 1;
+    delete pointeurs[ev.pointerId];
+    if (clic && ev.type === "pointerup") cliquer(ev);
+    if (!Object.keys(pointeurs).length) depart = null;
+  }
+  cv.addEventListener("pointerup", fin); cv.addEventListener("pointercancel", fin);
+  cv.addEventListener("wheel", function (ev) { ev.preventDefault(); anim = null; rayon = Math.min(RMAX, Math.max(RMIN, rayon * (ev.deltaY > 0 ? 1.1 : 0.9))); placer(); rendu(); }, { passive: false });
+
+  // ------------------------------------------------------------ surbrillance
+  var ray = new T.Raycaster(), souris = new T.Vector2(), survolee = null, allumee = null, marques = {};
+  function pieceSous(ev) {
+    var r = cv.getBoundingClientRect();
+    souris.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(souris, camera);
+    var hits = ray.intersectObjects(CLIQUABLES, false);
+    return hits.length ? hits[0].object.userData.piece : null;
+  }
+  function teinter() {
+    PIECES.forEach(function (p, i) {
+      var e = 0x000000, k = 0.6;
+      if (mode === "explorer" && i === survolee) e = 0x3d6fd6;
+      if (marques[i] === "bon") e = 0x22aa55;
+      if (marques[i] === "faux") e = 0xc0392b;
+      if (i === allumee) { e = 0xff8a00; k = 0.95; }
+      p.mats.forEach(function (m) { if (m.emissive) { m.emissive.setHex(e); m.emissiveIntensity = k; } });
+    });
+  }
+  function allumer(i, cadrer) {
+    allumee = i; if (cadreSel) { scene.remove(cadreSel); cadreSel = null; }
+    if (i == null) { marqueur.visible = false; teinter(); rendu(); return; }
+    var p = PIECES[i], c = V(p.x, p.y, p.haut);
+    marqueur.position.copy(c).add(new T.Vector3(0, 0.15, 0)); marqueur.visible = true;
+    var w = cm(p.w) + 0.18, h = cm(p.h) + 0.18;
+    var g = new T.EdgesGeometry(new T.BoxGeometry(w, p.haut - PT + 0.1, h));
+    cadreSel = new T.LineSegments(g, new T.LineBasicMaterial({ color: 0xffd400 }));
+    cadreSel.position.copy(V(p.x, p.y, PT + (p.haut - PT + 0.1) / 2)); if (p.rot) cadreSel.rotation.y = -p.rot * Math.PI / 180;
+    scene.add(cadreSel); teinter();
+    if (cadrer) allerVers(new T.Vector3(c.x * 0.55, 0, c.z * 0.55), plein() * 0.72, Math.min(phi, 0.6));
+    else rendu();
+  }
+  function survol(ev) {
+    if (mode !== "explorer") return;
+    var i = pieceSous(ev);
+    if (i !== survolee) { survolee = i; teinter(); rendu(); }
+    var info = document.getElementById("survol");
+    info.textContent = i != null ? TYPES[PIECES[i].t].nom : "";
+    cv.style.cursor = i != null ? "pointer" : "grab";
+  }
+  function cliquer(ev) {
+    var i = pieceSous(ev); if (i == null) return;
+    if (mode === "explorer") { allumer(i, false); document.getElementById("fiche").innerHTML = fiche(i, true); }
+  }
+
+  // ------------------------------------------------------------ fiches
+  function echap(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function nomRole(k) { var r = CARTE.roles.filter(function (x) { return x[0] === k; })[0]; return r ? r[1] : ""; }
+  function fiche(i, titre) {
+    var p = PIECES[i], ty = TYPES[p.t];
+    var h = titre ? "<p class='q'>" + echap(ty.nom.toUpperCase()) + "</p>" : "";
+    h += "<p>" + echap(ty.fiche) + "</p>";
+    if (p.note) h += "<p><b>Sur cette carte :</b> " + echap(p.note) + "</p>";
+    h += "<p class='meta'>Statut de l'emplacement : " + echap(p.statut || "FAIT") + ". Accepté aussi : " + echap(ty.montrer) + ".</p>";
+    return h;
+  }
+
+  // ------------------------------------------------------------ correction tolérante
+  var VIDES = " le la les l un une des de du d c ce cest est s agit il elle sa son au aux a en pour qui que me semble je pense crois sais c'est sur ".split(" ");
+  function lev1(a, b) {   // vrai si a et b diffèrent d'au plus une lettre (ajout, retrait, remplacement, inversion)
+    if (a === b) return true; var la = a.length, lb = b.length; if (Math.abs(la - lb) > 1) return false;
+    var i = 0; while (i < la && i < lb && a[i] === b[i]) i++;
+    if (la === lb) { if (a.slice(i + 1) === b.slice(i + 1)) return true; return a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2); }
+    return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+  }
+  function mots(t) {
+    t = String(t || "").toLowerCase().replace(/\u0153/g, "oe").replace(/\u00e6/g, "ae").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    t = t.replace(/[^a-z0-9]+/g, " ").replace(/([a-z])(\d)/g, "$1 $2").replace(/(\d)([a-z])/g, "$1 $2").trim();
+    if (!t) return [];
+    return t.split(" ").filter(function (m) { return VIDES.indexOf(m) < 0; }).map(function (m) {
+      return (m.length > 3 && /[sx]$/.test(m)) ? m.slice(0, -1) : m;
+    });
+  }
+  window.motsN = mots;
+  var SYN = [];   // [type, mots du synonyme]
+  Object.keys(TYPES).forEach(function (k) { TYPES[k].ok.forEach(function (s) { var m = mots(s); if (m.length) SYN.push([k, m]); }); });
+  SYN.sort(function (a, b) { return b[1].length - a[1].length; });
+  function egal(a, b) { return a === b || (a.length >= 5 && b.length >= 5 && lev1(a, b)); }
+  var QUALIF = ["self", "mos", "ctrl", "cond", "prise", "shunt", "fusible", "bios", "conn_vent"];
+  function reconnaitre(texte) {
+    var m = mots(texte), pris = [], trouves = [];
+    var colle = m.join("");
+    SYN.forEach(function (s) {   // réponse entière collée = synonyme collé (« power-stage », « dr mos »)
+      if (colle && colle === s[1].join("") && trouves.every(function (t) { return t.k !== s[0]; })) trouves.push({ k: s[0], d: 0, f: m.length - 1 });
+    });
+    if (!trouves.length) {
+      SYN.forEach(function (s) {
+        var n = s[1].length;
+        for (var i = 0; i + n <= m.length; i++) {
+          var ok = true; for (var j = 0; j < n; j++) if (pris[i + j] || !egal(m[i + j], s[1][j])) { ok = false; break; }
+          if (ok) { for (var j2 = 0; j2 < n; j2++) pris[i + j2] = true; trouves.push({ k: s[0], d: i, f: i + n - 1 }); }
+        }
+      });
+    }
+    trouves.sort(function (a, b) { return a.d - b.d; });
+    // « self de la mémoire », « MOSFET du GPU » : ce qui suit un nom de pièce de l'étage d'alimentation est un rôle, pas une 2e réponse
+    var premier = trouves.filter(function (t) { return QUALIF.indexOf(t.k) >= 0; })[0];
+    if (premier) trouves = trouves.filter(function (t) { return !(t.d > premier.d && (t.k === "memoire" || t.k === "puce" || (t.k === "sorties" && premier.k !== "prise") || (t.k === "peigne" && premier.k === "prise"))); });
+    // « mémoire du GPU » : la puce graphique citée après une autre pièce n'est pas une 2e réponse ; « prise DisplayPort » est une sortie vidéo
+    if (trouves.length > 1) trouves = trouves.filter(function (t, n) { return !(t.k === "puce" && n > 0); });
+    if (trouves.some(function (t) { return t.k === "sorties"; })) trouves = trouves.filter(function (t) { return t.k !== "prise"; });
+    // « emplacement vide de la mémoire » : vide l'emporte
+    if (trouves.some(function (t) { return t.k === "empreinte"; })) trouves = trouves.filter(function (t) { return t.k === "empreinte"; });
+    var types = []; trouves.forEach(function (t) { if (types.indexOf(t.k) < 0) types.push(t.k); });
+    return types;
+  }
+  window.reconnaitreN = reconnaitre;
+
+  // ------------------------------------------------------------ le tour NOMMER
+  var GROUPES = {}, ORDRE_G = [];
+  PIECES.forEach(function (p, i) {
+    if (p.q === false) return;
+    var g = (p.t === "self" || p.t === "mos") && p.r ? p.t + "-" + p.r : p.t;
+    if (!GROUPES[g]) { GROUPES[g] = []; ORDRE_G.push(g); }
+    GROUPES[g].push(i);
+  });
+  function roleDemande(g) { var p = PIECES[GROUPES[g][0]]; return (p.t === "self" || p.t === "mos") && !!p.r && p.rq !== false; }
+  var mode = "nommer", tour = [], pos = 0, etape = "nom";
+  function etat() { var s = ecLire().sets[SET.id]; return (s && s.rep) || {}; }
+  function melanger(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function nouveauTour() {
+    var r = etat();
+    tour = melanger(ORDRE_G.filter(function (g) { return !r["n_" + g] || (roleDemande(g) && !r["r_" + g]); }).map(function (g) {
+      var l = GROUPES[g]; return { g: g, i: l[Math.floor(Math.random() * l.length)] };
+    }));
+    pos = 0;
+  }
+  window.recommencerN = function () {
+    var d = ecLire(), s = d.sets[SET.id]; if (s) { s.rep = {}; s.complet = false; } ecEcrire(d); ecBarre();
+    marques = {}; nouveauTour(); poser();
+  };
+  function poser() {
+    var box = document.getElementById("question"), v = document.getElementById("verdictN");
+    v.className = "verdict"; v.innerHTML = ""; document.getElementById("ficheN").innerHTML = ""; document.getElementById("roleN").innerHTML = "";
+    document.getElementById("suivanteN").style.display = "none";
+    var r = etat();
+    while (pos < tour.length && r["n_" + tour[pos].g] && (!roleDemande(tour[pos].g) || r["r_" + tour[pos].g])) pos++;
+    if (pos >= tour.length) {
+      var sc = ecScoreSet(ecLire().sets[SET.id]);
+      box.innerHTML = "<p class='q'>TOUR TERMINÉ : " + sc.score + " juste sur " + SET.total + ".</p><p>Un nouveau tour mélange l'ordre et prend d'autres pièces du même type (une autre self du cœur, une autre puce mémoire...).</p>" +
+        "<p><button class='suite' onclick='recommencerN()'>Nouveau tour</button></p>";
+      document.getElementById("saisieN").style.display = "none"; allumer(null); return;
+    }
+    var q = tour[pos];
+    document.getElementById("saisieN").style.display = r["n_" + q.g] ? "none" : "block";
+    box.innerHTML = "<p class='prog'>PIÈCE " + (pos + 1) + " SUR " + tour.length + "</p><p class='q'>La pièce en ORANGE (flèche jaune) : qu'est-ce que c'est ?</p>" +
+      "<p class='meta aide'>Écris son nom (un mot suffit : « self », « condensateur »...). Tourne la carte si besoin (glisser), zoome (molette ou deux doigts).</p>";
+    var inp = document.getElementById("reponseN"); inp.value = ""; inp.disabled = false;
+    document.getElementById("validerN").disabled = false;
+    marques = {}; allumer(q.i, true);
+    if (r["n_" + q.g]) demanderRole(q);
+    else if (window.matchMedia && window.matchMedia("(pointer:fine)").matches) inp.focus({ preventScroll: true });
+  }
+  window.validerN = function (jenesaispas) {
+    if (pos >= tour.length) return;
+    var q = tour[pos], p = PIECES[q.i], ty = TYPES[p.t], inp = document.getElementById("reponseN");
+    var t = jenesaispas ? "" : inp.value.trim();
+    if (!jenesaispas && t.length < 2) { inp.focus(); inp.placeholder = "Écris un nom avant de valider"; return; }
+    var types = jenesaispas ? [] : reconnaitre(t);
+    var ok = types.length === 1 && types[0] === p.t;
+    ecNoter("n_" + q.g, ok, true, jenesaispas ? "(je ne sais pas)" : t);
+    inp.disabled = true; document.getElementById("validerN").disabled = true;
+    var msg;
+    if (ok) msg = "C'est bien : " + ty.nom + ".";
+    else if (types.length > 1) msg = "Deux noms de pièces différentes dans ta réponse (" + types.map(function (k) { return TYPES[k].nom; }).join(", ") + ") : il fallait choisir. C'est : " + ty.nom + ".";
+    else if (types.length === 1) msg = "Tu as écrit : " + TYPES[types[0]].nom + ". C'est : " + ty.nom + ".";
+    else msg = (jenesaispas ? "" : "Réponse non reconnue. ") + "C'est : " + ty.nom + ".";
+    ecVerdict(document.getElementById("panneau-nommer"), ok, echap(msg));
+    if (!ok) marques[q.i] = "faux";
+    document.getElementById("ficheN").innerHTML = fiche(q.i, false);
+    if (roleDemande(q.g)) demanderRole(q); else finQuestion();
+  };
+  function demanderRole(q) {
+    var p = PIECES[q.i], r = etat()["r_" + q.g];
+    var h = "<p class='q'>2e QUESTION : " + (p.t === "self" ? "cette self" : "cet étage") + " alimente quoi ?</p><div class='choix'>";
+    CARTE.roles.forEach(function (x) { h += "<button data-k='" + x[0] + "' onclick='roleN(this)'>" + echap(x[1]) + "</button>"; });
+    document.getElementById("roleN").innerHTML = h + "</div><div class='verdict' id='verdictRole'></div>";
+    if (r) montrerRole(q, r.val, r.ok);
+  }
+  window.roleN = function (b) {
+    var q = tour[pos]; if (!q || etat()["r_" + q.g]) return;
+    var p = PIECES[q.i], k = b.getAttribute("data-k"), ok = k === p.r;
+    ecNoter("r_" + q.g, ok, true, k); montrerRole(q, k, ok);
+  };
+  function montrerRole(q, k, ok) {
+    var p = PIECES[q.i];
+    document.querySelectorAll("#roleN .choix button").forEach(function (b) {
+      b.disabled = true; var bk = b.getAttribute("data-k");
+      if (bk === p.r) b.classList.add("bon"); else if (bk === k) b.classList.add("mauvais");
+    });
+    var v = document.getElementById("verdictRole"); v.className = "verdict " + (ok ? "juste" : "faux");
+    v.innerHTML = (ok ? "JUSTE. " : "FAUX. ") + "<span class='fin'>Elle alimente " + echap(nomRole(p.r)) + ".</span>";
+    finQuestion();
+  }
+  function finQuestion() { document.getElementById("suivanteN").style.display = "inline-block"; marques[tour[pos].i] = marques[tour[pos].i] || null; teinter(); rendu(); }
+  window.suivanteN = function () {
+    pos++; poser();
+    if (window.innerWidth < 1000) zoneEl.scrollIntoView({ block: "start" });   // téléphone : revenir à la carte
+  };
+  document.getElementById("reponseN").addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); window.validerN(false); } });
+
+  window.modeN = function (m) {
+    mode = m; marques = {}; survolee = null;
+    document.getElementById("onglet-nommer").classList.toggle("actif", m === "nommer");
+    document.getElementById("onglet-explorer").classList.toggle("actif", m === "explorer");
+    document.getElementById("panneau-nommer").style.display = m === "nommer" ? "block" : "none";
+    document.getElementById("panneau-explorer").style.display = m === "explorer" ? "block" : "none";
+    document.getElementById("survol").textContent = "";
+    if (m === "nommer") poser(); else { allumer(null); document.getElementById("fiche").innerHTML = ""; }
+  };
+  window.apresRestauration = function () { nouveauTour(); poser(); };
+
+  // ------------------------------------------------------------ rendu à la demande
+  var attente = false;
+  function rendu() { if (attente || anim) return; attente = true; requestAnimationFrame(function () { attente = false; renderer.render(scene, camera); }); }
+  function taille() { var w = zoneEl.clientWidth, h = zoneEl.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); rendu(); }
+  window.addEventListener("resize", taille);
+  placer(); taille(); teinter();
+  window.ETATN = {
+    pret: true, groupes: ORDRE_G, tour: function () { return tour.slice(pos).map(function (q) { return { g: q.g, t: PIECES[q.i].t, r: PIECES[q.i].r, rq: roleDemande(q.g) }; }); },
+    projeter: function (i) { var p = PIECES[i]; var v = V(p.x, p.y, p.haut).project(camera); var r = cv.getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; },
+    pieceSous: function (x, y) { return pieceSous({ clientX: x, clientY: y }); }
+  };
+})();
+</script>
+<script>ecTesterStockage();ecRestaurer();</script>
+<script src='../appli.js'></script></body></html>
