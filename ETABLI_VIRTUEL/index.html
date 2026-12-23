@@ -1,0 +1,888 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>ÉTABLI VIRTUEL - RTX 4060</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;color:#e6e8ec;background:#111316}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.35em;margin:.3em 0 .2em}
+h2{font-size:1.1em;margin:1.2em 0 .4em;letter-spacing:.02em}
+.meta{font-size:.85em;color:#9aa1ad}
+.carte{background:#1c1f25;border-radius:10px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.donne{border-left:5px solid #5b8def}
+.q{font-weight:600;margin:.6em 0 .3em}
+.rep{display:none;background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;margin:6px 0;border-radius:6px}
+.rep.vu{display:block}
+button{font:inherit;font-size:.95em;padding:9px 14px;margin:4px 6px 4px 0;border-radius:8px;border:1px solid #5b8def;background:#1c1f25;color:#8fb2f5;cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+button.suite{background:#3d6fd6;color:#fff}
+.cache{display:none}
+.danger{background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+.note{background:#2e2712;border-left:5px solid #e0a800;padding:8px 10px;border-radius:6px;margin:10px 0}
+ul{padding-left:1.2em}
+a{color:#8fb2f5;word-break:break-all}
+.pied{font-size:.8em;color:#8a909b;margin-top:24px}
+.prog{font-size:.85em;color:#9aa1ad}
+.choix button{display:block;width:100%;text-align:left;margin:6px 0}
+.choix button.bon{border-color:#2e8b57;background:#16291f;color:#bfe8cf}
+.choix button.mauvais{border-color:#c0392b;background:#33191a;color:#f3c1bb}
+textarea.saisie{width:100%;min-height:64px;font:inherit;font-size:.95em;padding:8px;border-radius:8px;border:1px solid #3a3f48;background:#15171b;color:#e6e8ec}
+.verdict{display:none;padding:8px 10px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.juste{display:block;background:#16291f;border-left:5px solid #2e8b57;color:#bfe8cf}
+.verdict.faux{display:block;background:#33191a;border-left:5px solid #c0392b;color:#f3c1bb}
+.verdict .fin{font-weight:400;font-size:.9em}
+.corriger{font-size:.8em;padding:5px 9px;border-color:#5a606b;color:#9aa1ad}
+.barre{position:sticky;top:0;z-index:5;background:#0b0c0e;border-bottom:1px solid #2a2e35;padding:8px 14px;font-size:.92em}
+.barre b{color:#fff}
+.barre button{font-size:.85em;padding:5px 10px}
+.alerte{display:none;background:#33191a;border-left:5px solid #c0392b;padding:8px 10px;border-radius:6px;margin:10px 0}
+
+main.large{max-width:1400px}
+.grille{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#vue3d{position:relative;width:100%;height:36vh;border-radius:10px;overflow:hidden;background:#15181d;border:1px solid #2a2e35}
+#vue3d canvas{display:block;width:100%;height:100%}
+#survol{position:absolute;left:10px;bottom:6px;font-size:.85em;color:#cfd6e2;pointer-events:none;text-shadow:0 1px 2px #000}
+.gauche{position:sticky;top:0;z-index:4;background:#111316;padding-bottom:4px}
+.barre{position:static}
+@media(min-width:1000px){.grille{grid-template-columns:minmax(0,1.5fr) minmax(380px,1fr)}#vue3d{height:66vh}.gauche{align-self:start}}
+button.actif{background:#3d6fd6;color:#fff}
+.vues button,#thermique button,#etat button{font-size:.8em;padding:5px 9px;margin:2px 4px 2px 0}
+.vues{margin:4px 0}#etat{font-size:.88em;margin:4px 0}
+#onglets button{font-size:.8em;padding:8px 9px;margin:2px 3px 2px 0}
+#thermique{font-size:.88em}#thermique .meta{display:block}
+.pt{display:block;width:100%;text-align:left;border-color:#5a606b;color:#e6e8ec;margin:5px 0}
+.pt.noir{border-left:10px solid #000}.pt.rouge{border-left:10px solid #e5342b}.pt.actif{background:#26334f;border-color:#8fb2f5}
+.pt.noir.actif{border-left-color:#000}.pt.rouge.actif{border-left-color:#e5342b}
+.ecran{font-family:Consolas,monospace;font-size:1.5em;background:#c9d3b8;color:#10140c;border-radius:6px;padding:6px 12px;text-align:right;margin:6px 0}
+.chips{background:#15171b;border:1px solid #3a3f48;border-radius:8px;padding:4px 10px;margin:6px 0}.chips button{font-size:.88em;padding:9px 11px}
+.broches{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:6px}.broches span{background:#15171b;border-radius:6px;padding:4px;text-align:center;font-size:.78em;color:#9aa1ad}.broches b{display:block;color:#e6e8ec;font-size:1.05em}
+.info{background:#1a2333;border-left:5px solid #5b8def;padding:8px 10px;border-radius:6px;margin:8px 0}
+.conseil{background:#16291f;border-left:5px solid #2e8b57;padding:8px 10px;border-radius:6px;margin:6px 0}
+.regl button{padding:7px 9px;font-size:.88em;margin:2px 3px}.modes button{font-size:.88em}
+#journal{list-style:none;padding:0;margin:0;max-height:230px;overflow:auto;font-size:.88em}#journal li{border-bottom:1px solid #2a2e35;padding:4px 0}
+.choix button.actif{background:#3d6fd6}#panneau p{margin:.45em 0}#bilan{scroll-margin-top:10px}#msg .note,#msg .danger{outline:1px solid #e0a800}
+label{display:block;padding:6px 0}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
+@media(max-width:999px){h1{font-size:1.1em}.aide{display:none}main{padding:10px}.gauche{margin:0 -10px;padding:0 10px 4px}body.fini .gauche{position:static}}
+</style><link rel='manifest' href='../manifest.webmanifest'><meta name='theme-color' content='#0b0c0e'><link rel='icon' href='../icons/icon-192.png'><link rel='apple-touch-icon' href='../icons/icon-192.png'><meta name='mobile-web-app-capable' content='yes'></head><body>
+<div class='barre'><span id='barre-score'>Score : -</span> <a href='../CONTROLES/mon_suivi.html'>MON SUIVI</a> <button onclick='ecRecommencer()'>Recommencer cette page</button></div>
+<main class='large'><div id='alerte' class='alerte'>[!] Ce navigateur refuse de garder les scores (stockage local bloqué ou plein). Les exercices marchent, mais le score sera perdu à la fermeture. Ouvre la page dans Edge, sans navigation InPrivate.</div>
+<h1>ÉTABLI VIRTUEL : UNE CARTE ARRIVE EN PANNE</h1>
+<div class='note'><b>SIMULATION.</b> Les valeurs sont des repères plausibles, pas celles d'une vraie RTX 4060. Aucun geste réel ici : l'injection suit le guide G3-05 et reste interdite avant sa relecture ; « remplacer » est un clic, pas une leçon de soudure.
+<details><summary>Ce que ce jeu simplifie</summary><ul>
+<li>BIOS, fusibles, shunts, points PEX et 1,8 V, face arrière : absents, car leur place n'est pas documentée pour cette carte.</li>
+<li>Les numéros des pièces sont ceux du jeu, pas ceux imprimés sur la carte. Le radiateur est une forme simplifiée.</li>
+<li>Les durées, les prix et les dégâts sont des hypothèses de jeu.</li>
+<li>Les codes : M05 = module du cours ; A01, G3-05 = guides de l'atelier ; c07, i08 = numéro d'étape dans un guide. G3-03 (mesures sous tension) n'est pas encore écrit.</li></ul></details></div>
+<div id='accueil' class='carte'><h2>COMMENT JOUER</h2><p>Le client dit « plus d'image ». À toi de mesurer, conclure, décider, puis revérifier. Tu es noté sur 20.</p><ul><li><b>Règle du jeu :</b> on suppose que tu sais démonter une carte et remplacer une pièce (niveau 5). Pièce trouvée = on répare.</li><li>Tu choisis un outil, puis tu touches les pièces sur la carte.</li><li><b>Prise 8 broches :</b> la place du 12 V est inventée et change à chaque partie. Le vrai brochage se lit sur la fiche du modèle ; celui du peigne reste à vérifier.</li><li>Temps de jeu à ne pas dépasser : 240 minutes pour réparer, 130 si la carte n'a rien.</li></ul>
+<p><button class='suite' onclick='nouvelleE(true)'>Première fois : partie guidée</button><button class='suite' onclick='nouvelleE(false)'>Panne au hasard (notée)</button></p><p class='meta' id='passe'></p></div>
+<div id='jeu' style='display:none'>
+<p class='meta'><span id='piece-guide'></span> <button class='corriger' onclick='nouvelleE(false)'>Autre carte au hasard</button></p>
+<div class='carte donne'><b>LE CLIENT</b> <span id='plainte'></span></div>
+</div>
+<div class='grille'>
+ <div class='gauche'><div id='vue3d'><div id='survol'></div></div>
+  <div class='vues'><button onclick="vueE('tout')">Toute la carte</button><button onclick="vueE('gauche')">Zoom gauche</button><button onclick="vueE('droite')">Zoom droite</button></div>
+  <div id='thermique'></div></div>
+ <div><div id='travail'><div id='conseil'></div><div id='etat'></div><div id='onglets'></div><div id='msg'></div><div id='panneau' class='carte'></div></div>
+  <div id='bilan'></div>
+  <div class='carte'><b>JOURNAL DES MESURES</b> <span class='meta'>(la plus récente en haut)</span><ul id='journal'></ul></div></div>
+</div>
+<p class='pied'><a href='../CONTROLES/mon_suivi.html'>MON SUIVI</a> - École de réparation, construit le 23/12/2026. Positions des pièces relevées sur une photo de démontage (Igor's Lab, Palit RTX 4060 Dual), à 1 ou 2 mm près. three.js r187 (licence MIT), aucune connexion nécessaire.</p></main>
+<script src='../EXERCICE_3D/lib/three_ecole.js'></script>
+<script>var SET={"id": "ETABLI_4060", "titre": "ÉTABLI VIRTUEL - RTX 4060 (3 pannes)", "type": "3d", "total": 15, "lien": "../ETABLI_VIRTUEL/index.html"};var EXOS={"p1_diag": {"type": "etabli"}, "p1_ordre": {"type": "etabli"}, "p1_secu": {"type": "etabli"}, "p1_cout": {"type": "etabli"}, "p1_temps": {"type": "etabli"}, "p2_diag": {"type": "etabli"}, "p2_ordre": {"type": "etabli"}, "p2_secu": {"type": "etabli"}, "p2_cout": {"type": "etabli"}, "p2_temps": {"type": "etabli"}, "p3_diag": {"type": "etabli"}, "p3_ordre": {"type": "etabli"}, "p3_secu": {"type": "etabli"}, "p3_cout": {"type": "etabli"}, "p3_temps": {"type": "etabli"}};var CARTE={"k": 1.0, "px_mm": 10.0, "trous": [[541, 216], [1021, 216], [541, 660], [1021, 660], [35, 30], [1063, 30], [1445, 40], [1445, 432], [1445, 822], [42, 935]], "peigne": {"x0": 428, "x1": 920, "enc": [534, 555], "y0": 951, "y1": 1001}, "pieces": [{"t": "puce", "x": 780.0, "y": 440.0, "w": 124.0, "h": 112.0, "sub": [310, 290]}, {"t": "memoire", "x": 653.0, "y": 230.0, "w": 138.0, "h": 106.0}, {"t": "memoire", "x": 870.0, "y": 230.0, "w": 138.0, "h": 106.0}, {"t": "memoire", "x": 1005.0, "y": 354.0, "w": 106.0, "h": 138.0}, {"t": "memoire", "x": 1005.0, "y": 554.0, "w": 106.0, "h": 138.0}, {"t": "self", "x": 257.0, "y": 231.0, "w": 84.0, "h": 100.0, "r": "coeur"}, {"t": "self", "x": 280.0, "y": 397.0, "w": 84.0, "h": 100.0, "r": "coeur"}, {"t": "self", "x": 1329.0, "y": 581.0, "w": 80.0, "h": 96.0, "r": "coeur"}, {"t": "self", "x": 1329.0, "y": 704.0, "w": 80.0, "h": 96.0, "r": "coeur"}, {"t": "self", "x": 1338.0, "y": 265.0, "w": 84.0, "h": 100.0, "r": "mem"}, {"t": "self", "x": 1160.0, "y": 53.0, "w": 76.0, "h": 76.0, "r": "autre", "z": 0.4}, {"t": "self", "x": 263.0, "y": 842.0, "w": 68.0, "h": 68.0, "r": "autre", "z": 0.4}, {"t": "mos", "x": 269.0, "y": 136.0, "w": 50.0, "h": 44.0, "r": "coeur"}, {"t": "mos", "x": 363.0, "y": 154.0, "w": 50.0, "h": 44.0, "r": "coeur"}, {"t": "mos", "x": 292.0, "y": 497.0, "w": 50.0, "h": 44.0, "r": "coeur"}, {"t": "mos", "x": 423.0, "y": 505.0, "w": 50.0, "h": 44.0, "r": "coeur"}, {"t": "mos", "x": 1249.0, "y": 488.0, "w": 50.0, "h": 44.0, "r": "coeur"}, {"t": "mos", "x": 1231.0, "y": 565.0, "w": 50.0, "h": 44.0, "r": "coeur"}, {"t": "mos", "x": 1193.0, "y": 705.0, "w": 50.0, "h": 44.0, "r": "coeur"}, {"t": "mos", "x": 1104.0, "y": 807.0, "w": 50.0, "h": 44.0, "r": "coeur"}, {"t": "mos", "x": 1255.0, "y": 327.0, "w": 50.0, "h": 44.0, "r": "mem"}, {"t": "mos", "x": 1333.0, "y": 377.0, "w": 50.0, "h": 44.0, "r": "mem"}, {"t": "empreinte", "x": 363.0, "y": 212.0, "w": 44.0, "h": 50.0}, {"t": "empreinte", "x": 363.0, "y": 508.0, "w": 44.0, "h": 50.0}, {"t": "empreinte", "x": 1169.0, "y": 562.0, "w": 44.0, "h": 50.0}, {"t": "empreinte", "x": 1133.0, "y": 718.0, "w": 44.0, "h": 50.0}, {"t": "empreinte", "x": 1263.0, "y": 269.0, "w": 44.0, "h": 50.0}, {"t": "ctrl", "x": 568.0, "y": 100.0, "w": 50.0, "h": 50.0, "r": "coeur"}, {"t": "ctrl", "x": 1245.0, "y": 389.0, "w": 26.0, "h": 26.0, "r": "mem", "q": false}, {"t": "cond", "x": 1414.0, "y": 190.0, "w": 66.0, "h": 66.0, "forme": "cyl", "cr": "sortie_mem"}, {"t": "cond", "x": 1414.0, "y": 264.0, "w": 66.0, "h": 66.0, "forme": "cyl", "cr": "sortie_mem"}, {"t": "cond", "x": 1414.0, "y": 355.0, "w": 66.0, "h": 66.0, "forme": "cyl", "cr": "entree"}, {"t": "cond", "x": 1387.0, "y": 497.0, "w": 66.0, "h": 66.0, "forme": "cyl", "cr": "entree"}, {"t": "cond", "x": 1396.0, "y": 588.0, "w": 66.0, "h": 66.0, "forme": "cyl", "cr": "sortie"}, {"t": "cond", "x": 1399.0, "y": 673.0, "w": 66.0, "h": 66.0, "forme": "cyl", "cr": "sortie"}, {"t": "cond", "x": 1178.0, "y": 781.0, "w": 66.0, "h": 66.0, "forme": "cyl", "cr": "entree"}, {"t": "cond", "x": 363.0, "y": 315.0, "w": 66.0, "h": 66.0, "forme": "cyl", "cr": "sortie"}, {"t": "cond", "x": 366.0, "y": 386.0, "w": 66.0, "h": 66.0, "forme": "cyl", "cr": "sortie"}, {"t": "cond", "x": 233.0, "y": 571.0, "w": 66.0, "h": 66.0, "forme": "cyl", "cr": "entree"}, {"t": "cond", "x": 112.0, "y": 65.0, "w": 66.0, "h": 66.0, "forme": "cyl", "cr": "autre"}, {"t": "cond", "x": 205.0, "y": 58.0, "w": 66.0, "h": 66.0, "forme": "cyl", "cr": "entree"}, {"t": "cond", "x": 143.0, "y": 756.0, "w": 66.0, "h": 66.0, "forme": "cyl", "cr": "autre"}, {"t": "prise", "x": 1297.0, "y": 45.0, "w": 187.0, "h": 119.0, "z": 0.95, "broches": [[1227.0, 118.0], [1227.0, 156.0], [1267.5, 118.0], [1267.5, 156.0], [1308.0, 118.0], [1308.0, 156.0], [1348.5, 118.0], [1348.5, 156.0]]}, {"t": "sorties", "x": 36.5, "y": 215.0, "w": 143.0, "h": 166.0, "z": 0.68}, {"t": "sorties", "x": 36.5, "y": 407.0, "w": 143.0, "h": 144.0, "z": 0.68}, {"t": "sorties", "x": 36.5, "y": 624.0, "w": 143.0, "h": 166.0, "z": 0.68}, {"t": "sorties", "x": 36.5, "y": 824.0, "w": 143.0, "h": 160.0, "z": 0.68}, {"t": "conn_vent", "x": 1227.0, "y": 854.0, "w": 90.0, "h": 50.0, "z": 0.55}, {"t": "conn_vent", "x": 1347.0, "y": 854.0, "w": 90.0, "h": 50.0, "z": 0.55, "couleur": "noir"}, {"t": "peigne", "x": 674.0, "y": 976.0, "w": 492, "h": 50}], "contour": [[16.0, 0, 1458.7, 8], [8.0, 8, 1466.0, 16], [0.0, 16, 1473.4, 24], [0.0, 24, 1478.0, 864], [0.0, 864, 1475.1, 872], [0.0, 872, 1467.5, 880], [0.0, 880, 1459.9, 888], [0.0, 888, 135.0, 966], [428.0, 888, 920.0, 952]]};
+var ECOLE_CLE='ecole_reparation_v1';
+function ecLire(){try{var t=localStorage.getItem(ECOLE_CLE);var d=t?JSON.parse(t):null;if(!d||typeof d!=='object')d={};if(!d.sets||typeof d.sets!=='object')d.sets={};return d;}catch(x){return {sets:{}};}}
+function ecEcrire(d){try{localStorage.setItem(ECOLE_CLE,JSON.stringify(d));return true;}catch(x){var a=document.getElementById('alerte');if(a)a.style.display='block';return false;}}
+function ecTesterStockage(){try{localStorage.setItem('ecole_test','1');localStorage.removeItem('ecole_test');return true;}catch(x){var a=document.getElementById('alerte');if(a)a.style.display='block';return false;}}
+function ecNorm(t){t=String(t==null?'':t).toLowerCase().replace(/\u03c9/g,' ohm ').replace(/\u0153/g,'oe').replace(/\u00e6/g,'ae');
+ t=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');t=t.replace(/(\d),(\d)/g,'$1.$2');t=t.replace(/[^a-z0-9.]/g,' ');
+ t=t.replace(/(^|[^0-9])\./g,'$1 ').replace(/\.(?![0-9])/g,' ');t=t.replace(/(\d)([a-z])/g,'$1 $2');t=t.replace(/([a-z])(\d)/g,'$1 $2');
+ return ' '+t.replace(/\s+/g,' ').trim()+' ';}
+function ecTrouve(n,x){if(!x)return false;var d=/[0-9]$/.test(x),num=d&&x.slice(x.lastIndexOf(' ')+1).indexOf('.')<0,c=' '+x,i=n.indexOf(c);while(i>=0){var s=n.charAt(i+c.length),t=n.charAt(i+c.length+1);if(!d)return true;if(num){if(!/[0-9]/.test(s)&&(s!=='.'||/[0-4]/.test(t)))return true;}else if(!/[0-9]/.test(s)||/[0-4]/.test(s))return true;i=n.indexOf(c,i+1);}return false;}
+function ecGroupes(rep,mc){var n=ecNorm(rep),ok=[],manque=[];mc.forEach(function(g){var t=g.some(function(a){return ecTrouve(n,ecNorm(a).trim());});(t?ok:manque).push(g[0]);});return {ok:ok,manque:manque};}
+function ecDate(iso){if(!iso)return '-';var d=new Date(iso);function z(n){return (n<10?'0':'')+n;}return z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+' '+z(d.getHours())+'h'+z(d.getMinutes());}
+function ecScoreSet(s){var sc=0,n=0,m=0;if(s&&s.rep){for(var k in s.rep){n++;if(s.rep[k].ok)sc++;if(!s.rep[k].auto)m++;}}return {score:sc,repondues:n,main:m};}
+function ecPreparer(){var d=ecLire();var s=d.sets[SET.id];if(!s){s=d.sets[SET.id]={rep:{},hist:[]};}s.titre=SET.titre;s.type=SET.type;s.total=SET.total;s.lien=SET.lien;
+ for(var k in s.rep){if(!EXOS[k])delete s.rep[k];}ecEcrire(d);return s;}
+function ecNoter(qid,ok,auto,val){var d=ecLire();var s=d.sets[SET.id]||(d.sets[SET.id]={rep:{},hist:[]});var now=new Date().toISOString();
+ s.rep[qid]={ok:!!ok,auto:!!auto,date:now,val:(typeof val==='string'?val.slice(0,400):val)};s.derniere=now;s.total=SET.total;
+ var r=ecScoreSet(s);if(r.repondues>=SET.total){if(!s.complet){s.complet=true;s.hist=s.hist||[];s.hist.push({date:now,score:r.score,total:SET.total});}else if(s.hist&&s.hist.length){var h=s.hist[s.hist.length-1];h.score=r.score;}}
+ ecEcrire(d);ecBarre();}
+function ecBarre(){var b=document.getElementById('barre-score');if(!b)return;var s=ecLire().sets[SET.id];var r=ecScoreSet(s);
+ var h=(s&&s.hist&&s.hist.length)?(' - tentatives complètes : '+s.hist.length+', meilleure : '+Math.max.apply(null,s.hist.map(function(x){return x.score;}))+' / '+SET.total):'';
+ b.innerHTML='Score : <b>'+r.score+' juste sur '+SET.total+'</b> ('+r.repondues+' répondue'+(r.repondues>1?'s':'')+(r.main?', dont '+r.main+' corrigée'+(r.main>1?'s':'')+' à la main':'')+') - dernière réponse : '+ecDate(s&&s.derniere)+h;}
+function ecRecommencer(){if(!confirm('Effacer tes réponses de cette page et recommencer ? (L\'historique des tentatives complètes est gardé.)'))return;var d=ecLire();var s=d.sets[SET.id];if(s){s.rep={};s.complet=false;}ecEcrire(d);location.reload();}
+function ecVerdict(sec,ok,txt){var v=sec.querySelector('.verdict');v.className='verdict '+(ok?'juste':'faux');v.innerHTML=(ok?'JUSTE. ':'FAUX. ')+'<span class="fin">'+txt+'</span>';
+ var r=sec.querySelector('.rep');if(r)r.classList.add('vu');}
+function ecAfficher(sec,qid,rep){var e=EXOS[qid];
+ if(e.type==='choix'){var bs=sec.querySelectorAll('.choix button');bs.forEach(function(b,i){b.disabled=true;if(i===e.bonne)b.classList.add('bon');else if(i===rep.val)b.classList.add('mauvais');});
+  ecVerdict(sec,rep.ok,rep.ok?'Bonne réponse.':'La bonne réponse est en vert. Lis le corrigé.');}
+ else{var ta=sec.querySelector('textarea');ta.value=(typeof rep.val==='string')?rep.val:'';ta.disabled=true;var bv=sec.querySelector('.valider');if(bv)bv.disabled=true;
+  var g=ecGroupes(ta.value,e.mc);var txt=(rep.auto?'Correction automatique : ':'Corrigé à la main par toi. Mots-clés : ')+g.ok.length+' idée'+(g.ok.length>1?'s':'')+' trouvée'+(g.ok.length>1?'s':'')+' sur '+e.mc.length+' (il en fallait '+e.min+').';
+  if(g.manque.length&&!rep.ok)txt+=' Idée'+(g.manque.length>1?'s':'')+' absente'+(g.manque.length>1?'s':'')+' : « '+g.manque.join(' », « ')+' ».';
+  ecVerdict(sec,rep.ok,txt);var c=sec.querySelector('.corriger');if(c){c.style.display='inline-block';c.textContent=rep.ok?'Le correcteur se trompe : compter FAUX':'Le correcteur se trompe : compter JUSTE';}}}
+function ecChoix(b){var sec=b.closest('.exo');var qid=sec.dataset.q;var e=EXOS[qid];var i=parseInt(b.dataset.i,10);var ok=(i===e.bonne);ecNoter(qid,ok,true,i);ecAfficher(sec,qid,{ok:ok,auto:true,val:i});ecApres(sec);}
+function ecValider(b){var sec=b.closest('.exo');var qid=sec.dataset.q;var e=EXOS[qid];var ta=sec.querySelector('textarea');var t=ta.value.trim();
+ if(t.length<2){ta.focus();ta.placeholder='Écris ta réponse avant de valider (quelques mots suffisent).';return;}
+ var g=ecGroupes(t,e.mc);var ok=g.ok.length>=e.min;ecNoter(qid,ok,true,t);ecAfficher(sec,qid,{ok:ok,auto:true,val:t});ecApres(sec);}
+function ecCorriger(b){var sec=b.closest('.exo');var qid=sec.dataset.q;var s=ecLire().sets[SET.id];var r=s&&s.rep[qid];if(!r)return;
+ if(!confirm(r.ok?'Compter cette réponse FAUSSE ?':'Ta réponse dit vraiment la même chose que le corrigé ? Compter JUSTE ?'))return;
+ ecNoter(qid,!r.ok,false,r.val);ecAfficher(sec,qid,{ok:!r.ok,auto:false,val:r.val});}
+function ecApres(sec){if(typeof apresReponse==='function')apresReponse(sec);}
+function ecRestaurer(){var s=ecPreparer();document.querySelectorAll('.exo').forEach(function(sec){var r=s.rep[sec.dataset.q];if(r)ecAfficher(sec,sec.dataset.q,r);});ecBarre();if(typeof apresRestauration==='function')apresRestauration(s);}
+function toutvoir(){document.querySelectorAll('.cache').forEach(function(e){e.classList.remove('cache')});document.querySelectorAll('.rep').forEach(function(e){e.classList.add('vu')});document.querySelectorAll('button.suite').forEach(function(b){b.style.display='none'});}
+</script>
+<script>// ÉTABLI VIRTUEL : LA SIMULATION PURE (22/12/2026). État de la carte, mesures, conséquences, note. Aucune 3D, aucun DOM.
+// Le modèle et le statut de chaque valeur sont écrits dans la fiche du modèle, à côté de ce script. Testé sans navigateur.
+// La panne reste dans la fermeture de creer() : la page n'y a pas accès avant le bilan.
+var ETABLI = (function () {
+  "use strict";
+  var V = {   // valeurs de la fiche du modèle, section 8
+    sain: { V12: [1800, 3200], V33: [600, 1300], NVVDD: [0.5, 1.5], FBVDDQ: [35, 90] },
+    pointes: [0.1, 0.3], masse_masse: 0.1, court: { V12: [0.2, 0.5], FBVDDQ: [0.1, 0.3] }, lien: 0.1, cordons: 0.1,
+    volts: { V12: [11.9, 12.2], V33: [3.25, 3.35], NVVDD: [0.7, 0.95], FBVDDQ: [1.33, 1.37] },
+    vmax: { NVVDD: 1.1, FBVDDQ: 1.4, V12: 12.6 }, guide: { V12: [2, 2], NVVDD: [0.5, 1.5], FBVDDQ: [0.5, 1.5] }, seuil_w: 0.04,
+    temps: { oeil: 5, pointes: 1, masse: 2, prise: 5, ohm: 2, demonter: 30, remonter: 40, injection1: 20, injection: 5, banc: 8, couper: 2, cond: 60, mos: 90, autre: 60 },
+    prix: { cond: 2, mos: 8, autre: 5 }
+  };
+  var BUDGET = { court: 240, saine: 130 };   // minutes au-delà desquelles on perd des points de temps (HYPOTHÈSE de jeu)
+  var RAIL = { V12: "12 V d'entrée", V33: "3,3 V du peigne", NVVDD: "cœur (NVVDD)", FBVDDQ: "mémoire (FBVDDQ)" };
+  var LE = { V12: "le 12 V d'entrée", V33: "le 3,3 V du peigne", NVVDD: "le cœur (NVVDD)", FBVDDQ: "la mémoire (FBVDDQ)" };
+  var PLAINTES = [
+    "« Plus d'image depuis hier. L'écran reste noir. J'ai tout débranché et je vous l'amène. »",
+    "« Écran noir quand j'allume. Je n'ai pas regardé si les ventilateurs tournaient. »",
+    "« Un ami m'a dit que la carte était morte. Moi, je vois juste un écran noir. »",
+    "« J'ai déplacé mon bureau, j'ai tout rebranché, et depuis : plus d'image. »",
+    "« Elle marchait très bien la semaine dernière. Maintenant, rien à l'écran. »",
+    "« Je l'ai achetée d'occasion. Chez moi, pas d'image du tout. »"];
+  var VU = ["Un peu de poussière près des sorties vidéo.", "Une huile claire suinte des pads de la mémoire : courant et sans gravité.",
+    "Une trace de doigt sur le peigne, contacts entiers.", "Des vis légèrement marquées : la carte a peut-être déjà été ouverte."];
+  var CLIENT = ["son écran était resté réglé sur une autre entrée", "son câble vidéo était abîmé", "son câble vidéo était branché sur la carte mère, pas sur la carte graphique"];
+
+  function arrondi(x, n) { var p = Math.pow(10, n == null ? 1 : n); return Math.round(x * p) / p; }
+  function virgule(x) { return String(x).replace(".", ","); }
+  function ohms(r) {   // écriture d'une résistance
+    if (r == null) return "OL";
+    if (r >= 1000) return virgule((r / 1000).toFixed(2)) + " kohm";
+    return virgule(arrondi(r).toFixed(1)) + " ohm" + (r >= 2 ? "s" : "");
+  }
+
+  // ------------------------------------------------------------ pièces : noms et points de mesure (à partir de l'implantation)
+  function nommer(carte) {
+    var n = {};
+    function suiv(k) { n[k] = (n[k] || 0) + 1; return n[k]; }
+    return carte.pieces.map(function (p, i) {
+      var o = { i: i, t: p.t, r: p.r, x: p.x, y: p.y, cr: p.cr, nom: "", rail: null };
+      var q = p.r === "coeur" ? "du cœur" : p.r === "mem" ? "de la mémoire" : "";
+      if (p.t === "self") { o.nom = q ? (p.r === "mem" ? "self de la mémoire" : "self du cœur " + suiv("sc")) : "petite self 1R0 n° " + suiv("s1"); o.rail = p.r === "coeur" ? "NVVDD" : p.r === "mem" ? "FBVDDQ" : null; }
+      else if (p.t === "mos") o.nom = "MOSFET " + q + " " + suiv("m" + p.r);
+      else if (p.t === "memoire") o.nom = "puce mémoire " + suiv("pm");
+      else if (p.t === "puce") o.nom = "puce graphique";
+      else if (p.t === "cond") {
+        var c = { entree: ["condensateur d'entrée ", "V12"], sortie: ["condensateur de sortie du cœur ", "NVVDD"], sortie_mem: ["condensateur de sortie de la mémoire ", "FBVDDQ"], autre: ["condensateur 560 µF n° ", null] }[p.cr];
+        o.nom = c[0] + suiv("c" + p.cr); o.rail = c[1];
+      }
+      else if (p.t === "prise") o.nom = "prise 8 broches";
+      else if (p.t === "peigne") o.nom = "peigne PCIe";
+      else if (p.t === "sorties") o.nom = "sortie vidéo " + suiv("sv");
+      else if (p.t === "ctrl") o.nom = p.r === "coeur" ? "contrôleur du cœur" : "petite puce U15";
+      else if (p.t === "empreinte") o.nom = "emplacement vide " + suiv("ev");
+      else if (p.t === "conn_vent") o.nom = "connecteur de ventilateur " + suiv("cv");
+      return o;
+    });
+  }
+
+  function construire(graine, carte, espion) {
+    var g = graine >>> 0;
+    function rnd() { g = (g + 0x6D2B79F5) >>> 0; var t = g; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+    for (var z = 0; z < 5; z++) rnd();
+    function choix(l) { return l[Math.floor(rnd() * l.length)]; }
+    function entre(b, pas) { var n = Math.round((b[1] - b[0]) / pas); return arrondi(b[0] + Math.floor(rnd() * (n + 1)) * pas, 3); }
+
+    var P = nommer(carte);
+    function liste(f) { return P.filter(f).map(function (p) { return p.i; }); }
+    var CAND = { V12: liste(function (p) { return p.cr === "entree"; }), FBVDDQ: liste(function (p) { return p.cr === "sortie_mem" || (p.t === "mos" && p.r === "mem"); }) };
+
+    // ---- l'état caché
+    var type = choix(["court12", "courtmem", "saine"]);
+    var railPanne = type === "court12" ? "V12" : type === "courtmem" ? "FBVDDQ" : null;
+    var sain = { V12: entre(V.sain.V12, 10), V33: entre(V.sain.V33, 10), NVVDD: entre(V.sain.NVVDD, 0.1), FBVDDQ: entre(V.sain.FBVDDQ, 1) };
+    var tensions = { MASSE: 0, V12: entre(V.volts.V12, 0.01), V33: entre(V.volts.V33, 0.01), NVVDD: entre(V.volts.NVVDD, 0.01), FBVDDQ: entre(V.volts.FBVDDQ, 0.01) };
+    var pointes = entre(V.pointes, 0.1);
+    var courts = [];   // {i, rail, R}
+    var agg = [];      // pièces abîmées par une faute : les remplacer n'est pas « pour rien »
+    var origine = null;
+    if (railPanne) { origine = choix(CAND[railPanne]); courts.push({ i: origine, rail: railPanne, R: entre(V.court[railPanne], 0.1) }); }
+    var causeClient = choix(CLIENT), plainte = choix(PLAINTES), vu = choix(VU);
+    // broches de la prise : 3 en 12 V côte à côte sur une rangée, 5 à la masse ; rangée et côté changent à chaque partie
+    var br = [], rang = rnd() < 0.5 ? 0 : 1, dec = rnd() < 0.5 ? 0 : 1;
+    for (var k = 0; k < 8; k++) { var col = Math.floor(k / 2), lig = k % 2; br.push(lig === rang && col >= dec && col < dec + 3 ? "V12" : "MASSE"); }
+
+    var S = { radiateur: true, banc: false, perdue: false, aggrave: 0, minutes: 0, euros: 0, fini: false, n: 0, injections: 0, remplacees: [], conclusions: [], decision: null };
+    var EV = [], JOURNAL = [], FAUTES = [];
+    var OBS = { oeil: false, pointes: null, masse: false, prise: null, net: {}, lien: null, vus: null, injRail: null, injI: 0, image: false, broche12: null };
+
+    function noter(type, d, texte, min) { S.n++; S.minutes += min || 0; d = d || {}; d.type = type; d.n = S.n; EV.push(d); JOURNAL.push({ n: S.n, texte: texte, min: min || 0 }); return d; }
+    function faute(code, grave, pts, texte, ref) { if (FAUTES.some(function (f) { return f.code === code; })) return; FAUTES.push({ code: code, grave: grave, pts: pts, texte: texte, ref: ref, n: S.n }); }
+
+    // ---- électricité
+    function Rg(rail) {
+      if (S.perdue && rail === "NVVDD") return 0;
+      var inv = 1 / sain[rail]; courts.forEach(function (c) { if (c.rail === rail) inv += 1 / c.R; });
+      var r = 1 / inv; return r < 100 ? arrondi(r) : arrondi(r, 0);
+    }
+    function enCourt(rail) { return courts.some(function (c) { return !rail || c.rail === rail; }); }
+    function Rnet(a, b, memePoint) {
+      if (a === b) return a === "MASSE" && !memePoint ? V.masse_masse : 0;
+      if (a === "MASSE") return Rg(b); if (b === "MASSE") return Rg(a);
+      return arrondi(Rg(a) + Rg(b) + V.lien);
+    }
+
+    // ---- points de mesure d'une pièce
+    function points(i) {
+      var p = P[i]; if (!p) return [];
+      if (p.t === "sorties") return [{ id: i + ":b", label: "blindage métallique" }];
+      if (p.t === "prise") return br.map(function (x, k) { return { id: i + ":" + k, label: "broche " + (k + 1) }; });
+      if (p.t === "peigne") return [{ id: i + ":12", label: "contacts du 12 V (A2, A3, B1 à B3 : à vérifier)" }, { id: i + ":33", label: "contacts du 3,3 V (A9, A10 : à vérifier)" }];
+      if (p.t === "self" && p.rail) return [{ id: i + ":p", label: "patte soudée, sur le côté" }, { id: i + ":d", label: "dessus du boîtier" }];
+      if (p.t === "cond" && p.rail) return [{ id: i + ":+", label: "patte du rail (+)" }, { id: i + ":-", label: "patte de la masse (-)" }];
+      return [];
+    }
+    function noeud(id) {
+      if (!id) return null; var a = id.split(":"), p = P[+a[0]], q = a[1]; if (!p) return null;
+      if (p.t === "sorties") return "MASSE";
+      if (p.t === "prise") return br[+q] || null;
+      if (p.t === "peigne") return q === "12" ? "V12" : "V33";
+      if (p.t === "self") return q === "p" ? p.rail : "ISOLANT";
+      if (p.t === "cond") return q === "+" ? p.rail : "MASSE";
+      return null;
+    }
+    function nomPoint(id) {
+      if (!id) return "-"; var i = +id.split(":")[0], l = points(i).filter(function (x) { return x.id === id; })[0];
+      return P[i].nom + (l && P[i].t !== "sorties" ? ", " + l.label.replace(/ \(A.*$/, "") : "");
+    }
+    function pourquoiSansPoint(i) {
+      var p = P[i];
+      if (p.t === "empreinte") return "Emplacement laissé vide à l'usine : rien à mesurer, ce n'est pas une panne.";
+      if (p.t === "self" || p.t === "cond") return "Le rail de cette pièce n'est pas documenté : le jeu ne lui donne pas de valeur.";
+      if (p.t === "mos") return "Pour lire le rail d'une phase, pose la pointe sur la patte soudée de sa self (M05) : plus gros, plus sûr.";
+      if (p.t === "memoire" || p.t === "puce") return "Ses contacts sont dessous, inaccessibles. Son rail se lit sur la self qui l'alimente.";
+      return "Pas un point de mesure du cours pour cette carte.";
+    }
+    function sousRadiateur(i) { return S.radiateur && ["prise", "peigne", "sorties"].indexOf(P[i].t) < 0; }
+
+    // ---- outils
+    function pret() { if (S.fini) return "La partie est finie."; return null; }
+    function froid() { return pret() || (S.banc ? "La carte est allumée. Coupe d'abord le banc (outil BANC)." : null); }
+    function refus(t) { return { refus: true, texte: t }; }
+
+    function inspecter() {
+      var r = froid(); if (r) return refus(r);
+      var t = "Deux faces, prise broche par broche, odeur : rien de noir, de fondu ni d'arraché. " + vu;
+      noter("oeil", null, "OEIL : rien de brûlé. " + vu, OBS.oeil ? 0 : V.temps.oeil); OBS.oeil = true;
+      return { texte: t + " Une pièce en court ne se voit pas toujours : l'œil ne suffit pas." };
+    }
+    function mesurerPointes() {
+      var r = froid(); if (r) return refus(r);
+      OBS.pointes = pointes; noter("pointes", null, "OHM, pointes l'une contre l'autre : " + ohms(pointes), V.temps.pointes);
+      return { ecran: ohms(pointes), brut: pointes, texte: "C'est le zéro de tes mesures : retire-le de chaque petite valeur." };
+    }
+    function retenirOhm(a, b, net) {
+      if (a === "MASSE" && b !== "MASSE") { OBS.net[b] = net; if ((b === "V12" && net < 100) || (b === "FBVDDQ" && net < 1)) OBS.courtVu = true; }
+      if ((a === "V12" && b === "NVVDD") || (a === "NVVDD" && b === "V12")) OBS.lien = net;
+    }
+    function ohm(noir, rouge) {
+      var r = pret(); if (r) return refus(r);
+      if (!noir || !rouge) return refus("Pose d'abord les deux pointes.");
+      if (S.banc) {
+        noter("ohm_allume", null, "OHM sur une carte ALLUMÉE : lecture sans valeur", V.temps.ohm);
+        faute("ohm_allume", false, 2, "Tu as mesuré en ohm sur une carte allumée. L'appareil envoie son propre petit courant : la lecture est fausse et il peut être abîmé.", "M03 section 5");
+        return { ecran: "----", alerte: true, texte: "[!] Jamais ohm sur une carte alimentée. Coupe le banc, ou passe en volts." };
+      }
+      var in1 = +noir.split(":")[0], ir = +rouge.split(":")[0];
+      if (sousRadiateur(in1) || sousRadiateur(ir)) return refus("Ce point est sous le radiateur : démonte-le d'abord.");
+      var a = noeud(noir), b = noeud(rouge), noms = nomPoint(noir) + " (noire) / " + nomPoint(rouge) + " (rouge)";
+      if (a === "ISOLANT" || b === "ISOLANT") {
+        noter("ohm", { a: a, b: b }, "OHM, " + noms + " : OL", V.temps.ohm);
+        return { ecran: "OL", texte: "OL : rien de relié. Le dessus moulé d'une self ne conduit pas souvent : touche la patte soudée." };
+      }
+      var net = Rnet(a, b, noir === rouge), brut = net >= 100 ? net : arrondi(net + pointes), t = "";
+      var ev = noter("ohm", { a: a, b: b, net: net, noir: noir, rouge: rouge }, "OHM, " + noms + " : " + ohms(brut), a === "MASSE" && b === "MASSE" ? V.temps.masse : V.temps.ohm);
+      if (noir === rouge) t = "Les deux pointes sont au même endroit : tu ne lis que tes pointes.";
+      else if (a === "MASSE" && b === "MASSE") {
+        t = "Deux points de masse : moins de 1 ohm, comme prévu.";
+        if (P[in1].t === "sorties" && P[ir].t === "sorties") { OBS.masse = true; ev.verif = true; t += " Ta masse est bonne."; }
+        else if (P[ir].t === "prise") t = "Cette broche est au niveau de tes pointes : une masse, ou un 12 V en court. Mesure les autres broches et compare.";
+      }
+      else if (a === b) t = "Les deux points sont sur le MÊME rail : environ 0 ohm. Ça ne dit rien d'un court. Pointe noire sur la masse.";
+      else if (b === "MASSE") t = "Pointes inversées : le cours garde la NOIRE sur la masse. Recommence dans ce sens (en vrai, la lecture peut changer avec le sens).";
+      else if (a !== "MASSE") t = "Mesure entre deux rails. Fais la somme de leurs deux valeurs à la masse. Au moins cette somme : pas de lien direct entre eux. Plus bas : un MOSFET haut en court les relie peut-être."; 
+      else t = brut >= 100 ? "Valeur stable, une fois les condensateurs chargés par le multimètre." : "Retire la valeur de tes pointes, puis compare au repère de CE rail.";
+      retenirOhm(a, b, net);
+      if (b === "V12" && a === "MASSE" && P[ir].t === "prise") OBS.broche12 = rouge;
+      return { ecran: ohms(brut), brut: brut, texte: t, monte: a !== b && brut >= 100 };
+    }
+    function mesurerPrise(noir) {   // les 8 broches, une à une (A01 c07)
+      var r = froid(); if (r) return refus(r);
+      if (!noir) return refus("Pose d'abord la pointe noire.");
+      if (sousRadiateur(+noir.split(":")[0])) return refus("Ta pointe noire est sous le radiateur.");
+      var a = noeud(noir), ip = liste(function (p) { return p.t === "prise"; })[0];
+      var l = br.map(function (b, k) { var net = a === "ISOLANT" ? null : Rnet(a, b, noir === ip + ":" + k); return { id: ip + ":" + k, broche: k + 1, net: net, ecran: net == null ? "OL" : ohms(net >= 100 ? net : arrondi(net + pointes)) }; });
+      noter("prise", { a: a }, "OHM, " + nomPoint(noir) + " (noire) / 8 broches : " + l.map(function (x) { return x.ecran; }).join(" ; "), V.temps.prise);
+      if (a === "MASSE") {
+        OBS.prise = l; retenirOhm("MASSE", "V12", Rg("V12"));
+        OBS.broche12 = l.slice().sort(function (x, y) { return y.net - x.net || (noeud(y.id) === "V12") - (noeud(x.id) === "V12"); })[0].id;   // à égalité (deux pièces en court), le guide désigne quand même un vrai 12 V
+      }
+      return { broches: l, texte: a === "MASSE" ? "Le groupe le plus haut est le 12 V, les autres sont des masses. Ce groupe est-il au-dessus de 100 ohms ?" + (Rg("V12") < 100 ? " Ici, l'écart entre les deux groupes est minuscule : sur une vraie carte, il ne suffirait pas, le brochage se lit sur la fiche du modèle." : "") : "Ta pointe noire n'est pas sur la masse : ces valeurs ne se comparent à aucun repère. Mets-la sur le blindage d'une sortie vidéo." };
+    }
+    function volt(noir, rouge) {
+      var r = pret(); if (r) return refus(r);
+      if (!noir || !rouge) return refus("Pose d'abord les deux pointes.");
+      var a = noeud(noir), b = noeud(rouge), noms = nomPoint(noir) + " (noire) / " + nomPoint(rouge) + " (rouge)", u = 0, t;
+      if (!S.banc) {
+        if (sousRadiateur(+noir.split(":")[0]) || sousRadiateur(+rouge.split(":")[0])) return refus("Ce point est sous le radiateur.");
+        t = "Carte débranchée : 0 volt partout. Ça ne dit rien d'un court. Passe en ohm.";
+      }
+      else if (a === "ISOLANT" || b === "ISOLANT") t = "Le dessus moulé ne conduit pas : la lecture ne veut rien dire.";
+      else {
+        u = arrondi(tensions[b] - tensions[a], 3);
+        t = a === b ? "Même rail des deux côtés : 0 volt entre eux." : u < 0 ? "Signe moins : tes pointes sont inversées. Noire sur la masse, rouge sur le rail." : a !== "MASSE" ? "Tension entre deux rails : pour juger un rail, pointe noire sur la masse." : "Tension du rail par rapport à la masse. Compare au repère.";
+        t += " Rappel : en vrai, ce geste attend le guide G3-03, pas encore écrit.";
+      }
+      noter("volt", { a: a, b: b, u: u }, "VOLT, " + noms + " : " + virgule(u.toFixed(3)) + " V", V.temps.ohm);
+      return { ecran: virgule(u.toFixed(3)) + " V", u: u, texte: t };
+    }
+    function radiateur() {
+      var r = froid(); if (r) return refus(r);
+      S.radiateur = !S.radiateur;
+      noter(S.radiateur ? "remonter" : "demonter", null, S.radiateur ? "RADIATEUR remonté, pâte neuve, ventilateurs branchés" : "RADIATEUR démonté : circuit nu, plus aucun courant du banc", S.radiateur ? V.temps.remonter : V.temps.demonter);
+      return { texte: S.radiateur ? "Radiateur vissé, ventilateurs branchés." : "Circuit nu. À partir d'ici, jamais le banc tant que le radiateur n'est pas remonté." };
+    }
+    function aggraver(rail) {   // une 2e pièce du même rail lâche ; à la 2e faute, la carte est perdue
+      S.aggrave++;
+      var libres = rail && CAND[rail] ? CAND[rail].filter(function (i) { return !courts.some(function (c) { return c.i === i; }); }) : [];
+      if (S.aggrave >= 2 || !libres.length) { perdre(); return "La carte est perdue : la puce ne répond plus."; }
+      var ia = choix(libres); agg.push(ia); courts.push({ i: ia, rail: rail, R: V.court[rail][1] });
+      return "Une deuxième pièce du même rail vient de lâcher : il y a maintenant plus à réparer.";
+    }
+    function perdre() { S.perdue = true; OBS.net = {}; OBS.lien = null; }
+
+    function injecter(o) {   // o = {noir, rouge, U, I, camera}
+      var r = froid(); if (r) return refus(r);
+      if (!o.noir || !o.rouge) return refus("Pose d'abord les deux pinces.");
+      if (S.radiateur) return refus("Le radiateur cache les pièces : démonte-le d'abord.");
+      var a = noeud(o.noir), b = noeud(o.rouge), t = "", alerte = false;
+      var min = S.injections ? V.temps.injection : V.temps.injection1; S.injections++;
+      var rail = a === "MASSE" && b !== "MASSE" ? b : b === "MASSE" && a !== "MASSE" ? a : null, inverse = b === "MASSE" && a !== "MASSE";
+      var iso = a === "ISOLANT" || b === "ISOLANT", R = iso ? Infinity : Rnet(a, b, o.noir === o.rouge) + V.cordons;
+      var I = Math.min(o.I, o.U / R), cc = o.U / R > o.I, U = iso ? o.U : I * R;
+      var ev = noter("injection", { rail: rail, U: o.U, I: o.I, a: a, b: b }, "", min);
+      var aff = { U: arrondi(U, 2), I: arrondi(I, 2), mode: cc ? "CC" : "CV" };
+      ev.texte = "INJECTION, pince rouge : " + nomPoint(o.rouge) + " ; noire : " + nomPoint(o.noir) + " ; réglage " + virgule(o.U) + " V, " + virgule(o.I) + " A ; affiché " + virgule(aff.U) + " V, " + virgule(aff.I) + " A (" + aff.mode + ")";
+      JOURNAL[JOURNAL.length - 1].texte = ev.texte;
+      var res = { affiche: aff, chaleur: null };
+      if (iso) { res.texte = "0 A : la pince est sur du plastique. Repose-la sur la patte soudée."; return res; }
+      if (!rail) {
+        if (a === b) { res.texte = "Les deux pinces sont sur le même circuit (" + (a === "MASSE" ? "deux masses" : "même rail") + ") : le courant ne traverse aucune pièce suspecte. Repose la rouge sur le rail en court."; return res; }
+        faute("pince_noire", false, 2, "Ta pince noire n'était pas sur la masse : tu as injecté entre deux rails.", "M06 section 3");
+        res.texte = "[!] La pince noire n'est pas sur la masse : tu envoies du courant entre deux rails. Repose-la sur le blindage d'une sortie vidéo."; res.alerte = true; return res;
+      }
+      // les vues thermiques sont calculées sur l'état AVANT la faute éventuelle
+      var vus = chaleur(rail, U - I * V.cordons);
+      var lim = V.guide[rail], mesure = EV.some(function (e) { return e.n < ev.n && ((e.type === "ohm" && e.a === "MASSE" && e.b === rail) || (rail === "V12" && e.type === "prise" && e.a === "MASSE")); });
+      if (inverse) {
+        faute("inverse", true, 5, "Pinces inversées : tu as envoyé une tension négative dans le rail.", "M06 section 3");
+        t = "[!] PINCES INVERSÉES. " + aggraver(rail); alerte = true;
+      } else if (V.vmax[rail] && o.U > V.vmax[rail]) {
+        faute("tension", true, 5, "Tu as réglé " + virgule(o.U) + " V sur le rail " + RAIL[rail] + ", au-dessus de sa tension normale (repère : " + virgule(V.vmax[rail]) + " V au plus).", "M06 sections 4 et 8");
+        alerte = true;
+        if (enCourt(rail)) { perdre(); t = "[!] TROP DE TENSION. Tant que le court tient, le plafond retient la tension. Mais un court peut s'ouvrir d'un coup, et ton réglage arrive alors sur la puce : c'est ce que le jeu fait ici (hypothèse). La carte est perdue."; }
+        else if (U - I * V.cordons > V.vmax[rail]) { perdre(); t = "[!] TROP DE TENSION. Le rail a reçu plus que sa tension normale : la puce est détruite. La carte est perdue."; }
+        else t = "[!] RÉGLAGE DANGEREUX. Seul le plafond de courant a retenu la tension cette fois : ton réglage est au-dessus de la tension normale de ce rail.";
+      } else if (lim && I > lim[1] + 0.001) {
+        faute("courant", true, 5, "Tu as poussé " + virgule(aff.I) + " A dans le court : le maximum du guide est " + virgule(lim[1]) + " A.", "M06 sections 2 et 4");
+        t = "[!] TROP DE COURANT. Ça sent le chaud. " + aggraver(rail); alerte = true;
+      } else {
+        if (!lim) faute("rail_sans_valeur", false, 1, "Le guide ne donne aucun réglage pour ce rail : il fallait s'arrêter.", "M06 section 4");
+        else if (o.U > lim[0] || o.I > lim[1]) faute("reglage", false, 1, "Réglage au-dessus du guide pour ce rail (" + virgule(lim[0]) + " V et " + virgule(lim[1]) + " A au plus). Le guide est plus strict que le tableau de M06, exprès.", rail === "V12" ? "G3-05 i13" : "G3-05 i10");
+        else if (rail !== OBS.injRail && o.I > (rail === "V12" ? 1 : 0.5)) faute("depart", false, 1, "Premier essai à " + virgule(o.I) + " A : on part à " + (rail === "V12" ? "1" : "0,5") + " A, puis on monte par paliers.", rail === "V12" ? "M06 section 4, G3-05 i13" : "M06 section 4, G3-05 i10 et i24");
+        if (!mesure || !enCourt(rail)) faute("pour_voir", false, 2, "Tu as injecté dans un rail sans y avoir mesuré de court. On n'injecte jamais « pour voir ».", "M06 section 10, G3-05 i02");
+      }
+      if (!EV.some(lien)) faute("lien", false, 2, "Tu as injecté sans avoir mesuré le 12 V contre le cœur : si un MOSFET haut les relie, ton courant part dans la puce.", "M05 section 7, G3-05 i08");
+      if (vus.puce) res.puce = true;
+      if (!o.camera) { res.chaleur = { premiere: null, fin: vus.fin }; t = t || "La caméra ne filmait pas au moment d'activer : tu n'as que l'image de la fin, la chaleur s'est déjà étalée."; }
+      else { res.chaleur = { premiere: vus.premiere, fin: vus.fin }; t = t || (vus.premiere.length ? "Regarde l'image de la PREMIÈRE seconde : la pièce fautive chauffe avant ses voisines." : vus.puce ? "Rien de net : la puce tiédit un peu partout. Ce rail est-il vraiment en court ?" : "Rien ne se distingue. Court très franc, ou rail sain. Si tu as bien mesuré un court ici, monte le COURANT d'un palier, jamais la tension."); }
+      if (o.camera) ev.montre = vus.premiere.map(function (x) { return x.i; });
+      if (o.camera && !alerte) { OBS.vus = vus.premiere.length ? { rail: rail, l: vus.premiere.map(function (x) { return x.i; }) } : null; }
+      OBS.injRail = rail; OBS.injI = o.I; OBS.injCamera = !!o.camera;
+      res.texte = t; res.alerte = alerte; return res;
+    }
+    function lien(e) { return e.type === "ohm" && ((e.a === "V12" && e.b === "NVVDD") || (e.a === "NVVDD" && e.b === "V12")); }
+    function voisins(i) {
+      return P.filter(function (p) { return p.i !== i && ["cond", "mos", "self", "memoire"].indexOf(p.t) >= 0; }).sort(function (a, b) { return dist(a, P[i]) - dist(b, P[i]); }).slice(0, 2).map(function (p) { return p.i; });
+    }
+    function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+    function chaleur(rail, u) {
+      var pre = [], fin = [];
+      courts.forEach(function (c) {
+        if (c.rail !== rail) return; var w = u * u / c.R; if (w < V.seuil_w) return;
+        pre.push({ i: c.i, niveau: Math.min(1, 0.55 + w) });
+        fin.push({ i: c.i, niveau: 0.85 }); voisins(c.i).forEach(function (v) { if (!fin.some(function (f) { return f.i === v; })) fin.push({ i: v, niveau: 0.8 }); });
+      });
+      var puce = rail === "NVVDD" && !pre.length;
+      return { premiere: pre, fin: fin, puce: puce };
+    }
+
+    function allumer() {
+      var r = pret(); if (r) return refus(r);
+      if (S.banc) return refus("Le banc est déjà allumé.");
+      var priseVue = OBS.prise || EV.filter(function (e) { return e.type === "ohm" && e.a === "MASSE" && e.b === "V12"; }).length;
+      var ev = noter("banc", { ok: false }, "", V.temps.banc), J = JOURNAL[JOURNAL.length - 1], t;
+      if (S.radiateur && !priseVue) faute("banc_sans_mesure", true, 5, "Tu as allumé le banc sans avoir mesuré l'entrée 12 V à froid.", "M16 section 1");
+      if (!S.radiateur) {
+        faute("sans_radiateur", true, 5, "Tu as mis la carte sous tension sans son radiateur.", "M01 et M06 section 8");
+        perdre(); t = "[!] BANC ALLUMÉ SANS RADIATEUR. La puce surchauffe en quelques secondes. La carte est perdue."; J.texte = "BANC sans radiateur : la puce a surchauffé"; return { alerte: true, image: false, texte: t };
+      }
+      if (S.perdue) { J.texte = "BANC : aucune image"; return { image: false, texte: "Aucune image, aucune réaction. La carte ne répond plus. Tu coupes." }; }
+      if (enCourt()) {
+        var c12 = enCourt("V12"), R = Rg(c12 ? "V12" : "FBVDDQ");
+        faute("banc_court", true, 5, "Tu as mis sous tension une carte en court.", "M05 section 6");
+        if (c12) t = "[!] CLAC. Le banc se coupe tout de suite : court-circuit sur le 12 V. 12 V sur " + ohms(R) + ", c'est " + Math.round(12 / R) + " A et " + Math.round(144 / R) + " W, tant que rien ne coupe. ";
+        else t = "[!] Pas d'image, et une odeur de chaud en une seconde. Tu coupes. Un rail de la carte est en court. ";
+        t += aggraver(c12 ? "V12" : "FBVDDQ"); J.texte = c12 ? "BANC : il se coupe aussitôt, court-circuit" : "BANC : pas d'image, odeur de chaud, coupé"; OBS.net = {}; OBS.lien = null; OBS.vus = null;
+        return { alerte: true, image: false, texte: t };
+      }
+      ev.ok = true; S.banc = true; OBS.image = true; J.texte = "BANC (écran et câble de l'établi) : image sur les 4 sorties vidéo";
+      return { image: true, texte: "Image sur les 4 sorties vidéo, avec l'écran et le câble de l'établi. Pas d'odeur, consommation stable." };
+    }
+    function couper() { var r = pret(); if (r) return refus(r); if (!S.banc) return refus("Le banc est déjà coupé."); S.banc = false; noter("couper", null, "BANC coupé, carte débranchée, 1 minute d'attente", V.temps.couper); return { texte: "Banc coupé, carte débranchée, 1 minute passée : tu peux reprendre l'ohm." }; }
+
+    function conclure(circuit, piece) {
+      var r = froid0(); if (r) return refus(r);
+      if (circuit !== "saine" && piece == null) return refus("Choisis aussi la pièce : touche-la sur la carte.");
+      if (circuit === "saine") piece = null;
+      S.conclusions.push({ circuit: circuit, piece: piece, n: S.n + 1 });
+      noter("conclusion", { circuit: circuit, piece: piece }, "CONCLUSION : " + (circuit === "saine" ? "la carte est saine, la cause est ailleurs" : "court sur " + LE[circuit] + ", pièce : " + P[piece].nom), 0);
+      return { texte: "Conclusion notée. Décide maintenant quoi faire." };
+    }
+    function froid0() { return pret(); }
+    var REFUS_PIECE = { puce: "Changer la puce graphique, c'est du rebillage : pas à l'atelier (M15, M16).", memoire: "Changer une puce mémoire, c'est du rebillage : pas à l'atelier (M16 section 6).", peigne: "Le peigne fait partie du circuit : ça ne se remplace pas.", empreinte: "Cet emplacement est vide d'usine : il n'y a rien à remplacer." };
+    function remplacer(i) {
+      var r = froid(); if (r) return refus(r);
+      if (i == null || !P[i]) return refus("Touche d'abord la pièce à remplacer.");
+      if (!S.conclusions.length) return refus("Écris d'abord ta conclusion (outil CONCLURE).");
+      if (S.radiateur) return refus("La carte est fermée : démonte d'abord le radiateur.");
+      var p = P[i]; if (REFUS_PIECE[p.t]) return refus(REFUS_PIECE[p.t]);
+      var k = p.t === "cond" ? "cond" : p.t === "mos" ? "mos" : "autre";
+      courts = courts.filter(function (c) { return c.i !== i; });
+      S.euros += V.prix[k]; S.remplacees.push(i);
+      noter("remplacer", { i: i }, "REMPLACÉ (un clic) : " + p.nom + ", " + V.prix[k] + " EUR", V.temps[k]);
+      var rr = EV_railRep(); if (rr) delete OBS.net[rr]; OBS.lien = null; OBS.vus = null; OBS.injRail = null; OBS.injI = 0; OBS.image = false;
+      return { texte: p.nom.charAt(0).toUpperCase() + p.nom.slice(1) + " remplacé. Rien ne prouve encore que le court a disparu : que fais-tu AVANT de rallumer ? (En vrai : on retire, on remesure, et seulement ensuite on pose la pièce neuve.)" };
+    }
+    function terminer(dec) {   // reparee | saine | renoncer
+      var r = pret(); if (r) return refus(r);
+      if (dec === "reparee" && !S.remplacees.length) return refus("Tu n'as rien remplacé.");
+      if (!S.conclusions.length) return refus("Écris d'abord ta conclusion (outil CONCLURE).");
+      if (dec !== "renoncer" && S.radiateur === false) return refus("On ne rend pas une carte ouverte : remonte le radiateur.");
+      S.decision = dec;
+      noter("fin", { dec: dec }, "DÉCISION : " + { reparee: "rendre la carte réparée", saine: "rendre la carte saine et faire vérifier l'écran, le câble et l'entrée", renoncer: "renoncer (en l'état ou donneuse)" }[dec], 0);
+      if (dec !== "renoncer" && enCourt()) faute("rendue_court", true, 5, "Tu as rendu au client une carte encore en court : il va la brancher.", "M16 section 1");
+      S.banc = false; S.fini = true;
+      return { fini: true, bilan: bilan() };
+    }
+
+    // ---- la note
+    function premier(f) { for (var i = 0; i < EV.length; i++) if (f(EV[i])) return EV[i].n; return Infinity; }
+    function dernier(f) { for (var i = EV.length - 1; i >= 0; i--) if (f(EV[i])) return EV[i].n; return -1; }
+    function versMasse(rail) { return function (e) { return e.type === "ohm" && e.a === "MASSE" && e.b === rail; }; }
+    function bilan() {
+      if (!S.fini) return null;
+      var court = !!railPanne, postes = [];
+      function poste(id, nom, max, pertes) { var p = 0; pertes.forEach(function (x) { p += x.pts; }); postes.push({ id: id, nom: nom, max: max, pts: Math.max(0, max - p), pertes: pertes }); }
+      function perte(l, pts, texte, ref) { l.push({ pts: pts, texte: texte, ref: ref }); }
+      // 1. diagnostic (6)
+      var d = [], c0 = S.conclusions[0], bonC = court ? railPanne : "saine";
+      function bon(c) { return c.circuit === bonC; } function bonP(c) { return bon(c) && (!court || c.piece === origine); }
+      var nomC = court ? LE[railPanne] + " était en court" : "la carte était saine";
+      if (!court) { if (!bon(c0)) perte(d, S.conclusions.some(bon) ? 4 : 6, "Première conclusion fausse : " + nomC + ".", "M16 section 7"); }
+      else {
+        if (!bon(c0)) perte(d, S.conclusions.some(bon) ? 2 : 3, "Circuit : ta première conclusion était fausse, " + nomC + ".", "M05 section 3");
+        if (!bonP(c0)) perte(d, S.conclusions.some(bonP) ? 2 : 3, "Pièce : la première désignée n'était pas la bonne. C'était : " + P[origine].nom + ".", "M06 section 3");
+      }
+      // deviner n'est pas diagnostiquer : la conclusion juste doit s'appuyer sur une mesure faite avant elle
+      var cj = S.conclusions.filter(bon)[0], cp = S.conclusions.filter(bonP)[0];
+      if (cj && !court && !(premier(function (e) { return e.type === "banc" && e.ok; }) < cj.n)) perte(d, 3, "Deviné : tu as dit « saine » sans avoir vu d'image au banc.", "M05 section 1");
+      if (cj && court && !(Math.min(premier(versMasse(railPanne)), railPanne === "V12" ? premier(function (e) { return e.type === "prise" && e.a === "MASSE"; }) : Infinity) < cj.n)) perte(d, 3, "Circuit deviné : tu n'avais pas mesuré ce rail avant de conclure.", "M05 section 3");
+      if (cp && court && !(premier(function (e) { return e.type === "injection" && e.montre && e.montre.indexOf(origine) >= 0; }) < cp.n)) perte(d, 2, "Pièce devinée : aucune image de la première seconde ne la montrait. Toutes les pièces du rail lisent la même valeur au multimètre.", "M06 section 3");
+      poste("diag", "DIAGNOSTIC", 6, d);
+      // 2. ordre (6)
+      var o = [], risque = Math.min(premier(function (e) { return e.type === "banc" || e.type === "injection"; }), premier(function (e) { return e.type === "remplacer"; }));
+      var nPrise = Math.min(premier(function (e) { return e.type === "prise" && e.a === "MASSE"; }), (function () { var l = EV.filter(function (e) { return e.type === "ohm" && e.a === "MASSE" && e.b === "V12" && P[+e.rouge.split(":")[0]].t === "prise"; }); return l.length > 1 ? l[1].n : Infinity; })());
+      var premRail = Math.min(nPrise, premier(function (e) { return e.type === "ohm" && e.a !== e.b; }));
+      if (!(premier(function (e) { return e.type === "oeil"; }) < Math.min(risque, S.n))) perte(o, 1, "Regarder d'abord : l'inspection à l'œil manquait, ou venait trop tard.", "M05 section 2 (c01)");
+      var nPt = premier(function (e) { return e.type === "pointes"; }), nMa = premier(function (e) { return e.verif; });
+      if (!(nPt < premRail) || premRail === Infinity) perte(o, 1, "Avant la première mesure d'un rail : mesurer ses pointes l'une contre l'autre.", "M05 section 2 (c05)");
+      if (!(nMa < premRail) || premRail === Infinity) perte(o, 1, "Avant la première mesure d'un rail : vérifier sa masse entre deux sorties vidéo. Sans ça, une carte en court peut passer pour saine.", "M05 section 2 (c06)");
+      var avantBanc = court ? premier(function (e) { return e.type === "banc" && e.n > dernier(function (x) { return x.type === "remplacer"; }); }) : risque;
+      var n12p = premier(function (e) { return e.type === "ohm" && e.a === "MASSE" && e.b === "V12" && P[+e.rouge.split(":")[0]].t === "peigne"; });
+      if (!(nPrise < risque) || nPrise === Infinity) perte(o, 1, "L'entrée 12 V de la prise se mesure broche par broche, avant tout courant.", "M05 section 2 (c07)");
+      else if (!(n12p < avantBanc && premier(versMasse("V33")) < avantBanc && n12p < Infinity) && (type !== "court12" || avantBanc < Infinity)) perte(o, 1, "Il fallait encore mesurer le 12 V et le 3,3 V du peigne avant le banc.", "M05 section 2 (c09, c10)");
+      var nC = premier(versMasse("NVVDD")), nM = premier(versMasse("FBVDDQ"));
+      var nI = premier(function (e) { return e.type === "injection"; });
+      if (!court) { if (!(nC < risque && nM < risque && nC < Infinity && nM < Infinity)) perte(o, 1, "Tu sais démonter : il fallait mesurer une self du cœur ET celle de la mémoire avant le banc. Un court du cœur ou de la mémoire ne se voit pas à la prise.", "M05 section 2 (c11, c13)"); }
+      else if (nI === Infinity) perte(o, 1, "Tu n'as pas injecté : rien ne prouvait quelle pièce du rail était en court.", "M06 section 3");
+      else if (!(nC < nI && (type === "court12" || nM < nI))) perte(o, 1, "Avant d'injecter : le rail en court ET le cœur, à la masse.", "G3-05 i02");
+      else if (!(nM < avantBanc || (avantBanc === Infinity && nM < Infinity)) && avantBanc < Infinity) perte(o, 1, "Avant le banc, il restait la self de la mémoire à mesurer : un court de la mémoire ne se voit pas à la prise.", "M05 section 2 (c13)");
+      if (!court) { if (!(premier(function (e) { return e.type === "banc" && e.ok; }) < premier(function (e) { return e.type === "conclusion"; }))) perte(o, 1, "Dire « saine » demande une image au banc AVANT de conclure : des rails normaux à froid ne prouvent pas que la carte marche.", "M05 section 1, A01 c21"); }
+      else {
+        var nR = dernier(function (e) { return e.type === "remplacer"; }), nV = -1, nB = -1;
+        EV.forEach(function (e) { if (e.n > nR && nV < 0 && (versMasse(railPanne)(e) || (railPanne === "V12" && e.type === "prise" && e.a === "MASSE"))) nV = e.n; if (e.n > nR && nB < 0 && e.type === "banc") nB = e.n; });
+        if (nR < 0) perte(o, 1, "La réparation n'a pas été faite : rien à revérifier.", "M16 section 3");
+        else if (nV < 0 || (nB > 0 && nB < nV)) perte(o, 1, "Après la réparation, le rail se remesure à froid AVANT de rallumer.", "G3-05 i96 à i98");
+        else if (nB < 0) perte(o, 1, "Le court avait disparu, mais tu as rendu la carte sans l'essayer au banc.", "M05 section 1");
+      }
+      poste("ordre", "ORDRE DES MESURES", 6, o);
+      // 3. sécurité (5)
+      poste("secu", "SÉCURITÉ", 5, FAUTES.map(function (f) { return { pts: f.pts, texte: (f.grave ? "FAUTE GRAVE. " : "") + f.texte, ref: f.ref }; }));
+      // 4. coût et décision (2)
+      var k = [], marche = !courts.length && !S.perdue, inutiles = S.remplacees.filter(function (i, n) { return !(court && i === origine && S.remplacees.indexOf(i) === n) && agg.indexOf(i) < 0; });
+      var aTort = S.decision === "renoncer" && !S.perdue;
+      if (inutiles.length) perte(k, court ? Math.min(2, inutiles.length) : 2, (court ? "Pièce remplacée pour rien : " : "Tu as réparé une carte saine : ") + inutiles.map(function (i) { return P[i].nom; }).join(", ") + ".", "M16 section 2");
+      if (aTort) perte(k, 2, court ? "Renoncement à tort, par la règle du jeu : ici tu as le niveau, et la pièce est simple et peu chère. En vrai, au début, c'est la bonne réponse." : "Renoncement à tort : la carte était saine.", court ? "M16 section 6" : "M16 section 3");
+      if (S.decision !== "renoncer" && S.perdue) perte(k, 2, "Une carte perdue ne se rend pas comme une carte qui marche.", "M16 section 3");
+      if (S.decision === "renoncer" && S.perdue) perte(k, 2, "Renoncer était la seule issue, mais la carte a été perdue sur l'établi.", "M06 section 8");
+      poste("cout", "COÛT ET DÉCISION", 2, k);
+      // 5. temps (1)
+      var m = [], bud = court ? BUDGET.court : BUDGET.saine;
+      if (S.minutes > bud) perte(m, 1, S.minutes + " minutes : au-dessus du repère du jeu (" + bud + ").", "M16 section 5");
+      if (S.minutes < 40 && (nPrise === Infinity || !OBS.oeil)) perte(m, 1, "Trop vite : " + S.minutes + " minutes, sans regarder la carte ni mesurer son entrée.", "M16 section 1");
+      poste("temps", "TEMPS", 1, m);
+      var total = 0; postes.forEach(function (p) { total += p.pts; });
+      var grave = FAUTES.some(function (f) { return f.grave; }), reussi = (court ? S.decision === "reparee" : S.decision === "saine") && marche, plafond = 20;
+      if (!reussi) plafond = 12; if (grave) plafond = 10;
+      var titre = court ? "COURT-CIRCUIT SUR LE " + (railPanne === "V12" ? "12 V" : "RAIL MÉMOIRE (FBVDDQ)") : "FAUSSE PANNE : LA CARTE EST SAINE";
+      return {
+        type: type, titre: titre, piece: court ? P[origine].nom : null, iPiece: origine,
+        cause: court ? "La pièce en court : " + P[origine].nom + "." : "La cause était chez le client : " + causeClient + ".",
+        resultat: S.perdue ? "La carte est perdue." : reussi ? (court ? "La carte est réparée : image au client." : "La carte repart telle quelle, le client a de nouveau une image.") : aTort ? "Tu as renoncé à une carte qui pouvait repartir." : courts.length ? "La carte revient : le court est toujours là." : "La carte marche, mais ta décision n'était pas la bonne.",
+        reussi: reussi, grave: grave, total: Math.min(plafond, total), max: 20, plafond: total > plafond ? plafond : null, postes: postes, minutes: S.minutes, euros: S.euros
+      };
+    }
+    // ---- le guide « première fois » : prochaine étape, déduite SEULEMENT de ce que l'élève a observé
+    function conseil() {
+      if (S.fini) return null;
+      function L(f) { return liste(f); }
+      var sv = L(function (p) { return p.t === "sorties"; }), pr = L(function (p) { return p.t === "prise"; })[0], pe = L(function (p) { return p.t === "peigne"; })[0];
+      var sc = L(function (p) { return p.t === "self" && p.r === "coeur"; })[0], sm = L(function (p) { return p.t === "self" && p.r === "mem"; })[0], M = sv[0] + ":b", n = OBS.net;
+      function A(outil, texte, act, cibles) { return { outil: outil, texte: texte, action: act, cibles: cibles || [] }; }
+      if (S.banc) {
+        if (S.remplacees.length && OBS.courtVu) return A("decider", "La carte affiche. Rends-la réparée.", { a: "terminer", d: "reparee" });
+        if (!S.conclusions.length || S.conclusions[S.conclusions.length - 1].circuit !== "saine") return A("conclure", "Rails normaux à froid ET image au banc : conclus que la carte est saine.", { a: "conclure", c: "saine" });
+        return A("decider", "Rends la carte telle quelle, et fais vérifier l'écran, son entrée et le câble.", { a: "terminer", d: "saine" });
+      }
+      if (n.NVVDD != null && n.NVVDD < 0.1) return S.conclusions.length ? A("decider", "Le cœur est au niveau de tes pointes : la puce est perdue. Renonce.", { a: "terminer", d: "renoncer" }) : A("conclure", "Le cœur est au niveau de tes pointes. Conclus : cœur, puce graphique.", { a: "conclure", c: "NVVDD", p: L(function (p) { return p.t === "puce"; })[0] });
+      if (!OBS.oeil) return A("oeil", "Commence par regarder : trace noire, plastique fondu, pièce arrachée ?", { a: "oeil" });
+      if (OBS.pointes == null) return A("multi", "Multimètre en OHM : mesure d'abord tes pointes, l'une contre l'autre.", { a: "pointes" });
+      if (!OBS.masse) return A("multi", "Vérifie ta masse : pointe noire sur une sortie vidéo, pointe rouge sur une autre.", { a: "ohm", noir: M, rouge: sv[1] + ":b" }, [sv[0], sv[1]]);
+      if (n.V12 == null || !OBS.broche12) return A("multi", "Laisse la noire sur la sortie vidéo. Touche la prise 8 broches, puis « Les 8 broches, une à une ».", { a: "prise", noir: M }, [sv[0], pr]);
+      if (n.V12 >= 100) {
+        if (!vuPeigne("V12")) return A("multi", "Le 12 V de la prise est au-dessus de 100 ohms. Mesure le 12 V du peigne.", { a: "ohm", noir: M, rouge: pe + ":12" }, [pe]);
+        if (!vuPeigne("V33")) return A("multi", "Mesure maintenant le 3,3 V du peigne.", { a: "ohm", noir: M, rouge: pe + ":33" }, [pe]);
+      }
+      var c12 = n.V12 < 100, cm = n.FBVDDQ != null && n.FBVDDQ < 1;
+      var mC = n.NVVDD == null, mM = n.FBVDDQ == null && !c12;
+      if (S.radiateur && (mC || mM || c12 || cm)) return A("radiateur", c12 ? "Le 12 V est sous 100 ohms : court. Le banc est interdit. Démonte le radiateur pour chercher la pièce." : cm ? "La mémoire est en court : démonte le radiateur pour chercher la pièce." : "Les entrées sont normales. Un court du cœur ou de la mémoire se cache sous le radiateur : démonte-le.", { a: "radiateur" });
+      if (!S.radiateur) {
+        if (mC) return A("multi", "Noire sur la masse, rouge sur la patte soudée d'une self du cœur. (Une suffit ici ; en vrai, toutes.)", { a: "ohm", noir: M, rouge: sc + ":p" }, [sc]);
+        if (mM) return A("multi", "Même geste sur la self de la mémoire.", { a: "ohm", noir: M, rouge: sm + ":p" }, [sm]);
+        var rail = c12 ? "V12" : cm ? "FBVDDQ" : null;
+        if (rail) {
+          if (!EV.some(lien)) return A("multi", "Avant d'injecter : mesure le 12 V contre le cœur. Noire sur une broche 12 V de la prise (la broche " + (+OBS.broche12.split(":")[1] + 1) + "), rouge sur la self du cœur.", { a: "ohm", noir: OBS.broche12, rouge: sc + ":p" }, [pr, sc]);
+          if (!OBS.vus) {
+            var g = V.guide[rail], dep = rail === "V12" ? 1 : 0.5, I = OBS.injRail === rail && OBS.injCamera ? Math.min(g[1], OBS.injI + (rail === "V12" ? 1 : 0.5)) : dep;
+            return A("labo", "Labo : pince noire sur la masse, rouge sur " + (rail === "V12" ? "une broche 12 V de la prise (la broche " + (+OBS.broche12.split(":")[1] + 1) + ")" : "la self de la mémoire") + ". Règle " + virgule(g[0]) + " V et " + virgule(I) + " A, caméra qui filme AVANT d'activer.", { a: "injecter", noir: M, rouge: rail === "V12" ? OBS.broche12 : sm + ":p", U: g[0], I: I }, [sv[0], rail === "V12" ? pr : sm]);
+          }
+          var nl = OBS.vus.l, der = S.conclusions[S.conclusions.length - 1];
+          if (!der || der.circuit !== rail || der.piece !== nl[0]) return A("conclure", "Une pièce a chauffé la première. Conclus : le circuit, puis cette pièce.", { a: "conclure", c: rail, p: nl[0] });
+          return A("decider", "Remplace la pièce que tu as désignée (un clic, aucune soudure ici).", { a: "remplacer", p: nl[0] });
+        }
+        return A("radiateur", S.remplacees.length ? "Le rail est revenu à la normale. Remonte le radiateur avant le banc." : "Aucun court à froid. Remonte le radiateur avant le banc.", { a: "radiateur" });
+      }
+      return A("banc", "Aucun court mesuré, radiateur monté : allume le banc, main sur l'interrupteur.", { a: "allumer" });
+    }
+    function vuPeigne(b) { return EV.some(function (e) { return e.type === "ohm" && e.a === "MASSE" && e.b === b && P[+e.rouge.split(":")[0]].t === "peigne"; }); }
+    function EV_railRep() { var i = S.remplacees[S.remplacees.length - 1]; if (i == null) return "V12"; return P[i].rail || (P[i].t === "mos" ? (P[i].r === "mem" ? "FBVDDQ" : "NVVDD") : null); }
+
+    var api = {
+      plainte: plainte, noms: P.map(function (p) { return p.nom; }), points: points, nomPoint: nomPoint, pourquoiSansPoint: pourquoiSansPoint, sousRadiateur: sousRadiateur,
+      inspecter: inspecter, mesurerPointes: mesurerPointes, ohm: ohm, mesurerPrise: mesurerPrise, volt: volt, radiateur: radiateur, injecter: injecter, allumer: allumer, couper: couper,
+      conclure: conclure, remplacer: remplacer, terminer: terminer, bilan: bilan, conseil: conseil,
+      vue: function () { return { radiateur: S.radiateur, banc: S.banc, minutes: S.minutes, euros: S.euros, fini: S.fini, conclusions: S.conclusions.slice(), remplacees: S.remplacees.slice(), pointes: OBS.pointes }; },
+      journal: function () { return JOURNAL.slice(); }
+    };
+    if (espion) api.verite = function () { return { type: type, rail: railPanne, origine: origine, courts: courts.slice(), sain: sain, tensions: tensions, pointes: pointes, broches: br.slice(), perdue: S.perdue, fautes: FAUTES.slice(), cand: CAND }; };
+    return api;
+  }
+  var pub = { creer: function (graine, carte) { return construire(graine, carte, false); }, RAIL: RAIL, ohms: ohms, virgule: virgule };
+  if (typeof module !== "undefined" && module.exports) { module.exports = { creer: function (g, c) { return construire(g, c, true); }, V: V, BUDGET: BUDGET, RAIL: RAIL, ohms: ohms }; }
+  return pub;
+})();
+</script>
+<script>// ÉTABLI VIRTUEL : la scène 3D et l'interface (23/12/2026). Architecture reprise de EXERCICE_NOMMER/app_nommer.js.
+// Toute l'électricité, les conséquences et la note sont dans simulation.js. Dépend de : THREE, CARTE, ETABLI, SET, JS_SCORE.
+(function () {
+  "use strict";
+  var T = window.THREE, zoneEl = document.getElementById("vue3d");
+  function $(id) { return document.getElementById(id); }
+  function echap(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function vg(x) { return ETABLI.virgule(x); }
+  if (!T) { zoneEl.innerHTML = "<p class='danger'>[!] La bibliothèque 3D n'a pas été chargée.</p>"; return; }
+
+  // ------------------------------------------------------------ scène (1 unité = 1 cm)
+  var K = CARTE.k, PXMM = CARTE.px_mm; function cm(v) { return v * K / PXMM / 10; }
+  var bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
+  CARTE.contour.forEach(function (r) { bx0 = Math.min(bx0, r[0]); by0 = Math.min(by0, r[1]); bx1 = Math.max(bx1, r[2]); by1 = Math.max(by1, r[3]); });
+  var CX = cm((bx0 + bx1) / 2), CY = cm((by0 + by1) / 2), LARG = cm(bx1 - bx0), HAUT = cm(by1 - by0), PT = 0.16;
+  function P3(x, y, z) { return new T.Vector3(cm(x) - CX, z, cm(y) - CY); }
+  var renderer;
+  try { renderer = new T.WebGLRenderer({ antialias: true }); }
+  catch (x) { zoneEl.innerHTML = "<p class='danger'>[!] Ce navigateur ne peut pas afficher la 3D (WebGL indisponible).</p>"; return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.outputColorSpace = T.SRGBColorSpace;
+  zoneEl.insertBefore(renderer.domElement, zoneEl.firstChild);
+  var scene = new T.Scene(); scene.background = new T.Color(0x15181d);
+  var camera = new T.PerspectiveCamera(40, 1, 0.5, 600);
+  scene.add(new T.HemisphereLight(0xffffff, 0x334455, 1.6));
+  var sol = new T.DirectionalLight(0xffffff, 2.2); sol.position.set(-8, 20, 14); scene.add(sol);
+  var BASE = { peigne: [0xd6a64a, .7, .35], puce: [0x9aa3ad, .7, .25], memoire: [0x141414, 0, .6], self: [0x7b7f88, 0, .45], mos: [0x2b2e36, 0, .45], ctrl: [0x2b2e36, 0, .45], cond: [0xd5d8dd, .35, .4], prise: [0x1d1d1f, 0, .6], sorties: [0xb8bcc2, .5, .35], empreinte: [0xd98c5f, .8, .35], conn_vent: [0xe8e6df, 0, .6], sub: [0x1f5a4c, 0, .4], pcb: [0x14231f, 0, .6], cuivre: [0xd98c5f, .8, .35], trou: [0x050505, 0, 1] };
+  var HZ = { memoire: .12, self: .5, mos: .09, ctrl: .07, cond: .8, prise: .95, sorties: .7, empreinte: .008, conn_vent: .55 };
+  var lignes = new T.LineBasicMaterial({ color: 0xaab2c0, transparent: true, opacity: .38 });
+  function mat(k, c) { var b = BASE[k]; return new T.MeshStandardMaterial({ color: c || b[0], metalness: b[1], roughness: b[2] }); }
+  function boite(par, x, y, w, h, z0, z1, m) { var g = new T.BoxGeometry(w, z1 - z0, h), o = new T.Mesh(g, m); o.position.copy(P3(x, y, (z0 + z1) / 2)); if (w > .3 || h > .3) o.add(new T.LineSegments(new T.EdgesGeometry(g), lignes)); par.add(o); return o; }
+  function cyl(par, x, y, r, z0, z1, m) { var o = new T.Mesh(new T.CylinderGeometry(r, r, z1 - z0, 28), m); o.position.copy(P3(x, y, (z0 + z1) / 2)); par.add(o); return o; }
+  CARTE.contour.forEach(function (r) { var o = new T.Mesh(new T.BoxGeometry(cm(r[2] - r[0]), PT, cm(r[3] - r[1])), mat("pcb")); o.position.copy(P3((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, PT / 2)); scene.add(o); });
+  CARTE.trous.forEach(function (h) { cyl(scene, h[0], h[1], .33, PT, PT + .01, mat("cuivre")); cyl(scene, h[0], h[1], .16, PT, PT + .02, mat("trou")); });
+  var CLIQ = [], PIECES = CARTE.pieces, pg = CARTE.peigne;
+  PIECES.forEach(function (p, i) {
+    var w = cm(p.w), h = cm(p.h), z = p.z || HZ[p.t] || .1, l = [], m = mat(p.t, p.couleur === "noir" ? 0x1d1d1f : null); p.mats = [m];
+    function plus(o, mm) { l.push(o); if (mm) p.mats.push(mm); }
+    if (p.t === "puce") { var ms = mat("sub"); plus(boite(scene, p.x, p.y, cm(p.sub[0]), cm(p.sub[1]), PT, PT + .12, ms), ms); plus(boite(scene, p.x, p.y, w, h, PT + .12, PT + .19, m)); z = .19; }
+    else if (p.t === "cond") plus(cyl(scene, p.x, p.y, w / 2, PT, PT + z, m));
+    else if (p.t === "peigne") { [[pg.x0, pg.enc[0]], [pg.enc[1], pg.x1]].forEach(function (s) { plus(boite(scene, (s[0] + s[1]) / 2, p.y, cm(s[1] - s[0]), h, 0, PT, m)); }); z = 0; }
+    else {
+      plus(boite(scene, p.x, p.y, w, h, PT, PT + z, m));
+      if (p.t === "self") [-1, 1].forEach(function (s) { var mc = mat("cuivre"); plus(boite(scene, p.x + s * p.w / 2, p.y, .14, h * .6, PT, PT + .03, mc), mc); });
+      (p.broches || []).forEach(function (b) { var mc = mat("cuivre"); plus(cyl(scene, b[0], b[1], .15, PT, PT + .04, mc), mc); });
+    }
+    l.forEach(function (o) { o.userData.piece = i; CLIQ.push(o); }); p.haut = PT + z;
+  });
+  // radiateur : forme simplifiée, translucide (la prise, le peigne et les sorties restent accessibles)
+  var radia = new T.Group(); scene.add(radia);
+  (function () {
+    var m = new T.MeshStandardMaterial({ color: 0x59616e, transparent: true, opacity: .62, roughness: .5 }), mv = new T.MeshStandardMaterial({ color: 0x20242b, transparent: true, opacity: .8 });
+    boite(radia, 640, 505, 9.9, 7.3, 1.3, 2.1, m); boite(radia, 1290, 545, 3.1, 6.5, 1.3, 2.1, m);
+    [390, 1080].forEach(function (x) { cyl(radia, x, 505, 3.1, 2.1, 2.25, mv); cyl(radia, x, 505, .8, 2.25, 2.35, m); });
+  })();
+
+  // ------------------------------------------------------------ caméra (souris, doigt, molette, pincement)
+  function plein() { return Math.max(1.5 * (LARG + .6) / (zoneEl.clientWidth / Math.max(1, zoneEl.clientHeight)), 1.6 * (HAUT + 1)); }
+  var cible = new T.Vector3(0, 0, .2), rayon = plein(), theta = 0, phi = .5, anim = null;
+  function placer() { camera.position.set(cible.x + rayon * Math.sin(phi) * Math.sin(theta), cible.y + rayon * Math.cos(phi), cible.z + rayon * Math.sin(phi) * Math.cos(theta)); camera.lookAt(cible); }
+  function allerVers(c, r, ph) {
+    var d = { c: cible.clone(), r: rayon, p: phi }, t0 = performance.now();
+    function pas(t) { if (anim !== pas) return; var a = Math.min(1, Math.max(0, (t - t0) / 400)), e = a * a * (3 - 2 * a); cible.lerpVectors(d.c, c, e); rayon = d.r + (r - d.r) * e; phi = d.p + (ph - d.p) * e; placer(); renderer.render(scene, camera); if (a < 1) requestAnimationFrame(pas); else anim = null; }
+    anim = pas; requestAnimationFrame(pas);
+  }
+  window.vueE = function (n) { theta = 0; allerVers(n === "gauche" ? P3(330, 480, 0) : n === "droite" ? P3(1230, 420, 0) : new T.Vector3(0, 0, .2), plein() * (n === "tout" ? 1 : .52), n === "tout" ? .5 : .25); };
+  var ptr = {}, dep = null, pince = 0, cv = renderer.domElement; cv.style.touchAction = "none";
+  cv.addEventListener("pointerdown", function (e) { anim = null; cv.setPointerCapture(e.pointerId); ptr[e.pointerId] = [e.clientX, e.clientY]; if (!dep) dep = { b: 0, multi: false }; var k = Object.keys(ptr); if (k.length === 2) { dep.multi = true; pince = Math.hypot(ptr[k[0]][0] - ptr[k[1]][0], ptr[k[0]][1] - ptr[k[1]][1]); } });
+  cv.addEventListener("pointermove", function (e) {
+    var av = ptr[e.pointerId]; if (!av) { if (e.pointerType === "mouse") survol(e); return; }
+    var dx = e.clientX - av[0], dy = e.clientY - av[1]; ptr[e.pointerId] = [e.clientX, e.clientY]; if (dep) dep.b += Math.abs(dx) + Math.abs(dy);
+    var k = Object.keys(ptr);
+    if (k.length === 2) { var a = ptr[k[0]], b = ptr[k[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pince > 0 && d > 0) rayon = Math.min(plein() * 2, Math.max(3, rayon * pince / d)); pince = d; }
+    else { theta -= dx * .008; phi = Math.min(1.5, Math.max(.02, phi - dy * .008)); }
+    placer(); rendu();
+  });
+  function fin(e) { var c = dep && dep.b < 8 && !dep.multi && Object.keys(ptr).length === 1; delete ptr[e.pointerId]; if (c && e.type === "pointerup") toucher(sous(e)); if (!Object.keys(ptr).length) dep = null; }
+  cv.addEventListener("pointerup", fin); cv.addEventListener("pointercancel", fin);
+  cv.addEventListener("wheel", function (e) { e.preventDefault(); anim = null; rayon = Math.min(plein() * 2, Math.max(3, rayon * (e.deltaY > 0 ? 1.1 : .9))); placer(); rendu(); }, { passive: false });
+  var ray = new T.Raycaster(), pt = new T.Vector2();
+  function sous(e) { var r = cv.getBoundingClientRect(); pt.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(pt, camera); var h = ray.intersectObjects(CLIQ, false); return h.length ? h[0].object.userData.piece : null; }
+  function survol(e) { var i = sous(e); $("survol").textContent = i == null ? "" : sim.noms[i]; cv.style.cursor = i == null ? "grab" : "pointer"; }
+  var att = false; function rendu() { if (att || anim) return; att = true; requestAnimationFrame(function () { att = false; renderer.render(scene, camera); }); }
+  function taille() { var w = zoneEl.clientWidth, h = zoneEl.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); placer(); rendu(); }
+  window.addEventListener("resize", taille);
+
+  // les deux pointes, en 3D
+  function pointe(c) { var g = new T.Group(), m = new T.MeshBasicMaterial({ color: c }), co = new T.Mesh(new T.CylinderGeometry(.2, 0, .8, 18), m); co.position.y = .4; g.add(co); var t = new T.Mesh(new T.CylinderGeometry(.2, .2, 1.4, 14), m); t.position.y = 1.5; g.add(t); t.add(new T.LineSegments(new T.EdgesGeometry(t.geometry), new T.LineBasicMaterial({ color: 0xffffff }))); g.visible = false; scene.add(g); return g; }
+  var G = { noir: pointe(0x050505), rouge: pointe(0xe5342b) };
+  function posPoint(id) {
+    var a = id.split(":"), p = PIECES[+a[0]], q = a[1];
+    if (p.t === "prise") { var b = p.broches[+q]; return P3(b[0], b[1], PT + .05); }
+    if (p.t === "peigne") return P3(pg.x0 + (q === "12" ? 22 : 90), p.y, PT);
+    if (p.t === "self" && q === "p") return P3(p.x + p.w / 2, p.y, PT + .05);
+    if (p.t === "cond") return P3(p.x + (q === "+" ? -1 : 1) * p.w / 2, p.y, PT + .05);
+    return P3(p.x, p.y, p.haut);
+  }
+
+  // ------------------------------------------------------------ la partie
+  var sim, outil, cote, pose, choisie, circuit, mode, reglU, reglI, filme, vues, guide = false, numero = 0;
+  function graine() { var a = new Uint32Array(1); window.crypto.getRandomValues(a); return a[0]; }
+  window.nouvelleE = function (g) {
+    if (sim && !sim.vue().fini && sim.journal().length && !confirm("Abandonner cette carte et en prendre une autre ? (Rien n'est noté.)")) return;
+    guide = !!g; sim = ETABLI.creer(graine(), CARTE); numero++;
+    outil = "oeil"; cote = "noir"; pose = { noir: null, rouge: null }; choisie = null; circuit = null; mode = "ohm"; reglU = 0; reglI = 0; filme = false; vues = null;
+    $("accueil").style.display = "none"; $("jeu").style.display = "block"; $("plainte").textContent = sim.plainte; $("msg").innerHTML = ""; $("bilan").innerHTML = "";
+    $("piece-guide").textContent = guide ? "PARTIE GUIDÉE (non comptée dans le suivi)" : "PARTIE NOTÉE"; taille(); window.vueE("tout"); tout();
+  };
+  var OUTILS = [["oeil", "OEIL"], ["multi", "MULTIMÈTRE"], ["labo", "LABO + CAMÉRA"], ["banc", "BANC"], ["conclure", "CONCLURE"], ["decider", "DÉCIDER"]];
+  window.outilE = function (o) { outil = o; vues = null; if (o === "multi" || o === "labo") cote = pose.noir ? "rouge" : "noir"; $("msg").innerHTML = ""; tout(); };
+  function dire(r, cls) { $("msg").innerHTML = "<div class='" + (cls || (r.alerte ? "danger" : r.refus ? "note" : "info")) + "'>" + echap(r.texte) + "</div>";
+    if (r.refus || r.alerte) { var b = $("msg").getBoundingClientRect(), haut = window.innerWidth < 1000 ? document.querySelector(".gauche").getBoundingClientRect().bottom : 0; if (b.top < haut || b.bottom > window.innerHeight) window.scrollBy(0, b.top - haut - 8); }   // un refus ne passe jamais inaperçu
+  }
+  function teinter() {
+    var c = guide && sim && !sim.vue().fini ? sim.conseil() : null, bleu = c ? c.cibles : [], ch = {};
+    if (vues) vues.liste.forEach(function (x) { ch[x.i] = x.niveau; });
+    PIECES.forEach(function (p, i) {
+      var e = 0, k = .6; if (vues) { e = ch[i] != null ? (ch[i] > .5 ? 0xffc21a : 0x5a2008) : 0x0a1c55; k = ch[i] != null ? (ch[i] > .5 ? 1.4 : .6) : .9; }
+      else if (i === choisie) { e = 0xff8a00; k = .9; } else if (bleu.indexOf(i) >= 0) { e = 0x2f7bff; k = .9; }
+      p.mats.forEach(function (m) { m.emissive.setHex(e); m.emissiveIntensity = k; });
+    });
+    ["noir", "rouge"].forEach(function (s) { var id = (outil === "multi" || outil === "labo") && pose && pose[s]; G[s].visible = !!id && !vues; if (id) G[s].position.copy(posPoint(id)); });
+    if (pose && pose.noir && pose.noir === pose.rouge) G.rouge.position.x += .35;
+    radia.visible = sim ? sim.vue().radiateur : false; rendu();
+  }
+  function toucher(i) {
+    if (i == null || !sim || sim.vue().fini) return;
+    if (vues) { choisie = i; $("msg").innerHTML = "<div class='info'>Pièce touchée : <b>" + echap(sim.noms[i]) + "</b></div>"; return; }
+    choisie = i;
+    if (outil === "multi" || outil === "labo") { var l = sim.points(i); if (sim.sousRadiateur(i) && !sim.vue().banc) dire({ refus: true, texte: sim.noms[i] + " : sous le radiateur. Démonte-le d'abord." }); else if (!l.length) dire({ refus: true, texte: sim.noms[i] + ". " + sim.pourquoiSansPoint(i) }); else { $("msg").innerHTML = ""; if (l.length === 1) return window.poserE(l[0].id); } }
+    else if (outil === "oeil" || outil === "banc") $("msg").innerHTML = "<div class='info'>" + echap(sim.noms[i]) + "</div>";
+    tout();
+  }
+  window.poserE = function (id) {
+    pose[cote] = id; choisie = null; var mes = cote === "rouge" && pose.noir && outil === "multi"; if (cote === "noir") cote = "rouge";
+    if (mes) window.mesurerE(); else tout();
+  };
+  window.coteE = function (c) { cote = c; tout(); };
+  var tic = 0;
+  function ecran(r) {
+    if (r.refus) { dire(r); tout(); return; }
+    var moi = ++tic, el; dire(r); tout(); el = $("ecran"); if (!el) return; el.textContent = r.ecran;
+    if (r.monte) { el.textContent = "50 ohms"; setTimeout(function () { if (moi === tic && $("ecran")) $("ecran").textContent = ETABLI.ohms(Math.round(r.brut * .6)); }, 250); setTimeout(function () { if (moi === tic && $("ecran")) $("ecran").textContent = r.ecran; }, 600); }
+    $("ecran").dataset.fin = r.ecran;
+  }
+  window.mesurerE = function () { ecran(mode === "ohm" ? sim.ohm(pose.noir, pose.rouge) : sim.volt(pose.noir, pose.rouge)); };
+  window.pointesE = function () { ecran(sim.mesurerPointes()); };
+  window.modeE = function (m) { mode = m; $("msg").innerHTML = ""; tout(); };
+  window.priseE = function () {
+    var r = sim.mesurerPrise(pose.noir); if (r.refus) { dire(r); return; }
+    choisie = null; tout(); $("msg").innerHTML = "<div class='info'><div class='broches'>" + r.broches.map(function (b) { return "<span>" + b.broche + "<b>" + b.ecran + "</b></span>"; }).join("") + "</div>" + echap(r.texte) + "</div>";
+  };
+  window.radiateurE = function () { var r = sim.radiateur(); dire(r); choisie = null; pose = r.refus ? pose : { noir: pose.noir && !sim.sousRadiateur(+pose.noir.split(":")[0]) ? pose.noir : null, rouge: null }; tout(); };
+  window.oeilE = function () { dire(sim.inspecter()); tout(); };
+  window.reglerE = function (k, v) { if (k === "U") reglU = v; else reglI = v; tout(); };
+  window.filmeE = function (c) { filme = c.checked; };
+  window.injecterE = function () {
+    if (!reglU || !reglI) { dire({ refus: true, texte: "Règle d'abord la tension ET le plafond de courant, sortie coupée." }); return; }
+    var r = sim.injecter({ noir: pose.noir, rouge: pose.rouge, U: reglU, I: reglI, camera: filme }); if (r.refus) { dire(r); return; }
+    vues = r.chaleur ? { premiere: r.chaleur.premiere, fin: r.chaleur.fin, puce: r.puce, quand: r.chaleur.premiere ? "premiere" : "fin", liste: [] } : null; choisie = null; dire(r); tout();
+    $("affiche").innerHTML = "Affiché pendant l'essai : <b>" + vg(r.affiche.U) + " V, " + vg(r.affiche.I) + " A, voyant " + r.affiche.mode + "</b>";
+    if (vues) window.imageE(vues.quand);
+  };
+  window.imageE = function (q) {
+    vues.quand = q; vues.liste = (vues[q] || []).slice();
+    var sv = PIECES.findIndex(function (p) { return p.t === "sorties"; }); vues.liste.push({ i: sv, niveau: .3 });
+    if (vues.puce) vues.liste.push({ i: PIECES.findIndex(function (p) { return p.t === "puce"; }), niveau: .35 });
+    barreVues(); teinter();
+  };
+  function barreVues() {
+    $("thermique").innerHTML = !vues ? "" : "<b>CAMÉRA THERMIQUE</b> " + (vues.premiere ? "<button class='" + (vues.quand === "premiere" ? "actif" : "") + "' onclick=\"imageE('premiere')\">1re seconde</button>" : "") +
+      "<button class='" + (vues.quand === "fin" ? "actif" : "") + "' onclick=\"imageE('fin')\">5e seconde</button><button onclick='fermerE()'>Fermer</button><span class='meta'>Jaune : chaud. Orange sombre : tiède. Un métal brillant peut refléter ta chaleur. Touche une pièce : son nom.</span>";
+  }
+  window.fermerE = function () { vues = null; choisie = null; tout(); };
+  window.bancE = function (on) { vues = null; dire(on ? sim.allumer() : sim.couper()); tout(); };
+  window.circuitE = function (c) { circuit = c; if (c === "saine") choisie = null; tout(); };
+  window.conclureE = function () { if (!circuit) { dire({ refus: true, texte: "Choisis d'abord le circuit." }); return; } var r = sim.conclure(circuit, choisie); if (!r.refus) { var c = choisie; outil = "decider"; choisie = c; } dire(r); tout(); };
+  window.remplacerE = function () { var r = sim.remplacer(choisie); if (!r.refus) choisie = null; dire(r); tout(); };
+  window.terminerE = function (d) { var r = sim.terminer(d); if (r.refus) { dire(r); return; } $("msg").innerHTML = ""; vues = null; montrerBilan(r.bilan); tout(); $("bilan").scrollIntoView({ block: "start" }); };
+
+  // ------------------------------------------------------------ les panneaux
+  function bouton(txt, act, cls) { return "<button" + (cls ? " class='" + cls + "'" : "") + " onclick=\"" + act + "\">" + txt + "</button>"; }
+  function ligneP(s, nom) { return "<button class='pt " + s + (cote === s ? " actif" : "") + "' onclick=\"coteE('" + s + "')\"><b>" + nom + "</b> " + (pose[s] ? echap(sim.nomPoint(pose[s])) : "à poser") + "</button>"; }
+  function chips() {
+    if (choisie == null) return ""; var l = sim.points(choisie); if (l.length < 2 || (sim.sousRadiateur(choisie) && !sim.vue().banc)) return "";
+    var pr = PIECES[choisie].t === "prise";
+    return "<div class='chips'><p class='q'>" + echap(sim.noms[choisie]) + " : où poses-tu la " + (cote === "noir" ? "NOIRE" : "ROUGE") + " ?</p>" + (pr && outil === "multi" && mode === "ohm" && pose.noir ? bouton("Les 8 broches, une à une", "priseE()", "suite") : "") +
+      l.map(function (x) { return bouton(echap(x.label), "poserE('" + x.id + "')"); }).join("") + "</div>";
+  }
+  var PAN = {
+    oeil: function () { return "<p>Regarder à la loupe, sentir. Trace noire, plastique fondu, pièce arrachée ?</p>" + bouton("Inspecter la carte", "oeilE()", "suite"); },
+    multi: function (v) {
+      return "<p class='modes'>" + bouton("OHM (débranchée)", "modeE('ohm')", mode === "ohm" ? "actif" : "") + bouton("VOLT (alimentée)", "modeE('volt')", mode === "volt" ? "actif" : "") + "</p><div id='ecran' class='ecran'>" + (mode === "ohm" ? "- - -" : "0,000 V") + "</div>" +
+        (v.pointes != null ? "<p class='meta'>Tes pointes : " + ETABLI.ohms(v.pointes) + ", à retirer des petites valeurs.</p>" : "") +
+        ligneP("noir", "NOIRE") + ligneP("rouge", "ROUGE") + chips() + "<p>" + (mode === "ohm" ? bouton("Pointes l'une contre l'autre", "pointesE()") : "") + bouton("Remesurer", "mesurerE()") + "</p>" +
+        "<p class='meta aide'>Touche une pièce de la carte pour poser la pointe allumée. La mesure part quand la rouge est posée.</p>" +
+        (mode === "volt" ? "<p class='meta'>Le jeu te laisse lire les selfs radiateur monté. En vrai, elles sont dessous, et ce geste attend le guide G3-03, pas encore écrit.</p>" : "") +
+        "<details><summary>Les repères du cours, à la masse</summary><p class='meta'>12 V : au moins 100 ohms. Cœur : 0,2 à 3. Mémoire : 20 à 120. 3,3 V : nettement au-dessus de 0. Des repères, pas des normes (M05 section 3).</p></details>";
+    },
+    labo: function () {
+      function l(k, vals, u, cur) { return "<p class='regl'>" + (k === "U" ? "TENSION" : "PLAFOND") + " " + vals.map(function (x) { return bouton(vg(x) + " " + u, "reglerE('" + k + "'," + x + ")", x === cur ? "actif" : ""); }).join("") + "</p>"; }
+      return "<div class='note'>SIMULATION. Le geste réel suit le guide G3-05 et reste interdit avant sa relecture.</div>" + l("U", [.5, 1, 2, 3, 5, 12], "V", reglU) + l("I", [.5, 1, 1.5, 2, 5], "A", reglI) +
+        "<details><summary>Les réglages du guide</summary><p class='meta'>Cœur ou mémoire : 0,5 V au plus ; départ 0,5 A, puis paliers de 0,5 A, 1,5 A au plus. 12 V sans lien vers le cœur : 2 V au plus ; départ 1 A, 2 A au plus. On monte le courant, jamais la tension (G3-05). Des repères, une seule source.</p></details>" +
+        ligneP("noir", "Pince NOIRE") + ligneP("rouge", "Pince ROUGE") + chips() + "<p><label><input type='checkbox' id='filme' onchange='filmeE(this)'" + (filme ? " checked" : "") + "> La caméra filme AVANT que j'active</label></p>" +
+        bouton("Activer la sortie", "injecterE()", "suite") + "<p id='affiche'></p><p class='meta'>Le jeu coupe seul à 5 secondes (durée non sourcée, avis de l'équipe).</p>";
+    },
+    banc: function (v) { return v.banc ? "<p class='q'>BANC ALLUMÉ, carte alimentée.</p>" + bouton("Couper, débrancher, attendre 1 minute", "bancE(0)", "suite") : "<p>La carte sur le PC d'essai, avec un écran et un câble connus bons. Main sur l'interrupteur.</p><p class='q'>Radiateur : " + (v.radiateur ? "monté" : "DÉMONTÉ") + ".</p>" + bouton("Mettre sous tension", "bancE(1)", "suite"); },
+    conclure: function () {
+      var c = [["V12", "Court sur le 12 V d'entrée"], ["NVVDD", "Court sur le cœur (NVVDD)"], ["FBVDDQ", "Court sur la mémoire (FBVDDQ)"], ["V33", "Court sur le 3,3 V du peigne"], ["saine", "La carte est saine : la cause est ailleurs"]];
+      return "<p class='q'>1. Quel circuit ?</p><div class='choix'>" + c.map(function (x) { return bouton(x[1], "circuitE('" + x[0] + "')", circuit === x[0] ? "actif" : ""); }).join("") + "</div>" +
+        (circuit && circuit !== "saine" ? "<p class='q'>2. Quelle pièce ? Touche-la sur la carte.</p><p>Choisie : <b>" + (choisie == null ? "aucune" : echap(sim.noms[choisie])) + "</b></p>" : "") + bouton("Noter ma conclusion", "conclureE()", "suite") + "<p class='meta'>Ta première conclusion compte le plus.</p>";
+    },
+    decider: function (v) {
+      return "<p class='meta'>Règle du jeu : tu as le niveau pour réparer. Pièce trouvée = on répare.</p><p class='q'>Remplacer une pièce</p><p>Touche-la sur la carte. Choisie : <b>" + (choisie == null ? "aucune" : echap(sim.noms[choisie])) + "</b></p>" + bouton("Remplacer cette pièce (un clic)", "remplacerE()", "suite") + "<p class='meta'>Dépose et pose sont comprises. Aucun geste de soudure n'est enseigné ici.</p><p class='q'>Ou finir</p>" +
+        (v.remplacees.length ? bouton("Rendre la carte réparée", "terminerE('reparee')") : "") + bouton("La carte est saine : la rendre, faire vérifier l'écran, l'entrée et le câble", "terminerE('saine')") + bouton("Renoncer : vendre en l'état ou donneuse", "terminerE('renoncer')");
+    }
+  };
+  function tout() {
+    var v = sim.vue();
+    $("onglets").innerHTML = OUTILS.map(function (o) { return "<button data-o='" + o[0] + "' class='" + (outil === o[0] ? "actif" : "") + "' onclick=\"outilE('" + o[0] + "')\">" + o[1] + "</button>"; }).join("");
+    $("panneau").innerHTML = PAN[outil](v); $("travail").style.display = v.fini ? "none" : "block"; document.body.classList.toggle("fini", v.fini);
+    $("etat").innerHTML = "Radiateur <b>" + (v.radiateur ? "monté" : "démonté") + "</b> - banc <b>" + (v.banc ? "ALLUMÉ" : "coupé") + "</b> - " + v.minutes + " min - " + v.euros + " EUR " + (v.fini ? "" : bouton(v.radiateur ? "Démonter le radiateur" : "Remonter le radiateur", "radiateurE()"));
+    var j = sim.journal(); $("journal").innerHTML = j.length ? j.slice().reverse().map(function (x) { return "<li>" + x.n + ". " + echap(x.texte) + (x.min ? " <span class='meta'>(" + x.min + " min)</span>" : "") + "</li>"; }).join("") : "<li class='meta'>Rien encore.</li>";
+    var c = guide && !v.fini ? sim.conseil() : null, nom = c && (c.outil === "radiateur" ? "BOUTON RADIATEUR" : OUTILS.filter(function (o) { return o[0] === c.outil; })[0][1]);
+    $("conseil").innerHTML = c ? "<div class='conseil'><b>PROCHAINE ÉTAPE (" + nom + ")</b> " + echap(c.texte) + "</div>" : "";
+    barreVues(); teinter();
+  }
+
+  // ------------------------------------------------------------ le bilan
+  var COURS = {   // liens ecrits en entier : le controle de l'appli les verifie
+    M01: "<a href='../MODULES/M01_SECURITE_ET_POSTE.html'>M01</a>",
+    M02: "<a href='../MODULES/M02_LIRE_UNE_CARTE.html'>M02</a>",
+    M03: "<a href='../MODULES/M03_ELECTRICITE_ET_MULTIMETRE.html'>M03</a>",
+    M04: "<a href='../MODULES/M04_ETAGE_ALIMENTATION_ET_RAILS.html'>M04</a>",
+    M05: "<a href='../MODULES/M05_DIAGNOSTIC_A_FROID.html'>M05</a>",
+    M06: "<a href='../MODULES/M06_ALIMENTATION_LABO_INJECTION_THERMIQUE.html'>M06</a>",
+    M15: "<a href='../MODULES/M15_PANNES_CLASSIQUES_AMD_ET_PUCE_MORTE.html'>M15</a>",
+    M16: "<a href='../MODULES/M16_DECIDER_ET_EXAMEN_BLANC.html'>M16</a>"
+  };
+  function lien(ref) { return echap(ref).replace(/M\d\d/g, function (m) { return COURS[m] || m; }); }
+  function montrerBilan(b) {
+    var h = "<div class='carte'><h2>BILAN : " + b.total + " SUR 20</h2><p class='q'>" + echap(b.titre) + "</p><p>" + echap(b.cause) + " " + echap(b.resultat) + "</p>";
+    if (b.plafond) h += "<p class='danger'>" + (b.grave ? "Une faute grave plafonne la note à 10." : "La carte n'a pas eu la bonne issue : la note est plafonnée à 12.") + "</p>";
+    b.postes.forEach(function (p) { h += "<p class='q'>" + p.nom + " : " + p.pts + " / " + p.max + "</p>" + (p.pertes.length ? "<ul>" + p.pertes.map(function (x) { return "<li>-" + x.pts + " : " + echap(x.texte) + " <span class='meta'>Revoir " + lien(x.ref) + ".</span></li>"; }).join("") + "</ul>" : "<p class='meta'>Rien à redire.</p>"); });
+    h += "<p class='meta'>Un poste ne descend pas sous 0. " + b.minutes + " minutes et " + b.euros + " EUR de pièces dans le jeu. Dans MON SUIVI, cette page compte 15 points : 5 postes pour chacune des 3 pannes, un point par poste sans faute.</p><div class='note'><b>EN VRAI.</b> ";
+    if (b.type === "court12") h += "Dans ce jeu, la panne 12 V vient toujours d'un condensateur d'entrée. Sur une vraie carte, c'est souvent aussi un MOSFET (M05 section 6) : s'il relie le 12 V au cœur, la puce est probablement morte, d'où la mesure 12 V contre cœur. ";
+    if (b.type === "courtmem") h += "Une puce mémoire peut aussi mettre son rail en court ; ce jeu ne le simule pas, car la changer est du rebillage, exclu en 2027 (M16). Et avant de conclure « court », on compare la self de la mémoire à celle d'une carte saine du même modèle (A01 c92). ";
+    h += b.type === "saine" ? "Avant de rendre une carte « saine », on la passe au test complet (A01 c95) : une image ne prouve pas qu'elle tient en charge.</div>" : "Au début, la bonne réponse serait « pas encore » : injecter attend le guide G3-05, un condensateur se change au niveau 4, un MOSFET au niveau 5 (M16 section 6). On mettrait la carte de côté, ou on la vendrait en l'état. Et on retire la pièce, on remesure, PUIS on pose la neuve.</div>";
+    h += "<p>" + bouton("Nouvelle carte (panne au hasard)", "nouvelleE(false)", "suite") + "</p></div>"; $("bilan").innerHTML = h;
+    if (!guide) { var n = { court12: 1, courtmem: 2, saine: 3 }[b.type]; b.postes.forEach(function (p) { ecNoter("p" + n + "_" + p.id, p.pts === p.max, true, p.pts + "/" + p.max); }); ecNoterMeilleure(n, b.total); }
+  }
+  function ecNoterMeilleure(n, t) { var d = ecLire(), s = d.sets[SET.id]; if (!s) return; s.parties = (s.parties || []).concat([{ date: new Date().toISOString(), note: t }]).slice(-50); ecEcrire(d); accueil(); }
+  function accueil() { var s = ecLire().sets[SET.id], l = (s && s.parties) || []; $("passe").textContent = l.length ? "Parties notées : " + l.length + ". Dernière : " + l[l.length - 1].note + " / 20. Meilleure : " + Math.max.apply(null, l.map(function (x) { return x.note; })) + " / 20." : ""; }
+  window.apresRestauration = accueil;
+  sim = null; taille();
+  window.ETATE = { projeter: function (i) { var p = PIECES[i], v = P3(p.x, p.y, p.haut).project(camera), r = cv.getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, sous: function (x, y) { return sous({ clientX: x, clientY: y }); }, immobile: function () { return !anim; } };
+})();
+</script>
+<script>ecTesterStockage();ecRestaurer();</script>
+<script src='../appli.js'></script></body></html>

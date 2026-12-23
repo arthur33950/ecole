@@ -3,12 +3,12 @@
 // est RECOPIÉ depuis l'ancien cache (en-tête x-empreinte) : seuls les fichiers changés sont téléchargés.
 // Installation tolérante : un fichier qui manque est signalé (pages + CRÉDITS) ; l'installation n'échoue que si une
 // page HTML manque.
-const VERSION = "20261222-59a4757b";
+const VERSION = "20261223-20d63091";
 const CACHE = "ecole-" + VERSION;
 const ETAT_CACHE = "etat-ecole";
 const ETAT_CLE = new URL("etat-hors-connexion", self.registration.scope).href;
 const FICHIERS = [
-["./", "401a8deced"],
+["./", "b9677b6685"],
 ["appli.js", "a15efd307b"],
 ["CONTROLES/examen_blanc/EXAMEN_BLANC.html", "dad9dd8cb1"],
 ["CONTROLES/examens_cas/C01_examen.html", "828712e862"],
@@ -33,7 +33,7 @@ const FICHIERS = [
 ["CONTROLES/examens_cas/C21_examen.html", "dfabbcfee5"],
 ["CONTROLES/examens_cas/index.html", "d245dc3a34"],
 ["CONTROLES/GRILLE_NIVEAU.html", "7667fbe1cf"],
-["CONTROLES/index.html", "2be9bd973d"],
+["CONTROLES/index.html", "596fe1a4c2"],
 ["CONTROLES/M00_questions.html", "72911c4ba7"],
 ["CONTROLES/M01_questions.html", "ad3ec74d75"],
 ["CONTROLES/M02_questions.html", "1980adb1ef"],
@@ -51,11 +51,12 @@ const FICHIERS = [
 ["CONTROLES/M14_questions.html", "5af83addd2"],
 ["CONTROLES/M15_questions.html", "b6e796bce3"],
 ["CONTROLES/M16_questions.html", "486d0305a8"],
-["CONTROLES/mon_suivi.html", "66cee35885"],
+["CONTROLES/mon_suivi.html", "3b1e569417"],
 ["CONTROLES/S17_questions.html", "034b450f6b"],
 ["CONTROLES/SANS_LES_MAINS_ET_ETABLI.html", "f4314576b5"],
 ["COPILOTE_PROTOTYPE/copilote_prototype.html", "defdd78182"],
-["credits.html", "c4f30acacd"],
+["credits.html", "9bdeb99be1"],
+["ETABLI_VIRTUEL/index.html", "72f1d46eec"],
 ["EXERCICE_3D/carte_3d.html", "e4b7278d28"],
 ["EXERCICE_3D/lib/LICENCE_three_MIT.txt", "55157a1b21"],
 ["EXERCICE_3D/lib/three_ecole.js", "f30a0479b9"],
@@ -68,7 +69,7 @@ const FICHIERS = [
 ["icons/icon-192.png", "aebee43b54"],
 ["icons/icon-512.png", "a4487c4910"],
 ["icons/maskable-512.png", "b2f3673baa"],
-["index.html", "401a8deced"],
+["index.html", "b9677b6685"],
 ["manifest.webmanifest", "5a9e10585b"],
 ["MODULES/M00_LA_CARTE_EN_IMAGES.html", "5a2167d1d2"],
 ["MODULES/M01_SECURITE_ET_POSTE.html", "97bbc08046"],
